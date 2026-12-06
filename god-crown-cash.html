@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>God Crown Cash — Betty Plush</title>
+<meta name="description" content="God Crown Cash — the Betty Plush trio. God, Crown and Cash. Three plushies, one set, $999. Adult collectible, 18+.">
+<style>
+  :root{
+    --pink:#ff5fa2; --hot:#ff2e88; --gold:#e8b64c; --ink:#14060e;
+    --card:#22101c; --card2:#2d1524; --line:#4a2340; --text:#ffe9f3; --muted:#d9a7c0;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#14060e;color:var(--text);font-family:Georgia,'Times New Roman',serif}
+  a{color:var(--pink)}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 16px 60px}
+  header.hero{text-align:center;padding:34px 16px 10px}
+  .brand{letter-spacing:.35em;font-size:13px;color:var(--gold);text-transform:uppercase}
+  h1{font-size:clamp(44px,9vw,92px);margin:10px 0 4px;color:var(--pink);line-height:.95;
+     text-shadow:0 0 24px rgba(255,47,136,.45)}
+  h1 .gold{color:var(--gold)}
+  .tagline{font-size:clamp(16px,2.6vw,22px);color:var(--muted);margin:6px 0 14px}
+  .badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0 6px}
+  .badge{border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:6px 14px;font-size:13px;letter-spacing:.08em}
+  .badge.pink{border-color:var(--pink);color:var(--pink)}
+  nav.top{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;padding:12px 0 4px;font-size:15px}
+  nav.top a{text-decoration:none;border-bottom:1px dotted var(--pink);padding-bottom:2px}
+  section{margin-top:38px}
+  h2{font-size:clamp(24px,4vw,34px);color:var(--gold);margin:0 0 6px;text-align:center}
+  .sub{text-align:center;color:var(--muted);margin:0 0 18px;font-size:16px}
+  .trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .who{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .who h3{margin:0 0 4px;color:var(--pink);font-size:24px}
+  .who p{margin:6px 0;color:var(--text);line-height:1.5;font-size:15px}
+  .who .role{color:var(--gold);font-size:14px;letter-spacing:.06em}
+  .pricebox{background:linear-gradient(180deg,#3a1026,#22101c);border:2px solid var(--gold);border-radius:16px;padding:22px;text-align:center}
+  .pricebox .big{font-size:clamp(34px,6vw,54px);color:var(--gold);line-height:1}
+  .pricebox .big span{font-size:.5em;vertical-align:top}
+  .pricebox p{margin:8px 0;line-height:1.55}
+  .singles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:14px}
+  .single{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+  .single b{display:block;font-size:19px;color:var(--pink)}
+  .single .p{font-size:26px;color:var(--gold);margin-top:4px}
+  .single small{color:var(--muted)}
+  /* Pinterest-style masonry feed */
+  .feed{columns:3 300px;column-gap:14px}
+  .pin{break-inside:avoid;margin:0 0 14px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer}
+  .pin img{width:100%;display:block}
+  .pin .cap{padding:10px 12px 12px}
+  .pin .cap b{display:block;font-size:16px;color:var(--text)}
+  .pin .cap span{color:var(--muted);font-size:14px}
+  .pin .cap .pr{color:var(--gold);font-size:17px;margin-top:4px;display:block}
+  .pin:hover{border-color:var(--pink)}
+  .note{background:var(--card2);border:1px dashed var(--gold);border-radius:12px;padding:16px 18px;line-height:1.6;font-size:15px}
+  .note b{color:var(--gold)}
+  footer{margin-top:44px;text-align:center;color:var(--muted);font-size:14px;line-height:1.7}
+  footer a{color:var(--pink)}
+  /* lightbox */
+  .lb{position:fixed;inset:0;background:rgba(10,2,8,.92);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+  .lb.open{display:flex}
+  .lb .box{background:#22101c;border:1px solid var(--gold);border-radius:16px;max-width:860px;width:100%;max-height:92vh;overflow:auto;padding:16px;position:relative}
+  .lb img{width:100%;border-radius:10px;display:block}
+  .lb h3{margin:12px 0 2px;color:var(--pink);font-size:24px}
+  .lb .pr{color:var(--gold);font-size:22px;margin:4px 0}
+  .lb p{line-height:1.55;color:var(--text)}
+  .lb .x{position:absolute;top:10px;right:12px;background:#000;border:1px solid var(--pink);color:var(--pink);border-radius:50%;width:36px;height:36px;font-size:20px;cursor:pointer}
+  .btn{display:inline-block;background:var(--hot);color:#fff;border:0;border-radius:999px;padding:13px 26px;font-size:17px;cursor:pointer;font-family:inherit;margin-top:10px}
+  .btn.ghost{background:transparent;border:1px solid var(--gold);color:var(--gold)}
+  .coming{display:none;margin-top:12px;background:#3a1026;border:1px solid var(--pink);border-radius:10px;padding:12px 14px;line-height:1.55}
+  .coming.show{display:block}
+  @media (max-width:600px){ .feed{columns:2 160px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="brand">Betty Plush &nbsp;•&nbsp; Soul Collection Agency</div>
+    <h1>GOD <span class="gold">CROWN</span> CASH</h1>
+    <p class="tagline">Three kings. One set. Every version comes with the detachable click-on money bags, cash bags, cash stacks and book bag.</p>
+    <div class="badges">
+      <span class="badge">ADULT COLLECTIBLE • 18+</span>
+      <span class="badge pink">NOT A CHILDREN'S TOY</span>
+      <span class="badge">PRE-ORDER</span>
+    </div>
+    <nav class="top">
+      <a href="#trio">Meet the trio</a>
+      <a href="#prices">Prices</a>
+      <a href="#looks">The looks</a>
+      <a href="#turnarounds">Turnarounds</a>
+      <a href="#posters">Posters</a>
+      <a href="betty-plush.html">Betty Plush store</a>
+      <a href="./">Soul Economy home</a>
+    </nav>
+  </header>
+
+  <section id="trio">
+    <h2>Meet the Trio</h2>
+    <p class="sub">The trio IS the name. Tap any picture below to see it big and check the price.</p>
+    <div class="pin" style="cursor:pointer" data-title="The Trio — God, Crown &amp; Cash" data-price="$999 — full trio set only" data-img="god-crown-cash/trio-portraits.webp" data-desc="God is the little round bald pink one. Crown is the pink bearded one. Cash is the teal one. Three plushies, sold only as a full trio set — no singles of the plushies.">
+      <img src="god-crown-cash/trio-portraits.webp" alt="Portraits of God, Crown and Cash">
+      <div class="cap"><b>The Trio — God, Crown &amp; Cash</b><span>Tap to see it big</span><span class="pr">$999 — full trio set only</span></div>
+    </div>
+    <div class="trio">
+      <div class="who"><h3>GOD</h3><div class="role">THE LITTLE ROUND BALD PINK ONE</div><p>The round pink king with the big toothy grin and teal eyes. No beard. He started it all — the first God Crown Cash look was built around him.</p></div>
+      <div class="who"><h3>CROWN</h3><div class="role">THE PINK BEARDED ONE</div><p>The pink bearded king with the long pink hair and the calm, closed eyes. The crown on his head is the biggest one in the room, every time.</p></div>
+      <div class="who"><h3>CASH</h3><div class="role">THE TEAL ONE</div><p>The teal lion king with the pink face, the heart ears and the pink drips. He carries the money — the bags, the stacks, all of it.</p></div>
+    </div>
+  </section>
+
+  <section id="prices">
+    <h2>Prices</h2>
+    <p class="sub">Set-only on the plushies. The extras can go single.</p>
+    <div class="pricebox">
+      <div class="big"><span>$</span>999</div>
+      <p><b>The full trio set — God + Crown + Cash.</b><br>
+      The three plushies sell ONLY as a full trio. No singles of the plushies, ever.</p>
+      <p>Every set comes with the detachable click-on money bags, cash bags, cash stacks and book bag.</p>
+      <button class="btn" onclick="preorder(this)">Pre-order the trio — $999</button>
+      <div class="coming">Secure checkout is being connected right now, so the button can't take money yet. Pre-orders open soon — check back here or follow <b>@bettyplush</b> for the drop. Nothing has been charged.</div>
+    </div>
+    <div class="singles">
+      <div class="single"><b>Money bag</b><div class="p">$75</div><small>single — click-on, detachable</small></div>
+      <div class="single"><b>Cash stack</b><div class="p">$60</div><small>single — fluffy, detachable</small></div>
+      <div class="single"><b>Book bag</b><div class="p">$195</div><small>single</small></div>
+      <div class="single"><b>Purse</b><div class="p">$240</div><small>single</small></div>
+    </div>
+  </section>
+
+  <section id="looks">
+    <h2>The Looks</h2>
+    <p class="sub">Eight styles so far — every one a whole new version, not just a new angle. Tap a picture to see it big and check the price.</p>
+    <div class="feed" id="feed"></div>
+  </section>
+
+  <section id="turnarounds">
+    <h2>Turnarounds — For the Maker</h2>
+    <p class="sub">Front, side and back of every king, so a maker can see exactly what to build.</p>
+    <div class="feed" id="feed-turn"></div>
+  </section>
+
+  <section id="posters">
+    <h2>Posters</h2>
+    <p class="sub">The ad posters for the new styles.</p>
+    <div class="feed" id="feed-ads"></div>
+  </section>
+
+  <section>
+    <div class="note">
+      <b>Preorder — ships after March 25, 2027. Full refund if your piece never ships.</b><br>
+      God Crown Cash is an adult plush line, 18 and over — these are adult collectibles, never children's toys.
+      Prices are in US dollars. The trio set is $999 and sells only as a full set.
+      Secure checkout is being connected — the pre-order buttons on this page do not take payment yet.
+    </div>
+  </section>
+
+  <footer>
+    Betty Plush • 222 • Soul Collection Agency • A.G.M • PLT<br>
+    <a href="betty-plush.html">Betty Plush store</a> &nbsp;•&nbsp; <a href="./">Soul Economy home</a><br>
+    We are Betty Plush, the Soul Collection Agency. We sell souls.
+  </footer>
+</div>
+
+<div class="lb" id="lb" onclick="if(event.target===this)closeLb()">
+  <div class="box">
+    <button class="x" onclick="closeLb()" aria-label="Close">×</button>
+    <img id="lb-img" src="" alt="">
+    <h3 id="lb-title"></h3>
+    <div class="pr" id="lb-price"></div>
+    <p id="lb-desc"></p>
+    <button class="btn" onclick="preorder(this)">Pre-order — $999 trio set</button>
+    <button class="btn ghost" onclick="closeLb()">Keep looking</button>
+    <div class="coming" id="lb-coming">Secure checkout is being connected right now, so the button can't take money yet. Pre-orders open soon — check back here or follow <b>@bettyplush</b> for the drop. Nothing has been charged.</div>
+  </div>
+</div>
+
+<script>
+var TRIO = "$999 — full trio set only";
+var LOOKS = [
+  {img:"god-crown-cash/trio-group.webp", t:"The Trio — together for the first time", d:"God, Crown and Cash together. Round pink king, bearded pink king, teal and pink lion king — with their money bags and cash stacks.", p:TRIO},
+  {img:"god-crown-cash/royal-trio.webp", t:"Royal Trio", d:"Velvet robes, jeweled crowns, ornate money bags. The royal formal edition.", p:TRIO},
+  {img:"god-crown-cash/royal-ballroom.webp", t:"Royal Ball — the trio", d:"The trio at the grand ballroom in new royal outfits and jewelry, money bags and satchels at their feet.", p:TRIO},
+  {img:"god-crown-cash/royal-coronation.webp", t:"The Royal Coronation", d:"Coronation of the trio — velvet, gold embroidery, crowns on cushions and cash everywhere.", p:TRIO},
+  {img:"god-crown-cash/trio-throne.webp", t:"The Trio on the Throne", d:"All three seated together on the pink gothic throne, money bags in hand.", p:TRIO},
+  {img:"god-crown-cash/trio-casino.webp", t:"Casino Night", d:"The trio dealing in cash at the pink velvet casino table — cards, chips, dice and stacks.", p:TRIO},
+  {img:"god-crown-cash/streetwear-trio.webp", t:"Streetwear Trio", d:"Hoodies, crown caps, duffle money bags and fluffy cash stacks. The limited street drop.", p:TRIO},
+  {img:"god-crown-cash/punk-trio.webp", t:"Punk Trio — Gothic Punk Edition", d:"Leather and spikes, spiked crowns, black clip-on money bags and dark cash stacks.", p:TRIO},
+  {img:"god-crown-cash/party-trio.webp", t:"Party Trio — Party Edition", d:"Glitter crowns, platform sneakers, click-on money bags and bright cash stacks. Party mode.", p:TRIO},
+  {img:"god-crown-cash/winter-ice-hero.webp", t:"Winter Ice Trio", d:"Fur-trimmed parkas, ice-crystal crowns, silver scarves and snow boots.", p:TRIO},
+  {img:"god-crown-cash/disco-hero.webp", t:"Disco Trio", d:"Sequins, mirror-ball crowns, flared pants and platform shoes under the mirror ball.", p:TRIO},
+  {img:"god-crown-cash/western-hero.webp", t:"Western Trio", d:"Cowboy hats over crowns, denim, fringe, bandanas and boots with spurs — ride for the riches.", p:TRIO},
+  {img:"god-crown-cash/superhero-hero.webp", t:"Superhero Trio", d:"Capes, eye masks, GCC and $ chest emblems, gold utility belts with money pouches.", p:TRIO},
+  {img:"god-crown-cash/winter-ice-set-sheet.webp", t:"Winter Ice — full 4-piece set sheet", d:"Each king with his own 4-piece set: keychain, plushie, purse and book bag, plus the detachable money stacks and bags.", p:TRIO},
+  {img:"god-crown-cash/disco-set-sheet.webp", t:"Disco — full 4-piece set sheet", d:"Each king with his own 4-piece set: keychain, plushie, purse and book bag, plus the detachable money stacks and bags.", p:TRIO},
+  {img:"god-crown-cash/western-set-sheet.webp", t:"Western — full 4-piece set sheet", d:"Each king with his own 4-piece set: keychain, plushie, purse and book bag, plus the detachable money stacks and bags.", p:TRIO},
+  {img:"god-crown-cash/superhero-set-sheet.webp", t:"Superhero — full 4-piece set sheet", d:"Each king with his own 4-piece set: keychain, plushie, purse and book bag, plus the detachable money stacks and bags.", p:TRIO},
+  {img:"god-crown-cash/pink-cat-set.webp", t:"The Pink Cat — where it started", d:"The first piece of the line: the pink cat with the heart sunglasses, as a full 4-piece collection set — keychain, plushie, purse and book bag. Price to come.", p:"Price to come"}
+];
+var TURNS = [
+  {img:"god-crown-cash/winter-ice-turnaround.webp", t:"Winter Ice turnaround", d:"Front, side and back of God, Crown and Cash in Winter Ice — for the maker.", p:TRIO},
+  {img:"god-crown-cash/disco-turnaround.webp", t:"Disco turnaround", d:"Front, side and back of God, Crown and Cash in Disco — for the maker.", p:TRIO},
+  {img:"god-crown-cash/western-turnaround.webp", t:"Western turnaround", d:"Front, side and back of God, Crown and Cash in Western — for the maker.", p:TRIO},
+  {img:"god-crown-cash/superhero-turnaround.webp", t:"Superhero turnaround", d:"Front, side and back of God, Crown and Cash in Superhero — for the maker.", p:TRIO}
+];
+var ADS = [
+  {img:"god-crown-cash/ad-winter-ice.webp", t:"Frosty Fortunes — Winter Ice poster", d:"Winter Ice Edition poster. Limited Winter Ice trio — collect all 3.", p:TRIO},
+  {img:"god-crown-cash/ad-disco.webp", t:"Boogie With the Bags — Disco poster", d:"Disco Edition poster. The trio dancing under the mirror ball.", p:TRIO},
+  {img:"god-crown-cash/ad-western.webp", t:"Ride for the Riches! — Western poster", d:"Western Edition poster. The trio at the saloon at sunset.", p:TRIO},
+  {img:"god-crown-cash/ad-superhero.webp", t:"Heroes of the Hustle — Superhero poster", d:"Superhero Edition poster. The trio in heroic stances over the night city.", p:TRIO}
+];
+function pinHTML(x){
+  return '<div class="pin" onclick="openLb(this)" data-title="'+x.t.replace(/"/g,'&quot;')+'" data-price="'+x.p+'" data-img="'+x.img+'" data-desc="'+x.d.replace(/"/g,'&quot;')+'">'
+    + '<img src="'+x.img+'" alt="'+x.t.replace(/"/g,'&quot;')+'" loading="lazy">'
+    + '<div class="cap"><b>'+x.t+'</b><span>Tap to see it big</span><span class="pr">'+x.p+'</span></div></div>';
+}
+document.getElementById('feed').innerHTML = LOOKS.map(pinHTML).join('');
+document.getElementById('feed-turn').innerHTML = TURNS.map(pinHTML).join('');
+document.getElementById('feed-ads').innerHTML = ADS.map(pinHTML).join('');
+function openLb(el){
+  document.getElementById('lb-img').src = el.getAttribute('data-img');
+  document.getElementById('lb-img').alt = el.getAttribute('data-title');
+  document.getElementById('lb-title').textContent = el.getAttribute('data-title');
+  document.getElementById('lb-price').textContent = el.getAttribute('data-price');
+  document.getElementById('lb-desc').textContent = el.getAttribute('data-desc');
+  document.getElementById('lb-coming').classList.remove('show');
+  document.getElementById('lb').classList.add('open');
+}
+function closeLb(){ document.getElementById('lb').classList.remove('open'); }
+function preorder(btn){
+  var n = btn.parentElement.querySelector('.coming');
+  if(n) n.classList.add('show');
+}
+document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeLb(); });
+</script>
+</body>
+</html>
