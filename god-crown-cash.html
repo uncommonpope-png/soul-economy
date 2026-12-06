@@ -85,7 +85,10 @@
     </div>
     <nav class="top">
       <a href="#trio">Meet the trio</a>
+      <a href="#story">The story</a>
+      <a href="#how">How it works</a>
       <a href="#prices">Prices</a>
+      <a href="#attachments">Attachments</a>
       <a href="#looks">The looks</a>
       <a href="#turnarounds">Turnarounds</a>
       <a href="#posters">Posters</a>
@@ -108,6 +111,34 @@
     </div>
   </section>
 
+  <section id="story">
+    <h2>The Story — God, Crown &amp; Cash</h2>
+    <p class="sub">The trio IS the name. And the name IS the story.</p>
+    <div class="pin" style="cursor:pointer" data-title="The Trio — together" data-price="$999 — full trio set only" data-img="god-crown-cash/trio-group.webp" data-desc="God, Crown and Cash together. God is the one. Crown is you. Cash is what we're all going after together.">
+      <img src="god-crown-cash/trio-group.webp" alt="God, Crown and Cash together">
+      <div class="cap"><b>The Trio — together</b><span>Tap to see it big</span><span class="pr">$999 — full trio set only</span></div>
+    </div>
+    <div class="trio">
+      <div class="who"><h3>GOD</h3><div class="role">GOD IS GOD — THE ONE</div><p>God is God, the one. The one above everything, the one it all starts with. The little round bald pink king, watching over the whole thing.</p></div>
+      <div class="who"><h3>CROWN</h3><div class="role">CROWN IS YOURSELF</div><p>Crown is yourself — stepping into yourself, becoming who you are. Putting on your own crown and wearing it like you mean it. The pink bearded king, calm, eyes closed, already knowing who he is.</p></div>
+      <div class="who"><h3>CASH</h3><div class="role">CASH IS US GETTING OURS</div><p>Cash is us getting ours. All of us, together, trying to get some cash out of this. The teal king carries the money — the bags, the stacks, all of it — because that's what we're all going after.</p></div>
+    </div>
+    <div class="note" style="margin-top:16px;text-align:center">
+      <b>God is the one. Crown is you. Cash is what we're all going after together.</b><br>
+      That's the name. That's the story. Three kings, one set — and everybody eats.
+    </div>
+  </section>
+
+  <section id="how">
+    <h2>How the Set Works</h2>
+    <p class="sub">Three kings, one box, and all the money gear comes with it.</p>
+    <div class="trio">
+      <div class="who"><h3>1 — ALL THREE, TOGETHER</h3><p>You get God, Crown and Cash in one set. The three plushies are never sold singly — the trio only comes as a trio.</p></div>
+      <div class="who"><h3>2 — THE MONEY GEAR IS INCLUDED</h3><p>Every set comes with the detachable click-on money bags, cash bags, cash stacks and book bag. They clip on and off, so you can dress the kings up or strip them down.</p></div>
+      <div class="who"><h3>3 — EXTRAS GO SINGLE</h3><p>Want more of the good stuff? The money bag, cash stack, book bag and purse are sold singly too — mix and match them across any look.</p></div>
+    </div>
+  </section>
+
   <section id="prices">
     <h2>Prices</h2>
     <p class="sub">Set-only on the plushies. The extras can go single.</p>
@@ -127,9 +158,31 @@
     </div>
   </section>
 
+  <section id="attachments">
+    <h2>Attachments — Sold Singly</h2>
+    <p class="sub">The plushies never sell singly. The gear does. Every attachment clicks on and off any of the three kings, in any look.</p>
+    <div class="singles">
+      <div class="single"><b>Money bag</b><div class="p">$75</div><small>single — fluffy, click-on, detachable</small></div>
+      <div class="single"><b>Cash stack</b><div class="p">$60</div><small>single — fluffy, detachable</small></div>
+      <div class="single"><b>Book bag</b><div class="p">$195</div><small>single — same one the kings wear</small></div>
+      <div class="single"><b>Purse</b><div class="p">$240</div><small>single — part of the full set, yours on its own</small></div>
+    </div>
+    <p class="note" style="margin-top:14px">Every look on this page shows the full kit — plushies, money bags, cash stacks and book bag together. The set sheets in each look are the best place to see what each attachment looks like in that style.</p>
+  </section>
+
+  <section id="preorder">
+    <h2>Pre-Order Info</h2>
+    <p class="sub">How getting your set works.</p>
+    <div class="trio">
+      <div class="who"><h3>PRE-ORDER, NOT A SALE YET</h3><p>Everything here is pre-order. Checkout is being connected — the buttons on this page do not take payment yet, and nothing has been charged.</p></div>
+      <div class="who"><h3>SHIPS AFTER MARCH 25, 2027</h3><p>Preorder — ships after March 25, 2027. Full refund if your piece never ships.</p></div>
+      <div class="who"><h3>STAY READY</h3><p>Follow @bettyplush for the drop. When checkout opens, the set is $999 and the singles are $75 / $60 / $195 / $240 — locked.</p></div>
+    </div>
+  </section>
+
   <section id="looks">
     <h2>The Looks</h2>
-    <p class="sub">Eight styles so far — every one a whole new version, not just a new angle. Tap a picture to see it big and check the price.</p>
+    <p class="sub">Twelve styles so far — every one a whole new version, not just a new angle. Tap a picture to see it big and check the price.</p>
     <div class="feed" id="feed"></div>
   </section>
 
@@ -190,23 +243,39 @@ var LOOKS = [
   {img:"god-crown-cash/disco-hero.webp", t:"Disco Trio", d:"Sequins, mirror-ball crowns, flared pants and platform shoes under the mirror ball.", p:TRIO},
   {img:"god-crown-cash/western-hero.webp", t:"Western Trio", d:"Cowboy hats over crowns, denim, fringe, bandanas and boots with spurs — ride for the riches.", p:TRIO},
   {img:"god-crown-cash/superhero-hero.webp", t:"Superhero Trio", d:"Capes, eye masks, GCC and $ chest emblems, gold utility belts with money pouches.", p:TRIO},
+  {img:"god-crown-cash/casino-hero.webp", t:"Casino Trio — High Rollers", d:"Tuxedos, bow ties, dealer vests and gold chips — the trio running the table, money bags and cash stacks on the felt.", p:TRIO},
+  {img:"god-crown-cash/beach-hero.webp", t:"Beach Day Trio", d:"Straw hats, Hawaiian shirts, sunglasses and sandals — the trio on the sand with surfboards, beach bags and cash.", p:TRIO},
+  {img:"god-crown-cash/snow-day-hero.webp", t:"Snow Day Trio", d:"Knit hats, scarves, puffer coats and snow boots — the trio in the snow with sleds, snowballs and frosty money bags.", p:TRIO},
+  {img:"god-crown-cash/rockstar-hero.webp", t:"Rockstar Trio", d:"Leather jackets, ripped jeans, bandanas and guitars — the trio on stage under the lights, amps and cash flying.", p:TRIO},
   {img:"god-crown-cash/winter-ice-set-sheet.webp", t:"Winter Ice — full 4-piece set sheet", d:"Each king with his own 4-piece set: keychain, plushie, purse and book bag, plus the detachable money stacks and bags.", p:TRIO},
   {img:"god-crown-cash/disco-set-sheet.webp", t:"Disco — full 4-piece set sheet", d:"Each king with his own 4-piece set: keychain, plushie, purse and book bag, plus the detachable money stacks and bags.", p:TRIO},
   {img:"god-crown-cash/western-set-sheet.webp", t:"Western — full 4-piece set sheet", d:"Each king with his own 4-piece set: keychain, plushie, purse and book bag, plus the detachable money stacks and bags.", p:TRIO},
   {img:"god-crown-cash/superhero-set-sheet.webp", t:"Superhero — full 4-piece set sheet", d:"Each king with his own 4-piece set: keychain, plushie, purse and book bag, plus the detachable money stacks and bags.", p:TRIO},
+  {img:"god-crown-cash/casino-set-sheet.webp", t:"Casino — full 4-piece set sheet", d:"Each king with his own 4-piece set: keychain, plushie, purse and book bag, plus the detachable money stacks and bags.", p:TRIO},
+  {img:"god-crown-cash/beach-set-sheet.webp", t:"Beach Day — full 4-piece set sheet", d:"Each king with his own 4-piece set: keychain, plushie, purse and book bag, plus the detachable money stacks and bags.", p:TRIO},
+  {img:"god-crown-cash/snow-day-set-sheet.webp", t:"Snow Day — full 4-piece set sheet", d:"Each king with his own 4-piece set: keychain, plushie, purse and book bag, plus the detachable money stacks and bags.", p:TRIO},
+  {img:"god-crown-cash/rockstar-set-sheet.webp", t:"Rockstar — full 4-piece set sheet", d:"Each king with his own 4-piece set: keychain, plushie, purse and book bag, plus the detachable money stacks and bags.", p:TRIO},
   {img:"god-crown-cash/pink-cat-set.webp", t:"The Pink Cat — where it started", d:"The first piece of the line: the pink cat with the heart sunglasses, as a full 4-piece collection set — keychain, plushie, purse and book bag. Price to come.", p:"Price to come"}
 ];
 var TURNS = [
   {img:"god-crown-cash/winter-ice-turnaround.webp", t:"Winter Ice turnaround", d:"Front, side and back of God, Crown and Cash in Winter Ice — for the maker.", p:TRIO},
   {img:"god-crown-cash/disco-turnaround.webp", t:"Disco turnaround", d:"Front, side and back of God, Crown and Cash in Disco — for the maker.", p:TRIO},
   {img:"god-crown-cash/western-turnaround.webp", t:"Western turnaround", d:"Front, side and back of God, Crown and Cash in Western — for the maker.", p:TRIO},
-  {img:"god-crown-cash/superhero-turnaround.webp", t:"Superhero turnaround", d:"Front, side and back of God, Crown and Cash in Superhero — for the maker.", p:TRIO}
+  {img:"god-crown-cash/superhero-turnaround.webp", t:"Superhero turnaround", d:"Front, side and back of God, Crown and Cash in Superhero — for the maker.", p:TRIO},
+  {img:"god-crown-cash/casino-turnaround.webp", t:"Casino turnaround", d:"Front, side and back of God, Crown and Cash in Casino — for the maker.", p:TRIO},
+  {img:"god-crown-cash/beach-turnaround.webp", t:"Beach Day turnaround", d:"Front, side and back of God, Crown and Cash in Beach Day — for the maker.", p:TRIO},
+  {img:"god-crown-cash/snow-day-turnaround.webp", t:"Snow Day turnaround", d:"Front, side and back of God, Crown and Cash in Snow Day — for the maker.", p:TRIO},
+  {img:"god-crown-cash/rockstar-turnaround.webp", t:"Rockstar turnaround", d:"Front, side and back of God, Crown and Cash in Rockstar — for the maker.", p:TRIO}
 ];
 var ADS = [
   {img:"god-crown-cash/ad-winter-ice.webp", t:"Frosty Fortunes — Winter Ice poster", d:"Winter Ice Edition poster. Limited Winter Ice trio — collect all 3.", p:TRIO},
   {img:"god-crown-cash/ad-disco.webp", t:"Boogie With the Bags — Disco poster", d:"Disco Edition poster. The trio dancing under the mirror ball.", p:TRIO},
   {img:"god-crown-cash/ad-western.webp", t:"Ride for the Riches! — Western poster", d:"Western Edition poster. The trio at the saloon at sunset.", p:TRIO},
-  {img:"god-crown-cash/ad-superhero.webp", t:"Heroes of the Hustle — Superhero poster", d:"Superhero Edition poster. The trio in heroic stances over the night city.", p:TRIO}
+  {img:"god-crown-cash/ad-superhero.webp", t:"Heroes of the Hustle — Superhero poster", d:"Superhero Edition poster. The trio in heroic stances over the night city.", p:TRIO},
+  {img:"god-crown-cash/ad-casino.webp", t:"High Rollers — Casino poster", d:"Casino Edition poster. The trio running the table, chips and cash everywhere.", p:TRIO},
+  {img:"god-crown-cash/ad-beach.webp", t:"Sun, Sand &amp; Stacks — Beach Day poster", d:"Beach Day Edition poster. The trio on the sand with surfboards and cash.", p:TRIO},
+  {img:"god-crown-cash/ad-snow-day.webp", t:"Frosty Fortunes — Snow Day poster", d:"Snow Day Edition poster. The trio in the snow, sleds and snowballs and money bags.", p:TRIO},
+  {img:"god-crown-cash/ad-rockstar.webp", t:"Loud &amp; Loaded — Rockstar poster", d:"Rockstar Edition poster. The trio on stage under the lights, guitars and cash flying.", p:TRIO}
 ];
 function pinHTML(x){
   return '<div class="pin" onclick="openLb(this)" data-title="'+x.t.replace(/"/g,'&quot;')+'" data-price="'+x.p+'" data-img="'+x.img+'" data-desc="'+x.d.replace(/"/g,'&quot;')+'">'
