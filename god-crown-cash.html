@@ -186,7 +186,7 @@
 
   <section id="looks">
     <h2>The Looks</h2>
-    <p class="sub">Eighteen styles so far — every one a whole new version, not just a new angle. Tap a picture to see it big and check the price.</p>
+    <p class="sub">Nineteen styles so far — every one a whole new version, not just a new angle. Tap a picture to see it big and check the price.</p>
     <div class="feed" id="feed"></div>
   </section>
 
@@ -276,6 +276,7 @@ var LOOKS = [
   {img:"god-crown-cash/pirate-hero.webp", t:"Pirate Trio", d:"Tricorn hats over crowns, treasure chests, and gold coin stacks. Sail for the gold.", p:TRIO},
   {img:"god-crown-cash/wizard-hero.webp", t:"Wizard Magic Trio", d:"Wizard hats, star robes, spell books, and glowing cash. Pure magic.", p:TRIO},
   {img:"god-crown-cash/christmas-hero.webp", t:"Holiday Christmas Trio", d:"Santa hats over crowns, winter fur, and gift money bags. Merry and rich.", p:TRIO},
+  {img:"god-crown-cash/gyaru-hero.webp", t:"Betty Plush Gyaru Streetwear Trio", d:"The trio dressed in real Betty Plush attire — anime gyaru streetwear hoodies with BETTY PLUSH and 222, platform sneakers, gold chains, click-on money bags, cash stacks and book bag. The cross-marketing look.", p:TRIO},
   {img:"god-crown-cash/winter-ice-set-sheet.webp", t:"Winter Ice — full 4-piece set sheet", d:"Each king with his own 4-piece set: keychain, plushie, purse and book bag, plus the detachable money stacks and bags.", p:TRIO},
   {img:"god-crown-cash/disco-set-sheet.webp", t:"Disco — full 4-piece set sheet", d:"Each king with his own 4-piece set: keychain, plushie, purse and book bag, plus the detachable money stacks and bags.", p:TRIO},
   {img:"god-crown-cash/western-set-sheet.webp", t:"Western — full 4-piece set sheet", d:"Each king with his own 4-piece set: keychain, plushie, purse and book bag, plus the detachable money stacks and bags.", p:TRIO},
@@ -290,6 +291,7 @@ var LOOKS = [
   {img:"god-crown-cash/pirate-set-sheet.webp", t:"Pirate — full 4-piece set sheet", d:"Each king with his own 4-piece set: keychain, plushie, purse and book bag, plus the detachable money stacks and bags.", p:TRIO},
   {img:"god-crown-cash/wizard-set-sheet.webp", t:"Wizard Magic — full 4-piece set sheet", d:"Each king with his own 4-piece set: keychain, plushie, purse and book bag, plus the detachable money stacks and bags.", p:TRIO},
   {img:"god-crown-cash/christmas-set-sheet.webp", t:"Holiday Christmas — full 4-piece set sheet", d:"Each king with his own 4-piece set: keychain, plushie, purse and book bag, plus the detachable money stacks and bags.", p:TRIO},
+  {img:"god-crown-cash/gyaru-set.webp", t:"Betty Plush Gyaru Streetwear — full 4-piece set sheet", d:"Each king with his own 4-piece set: keychain, plushie, purse and book bag, plus the detachable money stacks and bags.", p:TRIO},
   {img:"god-crown-cash/pink-cat-set.webp", t:"The Pink Cat — where it started", d:"The first piece of the line: the pink cat with the heart sunglasses, as a full 4-piece collection set — keychain, plushie, purse and book bag. Price to come.", p:"Price to come"}
 ];
 var TURNS = [
@@ -306,7 +308,8 @@ var TURNS = [
   {img:"god-crown-cash/space-galaxy-turnaround.webp", t:"Space Galaxy turnaround", d:"Front, side and back of God, Crown and Cash in Space Galaxy — for the maker.", p:TRIO},
   {img:"god-crown-cash/pirate-turnaround.webp", t:"Pirate turnaround", d:"Front, side and back of God, Crown and Cash in Pirate — for the maker.", p:TRIO},
   {img:"god-crown-cash/wizard-turnaround.webp", t:"Wizard Magic turnaround", d:"Front, side and back of God, Crown and Cash in Wizard Magic — for the maker.", p:TRIO},
-  {img:"god-crown-cash/christmas-turnaround.webp", t:"Holiday Christmas turnaround", d:"Front, side and back of God, Crown and Cash in Holiday Christmas — for the maker.", p:TRIO}
+  {img:"god-crown-cash/christmas-turnaround.webp", t:"Holiday Christmas turnaround", d:"Front, side and back of God, Crown and Cash in Holiday Christmas — for the maker.", p:TRIO},
+  {img:"god-crown-cash/gyaru-turn.webp", t:"Betty Plush Gyaru Streetwear turnaround", d:"Front, side and back of God, Crown and Cash in Betty Plush Gyaru Streetwear — for the maker.", p:TRIO}
 ];
 var ADS = [
   {img:"god-crown-cash/ad-winter-ice.webp", t:"Frosty Fortunes — Winter Ice poster", d:"Winter Ice Edition poster. Limited Winter Ice trio — collect all 3.", p:TRIO},
@@ -322,7 +325,8 @@ var ADS = [
   {img:"god-crown-cash/ad-space-galaxy.webp", t:"Out of This World — Space Galaxy poster", d:"Space Galaxy Edition poster. The trio floating among the stars.", p:TRIO},
   {img:"god-crown-cash/ad-pirate.webp", t:"Sail for the Gold — Pirate poster", d:"Pirate Edition poster. The trio on the ship at sunset with the treasure.", p:TRIO},
   {img:"god-crown-cash/ad-wizard.webp", t:"Pure Magic — Wizard poster", d:"Wizard Magic Edition poster. The trio in the magical library.", p:TRIO},
-  {img:"god-crown-cash/ad-christmas.webp", t:"Merry and Rich — Christmas poster", d:"Holiday Christmas Edition poster. The trio by the tree with the presents.", p:TRIO}
+  {img:"god-crown-cash/ad-christmas.webp", t:"Merry and Rich — Christmas poster", d:"Holiday Christmas Edition poster. The trio by the tree with the presents.", p:TRIO},
+  {img:"god-crown-cash/gyaru-ad.webp", t:"Dressed in Betty Plush — Gyaru Streetwear poster", d:"Betty Plush Gyaru Streetwear Edition poster. The trio on the neon Tokyo street in real Betty Plush attire.", p:TRIO}
 ];
 function pinHTML(x){
   return '<div class="pin" onclick="openLb(this)" data-title="'+x.t.replace(/"/g,'&quot;')+'" data-price="'+x.p+'" data-img="'+x.img+'" data-desc="'+x.d.replace(/"/g,'&quot;')+'">'
