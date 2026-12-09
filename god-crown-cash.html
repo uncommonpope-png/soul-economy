@@ -72,22 +72,67 @@
   .coming{display:none;margin-top:12px;background:#3a1026;border:1px solid var(--pink);border-radius:10px;padding:12px 14px;line-height:1.55}
   .coming.show{display:block}
   @media (max-width:600px){ .feed{columns:2 160px} }
+
+  html{scroll-behavior:smooth}
+  section{scroll-margin-top:64px}
+  /* sticky section nav */
+  nav.top{position:sticky;top:0;z-index:40;background:rgba(20,6,14,.97);border-bottom:1px solid var(--line);margin:0;padding:10px 12px}
+  nav.top a.active{color:var(--gold);border-bottom:2px solid var(--gold)}
+  /* movement */
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
+  .reveal.in{opacity:1;transform:none}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  .floaty{animation:floaty 5s ease-in-out infinite}
+  @keyframes twinkle{0%,100%{opacity:.25;transform:scale(.7) rotate(0deg)}50%{opacity:1;transform:scale(1.2) rotate(20deg)}}
+  .spark{position:absolute;color:var(--gold);font-size:18px;animation:twinkle 2.6s ease-in-out infinite;pointer-events:none}
+  header.hero{position:relative}
+  .pin,.single,.who{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+  .pin:hover,.single:hover,.who:hover{transform:translateY(-4px);border-color:var(--pink);box-shadow:0 10px 24px rgba(255,47,136,.28)}
+  .single.acc img{cursor:pointer}
+  .btn{transition:transform .12s ease,filter .15s ease}
+  .btn:hover{filter:brightness(1.12)}
+  .btn:active{transform:scale(.95)}
+  /* chips */
+  .chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:0 0 16px}
+  .chip{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer;font-family:inherit;transition:transform .12s ease,background .15s ease}
+  .chip:hover{border-color:var(--pink)}
+  .chip:active{transform:scale(.95)}
+  .chip.on{background:var(--hot);border-color:var(--hot);color:#fff}
+  /* builder */
+  .builder{max-width:760px;margin:0 auto}
+  .builder .frame{border:2px solid var(--gold);border-radius:16px;overflow:hidden;background:var(--card);cursor:pointer}
+  .builder .frame img{width:100%;display:block}
+  .builder .frame .cap{padding:12px 14px 14px;text-align:center}
+  .builder .frame .cap b{display:block;font-size:20px;color:var(--text)}
+  .builder .frame .cap span{color:var(--muted);font-size:14px;display:block;margin-top:2px}
+  .builder .frame .cap .pr{color:var(--gold);font-size:19px;margin-top:6px}
+  @keyframes swapin{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:scale(1)}}
+  .swap{animation:swapin .45s ease}
+  .builder .prices{text-align:center;font-size:17px;line-height:1.7;margin:6px 0 4px}
+  .builder .prices strong{color:var(--gold);font-size:21px}
+  .builder .cta{text-align:center;margin-top:12px}
+  .builder .cta .btn{margin:4px}
+  /* price ladder */
+  .ladder{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+  .ladder .step{padding:18px 14px}
+  .ladder .step .p{font-size:34px}
+  .ladder .step.trio-step{border:2px solid var(--gold);background:linear-gradient(180deg,#3a1026,#22101c)}
+  .ladder .tag{display:inline-block;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:2px 10px;font-size:12px;letter-spacing:.08em;margin-bottom:6px}
+  /* lightbox arrows */
+  .lb .nav{position:absolute;top:50%;transform:translateY(-50%);background:#000;border:1px solid var(--pink);color:var(--pink);border-radius:50%;width:44px;height:44px;font-size:26px;line-height:1;cursor:pointer;z-index:3}
+  .lb .prev{left:10px}
+  .lb .next{right:10px}
+  .lb .nav:active{transform:translateY(-50%) scale(.92)}
+  @media (max-width:600px){ .lb .nav{width:38px;height:38px;font-size:22px} .lb .prev{left:4px} .lb .next{right:4px} }
+  @media (prefers-reduced-motion:reduce){ .reveal{opacity:1;transform:none;transition:none} .floaty,.spark,.swap{animation:none!important} html{scroll-behavior:auto} }
 </style>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
-<div class="wrap">
-
-  <header class="hero">
-    <div class="brand">Betty Plush &nbsp;•&nbsp; Soul Collection Agency</div>
-    <h1>GOD <span class="gold">CROWN</span> CASH</h1>
-    <p class="tagline">Three kings. One set. Every version comes with the detachable click-on money bags, cash bags, cash stacks and book bag.</p>
-    <div class="badges">
-      <span class="badge">ADULT COLLECTIBLE • 18+</span>
-      <span class="badge pink">NOT A CHILDREN'S TOY</span>
-      <span class="badge">PRE-ORDER</span>
-    </div>
-    <nav class="top">
+<nav class="top">
       <a href="#trio">Meet the trio</a>
+      <a href="#build">Build your set</a>
+      <a href="#pieces">Pieces from $60</a>
       <a href="#story">The story</a>
       <a href="#how">How it works</a>
       <a href="#prices">Prices</a>
@@ -100,54 +145,99 @@
       <a href="betty-plush.html">Betty Plush store</a>
       <a href="./">Soul Economy home</a>
     </nav>
+<div class="wrap">
+
+  <header class="hero">
+    <span class="spark" style="top:10px;left:6%">✦</span><span class="spark" style="top:26px;right:8%;animation-delay:.7s">✦</span><span class="spark" style="top:118px;left:3%;animation-delay:1.3s">✦</span><span class="spark" style="top:140px;right:4%;animation-delay:.4s">✦</span><span class="spark" style="bottom:16px;left:14%;animation-delay:1.8s">✦</span><span class="spark" style="bottom:22px;right:16%;animation-delay:1s">✦</span>
+    <div class="brand">Betty Plush &nbsp;•&nbsp; Soul Collection Agency</div>
+    <h1>GOD <span class="gold">CROWN</span> CASH</h1>
+    <p class="tagline">Three kings. One set. Every version comes with the detachable click-on money bags, cash bags, cash stacks and book bag.</p>
+    <div class="badges">
+      <span class="badge">ADULT COLLECTIBLE • 18+</span>
+      <span class="badge pink">NOT A CHILDREN'S TOY</span>
+      <span class="badge">PRE-ORDER</span>
+    </div>
+    
   </header>
 
-  <section id="trio">
+  <section class="reveal" id="trio">
     <h2>Meet the Trio</h2>
     <p class="sub">The trio IS the name. Tap any picture below to see it big and check the price.</p>
-    <div class="pin" style="cursor:pointer" data-title="The Trio — God, Crown &amp; Cash" data-price="$999 — full trio set only" data-img="god-crown-cash/trio-portraits.webp" data-desc="God is the little round bald pink one. Crown is the pink bearded one. Cash is the teal one. Three plushies, sold only as a full trio set — no singles of the plushies.">
+    <div class="pin reveal floaty" style="cursor:pointer" onclick="openLb(this)" data-col="trio" data-idx="0" data-title="The Trio — God, Crown &amp; Cash" data-price="$999 — full trio set only" data-img="god-crown-cash/trio-portraits.webp" data-desc="God is the little round bald pink one. Crown is the pink bearded one. Cash is the teal one. Three plushies, sold only as a full trio set — no singles of the plushies.">
       <img src="god-crown-cash/trio-portraits.webp" alt="Portraits of God, Crown and Cash">
       <div class="cap"><b>The Trio — God, Crown &amp; Cash</b><span>Tap to see it big</span><span class="pr">$999 — full trio set only</span></div>
     </div>
     <div class="trio">
-      <div class="who"><h3>GOD</h3><div class="role">THE LITTLE ROUND BALD PINK ONE</div><p>The round pink king with the big toothy grin and teal eyes. No beard. He started it all — the first God Crown Cash look was built around him.</p></div>
-      <div class="who"><h3>CROWN</h3><div class="role">THE PINK BEARDED ONE</div><p>The pink bearded king with the long pink hair and the calm, closed eyes. The crown on his head is the biggest one in the room, every time.</p></div>
-      <div class="who"><h3>CASH</h3><div class="role">THE TEAL ONE</div><p>The teal lion king with the pink face, the heart ears and the pink drips. He carries the money — the bags, the stacks, all of it.</p></div>
+      <div class="who reveal"><h3>GOD</h3><div class="role">THE LITTLE ROUND BALD PINK ONE</div><p>The round pink king with the big toothy grin and teal eyes. No beard. He started it all — the first God Crown Cash look was built around him.</p></div>
+      <div class="who reveal"><h3>CROWN</h3><div class="role">THE PINK BEARDED ONE</div><p>The pink bearded king with the long pink hair and the calm, closed eyes. The crown on his head is the biggest one in the room, every time.</p></div>
+      <div class="who reveal"><h3>CASH</h3><div class="role">THE TEAL ONE</div><p>The teal lion king with the pink face, the heart ears and the pink drips. He carries the money — the bags, the stacks, all of it.</p></div>
     </div>
   </section>
 
-  <section id="story">
+  <section class="reveal" id="story">
     <h2>The Story — God, Crown &amp; Cash</h2>
     <p class="sub">The trio IS the name. And the name IS the story.</p>
-    <div class="pin" style="cursor:pointer" data-title="The Trio — together" data-price="$999 — full trio set only" data-img="god-crown-cash/trio-group.webp" data-desc="God, Crown and Cash together. God is the one. Crown is you. Cash is what we're all going after together.">
+    <div class="pin reveal" style="cursor:pointer" onclick="openLb(this)" data-col="trio" data-idx="1" data-title="The Trio — together" data-price="$999 — full trio set only" data-img="god-crown-cash/trio-group.webp" data-desc="God, Crown and Cash together. God is the one. Crown is you. Cash is what we're all going after together.">
       <img src="god-crown-cash/trio-group.webp" alt="God, Crown and Cash together">
       <div class="cap"><b>The Trio — together</b><span>Tap to see it big</span><span class="pr">$999 — full trio set only</span></div>
     </div>
     <div class="trio">
-      <div class="who"><h3>GOD</h3><div class="role">GOD IS GOD — THE ONE</div><p>God is God, the one. The one above everything, the one it all starts with. The little round bald pink king, watching over the whole thing.</p></div>
-      <div class="who"><h3>CROWN</h3><div class="role">CROWN IS YOURSELF</div><p>Crown is yourself — stepping into yourself, becoming who you are. Putting on your own crown and wearing it like you mean it. The pink bearded king, calm, eyes closed, already knowing who he is.</p></div>
-      <div class="who"><h3>CASH</h3><div class="role">CASH IS US GETTING OURS</div><p>Cash is us getting ours. All of us, together, trying to get some cash out of this. The teal king carries the money — the bags, the stacks, all of it — because that's what we're all going after.</p></div>
+      <div class="who reveal"><h3>GOD</h3><div class="role">GOD IS GOD — THE ONE</div><p>God is God, the one. The one above everything, the one it all starts with. The little round bald pink king, watching over the whole thing.</p></div>
+      <div class="who reveal"><h3>CROWN</h3><div class="role">CROWN IS YOURSELF</div><p>Crown is yourself — stepping into yourself, becoming who you are. Putting on your own crown and wearing it like you mean it. The pink bearded king, calm, eyes closed, already knowing who he is.</p></div>
+      <div class="who reveal"><h3>CASH</h3><div class="role">CASH IS US GETTING OURS</div><p>Cash is us getting ours. All of us, together, trying to get some cash out of this. The teal king carries the money — the bags, the stacks, all of it — because that's what we're all going after.</p></div>
     </div>
-    <div class="note" style="margin-top:16px;text-align:center">
+    <div class="note reveal" style="margin-top:16px;text-align:center">
       <b>God is the one. Crown is you. Cash is what we're all going after together.</b><br>
       That's the name. That's the story. Three kings, one set — and everybody eats.
     </div>
   </section>
 
-  <section id="how">
-    <h2>How the Set Works</h2>
-    <p class="sub">Three kings, one box, and all the money gear comes with it.</p>
-    <div class="trio">
-      <div class="who"><h3>1 — ALL THREE, TOGETHER</h3><p>You get God, Crown and Cash in one set. The three plushies are never sold singly — the trio only comes as a trio.</p></div>
-      <div class="who"><h3>2 — THE MONEY GEAR IS INCLUDED</h3><p>Every set comes with the detachable click-on money bags, cash bags, cash stacks and book bag. They clip on and off, so you can dress the kings up or strip them down.</p></div>
-      <div class="who"><h3>3 — EXTRAS GO SINGLE</h3><p>Want more of the good stuff? The money bag, cash stack, book bag and purse are sold singly too — mix and match them across any look.</p></div>
+  
+  <section class="reveal" id="build">
+    <h2>Build Your Set</h2>
+    <p class="sub">Pick a look — watch the trio change right here. Try style after style until it feels like yours.</p>
+    <div class="builder">
+      <div class="frame" id="build-frame" onclick="openLb(this)" data-col="build" data-idx="0" data-title="The Trio — Streetwear" data-price="$999 — full trio set only" data-img="god-crown-cash/streetwear-trio.webp" data-desc="Hoodies, crown caps, duffle money bags and fluffy cash stacks. The limited street drop.">
+        <img id="build-img" src="god-crown-cash/streetwear-trio.webp" alt="God, Crown and Cash in Streetwear">
+        <div class="cap"><b id="build-name">Streetwear — full trio set</b><span id="build-desc">Hoodies, crown caps, duffle money bags and fluffy cash stacks. The limited street drop.</span><span class="pr">$999 — full trio set only</span></div>
+      </div>
+      <div class="chips" id="build-chips" style="margin-top:16px"></div>
+      <div class="prices">Money Bag $75 · Cash Stack $60 · <strong>Book Bag $195</strong> · Purse $240</div>
+      <p class="sub" style="margin-bottom:6px">Every set comes with the detachable click-on money bags, cash bags, cash stacks and book bag.</p>
+      <div class="cta">
+        <a class="btn" style="text-decoration:none" href="https://buy.stripe.com/eVq14nbRSeB53QRbTTfnO0D">Pre-order the trio — $999</a>
+        <a class="btn ghost" style="text-decoration:none" href="#accessories">Shop the singles</a>
+      </div>
     </div>
   </section>
 
-  <section id="prices">
+  <section class="reveal" id="pieces">
+    <h2>Pieces from $60</h2>
+    <p class="sub">The trio is $999, set-only. But you don't have to start there — grab one piece from $60.</p>
+    <div class="ladder">
+      <div class="single step reveal"><b>Cash Stack</b><div class="p">$60</div><small>single — fluffy, detachable</small><br><a class="btn" style="text-decoration:none;padding:8px 16px;font-size:14px" href="https://buy.stripe.com/bJe3cv9JKeB53QR5vvfnO0G">Buy — $60</a></div>
+      <div class="single step reveal"><b>Money Bag</b><div class="p">$75</div><small>single — click-on, detachable</small><br><a class="btn" style="text-decoration:none;padding:8px 16px;font-size:14px" href="https://buy.stripe.com/eVqbJ109a78D3QR6zzfnO0F">Buy — $75</a></div>
+      <div class="single step reveal"><b>Book Bag</b><div class="p">$195</div><small>single — same one the kings wear</small><br><span class="tag">★ BEST PART</span><br><a class="btn" style="text-decoration:none;padding:8px 16px;font-size:14px" href="https://buy.stripe.com/3cI9ATaNOcsX3QR5vvfnO0E">Buy — $195</a></div>
+      <div class="single step reveal"><b>Purse</b><div class="p">$240</div><small>single — part of the full set, yours on its own</small><br><a class="btn" style="text-decoration:none;padding:8px 16px;font-size:14px" href="https://buy.stripe.com/fZu9ATe000Kf0EF0bbfnO0H">Buy — $240</a></div>
+      <div class="single step trio-step reveal"><b>The Trio</b><div class="p">$999</div><small>full trio set only — God + Crown + Cash</small><br><a class="btn" style="text-decoration:none;padding:8px 16px;font-size:14px" href="https://buy.stripe.com/eVq14nbRSeB53QRbTTfnO0D">Pre-order the trio — $999</a></div>
+    </div>
+    <p class="note reveal" style="margin-top:14px">Every piece clicks on and off any of the three kings, in any look. Start with one piece — build your way up to the full trio.</p>
+  </section>
+
+<section class="reveal" id="how">
+    <h2>How the Set Works</h2>
+    <p class="sub">Three kings, one box, and all the money gear comes with it.</p>
+    <div class="trio">
+      <div class="who reveal"><h3>1 — ALL THREE, TOGETHER</h3><p>You get God, Crown and Cash in one set. The three plushies are never sold singly — the trio only comes as a trio.</p></div>
+      <div class="who reveal"><h3>2 — THE MONEY GEAR IS INCLUDED</h3><p>Every set comes with the detachable click-on money bags, cash bags, cash stacks and book bag. They clip on and off, so you can dress the kings up or strip them down.</p></div>
+      <div class="who reveal"><h3>3 — EXTRAS GO SINGLE</h3><p>Want more of the good stuff? The money bag, cash stack, book bag and purse are sold singly too — mix and match them across any look.</p></div>
+    </div>
+  </section>
+
+  <section class="reveal" id="prices">
     <h2>Prices</h2>
     <p class="sub">Set-only on the plushies. The extras can go single.</p>
-    <div class="pricebox">
+    <div class="pricebox reveal">
       <div class="big"><span>$</span>999</div>
       <p><b>The full trio set — God + Crown + Cash.</b><br>
       The three plushies sell ONLY as a full trio. No singles of the plushies, ever.</p>
@@ -156,112 +246,114 @@
       <div class="coming">Preorder — ships after March 25, 2027. Full refund if your piece never ships. Secure checkout by Stripe.</div>
     </div>
     <div class="singles">
-      <div class="single"><b>Money bag</b><div class="p">$75</div><small>single — click-on, detachable</small><br><a class="btn" style="text-decoration:none;padding:8px 16px;font-size:14px" href="https://buy.stripe.com/eVqbJ109a78D3QR6zzfnO0F">Pre-order — $75</a></div>
-      <div class="single"><b>Cash stack</b><div class="p">$60</div><small>single — fluffy, detachable</small><br><a class="btn" style="text-decoration:none;padding:8px 16px;font-size:14px" href="https://buy.stripe.com/bJe3cv9JKeB53QR5vvfnO0G">Pre-order — $60</a></div>
-      <div class="single"><b>Book bag</b><div class="p">$195</div><small>single</small><br><a class="btn" style="text-decoration:none;padding:8px 16px;font-size:14px" href="https://buy.stripe.com/3cI9ATaNOcsX3QR5vvfnO0E">Pre-order — $195</a></div>
-      <div class="single"><b>Purse</b><div class="p">$240</div><small>single</small><br><a class="btn" style="text-decoration:none;padding:8px 16px;font-size:14px" href="https://buy.stripe.com/fZu9ATe000Kf0EF0bbfnO0H">Pre-order — $240</a></div>
+      <div class="single reveal"><b>Money bag</b><div class="p">$75</div><small>single — click-on, detachable</small><br><a class="btn" style="text-decoration:none;padding:8px 16px;font-size:14px" href="https://buy.stripe.com/eVqbJ109a78D3QR6zzfnO0F">Pre-order — $75</a></div>
+      <div class="single reveal"><b>Cash stack</b><div class="p">$60</div><small>single — fluffy, detachable</small><br><a class="btn" style="text-decoration:none;padding:8px 16px;font-size:14px" href="https://buy.stripe.com/bJe3cv9JKeB53QR5vvfnO0G">Pre-order — $60</a></div>
+      <div class="single reveal"><b>Book bag</b><div class="p">$195</div><small>single</small><br><a class="btn" style="text-decoration:none;padding:8px 16px;font-size:14px" href="https://buy.stripe.com/3cI9ATaNOcsX3QR5vvfnO0E">Pre-order — $195</a></div>
+      <div class="single reveal"><b>Purse</b><div class="p">$240</div><small>single</small><br><a class="btn" style="text-decoration:none;padding:8px 16px;font-size:14px" href="https://buy.stripe.com/fZu9ATe000Kf0EF0bbfnO0H">Pre-order — $240</a></div>
     </div>
   </section>
 
-  <section id="attachments">
+  <section class="reveal" id="attachments">
     <h2>Attachments — Sold Singly</h2>
     <p class="sub">The plushies never sell singly. The gear does. Every attachment clicks on and off any of the three kings, in any look.</p>
     <div class="singles">
-      <div class="single"><b>Money bag</b><div class="p">$75</div><small>single — fluffy, click-on, detachable</small><br><a class="btn" style="text-decoration:none;padding:8px 16px;font-size:14px" href="https://buy.stripe.com/eVqbJ109a78D3QR6zzfnO0F">Pre-order — $75</a></div>
-      <div class="single"><b>Cash stack</b><div class="p">$60</div><small>single — fluffy, detachable</small><br><a class="btn" style="text-decoration:none;padding:8px 16px;font-size:14px" href="https://buy.stripe.com/bJe3cv9JKeB53QR5vvfnO0G">Pre-order — $60</a></div>
-      <div class="single"><b>Book bag</b><div class="p">$195</div><small>single — same one the kings wear</small><br><a class="btn" style="text-decoration:none;padding:8px 16px;font-size:14px" href="https://buy.stripe.com/3cI9ATaNOcsX3QR5vvfnO0E">Pre-order — $195</a></div>
-      <div class="single"><b>Purse</b><div class="p">$240</div><small>single — part of the full set, yours on its own</small><br><a class="btn" style="text-decoration:none;padding:8px 16px;font-size:14px" href="https://buy.stripe.com/fZu9ATe000Kf0EF0bbfnO0H">Pre-order — $240</a></div>
+      <div class="single reveal"><b>Money bag</b><div class="p">$75</div><small>single — fluffy, click-on, detachable</small><br><a class="btn" style="text-decoration:none;padding:8px 16px;font-size:14px" href="https://buy.stripe.com/eVqbJ109a78D3QR6zzfnO0F">Pre-order — $75</a></div>
+      <div class="single reveal"><b>Cash stack</b><div class="p">$60</div><small>single — fluffy, detachable</small><br><a class="btn" style="text-decoration:none;padding:8px 16px;font-size:14px" href="https://buy.stripe.com/bJe3cv9JKeB53QR5vvfnO0G">Pre-order — $60</a></div>
+      <div class="single reveal"><b>Book bag</b><div class="p">$195</div><small>single — same one the kings wear</small><br><a class="btn" style="text-decoration:none;padding:8px 16px;font-size:14px" href="https://buy.stripe.com/3cI9ATaNOcsX3QR5vvfnO0E">Pre-order — $195</a></div>
+      <div class="single reveal"><b>Purse</b><div class="p">$240</div><small>single — part of the full set, yours on its own</small><br><a class="btn" style="text-decoration:none;padding:8px 16px;font-size:14px" href="https://buy.stripe.com/fZu9ATe000Kf0EF0bbfnO0H">Pre-order — $240</a></div>
     </div>
     <p class="note" style="margin-top:14px">Every look on this page shows the full kit — plushies, money bags, cash stacks and book bag together. The set sheets in each look are the best place to see what each attachment looks like in that style.</p>
   </section>
 
-  <section id="preorder">
+  <section class="reveal" id="preorder">
     <h2>Pre-Order Info</h2>
     <p class="sub">How getting your set works.</p>
     <div class="trio">
-      <div class="who"><h3>PRE-ORDER, NOT A SALE YET</h3><p>Everything here is pre-order. Checkout is live through secure Stripe checkout — the buttons take you to payment, and nothing is charged until you complete it.</p></div>
-      <div class="who"><h3>SHIPS AFTER MARCH 25, 2027</h3><p>Preorder — ships after March 25, 2027. Full refund if your piece never ships.</p></div>
-      <div class="who"><h3>CHECKOUT IS OPEN</h3><p>Pre-orders are open now. The set is $999 and the singles are $75 / $60 / $195 / $240 — locked. Follow @bettyplush for new looks.</p></div>
+      <div class="who reveal"><h3>PRE-ORDER, NOT A SALE YET</h3><p>Everything here is pre-order. Checkout is live through secure Stripe checkout — the buttons take you to payment, and nothing is charged until you complete it.</p></div>
+      <div class="who reveal"><h3>SHIPS AFTER MARCH 25, 2027</h3><p>Preorder — ships after March 25, 2027. Full refund if your piece never ships.</p></div>
+      <div class="who reveal"><h3>CHECKOUT IS OPEN</h3><p>Pre-orders are open now. The set is $999 and the singles are $75 / $60 / $195 / $240 — locked. Follow @bettyplush for new looks.</p></div>
     </div>
   </section>
 
-  <section id="looks">
+  <section class="reveal" id="looks">
     <h2>The Looks</h2>
     <p class="sub">Nineteen styles so far — every one a whole new version, not just a new angle. Tap a picture to see it big and check the price.</p>
+    <div class="chips" id="look-chips"></div>
+    <p class="sub" id="look-count"></p>
     <div class="feed" id="feed"></div>
   </section>
 
-  <section id="turnarounds">
+  <section class="reveal" id="turnarounds">
     <h2>Turnarounds — For the Maker</h2>
     <p class="sub">Front, side and back of every king, so a maker can see exactly what to build.</p>
     <div class="feed" id="feed-turn"></div>
   </section>
 
-  <section id="posters">
+  <section class="reveal" id="posters">
     <h2>Posters</h2>
     <p class="sub">The ad posters for the new styles.</p>
     <div class="feed" id="feed-ads"></div>
   </section>
 
-  <section id="accessories">
+  <section class="reveal" id="accessories">
     <h2>Accessories — Buy the Singles</h2>
     <p class="sub">Every bag, stack and purse clicks on and off. Yours, on its own, no trio required.</p>
     <div class="singles">
-      <div class="single acc"><img src="god-crown-cash/acc-moneybag-royal.webp" alt="Royal Money Bag"><div class="body"><b>Royal Money Bag</b><div class="p">$75</div><small>single — click-on, detachable</small><br><a class="btn" style="text-decoration:none;padding:8px 16px;font-size:14px" href="https://buy.stripe.com/eVqbJ109a78D3QR6zzfnO0F">Buy — $75</a></div></div>
-      <div class="single acc"><img src="god-crown-cash/acc-moneybag-disco.webp" alt="Disco Money Bag"><div class="body"><b>Disco Money Bag</b><div class="p">$75</div><small>single — click-on, detachable</small><br><a class="btn" style="text-decoration:none;padding:8px 16px;font-size:14px" href="https://buy.stripe.com/eVqbJ109a78D3QR6zzfnO0F">Buy — $75</a></div></div>
-      <div class="single acc"><img src="god-crown-cash/acc-moneybag-valentines.webp" alt="Valentine's Money Bag"><div class="body"><b>Valentine's Money Bag</b><div class="p">$75</div><small>single — click-on, detachable</small><br><a class="btn" style="text-decoration:none;padding:8px 16px;font-size:14px" href="https://buy.stripe.com/eVqbJ109a78D3QR6zzfnO0F">Buy — $75</a></div></div>
-      <div class="single acc"><img src="god-crown-cash/acc-cashstack-classic.webp" alt="Classic Cash Stack"><div class="body"><b>Classic Cash Stack</b><div class="p">$60</div><small>single — fluffy, detachable</small><br><a class="btn" style="text-decoration:none;padding:8px 16px;font-size:14px" href="https://buy.stripe.com/bJe3cv9JKeB53QR5vvfnO0G">Buy — $60</a></div></div>
-      <div class="single acc"><img src="god-crown-cash/acc-cashstack-mardigras.webp" alt="Mardi Gras Cash Stack"><div class="body"><b>Mardi Gras Cash Stack</b><div class="p">$60</div><small>single — fluffy, detachable</small><br><a class="btn" style="text-decoration:none;padding:8px 16px;font-size:14px" href="https://buy.stripe.com/bJe3cv9JKeB53QR5vvfnO0G">Buy — $60</a></div></div>
-      <div class="single acc"><img src="god-crown-cash/acc-cashstack-space.webp" alt="Space Galaxy Cash Stack"><div class="body"><b>Space Galaxy Cash Stack</b><div class="p">$60</div><small>single — fluffy, detachable</small><br><a class="btn" style="text-decoration:none;padding:8px 16px;font-size:14px" href="https://buy.stripe.com/bJe3cv9JKeB53QR5vvfnO0G">Buy — $60</a></div></div>
-      <div class="single acc"><img src="god-crown-cash/acc-bookbag-streetwear.webp" alt="Streetwear Book Bag"><div class="body"><b>Streetwear Book Bag</b><div class="p">$195</div><small>single — same one the kings wear</small><br><a class="btn" style="text-decoration:none;padding:8px 16px;font-size:14px" href="https://buy.stripe.com/3cI9ATaNOcsX3QR5vvfnO0E">Buy — $195</a></div></div>
-      <div class="single acc"><img src="god-crown-cash/acc-bookbag-pirate.webp" alt="Pirate Treasure Book Bag"><div class="body"><b>Pirate Treasure Book Bag</b><div class="p">$195</div><small>single — same one the kings wear</small><br><a class="btn" style="text-decoration:none;padding:8px 16px;font-size:14px" href="https://buy.stripe.com/3cI9ATaNOcsX3QR5vvfnO0E">Buy — $195</a></div></div>
-      <div class="single acc"><img src="god-crown-cash/acc-bookbag-christmas.webp" alt="Holiday Christmas Book Bag"><div class="body"><b>Holiday Christmas Book Bag</b><div class="p">$195</div><small>single — same one the kings wear</small><br><a class="btn" style="text-decoration:none;padding:8px 16px;font-size:14px" href="https://buy.stripe.com/3cI9ATaNOcsX3QR5vvfnO0E">Buy — $195</a></div></div>
-      <div class="single acc"><img src="god-crown-cash/acc-purse-royal.webp" alt="Royal Purse"><div class="body"><b>Royal Purse</b><div class="p">$240</div><small>single — part of the full set, yours on its own</small><br><a class="btn" style="text-decoration:none;padding:8px 16px;font-size:14px" href="https://buy.stripe.com/fZu9ATe000Kf0EF0bbfnO0H">Buy — $240</a></div></div>
-      <div class="single acc"><img src="god-crown-cash/acc-purse-wizard.webp" alt="Wizard Purse"><div class="body"><b>Wizard Purse</b><div class="p">$240</div><small>single — part of the full set, yours on its own</small><br><a class="btn" style="text-decoration:none;padding:8px 16px;font-size:14px" href="https://buy.stripe.com/fZu9ATe000Kf0EF0bbfnO0H">Buy — $240</a></div></div>
-      <div class="single acc"><img src="god-crown-cash/acc-purse-punk.webp" alt="Punk Purse"><div class="body"><b>Punk Purse</b><div class="p">$240</div><small>single — part of the full set, yours on its own</small><br><a class="btn" style="text-decoration:none;padding:8px 16px;font-size:14px" href="https://buy.stripe.com/fZu9ATe000Kf0EF0bbfnO0H">Buy — $240</a></div></div>
-      <div class="single acc"><img src="god-crown-cash/acc-moneybag-casino.webp" alt="Casino Money Bag"><div class="body"><b>Casino Money Bag</b><div class="p">$75</div><small>single — click-on, detachable</small><br><a class="btn" style="text-decoration:none;padding:8px 16px;font-size:14px" href="https://buy.stripe.com/eVqbJ109a78D3QR6zzfnO0F">Buy — $75</a></div></div>
-      <div class="single acc"><img src="god-crown-cash/acc-moneybag-gyaru.webp" alt="Gyaru Money Bag"><div class="body"><b>Gyaru Money Bag</b><div class="p">$75</div><small>single — click-on, detachable</small><br><a class="btn" style="text-decoration:none;padding:8px 16px;font-size:14px" href="https://buy.stripe.com/eVqbJ109a78D3QR6zzfnO0F">Buy — $75</a></div></div>
-      <div class="single acc"><img src="god-crown-cash/acc-moneybag-pirate.webp" alt="Pirate Money Bag"><div class="body"><b>Pirate Money Bag</b><div class="p">$75</div><small>single — click-on, detachable</small><br><a class="btn" style="text-decoration:none;padding:8px 16px;font-size:14px" href="https://buy.stripe.com/eVqbJ109a78D3QR6zzfnO0F">Buy — $75</a></div></div>
-      <div class="single acc"><img src="god-crown-cash/acc-cashstack-royal.webp" alt="Royal Cash Stack"><div class="body"><b>Royal Cash Stack</b><div class="p">$60</div><small>single — fluffy, detachable</small><br><a class="btn" style="text-decoration:none;padding:8px 16px;font-size:14px" href="https://buy.stripe.com/bJe3cv9JKeB53QR5vvfnO0G">Buy — $60</a></div></div>
-      <div class="single acc"><img src="god-crown-cash/acc-cashstack-disco.webp" alt="Disco Cash Stack"><div class="body"><b>Disco Cash Stack</b><div class="p">$60</div><small>single — fluffy, detachable</small><br><a class="btn" style="text-decoration:none;padding:8px 16px;font-size:14px" href="https://buy.stripe.com/bJe3cv9JKeB53QR5vvfnO0G">Buy — $60</a></div></div>
-      <div class="single acc"><img src="god-crown-cash/acc-cashstack-valentines.webp" alt="Valentine's Cash Stack"><div class="body"><b>Valentine's Cash Stack</b><div class="p">$60</div><small>single — fluffy, detachable</small><br><a class="btn" style="text-decoration:none;padding:8px 16px;font-size:14px" href="https://buy.stripe.com/bJe3cv9JKeB53QR5vvfnO0G">Buy — $60</a></div></div>
-      <div class="single acc"><img src="god-crown-cash/acc-bookbag-gyaru.webp" alt="Gyaru Book Bag"><div class="body"><b>Gyaru Book Bag</b><div class="p">$195</div><small>single — same one the kings wear</small><br><a class="btn" style="text-decoration:none;padding:8px 16px;font-size:14px" href="https://buy.stripe.com/3cI9ATaNOcsX3QR5vvfnO0E">Buy — $195</a></div></div>
-      <div class="single acc"><img src="god-crown-cash/acc-bookbag-wizard.webp" alt="Wizard Book Bag"><div class="body"><b>Wizard Book Bag</b><div class="p">$195</div><small>single — same one the kings wear</small><br><a class="btn" style="text-decoration:none;padding:8px 16px;font-size:14px" href="https://buy.stripe.com/3cI9ATaNOcsX3QR5vvfnO0E">Buy — $195</a></div></div>
-      <div class="single acc"><img src="god-crown-cash/acc-bookbag-casino.webp" alt="Casino Book Bag"><div class="body"><b>Casino Book Bag</b><div class="p">$195</div><small>single — same one the kings wear</small><br><a class="btn" style="text-decoration:none;padding:8px 16px;font-size:14px" href="https://buy.stripe.com/3cI9ATaNOcsX3QR5vvfnO0E">Buy — $195</a></div></div>
-      <div class="single acc"><img src="god-crown-cash/acc-purse-disco.webp" alt="Disco Purse"><div class="body"><b>Disco Purse</b><div class="p">$240</div><small>single — part of the full set, yours on its own</small><br><a class="btn" style="text-decoration:none;padding:8px 16px;font-size:14px" href="https://buy.stripe.com/fZu9ATe000Kf0EF0bbfnO0H">Buy — $240</a></div></div>
-      <div class="single acc"><img src="god-crown-cash/acc-purse-mardigras.webp" alt="Mardi Gras Purse"><div class="body"><b>Mardi Gras Purse</b><div class="p">$240</div><small>single — part of the full set, yours on its own</small><br><a class="btn" style="text-decoration:none;padding:8px 16px;font-size:14px" href="https://buy.stripe.com/fZu9ATe000Kf0EF0bbfnO0H">Buy — $240</a></div></div>
-      <div class="single acc"><img src="god-crown-cash/acc-purse-space.webp" alt="Space Galaxy Purse"><div class="body"><b>Space Galaxy Purse</b><div class="p">$240</div><small>single — part of the full set, yours on its own</small><br><a class="btn" style="text-decoration:none;padding:8px 16px;font-size:14px" href="https://buy.stripe.com/fZu9ATe000Kf0EF0bbfnO0H">Buy — $240</a></div></div>
+      <div class="single acc reveal"><img src="<img src="god-crown-cash/acc-moneybag-royal.webp" alt="Royal Money Bag" onclick="openLb(this)" data-col="acc" data-idx="0" data-title="Royal Money Bag" data-price="$75" data-img="god-crown-cash/acc-moneybag-royal.webp" data-desc="Royal Money Bag — single — click-on, detachable" data-buy="https://buy.stripe.com/eVqbJ109a78D3QR6zzfnO0F" data-buytext="Buy — $75"><div class="body"><b>Royal Money Bag</b><div class="p">$75</div><small>single — click-on, detachable</small><br><a class="btn" style="text-decoration:none;padding:8px 16px;font-size:14px" href="https://buy.stripe.com/eVqbJ109a78D3QR6zzfnO0F">Buy — $75</a></div></div>
+      <div class="single acc reveal"><img src="<img src="god-crown-cash/acc-moneybag-disco.webp" alt="Disco Money Bag" onclick="openLb(this)" data-col="acc" data-idx="1" data-title="Disco Money Bag" data-price="$75" data-img="god-crown-cash/acc-moneybag-disco.webp" data-desc="Disco Money Bag — single — click-on, detachable" data-buy="https://buy.stripe.com/eVqbJ109a78D3QR6zzfnO0F" data-buytext="Buy — $75"><div class="body"><b>Disco Money Bag</b><div class="p">$75</div><small>single — click-on, detachable</small><br><a class="btn" style="text-decoration:none;padding:8px 16px;font-size:14px" href="https://buy.stripe.com/eVqbJ109a78D3QR6zzfnO0F">Buy — $75</a></div></div>
+      <div class="single acc reveal"><img src="<img src="god-crown-cash/acc-moneybag-valentines.webp" alt="Valentine's Money Bag" onclick="openLb(this)" data-col="acc" data-idx="2" data-title="Valentine's Money Bag" data-price="$75" data-img="god-crown-cash/acc-moneybag-valentines.webp" data-desc="Valentine's Money Bag — single — click-on, detachable" data-buy="https://buy.stripe.com/eVqbJ109a78D3QR6zzfnO0F" data-buytext="Buy — $75"><div class="body"><b>Valentine's Money Bag</b><div class="p">$75</div><small>single — click-on, detachable</small><br><a class="btn" style="text-decoration:none;padding:8px 16px;font-size:14px" href="https://buy.stripe.com/eVqbJ109a78D3QR6zzfnO0F">Buy — $75</a></div></div>
+      <div class="single acc reveal"><img src="<img src="god-crown-cash/acc-cashstack-classic.webp" alt="Classic Cash Stack" onclick="openLb(this)" data-col="acc" data-idx="3" data-title="Classic Cash Stack" data-price="$60" data-img="god-crown-cash/acc-cashstack-classic.webp" data-desc="Classic Cash Stack — single — fluffy, detachable" data-buy="https://buy.stripe.com/bJe3cv9JKeB53QR5vvfnO0G" data-buytext="Buy — $60"><div class="body"><b>Classic Cash Stack</b><div class="p">$60</div><small>single — fluffy, detachable</small><br><a class="btn" style="text-decoration:none;padding:8px 16px;font-size:14px" href="https://buy.stripe.com/bJe3cv9JKeB53QR5vvfnO0G">Buy — $60</a></div></div>
+      <div class="single acc reveal"><img src="<img src="god-crown-cash/acc-cashstack-mardigras.webp" alt="Mardi Gras Cash Stack" onclick="openLb(this)" data-col="acc" data-idx="4" data-title="Mardi Gras Cash Stack" data-price="$60" data-img="god-crown-cash/acc-cashstack-mardigras.webp" data-desc="Mardi Gras Cash Stack — single — fluffy, detachable" data-buy="https://buy.stripe.com/bJe3cv9JKeB53QR5vvfnO0G" data-buytext="Buy — $60"><div class="body"><b>Mardi Gras Cash Stack</b><div class="p">$60</div><small>single — fluffy, detachable</small><br><a class="btn" style="text-decoration:none;padding:8px 16px;font-size:14px" href="https://buy.stripe.com/bJe3cv9JKeB53QR5vvfnO0G">Buy — $60</a></div></div>
+      <div class="single acc reveal"><img src="<img src="god-crown-cash/acc-cashstack-space.webp" alt="Space Galaxy Cash Stack" onclick="openLb(this)" data-col="acc" data-idx="5" data-title="Space Galaxy Cash Stack" data-price="$60" data-img="god-crown-cash/acc-cashstack-space.webp" data-desc="Space Galaxy Cash Stack — single — fluffy, detachable" data-buy="https://buy.stripe.com/bJe3cv9JKeB53QR5vvfnO0G" data-buytext="Buy — $60"><div class="body"><b>Space Galaxy Cash Stack</b><div class="p">$60</div><small>single — fluffy, detachable</small><br><a class="btn" style="text-decoration:none;padding:8px 16px;font-size:14px" href="https://buy.stripe.com/bJe3cv9JKeB53QR5vvfnO0G">Buy — $60</a></div></div>
+      <div class="single acc reveal"><img src="<img src="god-crown-cash/acc-bookbag-streetwear.webp" alt="Streetwear Book Bag" onclick="openLb(this)" data-col="acc" data-idx="6" data-title="Streetwear Book Bag" data-price="$195" data-img="god-crown-cash/acc-bookbag-streetwear.webp" data-desc="Streetwear Book Bag — single — same one the kings wear" data-buy="https://buy.stripe.com/3cI9ATaNOcsX3QR5vvfnO0E" data-buytext="Buy — $195"><div class="body"><b>Streetwear Book Bag</b><div class="p">$195</div><small>single — same one the kings wear</small><br><a class="btn" style="text-decoration:none;padding:8px 16px;font-size:14px" href="https://buy.stripe.com/3cI9ATaNOcsX3QR5vvfnO0E">Buy — $195</a></div></div>
+      <div class="single acc reveal"><img src="<img src="god-crown-cash/acc-bookbag-pirate.webp" alt="Pirate Treasure Book Bag" onclick="openLb(this)" data-col="acc" data-idx="7" data-title="Pirate Treasure Book Bag" data-price="$195" data-img="god-crown-cash/acc-bookbag-pirate.webp" data-desc="Pirate Treasure Book Bag — single — same one the kings wear" data-buy="https://buy.stripe.com/3cI9ATaNOcsX3QR5vvfnO0E" data-buytext="Buy — $195"><div class="body"><b>Pirate Treasure Book Bag</b><div class="p">$195</div><small>single — same one the kings wear</small><br><a class="btn" style="text-decoration:none;padding:8px 16px;font-size:14px" href="https://buy.stripe.com/3cI9ATaNOcsX3QR5vvfnO0E">Buy — $195</a></div></div>
+      <div class="single acc reveal"><img src="<img src="god-crown-cash/acc-bookbag-christmas.webp" alt="Holiday Christmas Book Bag" onclick="openLb(this)" data-col="acc" data-idx="8" data-title="Holiday Christmas Book Bag" data-price="$195" data-img="god-crown-cash/acc-bookbag-christmas.webp" data-desc="Holiday Christmas Book Bag — single — same one the kings wear" data-buy="https://buy.stripe.com/3cI9ATaNOcsX3QR5vvfnO0E" data-buytext="Buy — $195"><div class="body"><b>Holiday Christmas Book Bag</b><div class="p">$195</div><small>single — same one the kings wear</small><br><a class="btn" style="text-decoration:none;padding:8px 16px;font-size:14px" href="https://buy.stripe.com/3cI9ATaNOcsX3QR5vvfnO0E">Buy — $195</a></div></div>
+      <div class="single acc reveal"><img src="<img src="god-crown-cash/acc-purse-royal.webp" alt="Royal Purse" onclick="openLb(this)" data-col="acc" data-idx="9" data-title="Royal Purse" data-price="$240" data-img="god-crown-cash/acc-purse-royal.webp" data-desc="Royal Purse — single — part of the full set, yours on its own" data-buy="https://buy.stripe.com/fZu9ATe000Kf0EF0bbfnO0H" data-buytext="Buy — $240"><div class="body"><b>Royal Purse</b><div class="p">$240</div><small>single — part of the full set, yours on its own</small><br><a class="btn" style="text-decoration:none;padding:8px 16px;font-size:14px" href="https://buy.stripe.com/fZu9ATe000Kf0EF0bbfnO0H">Buy — $240</a></div></div>
+      <div class="single acc reveal"><img src="<img src="god-crown-cash/acc-purse-wizard.webp" alt="Wizard Purse" onclick="openLb(this)" data-col="acc" data-idx="10" data-title="Wizard Purse" data-price="$240" data-img="god-crown-cash/acc-purse-wizard.webp" data-desc="Wizard Purse — single — part of the full set, yours on its own" data-buy="https://buy.stripe.com/fZu9ATe000Kf0EF0bbfnO0H" data-buytext="Buy — $240"><div class="body"><b>Wizard Purse</b><div class="p">$240</div><small>single — part of the full set, yours on its own</small><br><a class="btn" style="text-decoration:none;padding:8px 16px;font-size:14px" href="https://buy.stripe.com/fZu9ATe000Kf0EF0bbfnO0H">Buy — $240</a></div></div>
+      <div class="single acc reveal"><img src="<img src="god-crown-cash/acc-purse-punk.webp" alt="Punk Purse" onclick="openLb(this)" data-col="acc" data-idx="11" data-title="Punk Purse" data-price="$240" data-img="god-crown-cash/acc-purse-punk.webp" data-desc="Punk Purse — single — part of the full set, yours on its own" data-buy="https://buy.stripe.com/fZu9ATe000Kf0EF0bbfnO0H" data-buytext="Buy — $240"><div class="body"><b>Punk Purse</b><div class="p">$240</div><small>single — part of the full set, yours on its own</small><br><a class="btn" style="text-decoration:none;padding:8px 16px;font-size:14px" href="https://buy.stripe.com/fZu9ATe000Kf0EF0bbfnO0H">Buy — $240</a></div></div>
+      <div class="single acc reveal"><img src="<img src="god-crown-cash/acc-moneybag-casino.webp" alt="Casino Money Bag" onclick="openLb(this)" data-col="acc" data-idx="12" data-title="Casino Money Bag" data-price="$75" data-img="god-crown-cash/acc-moneybag-casino.webp" data-desc="Casino Money Bag — single — click-on, detachable" data-buy="https://buy.stripe.com/eVqbJ109a78D3QR6zzfnO0F" data-buytext="Buy — $75"><div class="body"><b>Casino Money Bag</b><div class="p">$75</div><small>single — click-on, detachable</small><br><a class="btn" style="text-decoration:none;padding:8px 16px;font-size:14px" href="https://buy.stripe.com/eVqbJ109a78D3QR6zzfnO0F">Buy — $75</a></div></div>
+      <div class="single acc reveal"><img src="<img src="god-crown-cash/acc-moneybag-gyaru.webp" alt="Gyaru Money Bag" onclick="openLb(this)" data-col="acc" data-idx="13" data-title="Gyaru Money Bag" data-price="$75" data-img="god-crown-cash/acc-moneybag-gyaru.webp" data-desc="Gyaru Money Bag — single — click-on, detachable" data-buy="https://buy.stripe.com/eVqbJ109a78D3QR6zzfnO0F" data-buytext="Buy — $75"><div class="body"><b>Gyaru Money Bag</b><div class="p">$75</div><small>single — click-on, detachable</small><br><a class="btn" style="text-decoration:none;padding:8px 16px;font-size:14px" href="https://buy.stripe.com/eVqbJ109a78D3QR6zzfnO0F">Buy — $75</a></div></div>
+      <div class="single acc reveal"><img src="<img src="god-crown-cash/acc-moneybag-pirate.webp" alt="Pirate Money Bag" onclick="openLb(this)" data-col="acc" data-idx="14" data-title="Pirate Money Bag" data-price="$75" data-img="god-crown-cash/acc-moneybag-pirate.webp" data-desc="Pirate Money Bag — single — click-on, detachable" data-buy="https://buy.stripe.com/eVqbJ109a78D3QR6zzfnO0F" data-buytext="Buy — $75"><div class="body"><b>Pirate Money Bag</b><div class="p">$75</div><small>single — click-on, detachable</small><br><a class="btn" style="text-decoration:none;padding:8px 16px;font-size:14px" href="https://buy.stripe.com/eVqbJ109a78D3QR6zzfnO0F">Buy — $75</a></div></div>
+      <div class="single acc reveal"><img src="<img src="god-crown-cash/acc-cashstack-royal.webp" alt="Royal Cash Stack" onclick="openLb(this)" data-col="acc" data-idx="15" data-title="Royal Cash Stack" data-price="$60" data-img="god-crown-cash/acc-cashstack-royal.webp" data-desc="Royal Cash Stack — single — fluffy, detachable" data-buy="https://buy.stripe.com/bJe3cv9JKeB53QR5vvfnO0G" data-buytext="Buy — $60"><div class="body"><b>Royal Cash Stack</b><div class="p">$60</div><small>single — fluffy, detachable</small><br><a class="btn" style="text-decoration:none;padding:8px 16px;font-size:14px" href="https://buy.stripe.com/bJe3cv9JKeB53QR5vvfnO0G">Buy — $60</a></div></div>
+      <div class="single acc reveal"><img src="<img src="god-crown-cash/acc-cashstack-disco.webp" alt="Disco Cash Stack" onclick="openLb(this)" data-col="acc" data-idx="16" data-title="Disco Cash Stack" data-price="$60" data-img="god-crown-cash/acc-cashstack-disco.webp" data-desc="Disco Cash Stack — single — fluffy, detachable" data-buy="https://buy.stripe.com/bJe3cv9JKeB53QR5vvfnO0G" data-buytext="Buy — $60"><div class="body"><b>Disco Cash Stack</b><div class="p">$60</div><small>single — fluffy, detachable</small><br><a class="btn" style="text-decoration:none;padding:8px 16px;font-size:14px" href="https://buy.stripe.com/bJe3cv9JKeB53QR5vvfnO0G">Buy — $60</a></div></div>
+      <div class="single acc reveal"><img src="<img src="god-crown-cash/acc-cashstack-valentines.webp" alt="Valentine's Cash Stack" onclick="openLb(this)" data-col="acc" data-idx="17" data-title="Valentine's Cash Stack" data-price="$60" data-img="god-crown-cash/acc-cashstack-valentines.webp" data-desc="Valentine's Cash Stack — single — fluffy, detachable" data-buy="https://buy.stripe.com/bJe3cv9JKeB53QR5vvfnO0G" data-buytext="Buy — $60"><div class="body"><b>Valentine's Cash Stack</b><div class="p">$60</div><small>single — fluffy, detachable</small><br><a class="btn" style="text-decoration:none;padding:8px 16px;font-size:14px" href="https://buy.stripe.com/bJe3cv9JKeB53QR5vvfnO0G">Buy — $60</a></div></div>
+      <div class="single acc reveal"><img src="<img src="god-crown-cash/acc-bookbag-gyaru.webp" alt="Gyaru Book Bag" onclick="openLb(this)" data-col="acc" data-idx="18" data-title="Gyaru Book Bag" data-price="$195" data-img="god-crown-cash/acc-bookbag-gyaru.webp" data-desc="Gyaru Book Bag — single — same one the kings wear" data-buy="https://buy.stripe.com/3cI9ATaNOcsX3QR5vvfnO0E" data-buytext="Buy — $195"><div class="body"><b>Gyaru Book Bag</b><div class="p">$195</div><small>single — same one the kings wear</small><br><a class="btn" style="text-decoration:none;padding:8px 16px;font-size:14px" href="https://buy.stripe.com/3cI9ATaNOcsX3QR5vvfnO0E">Buy — $195</a></div></div>
+      <div class="single acc reveal"><img src="<img src="god-crown-cash/acc-bookbag-wizard.webp" alt="Wizard Book Bag" onclick="openLb(this)" data-col="acc" data-idx="19" data-title="Wizard Book Bag" data-price="$195" data-img="god-crown-cash/acc-bookbag-wizard.webp" data-desc="Wizard Book Bag — single — same one the kings wear" data-buy="https://buy.stripe.com/3cI9ATaNOcsX3QR5vvfnO0E" data-buytext="Buy — $195"><div class="body"><b>Wizard Book Bag</b><div class="p">$195</div><small>single — same one the kings wear</small><br><a class="btn" style="text-decoration:none;padding:8px 16px;font-size:14px" href="https://buy.stripe.com/3cI9ATaNOcsX3QR5vvfnO0E">Buy — $195</a></div></div>
+      <div class="single acc reveal"><img src="<img src="god-crown-cash/acc-bookbag-casino.webp" alt="Casino Book Bag" onclick="openLb(this)" data-col="acc" data-idx="20" data-title="Casino Book Bag" data-price="$195" data-img="god-crown-cash/acc-bookbag-casino.webp" data-desc="Casino Book Bag — single — same one the kings wear" data-buy="https://buy.stripe.com/3cI9ATaNOcsX3QR5vvfnO0E" data-buytext="Buy — $195"><div class="body"><b>Casino Book Bag</b><div class="p">$195</div><small>single — same one the kings wear</small><br><a class="btn" style="text-decoration:none;padding:8px 16px;font-size:14px" href="https://buy.stripe.com/3cI9ATaNOcsX3QR5vvfnO0E">Buy — $195</a></div></div>
+      <div class="single acc reveal"><img src="<img src="god-crown-cash/acc-purse-disco.webp" alt="Disco Purse" onclick="openLb(this)" data-col="acc" data-idx="21" data-title="Disco Purse" data-price="$240" data-img="god-crown-cash/acc-purse-disco.webp" data-desc="Disco Purse — single — part of the full set, yours on its own" data-buy="https://buy.stripe.com/fZu9ATe000Kf0EF0bbfnO0H" data-buytext="Buy — $240"><div class="body"><b>Disco Purse</b><div class="p">$240</div><small>single — part of the full set, yours on its own</small><br><a class="btn" style="text-decoration:none;padding:8px 16px;font-size:14px" href="https://buy.stripe.com/fZu9ATe000Kf0EF0bbfnO0H">Buy — $240</a></div></div>
+      <div class="single acc reveal"><img src="<img src="god-crown-cash/acc-purse-mardigras.webp" alt="Mardi Gras Purse" onclick="openLb(this)" data-col="acc" data-idx="22" data-title="Mardi Gras Purse" data-price="$240" data-img="god-crown-cash/acc-purse-mardigras.webp" data-desc="Mardi Gras Purse — single — part of the full set, yours on its own" data-buy="https://buy.stripe.com/fZu9ATe000Kf0EF0bbfnO0H" data-buytext="Buy — $240"><div class="body"><b>Mardi Gras Purse</b><div class="p">$240</div><small>single — part of the full set, yours on its own</small><br><a class="btn" style="text-decoration:none;padding:8px 16px;font-size:14px" href="https://buy.stripe.com/fZu9ATe000Kf0EF0bbfnO0H">Buy — $240</a></div></div>
+      <div class="single acc reveal"><img src="<img src="god-crown-cash/acc-purse-space.webp" alt="Space Galaxy Purse" onclick="openLb(this)" data-col="acc" data-idx="23" data-title="Space Galaxy Purse" data-price="$240" data-img="god-crown-cash/acc-purse-space.webp" data-desc="Space Galaxy Purse — single — part of the full set, yours on its own" data-buy="https://buy.stripe.com/fZu9ATe000Kf0EF0bbfnO0H" data-buytext="Buy — $240"><div class="body"><b>Space Galaxy Purse</b><div class="p">$240</div><small>single — part of the full set, yours on its own</small><br><a class="btn" style="text-decoration:none;padding:8px 16px;font-size:14px" href="https://buy.stripe.com/fZu9ATe000Kf0EF0bbfnO0H">Buy — $240</a></div></div>
     </div>
   </section>
 
-  <section id="accessories-ads">
+  <section class="reveal" id="accessories-ads">
     <h2>Accessories Ads — Every Set's Pieces</h2>
     <p class="sub">Every set's pieces, priced right on them — book bag first, because that's the best part.</p>
     <div class="singles">
-      <div class="single acc"><img src="god-crown-cash/acc-ad-streetwear.webp" alt="Streetwear — Accessories Ad"><div class="body"><b>Streetwear — Accessories Ad</b><div class="p" style="font-size:16px;line-height:1.6">Money Bag $75 · Cash Stack $60 · <strong style="font-size:22px">Book Bag $195</strong> · Purse $240</div><small>every set's pieces, priced right on them</small><br><a class="btn ghost" style="text-decoration:none;padding:8px 16px;font-size:14px" href="#accessories">Shop the singles</a></div></div>
-      <div class="single acc"><img src="god-crown-cash/acc-ad-royal.webp" alt="Royal — Accessories Ad"><div class="body"><b>Royal — Accessories Ad</b><div class="p" style="font-size:16px;line-height:1.6">Money Bag $75 · Cash Stack $60 · <strong style="font-size:22px">Book Bag $195</strong> · Purse $240</div><small>every set's pieces, priced right on them</small><br><a class="btn ghost" style="text-decoration:none;padding:8px 16px;font-size:14px" href="#accessories">Shop the singles</a></div></div>
-      <div class="single acc"><img src="god-crown-cash/acc-ad-punk.webp" alt="Punk — Accessories Ad"><div class="body"><b>Punk — Accessories Ad</b><div class="p" style="font-size:16px;line-height:1.6">Money Bag $75 · Cash Stack $60 · <strong style="font-size:22px">Book Bag $195</strong> · Purse $240</div><small>every set's pieces, priced right on them</small><br><a class="btn ghost" style="text-decoration:none;padding:8px 16px;font-size:14px" href="#accessories">Shop the singles</a></div></div>
-      <div class="single acc"><img src="god-crown-cash/acc-ad-party.webp" alt="Party — Accessories Ad"><div class="body"><b>Party — Accessories Ad</b><div class="p" style="font-size:16px;line-height:1.6">Money Bag $75 · Cash Stack $60 · <strong style="font-size:22px">Book Bag $195</strong> · Purse $240</div><small>every set's pieces, priced right on them</small><br><a class="btn ghost" style="text-decoration:none;padding:8px 16px;font-size:14px" href="#accessories">Shop the singles</a></div></div>
-      <div class="single acc"><img src="god-crown-cash/acc-ad-winter-ice.webp" alt="Winter Ice — Accessories Ad"><div class="body"><b>Winter Ice — Accessories Ad</b><div class="p" style="font-size:16px;line-height:1.6">Money Bag $75 · Cash Stack $60 · <strong style="font-size:22px">Book Bag $195</strong> · Purse $240</div><small>every set's pieces, priced right on them</small><br><a class="btn ghost" style="text-decoration:none;padding:8px 16px;font-size:14px" href="#accessories">Shop the singles</a></div></div>
-      <div class="single acc"><img src="god-crown-cash/acc-ad-disco.webp" alt="Disco — Accessories Ad"><div class="body"><b>Disco — Accessories Ad</b><div class="p" style="font-size:16px;line-height:1.6">Money Bag $75 · Cash Stack $60 · <strong style="font-size:22px">Book Bag $195</strong> · Purse $240</div><small>every set's pieces, priced right on them</small><br><a class="btn ghost" style="text-decoration:none;padding:8px 16px;font-size:14px" href="#accessories">Shop the singles</a></div></div>
-      <div class="single acc"><img src="god-crown-cash/acc-ad-western.webp" alt="Western — Accessories Ad"><div class="body"><b>Western — Accessories Ad</b><div class="p" style="font-size:16px;line-height:1.6">Money Bag $75 · Cash Stack $60 · <strong style="font-size:22px">Book Bag $195</strong> · Purse $240</div><small>every set's pieces, priced right on them</small><br><a class="btn ghost" style="text-decoration:none;padding:8px 16px;font-size:14px" href="#accessories">Shop the singles</a></div></div>
-      <div class="single acc"><img src="god-crown-cash/acc-ad-superhero.webp" alt="Superhero — Accessories Ad"><div class="body"><b>Superhero — Accessories Ad</b><div class="p" style="font-size:16px;line-height:1.6">Money Bag $75 · Cash Stack $60 · <strong style="font-size:22px">Book Bag $195</strong> · Purse $240</div><small>every set's pieces, priced right on them</small><br><a class="btn ghost" style="text-decoration:none;padding:8px 16px;font-size:14px" href="#accessories">Shop the singles</a></div></div>
-      <div class="single acc"><img src="god-crown-cash/acc-ad-casino.webp" alt="Casino — Accessories Ad"><div class="body"><b>Casino — Accessories Ad</b><div class="p" style="font-size:16px;line-height:1.6">Money Bag $75 · Cash Stack $60 · <strong style="font-size:22px">Book Bag $195</strong> · Purse $240</div><small>every set's pieces, priced right on them</small><br><a class="btn ghost" style="text-decoration:none;padding:8px 16px;font-size:14px" href="#accessories">Shop the singles</a></div></div>
-      <div class="single acc"><img src="god-crown-cash/acc-ad-beach-day.webp" alt="Beach Day — Accessories Ad"><div class="body"><b>Beach Day — Accessories Ad</b><div class="p" style="font-size:16px;line-height:1.6">Money Bag $75 · Cash Stack $60 · <strong style="font-size:22px">Book Bag $195</strong> · Purse $240</div><small>every set's pieces, priced right on them</small><br><a class="btn ghost" style="text-decoration:none;padding:8px 16px;font-size:14px" href="#accessories">Shop the singles</a></div></div>
-      <div class="single acc"><img src="god-crown-cash/acc-ad-snow-day.webp" alt="Snow Day — Accessories Ad"><div class="body"><b>Snow Day — Accessories Ad</b><div class="p" style="font-size:16px;line-height:1.6">Money Bag $75 · Cash Stack $60 · <strong style="font-size:22px">Book Bag $195</strong> · Purse $240</div><small>every set's pieces, priced right on them</small><br><a class="btn ghost" style="text-decoration:none;padding:8px 16px;font-size:14px" href="#accessories">Shop the singles</a></div></div>
-      <div class="single acc"><img src="god-crown-cash/acc-ad-rockstar.webp" alt="Rockstar — Accessories Ad"><div class="body"><b>Rockstar — Accessories Ad</b><div class="p" style="font-size:16px;line-height:1.6">Money Bag $75 · Cash Stack $60 · <strong style="font-size:22px">Book Bag $195</strong> · Purse $240</div><small>every set's pieces, priced right on them</small><br><a class="btn ghost" style="text-decoration:none;padding:8px 16px;font-size:14px" href="#accessories">Shop the singles</a></div></div>
-      <div class="single acc"><img src="god-crown-cash/acc-ad-valentines.webp" alt="Valentine's Sweetheart — Accessories Ad"><div class="body"><b>Valentine's Sweetheart — Accessories Ad</b><div class="p" style="font-size:16px;line-height:1.6">Money Bag $75 · Cash Stack $60 · <strong style="font-size:22px">Book Bag $195</strong> · Purse $240</div><small>every set's pieces, priced right on them</small><br><a class="btn ghost" style="text-decoration:none;padding:8px 16px;font-size:14px" href="#accessories">Shop the singles</a></div></div>
-      <div class="single acc"><img src="god-crown-cash/acc-ad-mardigras.webp" alt="Mardi Gras — Accessories Ad"><div class="body"><b>Mardi Gras — Accessories Ad</b><div class="p" style="font-size:16px;line-height:1.6">Money Bag $75 · Cash Stack $60 · <strong style="font-size:22px">Book Bag $195</strong> · Purse $240</div><small>every set's pieces, priced right on them</small><br><a class="btn ghost" style="text-decoration:none;padding:8px 16px;font-size:14px" href="#accessories">Shop the singles</a></div></div>
-      <div class="single acc"><img src="god-crown-cash/acc-ad-space.webp" alt="Space Galaxy — Accessories Ad"><div class="body"><b>Space Galaxy — Accessories Ad</b><div class="p" style="font-size:16px;line-height:1.6">Money Bag $75 · Cash Stack $60 · <strong style="font-size:22px">Book Bag $195</strong> · Purse $240</div><small>every set's pieces, priced right on them</small><br><a class="btn ghost" style="text-decoration:none;padding:8px 16px;font-size:14px" href="#accessories">Shop the singles</a></div></div>
-      <div class="single acc"><img src="god-crown-cash/acc-ad-pirate.webp" alt="Pirate — Accessories Ad"><div class="body"><b>Pirate — Accessories Ad</b><div class="p" style="font-size:16px;line-height:1.6">Money Bag $75 · Cash Stack $60 · <strong style="font-size:22px">Book Bag $195</strong> · Purse $240</div><small>every set's pieces, priced right on them</small><br><a class="btn ghost" style="text-decoration:none;padding:8px 16px;font-size:14px" href="#accessories">Shop the singles</a></div></div>
-      <div class="single acc"><img src="god-crown-cash/acc-ad-wizard.webp" alt="Wizard Magic — Accessories Ad"><div class="body"><b>Wizard Magic — Accessories Ad</b><div class="p" style="font-size:16px;line-height:1.6">Money Bag $75 · Cash Stack $60 · <strong style="font-size:22px">Book Bag $195</strong> · Purse $240</div><small>every set's pieces, priced right on them</small><br><a class="btn ghost" style="text-decoration:none;padding:8px 16px;font-size:14px" href="#accessories">Shop the singles</a></div></div>
-      <div class="single acc"><img src="god-crown-cash/acc-ad-christmas.webp" alt="Holiday Christmas — Accessories Ad"><div class="body"><b>Holiday Christmas — Accessories Ad</b><div class="p" style="font-size:16px;line-height:1.6">Money Bag $75 · Cash Stack $60 · <strong style="font-size:22px">Book Bag $195</strong> · Purse $240</div><small>every set's pieces, priced right on them</small><br><a class="btn ghost" style="text-decoration:none;padding:8px 16px;font-size:14px" href="#accessories">Shop the singles</a></div></div>
-      <div class="single acc"><img src="god-crown-cash/acc-ad-gyaru.webp" alt="Betty Plush Gyaru Streetwear — Accessories Ad"><div class="body"><b>Betty Plush Gyaru Streetwear — Accessories Ad</b><div class="p" style="font-size:16px;line-height:1.6">Money Bag $75 · Cash Stack $60 · <strong style="font-size:22px">Book Bag $195</strong> · Purse $240</div><small>every set's pieces, priced right on them</small><br><a class="btn ghost" style="text-decoration:none;padding:8px 16px;font-size:14px" href="#accessories">Shop the singles</a></div></div>
+      <div class="single acc reveal"><img src="<img src="god-crown-cash/acc-ad-streetwear.webp" alt="Streetwear — Accessories Ad" onclick="openLb(this)" data-col="adcards" data-idx="0" data-title="Streetwear — Accessories Ad" data-price="Money Bag $75 · Cash Stack $60 · Book Bag $195 · Purse $240" data-img="god-crown-cash/acc-ad-streetwear.webp" data-desc="Streetwear — Accessories Ad — every set's pieces, priced right on them" data-buy="#accessories" data-buytext="Shop the singles"><div class="body"><b>Streetwear — Accessories Ad</b><div class="p" style="font-size:16px;line-height:1.6">Money Bag $75 · Cash Stack $60 · <strong style="font-size:22px">Book Bag $195</strong> · Purse $240</div><small>every set's pieces, priced right on them</small><br><a class="btn ghost" style="text-decoration:none;padding:8px 16px;font-size:14px" href="#accessories">Shop the singles</a></div></div>
+      <div class="single acc reveal"><img src="<img src="god-crown-cash/acc-ad-royal.webp" alt="Royal — Accessories Ad" onclick="openLb(this)" data-col="adcards" data-idx="1" data-title="Royal — Accessories Ad" data-price="Money Bag $75 · Cash Stack $60 · Book Bag $195 · Purse $240" data-img="god-crown-cash/acc-ad-royal.webp" data-desc="Royal — Accessories Ad — every set's pieces, priced right on them" data-buy="#accessories" data-buytext="Shop the singles"><div class="body"><b>Royal — Accessories Ad</b><div class="p" style="font-size:16px;line-height:1.6">Money Bag $75 · Cash Stack $60 · <strong style="font-size:22px">Book Bag $195</strong> · Purse $240</div><small>every set's pieces, priced right on them</small><br><a class="btn ghost" style="text-decoration:none;padding:8px 16px;font-size:14px" href="#accessories">Shop the singles</a></div></div>
+      <div class="single acc reveal"><img src="<img src="god-crown-cash/acc-ad-punk.webp" alt="Punk — Accessories Ad" onclick="openLb(this)" data-col="adcards" data-idx="2" data-title="Punk — Accessories Ad" data-price="Money Bag $75 · Cash Stack $60 · Book Bag $195 · Purse $240" data-img="god-crown-cash/acc-ad-punk.webp" data-desc="Punk — Accessories Ad — every set's pieces, priced right on them" data-buy="#accessories" data-buytext="Shop the singles"><div class="body"><b>Punk — Accessories Ad</b><div class="p" style="font-size:16px;line-height:1.6">Money Bag $75 · Cash Stack $60 · <strong style="font-size:22px">Book Bag $195</strong> · Purse $240</div><small>every set's pieces, priced right on them</small><br><a class="btn ghost" style="text-decoration:none;padding:8px 16px;font-size:14px" href="#accessories">Shop the singles</a></div></div>
+      <div class="single acc reveal"><img src="<img src="god-crown-cash/acc-ad-party.webp" alt="Party — Accessories Ad" onclick="openLb(this)" data-col="adcards" data-idx="3" data-title="Party — Accessories Ad" data-price="Money Bag $75 · Cash Stack $60 · Book Bag $195 · Purse $240" data-img="god-crown-cash/acc-ad-party.webp" data-desc="Party — Accessories Ad — every set's pieces, priced right on them" data-buy="#accessories" data-buytext="Shop the singles"><div class="body"><b>Party — Accessories Ad</b><div class="p" style="font-size:16px;line-height:1.6">Money Bag $75 · Cash Stack $60 · <strong style="font-size:22px">Book Bag $195</strong> · Purse $240</div><small>every set's pieces, priced right on them</small><br><a class="btn ghost" style="text-decoration:none;padding:8px 16px;font-size:14px" href="#accessories">Shop the singles</a></div></div>
+      <div class="single acc reveal"><img src="<img src="god-crown-cash/acc-ad-winter-ice.webp" alt="Winter Ice — Accessories Ad" onclick="openLb(this)" data-col="adcards" data-idx="4" data-title="Winter Ice — Accessories Ad" data-price="Money Bag $75 · Cash Stack $60 · Book Bag $195 · Purse $240" data-img="god-crown-cash/acc-ad-winter-ice.webp" data-desc="Winter Ice — Accessories Ad — every set's pieces, priced right on them" data-buy="#accessories" data-buytext="Shop the singles"><div class="body"><b>Winter Ice — Accessories Ad</b><div class="p" style="font-size:16px;line-height:1.6">Money Bag $75 · Cash Stack $60 · <strong style="font-size:22px">Book Bag $195</strong> · Purse $240</div><small>every set's pieces, priced right on them</small><br><a class="btn ghost" style="text-decoration:none;padding:8px 16px;font-size:14px" href="#accessories">Shop the singles</a></div></div>
+      <div class="single acc reveal"><img src="<img src="god-crown-cash/acc-ad-disco.webp" alt="Disco — Accessories Ad" onclick="openLb(this)" data-col="adcards" data-idx="5" data-title="Disco — Accessories Ad" data-price="Money Bag $75 · Cash Stack $60 · Book Bag $195 · Purse $240" data-img="god-crown-cash/acc-ad-disco.webp" data-desc="Disco — Accessories Ad — every set's pieces, priced right on them" data-buy="#accessories" data-buytext="Shop the singles"><div class="body"><b>Disco — Accessories Ad</b><div class="p" style="font-size:16px;line-height:1.6">Money Bag $75 · Cash Stack $60 · <strong style="font-size:22px">Book Bag $195</strong> · Purse $240</div><small>every set's pieces, priced right on them</small><br><a class="btn ghost" style="text-decoration:none;padding:8px 16px;font-size:14px" href="#accessories">Shop the singles</a></div></div>
+      <div class="single acc reveal"><img src="<img src="god-crown-cash/acc-ad-western.webp" alt="Western — Accessories Ad" onclick="openLb(this)" data-col="adcards" data-idx="6" data-title="Western — Accessories Ad" data-price="Money Bag $75 · Cash Stack $60 · Book Bag $195 · Purse $240" data-img="god-crown-cash/acc-ad-western.webp" data-desc="Western — Accessories Ad — every set's pieces, priced right on them" data-buy="#accessories" data-buytext="Shop the singles"><div class="body"><b>Western — Accessories Ad</b><div class="p" style="font-size:16px;line-height:1.6">Money Bag $75 · Cash Stack $60 · <strong style="font-size:22px">Book Bag $195</strong> · Purse $240</div><small>every set's pieces, priced right on them</small><br><a class="btn ghost" style="text-decoration:none;padding:8px 16px;font-size:14px" href="#accessories">Shop the singles</a></div></div>
+      <div class="single acc reveal"><img src="<img src="god-crown-cash/acc-ad-superhero.webp" alt="Superhero — Accessories Ad" onclick="openLb(this)" data-col="adcards" data-idx="7" data-title="Superhero — Accessories Ad" data-price="Money Bag $75 · Cash Stack $60 · Book Bag $195 · Purse $240" data-img="god-crown-cash/acc-ad-superhero.webp" data-desc="Superhero — Accessories Ad — every set's pieces, priced right on them" data-buy="#accessories" data-buytext="Shop the singles"><div class="body"><b>Superhero — Accessories Ad</b><div class="p" style="font-size:16px;line-height:1.6">Money Bag $75 · Cash Stack $60 · <strong style="font-size:22px">Book Bag $195</strong> · Purse $240</div><small>every set's pieces, priced right on them</small><br><a class="btn ghost" style="text-decoration:none;padding:8px 16px;font-size:14px" href="#accessories">Shop the singles</a></div></div>
+      <div class="single acc reveal"><img src="<img src="god-crown-cash/acc-ad-casino.webp" alt="Casino — Accessories Ad" onclick="openLb(this)" data-col="adcards" data-idx="8" data-title="Casino — Accessories Ad" data-price="Money Bag $75 · Cash Stack $60 · Book Bag $195 · Purse $240" data-img="god-crown-cash/acc-ad-casino.webp" data-desc="Casino — Accessories Ad — every set's pieces, priced right on them" data-buy="#accessories" data-buytext="Shop the singles"><div class="body"><b>Casino — Accessories Ad</b><div class="p" style="font-size:16px;line-height:1.6">Money Bag $75 · Cash Stack $60 · <strong style="font-size:22px">Book Bag $195</strong> · Purse $240</div><small>every set's pieces, priced right on them</small><br><a class="btn ghost" style="text-decoration:none;padding:8px 16px;font-size:14px" href="#accessories">Shop the singles</a></div></div>
+      <div class="single acc reveal"><img src="<img src="god-crown-cash/acc-ad-beach-day.webp" alt="Beach Day — Accessories Ad" onclick="openLb(this)" data-col="adcards" data-idx="9" data-title="Beach Day — Accessories Ad" data-price="Money Bag $75 · Cash Stack $60 · Book Bag $195 · Purse $240" data-img="god-crown-cash/acc-ad-beach-day.webp" data-desc="Beach Day — Accessories Ad — every set's pieces, priced right on them" data-buy="#accessories" data-buytext="Shop the singles"><div class="body"><b>Beach Day — Accessories Ad</b><div class="p" style="font-size:16px;line-height:1.6">Money Bag $75 · Cash Stack $60 · <strong style="font-size:22px">Book Bag $195</strong> · Purse $240</div><small>every set's pieces, priced right on them</small><br><a class="btn ghost" style="text-decoration:none;padding:8px 16px;font-size:14px" href="#accessories">Shop the singles</a></div></div>
+      <div class="single acc reveal"><img src="<img src="god-crown-cash/acc-ad-snow-day.webp" alt="Snow Day — Accessories Ad" onclick="openLb(this)" data-col="adcards" data-idx="10" data-title="Snow Day — Accessories Ad" data-price="Money Bag $75 · Cash Stack $60 · Book Bag $195 · Purse $240" data-img="god-crown-cash/acc-ad-snow-day.webp" data-desc="Snow Day — Accessories Ad — every set's pieces, priced right on them" data-buy="#accessories" data-buytext="Shop the singles"><div class="body"><b>Snow Day — Accessories Ad</b><div class="p" style="font-size:16px;line-height:1.6">Money Bag $75 · Cash Stack $60 · <strong style="font-size:22px">Book Bag $195</strong> · Purse $240</div><small>every set's pieces, priced right on them</small><br><a class="btn ghost" style="text-decoration:none;padding:8px 16px;font-size:14px" href="#accessories">Shop the singles</a></div></div>
+      <div class="single acc reveal"><img src="<img src="god-crown-cash/acc-ad-rockstar.webp" alt="Rockstar — Accessories Ad" onclick="openLb(this)" data-col="adcards" data-idx="11" data-title="Rockstar — Accessories Ad" data-price="Money Bag $75 · Cash Stack $60 · Book Bag $195 · Purse $240" data-img="god-crown-cash/acc-ad-rockstar.webp" data-desc="Rockstar — Accessories Ad — every set's pieces, priced right on them" data-buy="#accessories" data-buytext="Shop the singles"><div class="body"><b>Rockstar — Accessories Ad</b><div class="p" style="font-size:16px;line-height:1.6">Money Bag $75 · Cash Stack $60 · <strong style="font-size:22px">Book Bag $195</strong> · Purse $240</div><small>every set's pieces, priced right on them</small><br><a class="btn ghost" style="text-decoration:none;padding:8px 16px;font-size:14px" href="#accessories">Shop the singles</a></div></div>
+      <div class="single acc reveal"><img src="<img src="god-crown-cash/acc-ad-valentines.webp" alt="Valentine's Sweetheart — Accessories Ad" onclick="openLb(this)" data-col="adcards" data-idx="12" data-title="Valentine's Sweetheart — Accessories Ad" data-price="Money Bag $75 · Cash Stack $60 · Book Bag $195 · Purse $240" data-img="god-crown-cash/acc-ad-valentines.webp" data-desc="Valentine's Sweetheart — Accessories Ad — every set's pieces, priced right on them" data-buy="#accessories" data-buytext="Shop the singles"><div class="body"><b>Valentine's Sweetheart — Accessories Ad</b><div class="p" style="font-size:16px;line-height:1.6">Money Bag $75 · Cash Stack $60 · <strong style="font-size:22px">Book Bag $195</strong> · Purse $240</div><small>every set's pieces, priced right on them</small><br><a class="btn ghost" style="text-decoration:none;padding:8px 16px;font-size:14px" href="#accessories">Shop the singles</a></div></div>
+      <div class="single acc reveal"><img src="<img src="god-crown-cash/acc-ad-mardigras.webp" alt="Mardi Gras — Accessories Ad" onclick="openLb(this)" data-col="adcards" data-idx="13" data-title="Mardi Gras — Accessories Ad" data-price="Money Bag $75 · Cash Stack $60 · Book Bag $195 · Purse $240" data-img="god-crown-cash/acc-ad-mardigras.webp" data-desc="Mardi Gras — Accessories Ad — every set's pieces, priced right on them" data-buy="#accessories" data-buytext="Shop the singles"><div class="body"><b>Mardi Gras — Accessories Ad</b><div class="p" style="font-size:16px;line-height:1.6">Money Bag $75 · Cash Stack $60 · <strong style="font-size:22px">Book Bag $195</strong> · Purse $240</div><small>every set's pieces, priced right on them</small><br><a class="btn ghost" style="text-decoration:none;padding:8px 16px;font-size:14px" href="#accessories">Shop the singles</a></div></div>
+      <div class="single acc reveal"><img src="<img src="god-crown-cash/acc-ad-space.webp" alt="Space Galaxy — Accessories Ad" onclick="openLb(this)" data-col="adcards" data-idx="14" data-title="Space Galaxy — Accessories Ad" data-price="Money Bag $75 · Cash Stack $60 · Book Bag $195 · Purse $240" data-img="god-crown-cash/acc-ad-space.webp" data-desc="Space Galaxy — Accessories Ad — every set's pieces, priced right on them" data-buy="#accessories" data-buytext="Shop the singles"><div class="body"><b>Space Galaxy — Accessories Ad</b><div class="p" style="font-size:16px;line-height:1.6">Money Bag $75 · Cash Stack $60 · <strong style="font-size:22px">Book Bag $195</strong> · Purse $240</div><small>every set's pieces, priced right on them</small><br><a class="btn ghost" style="text-decoration:none;padding:8px 16px;font-size:14px" href="#accessories">Shop the singles</a></div></div>
+      <div class="single acc reveal"><img src="<img src="god-crown-cash/acc-ad-pirate.webp" alt="Pirate — Accessories Ad" onclick="openLb(this)" data-col="adcards" data-idx="15" data-title="Pirate — Accessories Ad" data-price="Money Bag $75 · Cash Stack $60 · Book Bag $195 · Purse $240" data-img="god-crown-cash/acc-ad-pirate.webp" data-desc="Pirate — Accessories Ad — every set's pieces, priced right on them" data-buy="#accessories" data-buytext="Shop the singles"><div class="body"><b>Pirate — Accessories Ad</b><div class="p" style="font-size:16px;line-height:1.6">Money Bag $75 · Cash Stack $60 · <strong style="font-size:22px">Book Bag $195</strong> · Purse $240</div><small>every set's pieces, priced right on them</small><br><a class="btn ghost" style="text-decoration:none;padding:8px 16px;font-size:14px" href="#accessories">Shop the singles</a></div></div>
+      <div class="single acc reveal"><img src="<img src="god-crown-cash/acc-ad-wizard.webp" alt="Wizard Magic — Accessories Ad" onclick="openLb(this)" data-col="adcards" data-idx="16" data-title="Wizard Magic — Accessories Ad" data-price="Money Bag $75 · Cash Stack $60 · Book Bag $195 · Purse $240" data-img="god-crown-cash/acc-ad-wizard.webp" data-desc="Wizard Magic — Accessories Ad — every set's pieces, priced right on them" data-buy="#accessories" data-buytext="Shop the singles"><div class="body"><b>Wizard Magic — Accessories Ad</b><div class="p" style="font-size:16px;line-height:1.6">Money Bag $75 · Cash Stack $60 · <strong style="font-size:22px">Book Bag $195</strong> · Purse $240</div><small>every set's pieces, priced right on them</small><br><a class="btn ghost" style="text-decoration:none;padding:8px 16px;font-size:14px" href="#accessories">Shop the singles</a></div></div>
+      <div class="single acc reveal"><img src="<img src="god-crown-cash/acc-ad-christmas.webp" alt="Holiday Christmas — Accessories Ad" onclick="openLb(this)" data-col="adcards" data-idx="17" data-title="Holiday Christmas — Accessories Ad" data-price="Money Bag $75 · Cash Stack $60 · Book Bag $195 · Purse $240" data-img="god-crown-cash/acc-ad-christmas.webp" data-desc="Holiday Christmas — Accessories Ad — every set's pieces, priced right on them" data-buy="#accessories" data-buytext="Shop the singles"><div class="body"><b>Holiday Christmas — Accessories Ad</b><div class="p" style="font-size:16px;line-height:1.6">Money Bag $75 · Cash Stack $60 · <strong style="font-size:22px">Book Bag $195</strong> · Purse $240</div><small>every set's pieces, priced right on them</small><br><a class="btn ghost" style="text-decoration:none;padding:8px 16px;font-size:14px" href="#accessories">Shop the singles</a></div></div>
+      <div class="single acc reveal"><img src="<img src="god-crown-cash/acc-ad-gyaru.webp" alt="Betty Plush Gyaru Streetwear — Accessories Ad" onclick="openLb(this)" data-col="adcards" data-idx="18" data-title="Betty Plush Gyaru Streetwear — Accessories Ad" data-price="Money Bag $75 · Cash Stack $60 · Book Bag $195 · Purse $240" data-img="god-crown-cash/acc-ad-gyaru.webp" data-desc="Betty Plush Gyaru Streetwear — Accessories Ad — every set's pieces, priced right on them" data-buy="#accessories" data-buytext="Shop the singles"><div class="body"><b>Betty Plush Gyaru Streetwear — Accessories Ad</b><div class="p" style="font-size:16px;line-height:1.6">Money Bag $75 · Cash Stack $60 · <strong style="font-size:22px">Book Bag $195</strong> · Purse $240</div><small>every set's pieces, priced right on them</small><br><a class="btn ghost" style="text-decoration:none;padding:8px 16px;font-size:14px" href="#accessories">Shop the singles</a></div></div>
     </div>
   </section>
 
   <section>
-    <div class="note">
+    <div class="note reveal">
       <b>Preorder — ships after March 25, 2027. Full refund if your piece never ships.</b><br>
       God Crown Cash is an adult plush line, 18 and over — these are adult collectibles, never children's toys.
       Prices are in US dollars. The trio set is $999 and sells only as a full set.
@@ -277,61 +369,86 @@
 </div>
 
 <div class="lb" id="lb" onclick="if(event.target===this)closeLb()">
-  <div class="box">
+  <div class="box" id="lb-box">
     <button class="x" onclick="closeLb()" aria-label="Close">×</button>
     <img id="lb-img" src="" alt="">
     <h3 id="lb-title"></h3>
     <div class="pr" id="lb-price"></div>
     <p id="lb-desc"></p>
-    <a class="btn" style="text-decoration:none" href="https://buy.stripe.com/eVq14nbRSeB53QRbTTfnO0D">Pre-order — $999 trio set</a>
+    <a class="btn" id="lb-buy" style="text-decoration:none" href="https://buy.stripe.com/eVq14nbRSeB53QRbTTfnO0D">Pre-order — $999 trio set</a>
     <button class="btn ghost" onclick="closeLb()">Keep looking</button>
-    <div class="coming" id="lb-coming">Preorder — ships after March 25, 2027. Full refund if your piece never ships. Secure checkout by Stripe.</div>
+    <div class="coming show" id="lb-coming">Preorder — ships after March 25, 2027. Full refund if your piece never ships. Secure checkout by Stripe.</div>
   </div>
+  <button class="nav prev" onclick="lbStep(-1)" aria-label="Previous picture">‹</button>
+  <button class="nav next" onclick="lbStep(1)" aria-label="Next picture">›</button>
 </div>
 
 <script>
 var TRIO = "$999 — full trio set only";
+var TRIO_LINK = "https://buy.stripe.com/eVq14nbRSeB53QRbTTfnO0D";
+var STYLES = [
+  {k:"streetwear", n:"Streetwear", hero:"god-crown-cash/streetwear-trio.webp", d:"Hoodies, crown caps, duffle money bags and fluffy cash stacks. The limited street drop."},
+  {k:"royal", n:"Royal", hero:"god-crown-cash/royal-trio.webp", d:"Velvet robes, jeweled crowns, ornate money bags. The royal formal edition."},
+  {k:"punk", n:"Punk", hero:"god-crown-cash/punk-trio.webp", d:"Leather and spikes, spiked crowns, black clip-on money bags and dark cash stacks."},
+  {k:"party", n:"Party", hero:"god-crown-cash/party-trio.webp", d:"Glitter crowns, platform sneakers, click-on money bags and bright cash stacks. Party mode."},
+  {k:"winter-ice", n:"Winter Ice", hero:"god-crown-cash/winter-ice-hero.webp", d:"Fur-trimmed parkas, ice-crystal crowns, silver scarves and snow boots."},
+  {k:"disco", n:"Disco", hero:"god-crown-cash/disco-hero.webp", d:"Sequins, mirror-ball crowns, flared pants and platform shoes under the mirror ball."},
+  {k:"western", n:"Western", hero:"god-crown-cash/western-hero.webp", d:"Cowboy hats over crowns, denim, fringe, bandanas and boots with spurs — ride for the riches."},
+  {k:"superhero", n:"Superhero", hero:"god-crown-cash/superhero-hero.webp", d:"Capes, eye masks, GCC and $ chest emblems, gold utility belts with money pouches."},
+  {k:"casino", n:"Casino", hero:"god-crown-cash/casino-hero.webp", d:"Tuxedos, bow ties, dealer vests and gold chips — the trio running the table, money bags and cash stacks on the felt."},
+  {k:"beach-day", n:"Beach Day", hero:"god-crown-cash/beach-hero.webp", d:"Straw hats, Hawaiian shirts, sunglasses and sandals — the trio on the sand with surfboards, beach bags and cash."},
+  {k:"snow-day", n:"Snow Day", hero:"god-crown-cash/snow-day-hero.webp", d:"Knit hats, scarves, puffer coats and snow boots — the trio in the snow with sleds, snowballs and frosty money bags."},
+  {k:"rockstar", n:"Rockstar", hero:"god-crown-cash/rockstar-hero.webp", d:"Leather jackets, ripped jeans, bandanas and guitars — the trio on stage under the lights, amps and cash flying."},
+  {k:"valentines", n:"Valentine's Sweetheart", hero:"god-crown-cash/valentines-hero.webp", d:"Red and pink hearts, cupid crowns, heart-shaped money bags and cash stacks. The sweetheart edition."},
+  {k:"mardigras", n:"Mardi Gras", hero:"god-crown-cash/mardi-gras-hero.webp", d:"Purple, gold, and green beads, feathered masks, and jester crowns. Let the good times roll."},
+  {k:"space", n:"Space Galaxy", hero:"god-crown-cash/space-galaxy-hero.webp", d:"Astronaut helmets over crowns, star money bags, and cosmic cash stacks. Out of this world."},
+  {k:"pirate", n:"Pirate", hero:"god-crown-cash/pirate-hero.webp", d:"Tricorn hats over crowns, treasure chests, and gold coin stacks. Sail for the gold."},
+  {k:"wizard", n:"Wizard Magic", hero:"god-crown-cash/wizard-hero.webp", d:"Wizard hats, star robes, spell books, and glowing cash. Pure magic."},
+  {k:"christmas", n:"Holiday Christmas", hero:"god-crown-cash/christmas-hero.webp", d:"Santa hats over crowns, winter fur, and gift money bags. Merry and rich."},
+  {k:"gyaru", n:"Betty Plush Gyaru Streetwear", hero:"god-crown-cash/gyaru-hero.webp", d:"The trio dressed in real Betty Plush attire — anime gyaru streetwear hoodies with BETTY PLUSH and 222, platform sneakers, gold chains, click-on money bags, cash stacks and book bag. The cross-marketing look."}
+];
+
 var LOOKS = [
   {img:"god-crown-cash/trio-group.webp", t:"The Trio — together for the first time", d:"God, Crown and Cash together. Round pink king, bearded pink king, teal and pink lion king — with their money bags and cash stacks.", p:TRIO},
-  {img:"god-crown-cash/royal-trio.webp", t:"Royal Trio", d:"Velvet robes, jeweled crowns, ornate money bags. The royal formal edition.", p:TRIO},
-  {img:"god-crown-cash/royal-ballroom.webp", t:"Royal Ball — the trio", d:"The trio at the grand ballroom in new royal outfits and jewelry, money bags and satchels at their feet.", p:TRIO},
-  {img:"god-crown-cash/royal-coronation.webp", t:"The Royal Coronation", d:"Coronation of the trio — velvet, gold embroidery, crowns on cushions and cash everywhere.", p:TRIO},
-  {img:"god-crown-cash/trio-throne.webp", t:"The Trio on the Throne", d:"All three seated together on the pink gothic throne, money bags in hand.", p:TRIO},
-  {img:"god-crown-cash/trio-casino.webp", t:"Casino Night", d:"The trio dealing in cash at the pink velvet casino table — cards, chips, dice and stacks.", p:TRIO},
-  {img:"god-crown-cash/streetwear-trio.webp", t:"Streetwear Trio", d:"Hoodies, crown caps, duffle money bags and fluffy cash stacks. The limited street drop.", p:TRIO},
-  {img:"god-crown-cash/punk-trio.webp", t:"Punk Trio — Gothic Punk Edition", d:"Leather and spikes, spiked crowns, black clip-on money bags and dark cash stacks.", p:TRIO},
-  {img:"god-crown-cash/party-trio.webp", t:"Party Trio — Party Edition", d:"Glitter crowns, platform sneakers, click-on money bags and bright cash stacks. Party mode.", p:TRIO},
-  {img:"god-crown-cash/winter-ice-hero.webp", t:"Winter Ice Trio", d:"Fur-trimmed parkas, ice-crystal crowns, silver scarves and snow boots.", p:TRIO},
-  {img:"god-crown-cash/disco-hero.webp", t:"Disco Trio", d:"Sequins, mirror-ball crowns, flared pants and platform shoes under the mirror ball.", p:TRIO},
-  {img:"god-crown-cash/western-hero.webp", t:"Western Trio", d:"Cowboy hats over crowns, denim, fringe, bandanas and boots with spurs — ride for the riches.", p:TRIO},
-  {img:"god-crown-cash/superhero-hero.webp", t:"Superhero Trio", d:"Capes, eye masks, GCC and $ chest emblems, gold utility belts with money pouches.", p:TRIO},
-  {img:"god-crown-cash/casino-hero.webp", t:"Casino Trio — High Rollers", d:"Tuxedos, bow ties, dealer vests and gold chips — the trio running the table, money bags and cash stacks on the felt.", p:TRIO},
-  {img:"god-crown-cash/beach-hero.webp", t:"Beach Day Trio", d:"Straw hats, Hawaiian shirts, sunglasses and sandals — the trio on the sand with surfboards, beach bags and cash.", p:TRIO},
-  {img:"god-crown-cash/snow-day-hero.webp", t:"Snow Day Trio", d:"Knit hats, scarves, puffer coats and snow boots — the trio in the snow with sleds, snowballs and frosty money bags.", p:TRIO},
-  {img:"god-crown-cash/rockstar-hero.webp", t:"Rockstar Trio", d:"Leather jackets, ripped jeans, bandanas and guitars — the trio on stage under the lights, amps and cash flying.", p:TRIO},
-  {img:"god-crown-cash/valentines-hero.webp", t:"Valentine's Sweetheart Trio", d:"Red and pink hearts, cupid crowns, heart-shaped money bags and cash stacks. The sweetheart edition.", p:TRIO},
-  {img:"god-crown-cash/mardi-gras-hero.webp", t:"Mardi Gras Trio", d:"Purple, gold, and green beads, feathered masks, and jester crowns. Let the good times roll.", p:TRIO},
-  {img:"god-crown-cash/space-galaxy-hero.webp", t:"Space Galaxy Trio", d:"Astronaut helmets over crowns, star money bags, and cosmic cash stacks. Out of this world.", p:TRIO},
-  {img:"god-crown-cash/pirate-hero.webp", t:"Pirate Trio", d:"Tricorn hats over crowns, treasure chests, and gold coin stacks. Sail for the gold.", p:TRIO},
-  {img:"god-crown-cash/wizard-hero.webp", t:"Wizard Magic Trio", d:"Wizard hats, star robes, spell books, and glowing cash. Pure magic.", p:TRIO},
-  {img:"god-crown-cash/christmas-hero.webp", t:"Holiday Christmas Trio", d:"Santa hats over crowns, winter fur, and gift money bags. Merry and rich.", p:TRIO},
-  {img:"god-crown-cash/gyaru-hero.webp", t:"Betty Plush Gyaru Streetwear Trio", d:"The trio dressed in real Betty Plush attire — anime gyaru streetwear hoodies with BETTY PLUSH and 222, platform sneakers, gold chains, click-on money bags, cash stacks and book bag. The cross-marketing look.", p:TRIO},
-  {img:"god-crown-cash/winter-ice-set-sheet.webp", t:"Winter Ice — full 4-piece set sheet", d:"Each king with his own 4-piece set: keychain, plushie, purse and book bag, plus the detachable money stacks and bags.", p:TRIO},
-  {img:"god-crown-cash/disco-set-sheet.webp", t:"Disco — full 4-piece set sheet", d:"Each king with his own 4-piece set: keychain, plushie, purse and book bag, plus the detachable money stacks and bags.", p:TRIO},
-  {img:"god-crown-cash/western-set-sheet.webp", t:"Western — full 4-piece set sheet", d:"Each king with his own 4-piece set: keychain, plushie, purse and book bag, plus the detachable money stacks and bags.", p:TRIO},
-  {img:"god-crown-cash/superhero-set-sheet.webp", t:"Superhero — full 4-piece set sheet", d:"Each king with his own 4-piece set: keychain, plushie, purse and book bag, plus the detachable money stacks and bags.", p:TRIO},
-  {img:"god-crown-cash/casino-set-sheet.webp", t:"Casino — full 4-piece set sheet", d:"Each king with his own 4-piece set: keychain, plushie, purse and book bag, plus the detachable money stacks and bags.", p:TRIO},
-  {img:"god-crown-cash/beach-set-sheet.webp", t:"Beach Day — full 4-piece set sheet", d:"Each king with his own 4-piece set: keychain, plushie, purse and book bag, plus the detachable money stacks and bags.", p:TRIO},
-  {img:"god-crown-cash/snow-day-set-sheet.webp", t:"Snow Day — full 4-piece set sheet", d:"Each king with his own 4-piece set: keychain, plushie, purse and book bag, plus the detachable money stacks and bags.", p:TRIO},
-  {img:"god-crown-cash/rockstar-set-sheet.webp", t:"Rockstar — full 4-piece set sheet", d:"Each king with his own 4-piece set: keychain, plushie, purse and book bag, plus the detachable money stacks and bags.", p:TRIO},
-  {img:"god-crown-cash/valentines-set-sheet.webp", t:"Valentine's Sweetheart — full 4-piece set sheet", d:"Each king with his own 4-piece set: keychain, plushie, purse and book bag, plus the detachable money stacks and bags.", p:TRIO},
-  {img:"god-crown-cash/mardi-gras-set-sheet.webp", t:"Mardi Gras — full 4-piece set sheet", d:"Each king with his own 4-piece set: keychain, plushie, purse and book bag, plus the detachable money stacks and bags.", p:TRIO},
-  {img:"god-crown-cash/space-galaxy-set-sheet.webp", t:"Space Galaxy — full 4-piece set sheet", d:"Each king with his own 4-piece set: keychain, plushie, purse and book bag, plus the detachable money stacks and bags.", p:TRIO},
-  {img:"god-crown-cash/pirate-set-sheet.webp", t:"Pirate — full 4-piece set sheet", d:"Each king with his own 4-piece set: keychain, plushie, purse and book bag, plus the detachable money stacks and bags.", p:TRIO},
-  {img:"god-crown-cash/wizard-set-sheet.webp", t:"Wizard Magic — full 4-piece set sheet", d:"Each king with his own 4-piece set: keychain, plushie, purse and book bag, plus the detachable money stacks and bags.", p:TRIO},
-  {img:"god-crown-cash/christmas-set-sheet.webp", t:"Holiday Christmas — full 4-piece set sheet", d:"Each king with his own 4-piece set: keychain, plushie, purse and book bag, plus the detachable money stacks and bags.", p:TRIO},
-  {img:"god-crown-cash/gyaru-set.webp", t:"Betty Plush Gyaru Streetwear — full 4-piece set sheet", d:"Each king with his own 4-piece set: keychain, plushie, purse and book bag, plus the detachable money stacks and bags.", p:TRIO},
-  {img:"god-crown-cash/pink-cat-set.webp", t:"The Pink Cat — where it started", d:"The first piece of the line: the pink cat with the heart sunglasses, as a full 4-piece collection set — keychain, plushie, purse and book bag. Price to come.", p:"Price to come"}
+  {img:"god-crown-cash/royal-trio.webp", t:"Royal Trio", d:"Velvet robes, jeweled crowns, ornate money bags. The royal formal edition.", p:TRIO, s:"royal"},
+  {img:"god-crown-cash/royal-ballroom.webp", t:"Royal Ball — the trio", d:"The trio at the grand ballroom in new royal outfits and jewelry, money bags and satchels at their feet.", p:TRIO, s:"royal"},
+  {img:"god-crown-cash/royal-coronation.webp", t:"The Royal Coronation", d:"Coronation of the trio — velvet, gold embroidery, crowns on cushions and cash everywhere.", p:TRIO, s:"royal"},
+  {img:"god-crown-cash/trio-throne.webp", t:"The Trio on the Throne", d:"All three seated together on the pink gothic throne, money bags in hand.", p:TRIO, s:"royal"},
+  {img:"god-crown-cash/trio-casino.webp", t:"Casino Night", d:"The trio dealing in cash at the pink velvet casino table — cards, chips, dice and stacks.", p:TRIO, s:"casino"},
+  {img:"god-crown-cash/streetwear-trio.webp", t:"Streetwear Trio", d:"Hoodies, crown caps, duffle money bags and fluffy cash stacks. The limited street drop.", p:TRIO, s:"streetwear"},
+  {img:"god-crown-cash/punk-trio.webp", t:"Punk Trio — Gothic Punk Edition", d:"Leather and spikes, spiked crowns, black clip-on money bags and dark cash stacks.", p:TRIO, s:"punk"},
+  {img:"god-crown-cash/party-trio.webp", t:"Party Trio — Party Edition", d:"Glitter crowns, platform sneakers, click-on money bags and bright cash stacks. Party mode.", p:TRIO, s:"party"},
+  {img:"god-crown-cash/winter-ice-hero.webp", t:"Winter Ice Trio", d:"Fur-trimmed parkas, ice-crystal crowns, silver scarves and snow boots.", p:TRIO, s:"winter-ice"},
+  {img:"god-crown-cash/disco-hero.webp", t:"Disco Trio", d:"Sequins, mirror-ball crowns, flared pants and platform shoes under the mirror ball.", p:TRIO, s:"disco"},
+  {img:"god-crown-cash/western-hero.webp", t:"Western Trio", d:"Cowboy hats over crowns, denim, fringe, bandanas and boots with spurs — ride for the riches.", p:TRIO, s:"western"},
+  {img:"god-crown-cash/superhero-hero.webp", t:"Superhero Trio", d:"Capes, eye masks, GCC and $ chest emblems, gold utility belts with money pouches.", p:TRIO, s:"superhero"},
+  {img:"god-crown-cash/casino-hero.webp", t:"Casino Trio — High Rollers", d:"Tuxedos, bow ties, dealer vests and gold chips — the trio running the table, money bags and cash stacks on the felt.", p:TRIO, s:"casino"},
+  {img:"god-crown-cash/beach-hero.webp", t:"Beach Day Trio", d:"Straw hats, Hawaiian shirts, sunglasses and sandals — the trio on the sand with surfboards, beach bags and cash.", p:TRIO, s:"beach-day"},
+  {img:"god-crown-cash/snow-day-hero.webp", t:"Snow Day Trio", d:"Knit hats, scarves, puffer coats and snow boots — the trio in the snow with sleds, snowballs and frosty money bags.", p:TRIO, s:"snow-day"},
+  {img:"god-crown-cash/rockstar-hero.webp", t:"Rockstar Trio", d:"Leather jackets, ripped jeans, bandanas and guitars — the trio on stage under the lights, amps and cash flying.", p:TRIO, s:"rockstar"},
+  {img:"god-crown-cash/valentines-hero.webp", t:"Valentine's Sweetheart Trio", d:"Red and pink hearts, cupid crowns, heart-shaped money bags and cash stacks. The sweetheart edition.", p:TRIO, s:"valentines"},
+  {img:"god-crown-cash/mardi-gras-hero.webp", t:"Mardi Gras Trio", d:"Purple, gold, and green beads, feathered masks, and jester crowns. Let the good times roll.", p:TRIO, s:"mardigras"},
+  {img:"god-crown-cash/space-galaxy-hero.webp", t:"Space Galaxy Trio", d:"Astronaut helmets over crowns, star money bags, and cosmic cash stacks. Out of this world.", p:TRIO, s:"space"},
+  {img:"god-crown-cash/pirate-hero.webp", t:"Pirate Trio", d:"Tricorn hats over crowns, treasure chests, and gold coin stacks. Sail for the gold.", p:TRIO, s:"pirate"},
+  {img:"god-crown-cash/wizard-hero.webp", t:"Wizard Magic Trio", d:"Wizard hats, star robes, spell books, and glowing cash. Pure magic.", p:TRIO, s:"wizard"},
+  {img:"god-crown-cash/christmas-hero.webp", t:"Holiday Christmas Trio", d:"Santa hats over crowns, winter fur, and gift money bags. Merry and rich.", p:TRIO, s:"christmas"},
+  {img:"god-crown-cash/gyaru-hero.webp", t:"Betty Plush Gyaru Streetwear Trio", d:"The trio dressed in real Betty Plush attire — anime gyaru streetwear hoodies with BETTY PLUSH and 222, platform sneakers, gold chains, click-on money bags, cash stacks and book bag. The cross-marketing look.", p:TRIO, s:"gyaru"},
+  {img:"god-crown-cash/winter-ice-set-sheet.webp", t:"Winter Ice — full 4-piece set sheet", d:"Each king with his own 4-piece set: keychain, plushie, purse and book bag, plus the detachable money stacks and bags.", p:TRIO, s:"winter-ice"},
+  {img:"god-crown-cash/disco-set-sheet.webp", t:"Disco — full 4-piece set sheet", d:"Each king with his own 4-piece set: keychain, plushie, purse and book bag, plus the detachable money stacks and bags.", p:TRIO, s:"disco"},
+  {img:"god-crown-cash/western-set-sheet.webp", t:"Western — full 4-piece set sheet", d:"Each king with his own 4-piece set: keychain, plushie, purse and book bag, plus the detachable money stacks and bags.", p:TRIO, s:"western"},
+  {img:"god-crown-cash/superhero-set-sheet.webp", t:"Superhero — full 4-piece set sheet", d:"Each king with his own 4-piece set: keychain, plushie, purse and book bag, plus the detachable money stacks and bags.", p:TRIO, s:"superhero"},
+  {img:"god-crown-cash/casino-set-sheet.webp", t:"Casino — full 4-piece set sheet", d:"Each king with his own 4-piece set: keychain, plushie, purse and book bag, plus the detachable money stacks and bags.", p:TRIO, s:"casino"},
+  {img:"god-crown-cash/beach-set-sheet.webp", t:"Beach Day — full 4-piece set sheet", d:"Each king with his own 4-piece set: keychain, plushie, purse and book bag, plus the detachable money stacks and bags.", p:TRIO, s:"beach-day"},
+  {img:"god-crown-cash/snow-day-set-sheet.webp", t:"Snow Day — full 4-piece set sheet", d:"Each king with his own 4-piece set: keychain, plushie, purse and book bag, plus the detachable money stacks and bags.", p:TRIO, s:"snow-day"},
+  {img:"god-crown-cash/rockstar-set-sheet.webp", t:"Rockstar — full 4-piece set sheet", d:"Each king with his own 4-piece set: keychain, plushie, purse and book bag, plus the detachable money stacks and bags.", p:TRIO, s:"rockstar"},
+  {img:"god-crown-cash/valentines-set-sheet.webp", t:"Valentine's Sweetheart — full 4-piece set sheet", d:"Each king with his own 4-piece set: keychain, plushie, purse and book bag, plus the detachable money stacks and bags.", p:TRIO, s:"valentines"},
+  {img:"god-crown-cash/mardi-gras-set-sheet.webp", t:"Mardi Gras — full 4-piece set sheet", d:"Each king with his own 4-piece set: keychain, plushie, purse and book bag, plus the detachable money stacks and bags.", p:TRIO, s:"mardigras"},
+  {img:"god-crown-cash/space-galaxy-set-sheet.webp", t:"Space Galaxy — full 4-piece set sheet", d:"Each king with his own 4-piece set: keychain, plushie, purse and book bag, plus the detachable money stacks and bags.", p:TRIO, s:"space"},
+  {img:"god-crown-cash/pirate-set-sheet.webp", t:"Pirate — full 4-piece set sheet", d:"Each king with his own 4-piece set: keychain, plushie, purse and book bag, plus the detachable money stacks and bags.", p:TRIO, s:"pirate"},
+  {img:"god-crown-cash/wizard-set-sheet.webp", t:"Wizard Magic — full 4-piece set sheet", d:"Each king with his own 4-piece set: keychain, plushie, purse and book bag, plus the detachable money stacks and bags.", p:TRIO, s:"wizard"},
+  {img:"god-crown-cash/christmas-set-sheet.webp", t:"Holiday Christmas — full 4-piece set sheet", d:"Each king with his own 4-piece set: keychain, plushie, purse and book bag, plus the detachable money stacks and bags.", p:TRIO, s:"christmas"},
+  {img:"god-crown-cash/gyaru-set.webp", t:"Betty Plush Gyaru Streetwear — full 4-piece set sheet", d:"Each king with his own 4-piece set: keychain, plushie, purse and book bag, plus the detachable money stacks and bags.", p:TRIO, s:"gyaru"},
+  {img:"god-crown-cash/pink-cat-set.webp", t:"The Pink Cat — where it started", d:"The first piece of the line: the pink cat with the heart sunglasses, as a full 4-piece collection set — keychain, plushie, purse and book bag. Price to come.", p:"Price to come", buy:""}
 ];
 var TURNS = [
   {img:"god-crown-cash/winter-ice-turnaround.webp", t:"Winter Ice turnaround", d:"Front, side and back of God, Crown and Cash in Winter Ice — for the maker.", p:TRIO},
@@ -367,29 +484,136 @@ var ADS = [
   {img:"god-crown-cash/ad-christmas.webp", t:"Merry and Rich — Christmas poster", d:"Holiday Christmas Edition poster. The trio by the tree with the presents.", p:TRIO},
   {img:"god-crown-cash/gyaru-ad.webp", t:"Dressed in Betty Plush — Gyaru Streetwear poster", d:"Betty Plush Gyaru Streetwear Edition poster. The trio on the neon Tokyo street in real Betty Plush attire.", p:TRIO}
 ];
-function pinHTML(x){
-  return '<div class="pin" onclick="openLb(this)" data-title="'+x.t.replace(/"/g,'&quot;')+'" data-price="'+x.p+'" data-img="'+x.img+'" data-desc="'+x.d.replace(/"/g,'&quot;')+'">'
+function pinHTML(x,col,i){
+  return '<div class="pin reveal" onclick="openLb(this)" data-col="'+col+'" data-idx="'+i+'" data-title="'+x.t.replace(/"/g,'&quot;')+'" data-price="'+x.p+'" data-img="'+x.img+'" data-desc="'+x.d.replace(/"/g,'&quot;')+'">'
     + '<img src="'+x.img+'" alt="'+x.t.replace(/"/g,'&quot;')+'" loading="lazy">'
     + '<div class="cap"><b>'+x.t+'</b><span>Tap to see it big</span><span class="pr">'+x.p+'</span></div></div>';
 }
-document.getElementById('feed').innerHTML = LOOKS.map(pinHTML).join('');
-document.getElementById('feed-turn').innerHTML = TURNS.map(pinHTML).join('');
-document.getElementById('feed-ads').innerHTML = ADS.map(pinHTML).join('');
-function openLb(el){
-  document.getElementById('lb-img').src = el.getAttribute('data-img');
-  document.getElementById('lb-img').alt = el.getAttribute('data-title');
-  document.getElementById('lb-title').textContent = el.getAttribute('data-title');
-  document.getElementById('lb-price').textContent = el.getAttribute('data-price');
-  document.getElementById('lb-desc').textContent = el.getAttribute('data-desc');
-  document.getElementById('lb-coming').classList.remove('show');
+var FEED_NOW = LOOKS;
+function renderFeed(list){
+  FEED_NOW = list;
+  document.getElementById('feed').innerHTML = list.map(function(x,i){return pinHTML(x,'feed',i);}).join('');
+  var c = document.getElementById('look-count');
+  if(c) c.textContent = (list.length===LOOKS.length) ? (LOOKS.length+' looks — tap any picture to see it big') : ('Showing '+list.length+' of '+LOOKS.length+' looks');
+  observeReveals();
+}
+function renderStatic(){
+  document.getElementById('feed-turn').innerHTML = TURNS.map(function(x,i){return pinHTML(x,'turn',i);}).join('');
+  document.getElementById('feed-ads').innerHTML = ADS.map(function(x,i){return pinHTML(x,'ads',i);}).join('');
+}
+function buildLookChips(){
+  var el=document.getElementById('look-chips');
+  var h='<button class="chip on" data-k="all" onclick="setFilter(\'all\')">All</button>';
+  STYLES.forEach(function(s){h+='<button class="chip" data-k="'+s.k+'" onclick="setFilter(\''+s.k+'\')">'+s.n+'</button>';});
+  el.innerHTML=h;
+}
+function setFilter(k){
+  document.querySelectorAll('#look-chips .chip').forEach(function(c){c.classList.toggle('on',c.getAttribute('data-k')===k);});
+  if(k==='all'){renderFeed(LOOKS);}else{renderFeed(LOOKS.filter(function(x){return x.s===k;}));}
+}
+var BUILD_I=0;
+function buildStyleChips(){
+  var el=document.getElementById('build-chips');
+  var h='';
+  STYLES.forEach(function(s,i){h+='<button class="chip'+(i===0?' on':'')+'" data-i="'+i+'" onclick="setStyle('+i+')">'+s.n+'</button>';});
+  el.innerHTML=h;
+}
+function setStyle(i){
+  BUILD_I=i;
+  var s=STYLES[i];
+  var img=document.getElementById('build-img');
+  var frame=document.getElementById('build-frame');
+  img.src=s.hero;
+  img.alt='God, Crown and Cash in '+s.n;
+  document.getElementById('build-name').textContent=s.n+' — full trio set';
+  document.getElementById('build-desc').textContent=s.d;
+  frame.setAttribute('data-img',s.hero);
+  frame.setAttribute('data-title','The Trio — '+s.n);
+  frame.setAttribute('data-desc',s.d);
+  frame.setAttribute('data-idx',String(i));
+  var cap=frame.querySelector('.cap');
+  if(cap){cap.classList.remove('swap');void cap.offsetWidth;cap.classList.add('swap');}
+  document.querySelectorAll('#build-chips .chip').forEach(function(c){c.classList.toggle('on',parseInt(c.getAttribute('data-i'),10)===i);});
+}
+var LB={list:[],i:0};
+function lbItems(col){
+  if(col==='feed')return FEED_NOW;
+  if(col==='turn')return TURNS;
+  if(col==='ads')return ADS;
+  if(col==='build')return STYLES.map(function(s){return {img:s.hero,t:'The Trio — '+s.n,p:TRIO,d:s.d,buy:TRIO_LINK,buyText:'Pre-order — $999 trio set'};});
+  var els=document.querySelectorAll('[data-col="'+col+'"]');
+  var out=[];
+  els.forEach(function(e){out.push({img:e.getAttribute('data-img'),t:e.getAttribute('data-title'),p:e.getAttribute('data-price'),d:e.getAttribute('data-desc'),buy:e.getAttribute('data-buy'),buyText:e.getAttribute('data-buytext')});});
+  return out;
+}
+function lbShow(i){
+  var it=LB.list[i];if(!it)return;
+  LB.i=i;
+  document.getElementById('lb-img').src=it.img;
+  document.getElementById('lb-img').alt=it.t;
+  document.getElementById('lb-title').textContent=it.t;
+  document.getElementById('lb-price').textContent=it.p;
+  document.getElementById('lb-desc').textContent=it.d;
+  var buy=document.getElementById('lb-buy');
+  var note=document.getElementById('lb-coming');
+  var buyHref=(it.buy===undefined)?TRIO_LINK:it.buy;
+  var buyTxt=it.buyText||'Pre-order — $999 trio set';
+  if(buyHref){
+    buy.style.display='';
+    buy.href=buyHref;
+    buy.textContent=buyTxt;
+    if(buyHref.charAt(0)==='#'){buy.setAttribute('onclick','closeLb()');}else{buy.removeAttribute('onclick');}
+    note.textContent='Preorder — ships after March 25, 2027. Full refund if your piece never ships. Secure checkout by Stripe.';
+  }else{
+    buy.style.display='none';
+    note.textContent='Price to come — this piece isn\u2019t priced yet.';
+  }
+  note.classList.add('show');
   document.getElementById('lb').classList.add('open');
 }
-function closeLb(){ document.getElementById('lb').classList.remove('open'); }
-function preorder(btn){
-  var n = btn.parentElement.querySelector('.coming');
-  if(n) n.classList.add('show');
+function openLb(el){
+  var col=el.getAttribute('data-col')||'feed';
+  var idx=parseInt(el.getAttribute('data-idx')||'0',10);
+  LB.list=lbItems(col);
+  if(!LB.list.length)return;
+  if(idx<0||idx>=LB.list.length)idx=0;
+  lbShow(idx);
 }
-document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeLb(); });
+function closeLb(){document.getElementById('lb').classList.remove('open');}
+function lbStep(d){if(!LB.list.length)return;lbShow((LB.i+d+LB.list.length)%LB.list.length);}
+document.addEventListener('keydown',function(e){
+  if(!document.getElementById('lb').classList.contains('open'))return;
+  if(e.key==='Escape')closeLb();
+  if(e.key==='ArrowLeft')lbStep(-1);
+  if(e.key==='ArrowRight')lbStep(1);
+});
+var _tx=null;
+document.getElementById('lb').addEventListener('touchstart',function(e){_tx=e.touches[0].clientX;},{passive:true});
+document.getElementById('lb').addEventListener('touchend',function(e){
+  if(_tx===null)return;
+  var dx=e.changedTouches[0].clientX-_tx;_tx=null;
+  if(Math.abs(dx)>40)lbStep(dx<0?1:-1);
+},{passive:true});
+var _ro=null;
+function observeReveals(){
+  var els=document.querySelectorAll('.reveal:not(.in)');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in');});return;}
+  if(!_ro){_ro=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');_ro.unobserve(en.target);}});},{threshold:0.08});}
+  els.forEach(function(e){_ro.observe(e);});
+}
+setTimeout(function(){document.querySelectorAll('.reveal:not(.in)').forEach(function(e){e.classList.add('in');});},2500);
+renderStatic();
+buildLookChips();
+buildStyleChips();
+renderFeed(LOOKS);
+setStyle(0);
+try{observeReveals();}catch(err){document.querySelectorAll('.reveal').forEach(function(e){e.classList.add('in');});}
+try{
+  var navLinks={};
+  document.querySelectorAll('nav.top a[href^="#"]').forEach(function(a){navLinks[a.getAttribute('href').slice(1)]=a;});
+  var so=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){document.querySelectorAll('nav.top a').forEach(function(a){a.classList.remove('active');});var l=navLinks[en.target.id];if(l)l.classList.add('active');}});},{rootMargin:'-40% 0px -55% 0px'});
+  Object.keys(navLinks).forEach(function(id){var s=document.getElementById(id);if(s)so.observe(s);});
+}catch(err){}
 </script>
 </body>
 </html>
