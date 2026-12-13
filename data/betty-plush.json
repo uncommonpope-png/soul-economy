@@ -3764,6 +3764,2146 @@
    "story_draft": true,
    "story_source": "campaign/soul-stories.md",
    "shop_section": "shop"
+  },
+  {
+   "name": "Booboo, the Bandage-Heart Soul",
+   "name_draft": true,
+   "desc": "Every bandage on her was for somebody else. None of them had her name on it. Full four-piece set.",
+   "stitch": "Betty Plush stitched in, not just a tag.",
+   "flagship": false,
+   "product": true,
+   "queue_label": "New 2026-12-05 - Split-Curl Bandage Girl (Betty Plush 222 product line)",
+   "soul": true,
+   "story_draft": false,
+   "story_source": "Published story on Pope Uncommon (buyasoul.substack.com/p/booboo-the-girl-who-wore-everybodys) — Betty Plush 222 product line; no prices, no terms, no made claims.",
+   "story": "Booboo wore bandages the way other girls wore jewellery — pastel hearts across her cheeks, her knees, her knuckles, curls split half white and half black and gold hoops catching the light. Every bandage was for somebody. The one on her cheek was for her friend who got laughed at. The one on her knee was for the kid who fell and nobody stopped.\n\nBooboo's whole gift was this: if you were hurting and it was too heavy to carry alone, she would put a bandage on herself and carry a piece of it for you, sealed with a heart so it healed soft. By the time she was grown there was hardly a bare spot left on her — and if you asked which bandage was for Booboo's own hurt, she would look down at herself like she had never thought about it. There wasn't one. Carriers don't get carried. That was just the rule she lived by.\n\nOne night Betty sat her down with a fresh bandage, pink with a heart in the middle, and pressed it gentle onto Booboo's hand. \"This one's yours,\" Betty said. Booboo stared at it a long time. Then she started crying and laughing at the same time, because it turns out being carried feels different from carrying, and she had needed it longer than she knew.\n\nBooboo still wears everybody's bandages. Now one of them — right on her hand, where she can see it — is hers.",
+   "pictures": [
+    {
+     "label": "Booboo, the Bandage-Heart Soul plushie",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/c85ecd35-af85-40fd-80e7-e3ebd2db6a2c_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Keeper Soul plushie, 14 × 10 × 6 in. Nothing physical made yet.",
+     "flag": null
+    },
+    {
+     "label": "Booboo, the Bandage-Heart Soul keychain",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/b0a3ce69-92bc-4032-9e50-36938b7d3cfd_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Pocket Soul keychain, 4.5 × 3.5 × 2 in. Nothing physical made yet.",
+     "flag": null
+    },
+    {
+     "label": "Booboo, the Bandage-Heart Soul purse",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/33039af0-951a-4c2c-94f9-a0e6e6c9b777_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Carry Soul purse, 8 × 10 × 4 in, 22 in strap drop. Nothing physical made yet.",
+     "flag": null
+    },
+    {
+     "label": "Booboo, the Bandage-Heart Soul book bag",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/cf2cb0f1-42d0-4004-88dc-d52051329417_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Journey Soul book bag, 16 × 12 × 5.5 in. Nothing physical made yet.",
+     "flag": null
+    }
+   ],
+   "design": "Split-Curl Bandage Girl",
+   "editions": {
+    "keychain": {
+     "slot_total": 500,
+     "slots_left": 500,
+     "edition_total": 500,
+     "left_count": 500
+    },
+    "plushie": {
+     "slot_total": 30,
+     "slots_left": 30,
+     "edition_total": 30,
+     "left_count": 30
+    },
+    "purse": {
+     "slot_total": 10,
+     "slots_left": 10,
+     "edition_total": 10,
+     "left_count": 10
+    },
+    "bookbag": {
+     "slot_total": 30,
+     "slots_left": 30,
+     "edition_total": 30,
+     "left_count": 30
+    },
+    "full_set": {
+     "slot_total": 10,
+     "slots_left": 10,
+     "edition_total": 10,
+     "left_count": 10
+    }
+   },
+   "edition_note": "DRAFT preorder slots — these are slot counts, NOT units made. None made yet — made to order after a sample is approved and a maker quote is in writing.",
+   "preorder_slots": {
+    "Keychain": {
+     "slot_total": 500,
+     "slots_left": 500
+    },
+    "Plushie": {
+     "slot_total": 30,
+     "slots_left": 30
+    },
+    "Purse": {
+     "slot_total": 10,
+     "slots_left": 10
+    },
+    "Book bag": {
+     "slot_total": 30,
+     "slots_left": 30
+    },
+    "Full set": {
+     "slot_total": 10,
+     "slots_left": 10
+    }
+   },
+   "preorder_slots_draft": true,
+   "none_made_yet": true,
+   "soul_name": "Booboo",
+   "name_note": "Working name from the Betty Plush 222 product line (2026-12-05) — the user renames freely.",
+   "brand_labels": {
+    "Keychain": "Pocket Soul",
+    "Plushie": "Keeper Soul",
+    "Purse": "Carry Soul",
+    "Book bag": "Journey Soul",
+    "Full set": "Full Soul Collection Set"
+   },
+   "shop_section": "shop"
+  },
+  {
+   "name": "Dusk, the Twilight Guardian Soul",
+   "name_draft": true,
+   "desc": "She watched over everybody at the hardest hour. Nobody watched over her. Full four-piece set.",
+   "stitch": "Betty Plush stitched in, not just a tag.",
+   "flagship": false,
+   "product": true,
+   "queue_label": "New 2026-12-05 - Twilight Demon Guardian (Betty Plush 222 product line)",
+   "soul": true,
+   "story_draft": false,
+   "story_source": "Published story on Pope Uncommon (buyasoul.substack.com/p/dusk-the-guardian-of-the-heavy-hours) — Betty Plush 222 product line; no prices, no terms, no made claims.",
+   "story": "Dusk came out when the light went purple. Magenta horns, wings spread purple to pink, a crescent moon pinned in her hair and a fuzzy black hoodie against the evening chill — Dusk was the guardian of the heavy hours, that stretch after sunset when the day's hurts stop being busy and start being loud. That is when people cry in parked cars. That is when the text you shouldn't send gets typed. And that is when Dusk would land quiet on the roof or the porch rail, wings out, and just stay until the hour passed.\n\nShe never fixed anything. She just made sure nobody sat in the heavy hour alone. But guardians don't sleep, or that's what Dusk told herself, night after night, year after year, until her wings got heavy as wet coats and even the moon looked tired.\n\nOne dawn, coming off her watch, Dusk found Betty awake on the steps with two cups of something warm. \"Your shift's over,\" Betty said. \"Sit.\" Dusk sat. The sun came up pink over the rooftops and for the first time in forever she watched the light arrive instead of guarding the dark — and then, right there on the steps, she slept, wings folded, while somebody else kept watch.\n\nDusk still guards the heavy hours. Now the dawn is hers, and she lets herself rest in it.",
+   "pictures": [
+    {
+     "label": "Dusk, the Twilight Guardian Soul plushie",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/1da710f2-4004-40f9-ba8a-58e3231efda0_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Keeper Soul plushie, 14 × 10 × 6 in. Nothing physical made yet.",
+     "flag": null
+    },
+    {
+     "label": "Dusk, the Twilight Guardian Soul keychain",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/197d29e3-dbcc-4f2b-ba47-48a519504f2f_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Pocket Soul keychain, 4.5 × 3.5 × 2 in. Nothing physical made yet.",
+     "flag": null
+    },
+    {
+     "label": "Dusk, the Twilight Guardian Soul purse",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/3755e018-f425-4e91-95a9-130ad2b6ae83_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Carry Soul purse, 8 × 10 × 4 in, 22 in strap drop. Nothing physical made yet.",
+     "flag": null
+    },
+    {
+     "label": "Dusk, the Twilight Guardian Soul book bag",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/8e7514e5-c8b1-4111-b96d-54c0a69634b3_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Journey Soul book bag, 16 × 12 × 5.5 in. Nothing physical made yet.",
+     "flag": null
+    }
+   ],
+   "design": "Twilight Demon Guardian",
+   "editions": {
+    "keychain": {
+     "slot_total": 500,
+     "slots_left": 500,
+     "edition_total": 500,
+     "left_count": 500
+    },
+    "plushie": {
+     "slot_total": 30,
+     "slots_left": 30,
+     "edition_total": 30,
+     "left_count": 30
+    },
+    "purse": {
+     "slot_total": 10,
+     "slots_left": 10,
+     "edition_total": 10,
+     "left_count": 10
+    },
+    "bookbag": {
+     "slot_total": 30,
+     "slots_left": 30,
+     "edition_total": 30,
+     "left_count": 30
+    },
+    "full_set": {
+     "slot_total": 10,
+     "slots_left": 10,
+     "edition_total": 10,
+     "left_count": 10
+    }
+   },
+   "edition_note": "DRAFT preorder slots — these are slot counts, NOT units made. None made yet — made to order after a sample is approved and a maker quote is in writing.",
+   "preorder_slots": {
+    "Keychain": {
+     "slot_total": 500,
+     "slots_left": 500
+    },
+    "Plushie": {
+     "slot_total": 30,
+     "slots_left": 30
+    },
+    "Purse": {
+     "slot_total": 10,
+     "slots_left": 10
+    },
+    "Book bag": {
+     "slot_total": 30,
+     "slots_left": 30
+    },
+    "Full set": {
+     "slot_total": 10,
+     "slots_left": 10
+    }
+   },
+   "preorder_slots_draft": true,
+   "none_made_yet": true,
+   "soul_name": "Dusk",
+   "name_note": "Working name from the Betty Plush 222 product line (2026-12-05) — the user renames freely.",
+   "brand_labels": {
+    "Keychain": "Pocket Soul",
+    "Plushie": "Keeper Soul",
+    "Purse": "Carry Soul",
+    "Book bag": "Journey Soul",
+    "Full set": "Full Soul Collection Set"
+   },
+   "shop_section": "shop"
+  },
+  {
+   "name": "Raggy, the Stitcher Soul",
+   "name_draft": true,
+   "desc": "Every patch on her was a piece of somebody she had mended. Her own seam was splitting. Full four-piece set.",
+   "stitch": "Betty Plush stitched in, not just a tag.",
+   "flagship": false,
+   "product": true,
+   "queue_label": "New 2026-12-05 - Patchwork Bunny Ragdoll (Betty Plush 222 product line)",
+   "soul": true,
+   "story_draft": false,
+   "story_source": "Published story on Pope Uncommon (buyasoul.substack.com/p/raggy-the-bunny-who-sewed-everybody) — Betty Plush 222 product line; no prices, no terms, no made claims.",
+   "story": "Raggy was a pink patchwork bunny, one button eye and one heart eye, seams showing everywhere — and every patch on her told a story. The gingham square was from mending a torn dress the night before a dance. The velvet heart was from a coat that had to last one more winter. Raggy's gift was sewing people back together: not hiding the tear, not pretending it never ripped, but stitching it so the mend became the prettiest part. Friends came to Raggy falling apart and left held together, seams and all, proud of them.\n\nBut Raggy never mended Raggy. Her own seam, right down her side, had been splitting a stitch at a time for longer than she'd admit, and she kept stuffing it closed and getting back to work, because the stitcher doesn't get stitched. That was the rule. Or so she thought.\n\nOne evening Betty showed up with a needle, pink thread, and a scrap of cloth cut in the shape of a heart. \"Your turn,\" Betty said, and Raggy — who had mended everybody she ever met — sat very still and let herself be mended. The heart went right over the split, where everyone could see it.\n\nRaggy still sews everybody back together. Now she wears her own mend on the outside, like proof: nobody in this collection is unbroken. We're mended, and the mending is the beautiful part.",
+   "pictures": [
+    {
+     "label": "Raggy, the Stitcher Soul plushie",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/8e85e3a4-1021-4aeb-b016-139df172409b_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Keeper Soul plushie, 14 × 10 × 6 in. Nothing physical made yet.",
+     "flag": null
+    },
+    {
+     "label": "Raggy, the Stitcher Soul keychain",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/8cb1fef5-a3d9-4460-8362-5f9e08bbb788_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Pocket Soul keychain, 4.5 × 3.5 × 2 in. Nothing physical made yet.",
+     "flag": null
+    },
+    {
+     "label": "Raggy, the Stitcher Soul purse",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/0d80514b-fbd9-4da3-8609-0bd1fabff40d_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Carry Soul purse, 8 × 10 × 4 in, 22 in strap drop. Nothing physical made yet.",
+     "flag": null
+    },
+    {
+     "label": "Raggy, the Stitcher Soul book bag",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/ddfb9c75-8134-4790-b6bb-4836daee11aa_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Journey Soul book bag, 16 × 12 × 5.5 in. Nothing physical made yet.",
+     "flag": null
+    }
+   ],
+   "design": "Patchwork Bunny Ragdoll",
+   "editions": {
+    "keychain": {
+     "slot_total": 500,
+     "slots_left": 500,
+     "edition_total": 500,
+     "left_count": 500
+    },
+    "plushie": {
+     "slot_total": 30,
+     "slots_left": 30,
+     "edition_total": 30,
+     "left_count": 30
+    },
+    "purse": {
+     "slot_total": 10,
+     "slots_left": 10,
+     "edition_total": 10,
+     "left_count": 10
+    },
+    "bookbag": {
+     "slot_total": 30,
+     "slots_left": 30,
+     "edition_total": 30,
+     "left_count": 30
+    },
+    "full_set": {
+     "slot_total": 10,
+     "slots_left": 10,
+     "edition_total": 10,
+     "left_count": 10
+    }
+   },
+   "edition_note": "DRAFT preorder slots — these are slot counts, NOT units made. None made yet — made to order after a sample is approved and a maker quote is in writing.",
+   "preorder_slots": {
+    "Keychain": {
+     "slot_total": 500,
+     "slots_left": 500
+    },
+    "Plushie": {
+     "slot_total": 30,
+     "slots_left": 30
+    },
+    "Purse": {
+     "slot_total": 10,
+     "slots_left": 10
+    },
+    "Book bag": {
+     "slot_total": 30,
+     "slots_left": 30
+    },
+    "Full set": {
+     "slot_total": 10,
+     "slots_left": 10
+    }
+   },
+   "preorder_slots_draft": true,
+   "none_made_yet": true,
+   "soul_name": "Raggy",
+   "name_note": "Working name from the Betty Plush 222 product line (2026-12-05) — the user renames freely.",
+   "brand_labels": {
+    "Keychain": "Pocket Soul",
+    "Plushie": "Keeper Soul",
+    "Purse": "Carry Soul",
+    "Book bag": "Journey Soul",
+    "Full set": "Full Soul Collection Set"
+   },
+   "shop_section": "shop"
+  },
+  {
+   "name": "Mascot, the Bunny-Head Soul",
+   "name_draft": true,
+   "desc": "She faced the world from inside the bunny head. Almost nobody had seen her face. Full four-piece set.",
+   "stitch": "Betty Plush stitched in, not just a tag.",
+   "flagship": false,
+   "product": true,
+   "queue_label": "New 2026-12-05 - Bunny-Head Hood Girl (Betty Plush 222 product line)",
+   "soul": true,
+   "story_draft": false,
+   "story_source": "Published story on Pope Uncommon (buyasoul.substack.com/p/mascot-the-girl-who-carried-her-own) — Betty Plush 222 product line; no prices, no terms, no made claims.",
+   "story": "Mascot carried her own head. A giant stitched bunny head, sleepy faced, bandaged and seamed, that she wore as a hood when she faced the world and hoisted overhead like a trophy when she was feeling brave. Pink twin-tails, little bunny ears of her own, safety pins and cross earrings and a spiked collar — Mascot was impossible to miss and almost impossible to know, because the head did the facing for her. Inside it, she was safe. Inside it, nobody could tell if she was smiling or crying, and after a while Mascot stopped being sure herself.\n\nThe head had started as armour. Somewhere along the way it had become the only face she showed anybody, and taking it off in front of people felt like stepping out without skin.\n\nOne quiet night Betty said, \"You can take it off here. Just here.\" And Mascot did — slow, ears first — and sat there blinking in the lamplight, bandage patches and all, while Betty looked at her like she was the most ordinary, wonderful sight in the world. Nothing bad happened. That was the miracle: nothing bad happened.\n\nMascot still carries her head, and she still wears it when the world is a lot. But now there are places — and people — where the head comes off and she just gets to be a girl. Five heads, one soul, and the soul is hers.",
+   "pictures": [
+    {
+     "label": "Mascot, the Bunny-Head Soul plushie",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/e2d5e8c2-f6fb-43ff-8e2d-33f8ff0f54da_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Keeper Soul plushie, 14 × 10 × 6 in. Nothing physical made yet.",
+     "flag": null
+    },
+    {
+     "label": "Mascot, the Bunny-Head Soul keychain",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/c9c64a8c-3b9f-439c-b5f3-b3863632969f_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Pocket Soul keychain, 4.5 × 3.5 × 2 in. Nothing physical made yet.",
+     "flag": null
+    },
+    {
+     "label": "Mascot, the Bunny-Head Soul purse",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/5777c23e-47ea-495f-8f53-4f316f71c77c_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Carry Soul purse, 8 × 10 × 4 in, 22 in strap drop. Nothing physical made yet.",
+     "flag": null
+    },
+    {
+     "label": "Mascot, the Bunny-Head Soul book bag",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/38b3c879-71e1-4227-8a71-500686b6a9d5_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Journey Soul book bag, 16 × 12 × 5.5 in. Nothing physical made yet.",
+     "flag": null
+    }
+   ],
+   "design": "Bunny-Head Hood Girl",
+   "editions": {
+    "keychain": {
+     "slot_total": 500,
+     "slots_left": 500,
+     "edition_total": 500,
+     "left_count": 500
+    },
+    "plushie": {
+     "slot_total": 30,
+     "slots_left": 30,
+     "edition_total": 30,
+     "left_count": 30
+    },
+    "purse": {
+     "slot_total": 10,
+     "slots_left": 10,
+     "edition_total": 10,
+     "left_count": 10
+    },
+    "bookbag": {
+     "slot_total": 30,
+     "slots_left": 30,
+     "edition_total": 30,
+     "left_count": 30
+    },
+    "full_set": {
+     "slot_total": 10,
+     "slots_left": 10,
+     "edition_total": 10,
+     "left_count": 10
+    }
+   },
+   "edition_note": "DRAFT preorder slots — these are slot counts, NOT units made. None made yet — made to order after a sample is approved and a maker quote is in writing.",
+   "preorder_slots": {
+    "Keychain": {
+     "slot_total": 500,
+     "slots_left": 500
+    },
+    "Plushie": {
+     "slot_total": 30,
+     "slots_left": 30
+    },
+    "Purse": {
+     "slot_total": 10,
+     "slots_left": 10
+    },
+    "Book bag": {
+     "slot_total": 30,
+     "slots_left": 30
+    },
+    "Full set": {
+     "slot_total": 10,
+     "slots_left": 10
+    }
+   },
+   "preorder_slots_draft": true,
+   "none_made_yet": true,
+   "soul_name": "Mascot",
+   "name_note": "Working name from the Betty Plush 222 product line (2026-12-05) — the user renames freely.",
+   "brand_labels": {
+    "Keychain": "Pocket Soul",
+    "Plushie": "Keeper Soul",
+    "Purse": "Carry Soul",
+    "Book bag": "Journey Soul",
+    "Full set": "Full Soul Collection Set"
+   },
+   "shop_section": "shop"
+  },
+  {
+   "name": "Mochi, the Cat-Ear Maid Soul",
+   "name_draft": true,
+   "desc": "She served everybody. Nobody ever served her. Full four-piece set.",
+   "stitch": "Betty Plush stitched in, not just a tag.",
+   "flagship": false,
+   "product": true,
+   "queue_label": "New 2026-12-05 - Cat-Ear Maid (Betty Plush 222 product line)",
+   "soul": true,
+   "story_draft": false,
+   "story_source": "Published story on Pope Uncommon (buyasoul.substack.com/p/mochi-the-bell-that-never-rang-for) — Betty Plush 222 product line; no prices, no terms, no made claims.",
+   "story": "Mochi worked the little café at the end of the street, the one with the bell over the door. She wore a bell on her collar too, so everybody always knew where she was — coming with the tray, going with the tray, refilling cups nobody thanked her for. She learned every regular’s order by heart. Nobody ever learned hers.\n\nOne night the café closed and the lights went out and Mochi was still standing there holding a tray for a table that had already gone home. That’s when Betty found her. Betty didn’t order anything. She pulled out the chair across from Mochi and said, sit down. Eat something warm. The bell on Mochi’s collar rang — and for the first time in her life, it rang for her.\n\nNow Mochi’s bell rings when somebody needs care, and she answers it — but she answers her own first.",
+   "pictures": [
+    {
+     "label": "Mochi, the Cat-Ear Maid Soul plushie",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/11e0ffa7-0e78-4b14-9c54-10d27ef010b3_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Keeper Soul plushie, 14 × 10 × 6 in. Nothing physical made yet.",
+     "flag": null
+    },
+    {
+     "label": "Mochi, the Cat-Ear Maid Soul keychain",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/69502bf3-ac74-4268-afe8-84e5243ad416_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Pocket Soul keychain, 4.5 × 3.5 × 2 in. Nothing physical made yet.",
+     "flag": null
+    },
+    {
+     "label": "Mochi, the Cat-Ear Maid Soul purse",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/f36a4c2f-311b-4acc-834b-6d20245dc2ec_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Carry Soul purse, 8 × 10 × 4 in, 22 in strap drop. Nothing physical made yet.",
+     "flag": null
+    },
+    {
+     "label": "Mochi, the Cat-Ear Maid Soul book bag",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/ac93a20e-0952-415f-affa-7b519d0e0f40_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Journey Soul book bag, 16 × 12 × 5.5 in. Nothing physical made yet.",
+     "flag": null
+    }
+   ],
+   "design": "Cat-Ear Maid",
+   "editions": {
+    "keychain": {
+     "slot_total": 500,
+     "slots_left": 500,
+     "edition_total": 500,
+     "left_count": 500
+    },
+    "plushie": {
+     "slot_total": 30,
+     "slots_left": 30,
+     "edition_total": 30,
+     "left_count": 30
+    },
+    "purse": {
+     "slot_total": 10,
+     "slots_left": 10,
+     "edition_total": 10,
+     "left_count": 10
+    },
+    "bookbag": {
+     "slot_total": 30,
+     "slots_left": 30,
+     "edition_total": 30,
+     "left_count": 30
+    },
+    "full_set": {
+     "slot_total": 10,
+     "slots_left": 10,
+     "edition_total": 10,
+     "left_count": 10
+    }
+   },
+   "edition_note": "DRAFT preorder slots — these are slot counts, NOT units made. None made yet — made to order after a sample is approved and a maker quote is in writing.",
+   "preorder_slots": {
+    "Keychain": {
+     "slot_total": 500,
+     "slots_left": 500
+    },
+    "Plushie": {
+     "slot_total": 30,
+     "slots_left": 30
+    },
+    "Purse": {
+     "slot_total": 10,
+     "slots_left": 10
+    },
+    "Book bag": {
+     "slot_total": 30,
+     "slots_left": 30
+    },
+    "Full set": {
+     "slot_total": 10,
+     "slots_left": 10
+    }
+   },
+   "preorder_slots_draft": true,
+   "none_made_yet": true,
+   "soul_name": "Mochi",
+   "name_note": "Working name from the Betty Plush 222 product line (2026-12-05) — the user renames freely.",
+   "brand_labels": {
+    "Keychain": "Pocket Soul",
+    "Plushie": "Keeper Soul",
+    "Purse": "Carry Soul",
+    "Book bag": "Journey Soul",
+    "Full set": "Full Soul Collection Set"
+   },
+   "shop_section": "shop"
+  },
+  {
+   "name": "Coral, the Eight-Arms Soul",
+   "name_draft": true,
+   "desc": "She carried everybody’s order. Nobody ever asked what she wanted. Full four-piece set.",
+   "stitch": "Betty Plush stitched in, not just a tag.",
+   "flagship": false,
+   "product": true,
+   "queue_label": "New 2026-12-05 - Tentacle-Hair Waitress (Betty Plush 222 product line)",
+   "soul": true,
+   "story_draft": false,
+   "story_source": "Published story on Pope Uncommon (buyasoul.substack.com/p/coral-eight-arms-nobodys-eyes) — Betty Plush 222 product line; no prices, no terms, no made claims.",
+   "story": "Coral worked the diner at the edge of the sea, where the floor was always a little wet and the coffee never stopped. She had eight arms and she used every one of them — four trays at once, never a spill, never a wrong order. The customers loved her arms. They talked about her arms like she wasn’t attached to them. “The arms are amazing,” they’d say, while she stood right there holding their food.\n\nOne slow afternoon, a woman sat at the counter and didn’t order. She just looked at Coral — not the arms, her — and asked, “When do you eat?” Coral didn’t know how to answer. Nobody had ever asked her a question that wasn’t an order. She put all eight trays down, sat on the stool, and cried for the first time in years — not because she was sad, but because somebody finally saw the girl behind the arms. Betty was already waiting outside with the Collection van.\n\nCoral’s arms still carry everything. Now they carry her too.",
+   "pictures": [
+    {
+     "label": "Coral, the Eight-Arms Soul plushie",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/7afa451c-aff0-4267-9374-5f12395049f4_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Keeper Soul plushie, 14 × 10 × 6 in. Nothing physical made yet.",
+     "flag": null
+    },
+    {
+     "label": "Coral, the Eight-Arms Soul keychain",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/71b5ac5a-d622-4c9e-afbc-19f7fd4afcc2_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Pocket Soul keychain, 4.5 × 3.5 × 2 in. Nothing physical made yet.",
+     "flag": null
+    },
+    {
+     "label": "Coral, the Eight-Arms Soul purse",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/e4d7b114-cd5f-4687-8777-8d1f9d7a229b_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Carry Soul purse, 8 × 10 × 4 in, 22 in strap drop. Nothing physical made yet.",
+     "flag": null
+    },
+    {
+     "label": "Coral, the Eight-Arms Soul book bag",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/73bf6748-8774-4a5d-99cc-789c9445fd57_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Journey Soul book bag, 16 × 12 × 5.5 in. Nothing physical made yet.",
+     "flag": null
+    }
+   ],
+   "design": "Tentacle-Hair Waitress",
+   "editions": {
+    "keychain": {
+     "slot_total": 500,
+     "slots_left": 500,
+     "edition_total": 500,
+     "left_count": 500
+    },
+    "plushie": {
+     "slot_total": 30,
+     "slots_left": 30,
+     "edition_total": 30,
+     "left_count": 30
+    },
+    "purse": {
+     "slot_total": 10,
+     "slots_left": 10,
+     "edition_total": 10,
+     "left_count": 10
+    },
+    "bookbag": {
+     "slot_total": 30,
+     "slots_left": 30,
+     "edition_total": 30,
+     "left_count": 30
+    },
+    "full_set": {
+     "slot_total": 10,
+     "slots_left": 10,
+     "edition_total": 10,
+     "left_count": 10
+    }
+   },
+   "edition_note": "DRAFT preorder slots — these are slot counts, NOT units made. None made yet — made to order after a sample is approved and a maker quote is in writing.",
+   "preorder_slots": {
+    "Keychain": {
+     "slot_total": 500,
+     "slots_left": 500
+    },
+    "Plushie": {
+     "slot_total": 30,
+     "slots_left": 30
+    },
+    "Purse": {
+     "slot_total": 10,
+     "slots_left": 10
+    },
+    "Book bag": {
+     "slot_total": 30,
+     "slots_left": 30
+    },
+    "Full set": {
+     "slot_total": 10,
+     "slots_left": 10
+    }
+   },
+   "preorder_slots_draft": true,
+   "none_made_yet": true,
+   "soul_name": "Coral",
+   "name_note": "Working name from the Betty Plush 222 product line (2026-12-05) — the user renames freely.",
+   "brand_labels": {
+    "Keychain": "Pocket Soul",
+    "Plushie": "Keeper Soul",
+    "Purse": "Carry Soul",
+    "Book bag": "Journey Soul",
+    "Full set": "Full Soul Collection Set"
+   },
+   "shop_section": "shop"
+  },
+  {
+   "name": "Flash, the Camera Soul",
+   "name_draft": true,
+   "desc": "She kept everybody’s memories. She had none of her own. Full four-piece set.",
+   "stitch": "Betty Plush stitched in, not just a tag.",
+   "flagship": false,
+   "product": true,
+   "queue_label": "New 2026-12-05 - Scene Camera Girl (Betty Plush 222 product line)",
+   "soul": true,
+   "story_draft": false,
+   "story_source": "Published story on Pope Uncommon (buyasoul.substack.com/p/flash-the-girl-with-no-pictures-of) — Betty Plush 222 product line; no prices, no terms, no made claims.",
+   "story": "Flash was at every party, every show, every night that mattered — behind the camera. Her toy camera never left her hands. She caught the laugh, the jump, the lights, the moment right before the moment. People would tag her the next day: “Flash got the shot!” And then they’d scroll past her name to look at themselves.\n\nOne night, after the last song, Flash went home and opened her camera roll. Ten thousand pictures. She wasn’t in a single one. Not blurred in the background, not half a shoulder — nothing. She had spent years making sure everybody else would remember, and there was no proof she had ever been there at all. Betty found her sitting on the curb with the camera in her lap. Betty didn’t ask for a picture. She took the camera, turned it around, and took one of Flash — twin tails, star clips, mismatched laces, all of her — and showed her the screen. “There you are,” Betty said. “Now you’re in the story too.”\n\nFlash still takes the pictures. Now she steps into them.",
+   "pictures": [
+    {
+     "label": "Flash, the Camera Soul plushie",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/1f44dc44-baf9-498c-9c4e-cab3e3149c62_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Keeper Soul plushie, 14 × 10 × 6 in. Nothing physical made yet.",
+     "flag": null
+    },
+    {
+     "label": "Flash, the Camera Soul keychain",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/2f7a8093-eb7f-4aef-b5a4-e105bb764517_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Pocket Soul keychain, 4.5 × 3.5 × 2 in. Nothing physical made yet.",
+     "flag": null
+    },
+    {
+     "label": "Flash, the Camera Soul purse",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/e734ad0a-00f9-4bf3-ab48-c15f76708a0f_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Carry Soul purse, 8 × 10 × 4 in, 22 in strap drop. Nothing physical made yet.",
+     "flag": null
+    },
+    {
+     "label": "Flash, the Camera Soul book bag",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/0ac6b075-0187-46e7-af20-de1c9e742d7f_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Journey Soul book bag, 16 × 12 × 5.5 in. Nothing physical made yet.",
+     "flag": null
+    }
+   ],
+   "design": "Scene Camera Girl",
+   "editions": {
+    "keychain": {
+     "slot_total": 500,
+     "slots_left": 500,
+     "edition_total": 500,
+     "left_count": 500
+    },
+    "plushie": {
+     "slot_total": 30,
+     "slots_left": 30,
+     "edition_total": 30,
+     "left_count": 30
+    },
+    "purse": {
+     "slot_total": 10,
+     "slots_left": 10,
+     "edition_total": 10,
+     "left_count": 10
+    },
+    "bookbag": {
+     "slot_total": 30,
+     "slots_left": 30,
+     "edition_total": 30,
+     "left_count": 30
+    },
+    "full_set": {
+     "slot_total": 10,
+     "slots_left": 10,
+     "edition_total": 10,
+     "left_count": 10
+    }
+   },
+   "edition_note": "DRAFT preorder slots — these are slot counts, NOT units made. None made yet — made to order after a sample is approved and a maker quote is in writing.",
+   "preorder_slots": {
+    "Keychain": {
+     "slot_total": 500,
+     "slots_left": 500
+    },
+    "Plushie": {
+     "slot_total": 30,
+     "slots_left": 30
+    },
+    "Purse": {
+     "slot_total": 10,
+     "slots_left": 10
+    },
+    "Book bag": {
+     "slot_total": 30,
+     "slots_left": 30
+    },
+    "Full set": {
+     "slot_total": 10,
+     "slots_left": 10
+    }
+   },
+   "preorder_slots_draft": true,
+   "none_made_yet": true,
+   "soul_name": "Flash",
+   "name_note": "Working name from the Betty Plush 222 product line (2026-12-05) — the user renames freely.",
+   "brand_labels": {
+    "Keychain": "Pocket Soul",
+    "Plushie": "Keeper Soul",
+    "Purse": "Carry Soul",
+    "Book bag": "Journey Soul",
+    "Full set": "Full Soul Collection Set"
+   },
+   "shop_section": "shop"
+  },
+  {
+   "name": "Jade, the Slime Soul",
+   "name_draft": true,
+   "desc": "Everything she touched, she left a mark on. So she learned to touch nothin. Full four-piece set.",
+   "stitch": "Betty Plush stitched in, not just a tag.",
+   "flagship": false,
+   "product": true,
+   "queue_label": "New 2026-12-05 - Green Slime Monster (Betty Plush 222 product line)",
+   "soul": true,
+   "story_draft": false,
+   "story_source": "Published story on Pope Uncommon (buyasoul.substack.com/p/jade-the-mess-they-called-her) — Betty Plush 222 product line; no prices, no terms, no made claims.",
+   "story": "Jade is a slime girl, and the world told her that was a problem from the day she was born. Too sticky. Too messy. Too much. She left a green shine on everything she touched — the chair, the door, somebody’s good shirt — so she learned the rule fast: don’t touch anything, don’t hold anything, don’t hug anybody. She got very good at being alone in a room full of people.\n\nThen one rainy day a little shelf broke at the market and everything on it started to slide. Jade didn’t think. She put her hands out and held it all — jars, boxes, the whole shelf — and the slime did what slime does: it stuck. It held. Nothing fell. The shopkeeper stared at her and said the last thing Jade ever expected to hear: “You’re the only thing in here that holds.” Betty was already there, watching. “The thing they called a mess,” Betty said, “was the glue the whole time.”\n\nJade still leaves a mark on everything she touches. Now she knows the mark means it stays.",
+   "pictures": [
+    {
+     "label": "Jade, the Slime Soul plushie",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/96ec8166-dfc7-4412-9223-172a3a5d8e56_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Keeper Soul plushie, 14 × 10 × 6 in. Nothing physical made yet.",
+     "flag": null
+    },
+    {
+     "label": "Jade, the Slime Soul keychain",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/49355a65-0a56-48c0-9991-3e83c9d5b090_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Pocket Soul keychain, 4.5 × 3.5 × 2 in. Nothing physical made yet.",
+     "flag": null
+    },
+    {
+     "label": "Jade, the Slime Soul purse",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/4927aeca-dc6b-40ce-9b4b-c57cdfc5b92a_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Carry Soul purse, 8 × 10 × 4 in, 22 in strap drop. Nothing physical made yet.",
+     "flag": null
+    },
+    {
+     "label": "Jade, the Slime Soul book bag",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/3e763d98-a14e-49fe-85c6-6cac81c0929f_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Journey Soul book bag, 16 × 12 × 5.5 in. Nothing physical made yet.",
+     "flag": null
+    }
+   ],
+   "design": "Green Slime Monster",
+   "editions": {
+    "keychain": {
+     "slot_total": 500,
+     "slots_left": 500,
+     "edition_total": 500,
+     "left_count": 500
+    },
+    "plushie": {
+     "slot_total": 30,
+     "slots_left": 30,
+     "edition_total": 30,
+     "left_count": 30
+    },
+    "purse": {
+     "slot_total": 10,
+     "slots_left": 10,
+     "edition_total": 10,
+     "left_count": 10
+    },
+    "bookbag": {
+     "slot_total": 30,
+     "slots_left": 30,
+     "edition_total": 30,
+     "left_count": 30
+    },
+    "full_set": {
+     "slot_total": 10,
+     "slots_left": 10,
+     "edition_total": 10,
+     "left_count": 10
+    }
+   },
+   "edition_note": "DRAFT preorder slots — these are slot counts, NOT units made. None made yet — made to order after a sample is approved and a maker quote is in writing.",
+   "preorder_slots": {
+    "Keychain": {
+     "slot_total": 500,
+     "slots_left": 500
+    },
+    "Plushie": {
+     "slot_total": 30,
+     "slots_left": 30
+    },
+    "Purse": {
+     "slot_total": 10,
+     "slots_left": 10
+    },
+    "Book bag": {
+     "slot_total": 30,
+     "slots_left": 30
+    },
+    "Full set": {
+     "slot_total": 10,
+     "slots_left": 10
+    }
+   },
+   "preorder_slots_draft": true,
+   "none_made_yet": true,
+   "soul_name": "Jade",
+   "name_note": "Working name from the Betty Plush 222 product line (2026-12-05) — the user renames freely.",
+   "brand_labels": {
+    "Keychain": "Pocket Soul",
+    "Plushie": "Keeper Soul",
+    "Purse": "Carry Soul",
+    "Book bag": "Journey Soul",
+    "Full set": "Full Soul Collection Set"
+   },
+   "shop_section": "shop"
+  },
+  {
+   "name": "Frost, the Winter Star Soul",
+   "name_draft": true,
+   "desc": "The cold wasn’t cruel. It was just lonely. Full four-piece set.",
+   "stitch": "Betty Plush stitched in, not just a tag.",
+   "flagship": false,
+   "product": true,
+   "queue_label": "New 2026-12-05 - Fluffy Star Bunny (Betty Plush 222 product line)",
+   "soul": true,
+   "story_draft": false,
+   "story_source": "Published story on Pope Uncommon (buyasoul.substack.com/p/frost-the-coldest-night-kept-the) — Betty Plush 222 product line; no prices, no terms, no made claims.",
+   "story": "Frost comes from the coldest part of the year — the deep winter nights when everybody stays inside and locks the door and pulls the blanket up. Out there in the dark, Frost kept the stars lit. All winter, every night, so nobody would be afraid of the dark. Nobody ever said thank you. Nobody even knew her name. They just called it cold, and complained about it, and waited for spring.\n\nOne night the cold got so deep that even the stars started to dim, and Frost was tired — so tired — but she wouldn’t stop, because if she stopped, the dark would win. That’s when Betty found her, standing alone in the snow with her star-tipped ears drooping. Betty didn’t ask her to keep going. Betty brought her inside, sat her by the fire, and said, “Rest. The stars will keep.” And Frost learned the thing she never knew: she didn’t melt by the fire. She just finally got warm.\n\nNow Frost keeps the stars lit — and somebody keeps her warm.",
+   "pictures": [
+    {
+     "label": "Frost, the Winter Star Soul plushie",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/597b504f-13ad-4b5c-8274-f24131ab00c6_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Keeper Soul plushie, 14 × 10 × 6 in. Nothing physical made yet.",
+     "flag": null
+    },
+    {
+     "label": "Frost, the Winter Star Soul keychain",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/4f22bffc-7919-4b5d-a242-a50f8a7f7f68_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Pocket Soul keychain, 4.5 × 3.5 × 2 in. Nothing physical made yet.",
+     "flag": null
+    },
+    {
+     "label": "Frost, the Winter Star Soul purse",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/36e276ad-da04-4ce2-b751-12b36662540d_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Carry Soul purse, 8 × 10 × 4 in, 22 in strap drop. Nothing physical made yet.",
+     "flag": null
+    },
+    {
+     "label": "Frost, the Winter Star Soul book bag",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/f1433adf-4ac8-4269-830b-f83c2047f17c_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Journey Soul book bag, 16 × 12 × 5.5 in. Nothing physical made yet.",
+     "flag": null
+    }
+   ],
+   "design": "Fluffy Star Bunny",
+   "editions": {
+    "keychain": {
+     "slot_total": 500,
+     "slots_left": 500,
+     "edition_total": 500,
+     "left_count": 500
+    },
+    "plushie": {
+     "slot_total": 30,
+     "slots_left": 30,
+     "edition_total": 30,
+     "left_count": 30
+    },
+    "purse": {
+     "slot_total": 10,
+     "slots_left": 10,
+     "edition_total": 10,
+     "left_count": 10
+    },
+    "bookbag": {
+     "slot_total": 30,
+     "slots_left": 30,
+     "edition_total": 30,
+     "left_count": 30
+    },
+    "full_set": {
+     "slot_total": 10,
+     "slots_left": 10,
+     "edition_total": 10,
+     "left_count": 10
+    }
+   },
+   "edition_note": "DRAFT preorder slots — these are slot counts, NOT units made. None made yet — made to order after a sample is approved and a maker quote is in writing.",
+   "preorder_slots": {
+    "Keychain": {
+     "slot_total": 500,
+     "slots_left": 500
+    },
+    "Plushie": {
+     "slot_total": 30,
+     "slots_left": 30
+    },
+    "Purse": {
+     "slot_total": 10,
+     "slots_left": 10
+    },
+    "Book bag": {
+     "slot_total": 30,
+     "slots_left": 30
+    },
+    "Full set": {
+     "slot_total": 10,
+     "slots_left": 10
+    }
+   },
+   "preorder_slots_draft": true,
+   "none_made_yet": true,
+   "soul_name": "Frost",
+   "name_note": "Working name from the Betty Plush 222 product line (2026-12-05) — the user renames freely.",
+   "brand_labels": {
+    "Keychain": "Pocket Soul",
+    "Plushie": "Keeper Soul",
+    "Purse": "Carry Soul",
+    "Book bag": "Journey Soul",
+    "Full set": "Full Soul Collection Set"
+   },
+   "shop_section": "shop"
+  },
+  {
+   "name": "Bolt, the Racer Soul",
+   "name_draft": true,
+   "desc": "She was built for speed. Nobody ever asked where she was running to. Full four-piece set.",
+   "stitch": "Betty Plush stitched in, not just a tag.",
+   "flagship": false,
+   "product": true,
+   "queue_label": "New 2026-12-05 - Mecha Bunny Racer (Betty Plush 222 product line)",
+   "soul": true,
+   "story_draft": false,
+   "story_source": "Published story on Pope Uncommon (buyasoul.substack.com/p/bolt-the-racer-who-couldnt-slow-down) — Betty Plush 222 product line; no prices, no terms, no made claims.",
+   "story": "Bolt was a mecha bunny racer, wheel boots and all, and she was fast — the fastest thing on the track, every time, no contest. The crowd loved her for it. They cheered the speed and they timed the laps and they never once asked her where she was running to.\n\nBolt didn't know either. She had been running so long that stopping felt like losing, and losing felt like disappearing, so she just kept going — faster, louder, one more lap.\n\nOne night after the last race, the track went quiet and Bolt was still standing there in her wheel boots, out of breath, with nowhere left to run to. Betty walked out onto the empty track and said the one thing nobody at a racetrack had ever said to her: \"You can stop now. You're still here when you stop.\"\n\nBolt took the boots off for the first time in years. Her feet were still there. So was she.\n\nBolt still races — but now she picks the race, and she picks when it ends.",
+   "pictures": [
+    {
+     "label": "Bolt, the Racer Soul plushie",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/bb05efe5-88aa-4c99-914d-2c7c317227dc_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Keeper Soul plushie, 14 × 10 × 6 in. Nothing physical made yet.",
+     "flag": null
+    },
+    {
+     "label": "Bolt, the Racer Soul keychain",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/85bbdbd8-d2d0-4336-9e82-d38d162303dd_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Pocket Soul keychain, 4.5 × 3.5 × 2 in. Nothing physical made yet.",
+     "flag": null
+    },
+    {
+     "label": "Bolt, the Racer Soul purse",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/b1a1e25b-cd1e-43e1-9dfb-3b44e7a91784_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Carry Soul purse, 8 × 10 × 4 in, 22 in strap drop. Nothing physical made yet.",
+     "flag": null
+    },
+    {
+     "label": "Bolt, the Racer Soul book bag",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/388c2ef9-0803-4a46-ba2a-60fe4a06c8b7_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Journey Soul book bag, 16 × 12 × 5.5 in. Nothing physical made yet.",
+     "flag": null
+    }
+   ],
+   "design": "Mecha Bunny Racer",
+   "editions": {
+    "keychain": {
+     "slot_total": 500,
+     "slots_left": 500,
+     "edition_total": 500,
+     "left_count": 500
+    },
+    "plushie": {
+     "slot_total": 30,
+     "slots_left": 30,
+     "edition_total": 30,
+     "left_count": 30
+    },
+    "purse": {
+     "slot_total": 10,
+     "slots_left": 10,
+     "edition_total": 10,
+     "left_count": 10
+    },
+    "bookbag": {
+     "slot_total": 30,
+     "slots_left": 30,
+     "edition_total": 30,
+     "left_count": 30
+    },
+    "full_set": {
+     "slot_total": 10,
+     "slots_left": 10,
+     "edition_total": 10,
+     "left_count": 10
+    }
+   },
+   "edition_note": "DRAFT preorder slots — these are slot counts, NOT units made. None made yet — made to order after a sample is approved and a maker quote is in writing.",
+   "preorder_slots": {
+    "Keychain": {
+     "slot_total": 500,
+     "slots_left": 500
+    },
+    "Plushie": {
+     "slot_total": 30,
+     "slots_left": 30
+    },
+    "Purse": {
+     "slot_total": 10,
+     "slots_left": 10
+    },
+    "Book bag": {
+     "slot_total": 30,
+     "slots_left": 30
+    },
+    "Full set": {
+     "slot_total": 10,
+     "slots_left": 10
+    }
+   },
+   "preorder_slots_draft": true,
+   "none_made_yet": true,
+   "soul_name": "Bolt",
+   "name_note": "Working name from the Betty Plush 222 product line (2026-12-05) — the user renames freely.",
+   "brand_labels": {
+    "Keychain": "Pocket Soul",
+    "Plushie": "Keeper Soul",
+    "Purse": "Carry Soul",
+    "Book bag": "Journey Soul",
+    "Full set": "Full Soul Collection Set"
+   },
+   "shop_section": "shop"
+  },
+  {
+   "name": "Carro, the Gardener Soul",
+   "name_draft": true,
+   "desc": "She planted in soil everybody said was dead. Full four-piece set.",
+   "stitch": "Betty Plush stitched in, not just a tag.",
+   "flagship": false,
+   "product": true,
+   "queue_label": "New 2026-12-05 - Carrot Bunny Gardener (Betty Plush 222 product line)",
+   "soul": true,
+   "story_draft": false,
+   "story_source": "Published story on Pope Uncommon (buyasoul.substack.com/p/carro-the-garden-that-grew-anyway) — Betty Plush 222 product line; no prices, no terms, no made claims.",
+   "story": "Carro was a carrot bunny gardener, glasses and overalls, hands always in the dirt. Her patch was the worst one in the whole garden — dry soil, bad light, everybody else had given up on it years ago. \"Nothing grows there,\" they told her, every single season, like she hadn't heard them the first time.\n\nCarro planted anyway. She watered, she weeded, she talked to the rows while she worked, and most days nothing came up at all.\n\nThen one morning, a single green shoot broke the surface. Then another. Then the whole dead patch was growing — carrots, thick and orange and sweet, out of soil everybody had written off. The neighbours came to look and said, \"How did you do that?\" Carro just shrugged and said, \"I stayed.\"\n\nBetty was already there with a basket. \"You didn't fix the soil,\" Betty said. \"You just didn't leave it.\"\n\nCarro still gardens the hard patch. Now people come to learn how.",
+   "pictures": [
+    {
+     "label": "Carro, the Gardener Soul plushie",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/630fedeb-7dbd-449f-8075-a32a939dc8a5_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Keeper Soul plushie, 14 × 10 × 6 in. Nothing physical made yet.",
+     "flag": null
+    },
+    {
+     "label": "Carro, the Gardener Soul keychain",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/8d939f38-f34f-4c17-a34a-e379f07843d3_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Pocket Soul keychain, 4.5 × 3.5 × 2 in. Nothing physical made yet.",
+     "flag": null
+    },
+    {
+     "label": "Carro, the Gardener Soul purse",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/ad7d44cb-0f37-4356-90a3-c6e5925bf4cd_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Carry Soul purse, 8 × 10 × 4 in, 22 in strap drop. Nothing physical made yet.",
+     "flag": null
+    },
+    {
+     "label": "Carro, the Gardener Soul book bag",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/96ce7e60-8e81-4764-ad1f-6206b9bdc4fd_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Journey Soul book bag, 16 × 12 × 5.5 in. Nothing physical made yet.",
+     "flag": null
+    }
+   ],
+   "design": "Carrot Bunny Gardener",
+   "editions": {
+    "keychain": {
+     "slot_total": 500,
+     "slots_left": 500,
+     "edition_total": 500,
+     "left_count": 500
+    },
+    "plushie": {
+     "slot_total": 30,
+     "slots_left": 30,
+     "edition_total": 30,
+     "left_count": 30
+    },
+    "purse": {
+     "slot_total": 10,
+     "slots_left": 10,
+     "edition_total": 10,
+     "left_count": 10
+    },
+    "bookbag": {
+     "slot_total": 30,
+     "slots_left": 30,
+     "edition_total": 30,
+     "left_count": 30
+    },
+    "full_set": {
+     "slot_total": 10,
+     "slots_left": 10,
+     "edition_total": 10,
+     "left_count": 10
+    }
+   },
+   "edition_note": "DRAFT preorder slots — these are slot counts, NOT units made. None made yet — made to order after a sample is approved and a maker quote is in writing.",
+   "preorder_slots": {
+    "Keychain": {
+     "slot_total": 500,
+     "slots_left": 500
+    },
+    "Plushie": {
+     "slot_total": 30,
+     "slots_left": 30
+    },
+    "Purse": {
+     "slot_total": 10,
+     "slots_left": 10
+    },
+    "Book bag": {
+     "slot_total": 30,
+     "slots_left": 30
+    },
+    "Full set": {
+     "slot_total": 10,
+     "slots_left": 10
+    }
+   },
+   "preorder_slots_draft": true,
+   "none_made_yet": true,
+   "soul_name": "Carro",
+   "name_note": "Working name from the Betty Plush 222 product line (2026-12-05) — the user renames freely.",
+   "brand_labels": {
+    "Keychain": "Pocket Soul",
+    "Plushie": "Keeper Soul",
+    "Purse": "Carry Soul",
+    "Book bag": "Journey Soul",
+    "Full set": "Full Soul Collection Set"
+   },
+   "shop_section": "shop"
+  },
+  {
+   "name": "Sundae, the Soda-Shop Soul",
+   "name_draft": true,
+   "desc": "She served the sweetest shop in town. She never got a taste. Full four-piece set.",
+   "stitch": "Betty Plush stitched in, not just a tag.",
+   "flagship": false,
+   "product": true,
+   "queue_label": "New 2026-12-05 - Octopus Soda-Shop (Betty Plush 222 product line)",
+   "soul": true,
+   "story_draft": false,
+   "story_source": "Published story on Pope Uncommon (buyasoul.substack.com/p/sundae-eight-arms-one-counter) — Betty Plush 222 product line; no prices, no terms, no made claims.",
+   "story": "Sundae ran the soda shop, eight arms moving at once — scoops, sodas, cherries on top, never a wrong order, never a wait. The shop was the sweetest place in town and everybody in town knew her name. They came for the sundaes and they stayed for the smile, and not one of them ever asked Sundae what her favourite flavour was.\n\nShe had never tried one. She was too busy making them for everybody else to ever sit down with one of her own.\n\nOne slow afternoon, the shop emptied out and Sundae was wiping the counter when Betty walked in, sat on a stool, and ordered two sundaes. \"One's for you,\" Betty said, and pushed it across the counter. Sundae stared at it like it might be a trick. Then she took a spoonful, and her eight arms went still, and she laughed — a real laugh, the first one the shop had heard from behind the counter.\n\nSundae still serves the shop. Now she saves a seat for herself.",
+   "pictures": [
+    {
+     "label": "Sundae, the Soda-Shop Soul plushie",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/66dc8c2c-b6a9-48f5-80b3-c3d86dc3d259_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Keeper Soul plushie, 14 × 10 × 6 in. Nothing physical made yet.",
+     "flag": null
+    },
+    {
+     "label": "Sundae, the Soda-Shop Soul keychain",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/33ce25f5-a03b-4b9d-827c-d8c298b69715_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Pocket Soul keychain, 4.5 × 3.5 × 2 in. Nothing physical made yet.",
+     "flag": null
+    },
+    {
+     "label": "Sundae, the Soda-Shop Soul purse",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/0d015676-e972-4f33-b1d8-650606029d99_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Carry Soul purse, 8 × 10 × 4 in, 22 in strap drop. Nothing physical made yet.",
+     "flag": null
+    },
+    {
+     "label": "Sundae, the Soda-Shop Soul book bag",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/01f3daf5-db75-4fa8-8fbb-a42fab0f58d1_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Journey Soul book bag, 16 × 12 × 5.5 in. Nothing physical made yet.",
+     "flag": null
+    }
+   ],
+   "design": "Octopus Soda-Shop",
+   "editions": {
+    "keychain": {
+     "slot_total": 500,
+     "slots_left": 500,
+     "edition_total": 500,
+     "left_count": 500
+    },
+    "plushie": {
+     "slot_total": 30,
+     "slots_left": 30,
+     "edition_total": 30,
+     "left_count": 30
+    },
+    "purse": {
+     "slot_total": 10,
+     "slots_left": 10,
+     "edition_total": 10,
+     "left_count": 10
+    },
+    "bookbag": {
+     "slot_total": 30,
+     "slots_left": 30,
+     "edition_total": 30,
+     "left_count": 30
+    },
+    "full_set": {
+     "slot_total": 10,
+     "slots_left": 10,
+     "edition_total": 10,
+     "left_count": 10
+    }
+   },
+   "edition_note": "DRAFT preorder slots — these are slot counts, NOT units made. None made yet — made to order after a sample is approved and a maker quote is in writing.",
+   "preorder_slots": {
+    "Keychain": {
+     "slot_total": 500,
+     "slots_left": 500
+    },
+    "Plushie": {
+     "slot_total": 30,
+     "slots_left": 30
+    },
+    "Purse": {
+     "slot_total": 10,
+     "slots_left": 10
+    },
+    "Book bag": {
+     "slot_total": 30,
+     "slots_left": 30
+    },
+    "Full set": {
+     "slot_total": 10,
+     "slots_left": 10
+    }
+   },
+   "preorder_slots_draft": true,
+   "none_made_yet": true,
+   "soul_name": "Sundae",
+   "name_note": "Working name from the Betty Plush 222 product line (2026-12-05) — the user renames freely.",
+   "brand_labels": {
+    "Keychain": "Pocket Soul",
+    "Plushie": "Keeper Soul",
+    "Purse": "Carry Soul",
+    "Book bag": "Journey Soul",
+    "Full set": "Full Soul Collection Set"
+   },
+   "shop_section": "shop"
+  },
+  {
+   "name": "Pudding, the Sleepy Maid Soul",
+   "name_draft": true,
+   "desc": "She kept everybody else’s house in order. Her own rest never made the list. Full four-piece set.",
+   "stitch": "Betty Plush stitched in, not just a tag.",
+   "flagship": false,
+   "product": true,
+   "queue_label": "New 2026-12-05 - Sleepy Cat Maid (Betty Plush 222 product line)",
+   "soul": true,
+   "story_draft": false,
+   "story_source": "Published story on Pope Uncommon (buyasoul.substack.com/p/pudding-the-maid-who-fell-asleep) — Betty Plush 222 product line; no prices, no terms, no made claims.",
+   "story": "Pudding was a sleepy cat maid, and she was good at her job — too good. She cleaned, she folded, she carried, she fixed, all day, every day, for a house that never stayed clean for long. She was so tired that some days she fell asleep standing up, duster in her hand, and woke up apologising for it.\n\nNobody ever told her to rest. They just handed her the next thing. She had learned the rule early: tired is not a reason to stop. Tired is just how the day feels.\n\nOne evening Betty found her asleep on the stairs, still holding the duster, and Betty didn't wake her up to work. Betty took the duster, set it down gently, and let her sleep — a full night, in a real bed, with nobody needing anything.\n\nWhen Pudding woke up, Betty said, \"The house survived. It turns out it can wait.\" Pudding still keeps things in order. Now rest is on the list too, right at the top.",
+   "pictures": [
+    {
+     "label": "Pudding, the Sleepy Maid Soul plushie",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/a5adbd86-e7c4-4614-8d1e-5840abfbcf4f_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Keeper Soul plushie, 14 × 10 × 6 in. Nothing physical made yet.",
+     "flag": null
+    },
+    {
+     "label": "Pudding, the Sleepy Maid Soul keychain",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/849c6a1f-72b0-4e33-880e-327268a20a8c_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Pocket Soul keychain, 4.5 × 3.5 × 2 in. Nothing physical made yet.",
+     "flag": null
+    },
+    {
+     "label": "Pudding, the Sleepy Maid Soul purse",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/f0461498-62be-4738-bf30-8e91f356ba13_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Carry Soul purse, 8 × 10 × 4 in, 22 in strap drop. Nothing physical made yet.",
+     "flag": null
+    },
+    {
+     "label": "Pudding, the Sleepy Maid Soul book bag",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/23c185e0-f11d-4e9c-b34d-d28162f37a1a_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Journey Soul book bag, 16 × 12 × 5.5 in. Nothing physical made yet.",
+     "flag": null
+    }
+   ],
+   "design": "Sleepy Cat Maid",
+   "editions": {
+    "keychain": {
+     "slot_total": 500,
+     "slots_left": 500,
+     "edition_total": 500,
+     "left_count": 500
+    },
+    "plushie": {
+     "slot_total": 30,
+     "slots_left": 30,
+     "edition_total": 30,
+     "left_count": 30
+    },
+    "purse": {
+     "slot_total": 10,
+     "slots_left": 10,
+     "edition_total": 10,
+     "left_count": 10
+    },
+    "bookbag": {
+     "slot_total": 30,
+     "slots_left": 30,
+     "edition_total": 30,
+     "left_count": 30
+    },
+    "full_set": {
+     "slot_total": 10,
+     "slots_left": 10,
+     "edition_total": 10,
+     "left_count": 10
+    }
+   },
+   "edition_note": "DRAFT preorder slots — these are slot counts, NOT units made. None made yet — made to order after a sample is approved and a maker quote is in writing.",
+   "preorder_slots": {
+    "Keychain": {
+     "slot_total": 500,
+     "slots_left": 500
+    },
+    "Plushie": {
+     "slot_total": 30,
+     "slots_left": 30
+    },
+    "Purse": {
+     "slot_total": 10,
+     "slots_left": 10
+    },
+    "Book bag": {
+     "slot_total": 30,
+     "slots_left": 30
+    },
+    "Full set": {
+     "slot_total": 10,
+     "slots_left": 10
+    }
+   },
+   "preorder_slots_draft": true,
+   "none_made_yet": true,
+   "soul_name": "Pudding",
+   "name_note": "Working name from the Betty Plush 222 product line (2026-12-05) — the user renames freely.",
+   "brand_labels": {
+    "Keychain": "Pocket Soul",
+    "Plushie": "Keeper Soul",
+    "Purse": "Carry Soul",
+    "Book bag": "Journey Soul",
+    "Full set": "Full Soul Collection Set"
+   },
+   "shop_section": "shop"
+  },
+  {
+   "name": "Aurora, the Northern Lights Soul",
+   "name_draft": true,
+   "desc": "She lit up the whole sky. Nobody ever stayed to watch it with her. Full four-piece set.",
+   "stitch": "Betty Plush stitched in, not just a tag.",
+   "flagship": false,
+   "product": true,
+   "queue_label": "New 2026-12-05 - Ice Bunny Northern Lights (Betty Plush 222 product line)",
+   "soul": true,
+   "story_draft": false,
+   "story_source": "Published story on Pope Uncommon (buyasoul.substack.com/p/aurora-the-light-nobody-could-hold) — Betty Plush 222 product line; no prices, no terms, no made claims.",
+   "story": "Aurora was an ice bunny, and she carried the northern lights in her — green and pink and gold, spilling across the whole sky on the coldest nights. People came from everywhere to see it. They pointed, they took pictures, they said \"beautiful\" and then they went back inside where it was warm. Nobody ever stayed out in the cold with her. The light was the show. Aurora was just the place it happened.\n\nOne night the lights were at their brightest and the sky was empty — everybody had gone in — and Aurora was standing alone in the snow, glowing for nobody. Betty walked out and stood beside her, cold and all, and just watched.\n\n\"You don't have to light the sky alone,\" Betty said. \"Some of us like the cold, when we're not alone in it.\" Aurora's lights burned brighter that night than they ever had — not because anybody was watching, but because somebody was standing there with her.\n\nAurora still lights the sky. Now somebody stays to watch.",
+   "pictures": [
+    {
+     "label": "Aurora, the Northern Lights Soul plushie",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/d8477e1d-7ebd-4a2c-9d85-6ef68879aca9_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Keeper Soul plushie, 14 × 10 × 6 in. Nothing physical made yet.",
+     "flag": null
+    },
+    {
+     "label": "Aurora, the Northern Lights Soul keychain",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/e6eaf46f-3236-4b73-bedc-6d3794d87c32_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Pocket Soul keychain, 4.5 × 3.5 × 2 in. Nothing physical made yet.",
+     "flag": null
+    },
+    {
+     "label": "Aurora, the Northern Lights Soul purse",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/c813e9b0-bf33-4b6d-a191-e7c5fbe9159a_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Carry Soul purse, 8 × 10 × 4 in, 22 in strap drop. Nothing physical made yet.",
+     "flag": null
+    },
+    {
+     "label": "Aurora, the Northern Lights Soul book bag",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/53f23f88-cf4c-47fa-8e4f-cafc0f988b56_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Journey Soul book bag, 16 × 12 × 5.5 in. Nothing physical made yet.",
+     "flag": null
+    }
+   ],
+   "design": "Ice Bunny Northern Lights",
+   "editions": {
+    "keychain": {
+     "slot_total": 500,
+     "slots_left": 500,
+     "edition_total": 500,
+     "left_count": 500
+    },
+    "plushie": {
+     "slot_total": 30,
+     "slots_left": 30,
+     "edition_total": 30,
+     "left_count": 30
+    },
+    "purse": {
+     "slot_total": 10,
+     "slots_left": 10,
+     "edition_total": 10,
+     "left_count": 10
+    },
+    "bookbag": {
+     "slot_total": 30,
+     "slots_left": 30,
+     "edition_total": 30,
+     "left_count": 30
+    },
+    "full_set": {
+     "slot_total": 10,
+     "slots_left": 10,
+     "edition_total": 10,
+     "left_count": 10
+    }
+   },
+   "edition_note": "DRAFT preorder slots — these are slot counts, NOT units made. None made yet — made to order after a sample is approved and a maker quote is in writing.",
+   "preorder_slots": {
+    "Keychain": {
+     "slot_total": 500,
+     "slots_left": 500
+    },
+    "Plushie": {
+     "slot_total": 30,
+     "slots_left": 30
+    },
+    "Purse": {
+     "slot_total": 10,
+     "slots_left": 10
+    },
+    "Book bag": {
+     "slot_total": 30,
+     "slots_left": 30
+    },
+    "Full set": {
+     "slot_total": 10,
+     "slots_left": 10
+    }
+   },
+   "preorder_slots_draft": true,
+   "none_made_yet": true,
+   "soul_name": "Aurora",
+   "name_note": "Working name from the Betty Plush 222 product line (2026-12-05) — the user renames freely.",
+   "brand_labels": {
+    "Keychain": "Pocket Soul",
+    "Plushie": "Keeper Soul",
+    "Purse": "Carry Soul",
+    "Book bag": "Journey Soul",
+    "Full set": "Full Soul Collection Set"
+   },
+   "shop_section": "shop"
+  },
+  {
+   "name": "Tag, the Astronaut Soul",
+   "name_draft": true,
+   "desc": "She wrote her name everywhere. Nobody ever read it. Full four-piece set.",
+   "stitch": "Betty Plush stitched in, not just a tag.",
+   "flagship": false,
+   "product": true,
+   "queue_label": "New 2026-12-05 - Graffiti Astronaut (Betty Plush 222 product line)",
+   "soul": true,
+   "story_draft": false,
+   "story_source": "Published story on Pope Uncommon (buyasoul.substack.com/p/tag-the-astronaut-who-signed-the) — Betty Plush 222 product line; no prices, no terms, no made claims.",
+   "story": "Tag was a graffiti astronaut, and she had one mission: leave her name somewhere nobody could miss it. She tagged walls, trains, the sides of buildings — big letters, bright paint, BETTY PLUSH, 222, PLT, right there in the open. People walked past her work every day. They said \"nice colours\" and kept walking. Nobody ever stopped to read whose name it was.\n\nTag started to wonder if she was writing for a city that only ever looked, and never saw.\n\nThen one night she went further than she had ever gone — up, past the city, past the clouds — and she tagged the sky itself. Big, bright, impossible to miss. And this time, when she came back down, Betty was waiting with a crowd behind her, all of them looking up. \"We read it,\" Betty said. \"Every word.\"\n\nTag still signs everything she touches. Now she knows somebody reads it.",
+   "pictures": [
+    {
+     "label": "Tag, the Astronaut Soul plushie",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/53b908ca-3625-4d68-b5ca-64a956d2e555_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Keeper Soul plushie, 14 × 10 × 6 in. Nothing physical made yet.",
+     "flag": null
+    },
+    {
+     "label": "Tag, the Astronaut Soul keychain",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/d14a610d-da85-48b1-9d16-24ad9086d345_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Pocket Soul keychain, 4.5 × 3.5 × 2 in. Nothing physical made yet.",
+     "flag": null
+    },
+    {
+     "label": "Tag, the Astronaut Soul purse",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/eb070b96-ba61-433c-8475-864eecfc1957_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Carry Soul purse, 8 × 10 × 4 in, 22 in strap drop. Nothing physical made yet.",
+     "flag": null
+    },
+    {
+     "label": "Tag, the Astronaut Soul book bag",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/d49b8cba-9952-4f7b-978b-f41a70371dba_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Journey Soul book bag, 16 × 12 × 5.5 in. Nothing physical made yet.",
+     "flag": null
+    }
+   ],
+   "design": "Graffiti Astronaut",
+   "editions": {
+    "keychain": {
+     "slot_total": 500,
+     "slots_left": 500,
+     "edition_total": 500,
+     "left_count": 500
+    },
+    "plushie": {
+     "slot_total": 30,
+     "slots_left": 30,
+     "edition_total": 30,
+     "left_count": 30
+    },
+    "purse": {
+     "slot_total": 10,
+     "slots_left": 10,
+     "edition_total": 10,
+     "left_count": 10
+    },
+    "bookbag": {
+     "slot_total": 30,
+     "slots_left": 30,
+     "edition_total": 30,
+     "left_count": 30
+    },
+    "full_set": {
+     "slot_total": 10,
+     "slots_left": 10,
+     "edition_total": 10,
+     "left_count": 10
+    }
+   },
+   "edition_note": "DRAFT preorder slots — these are slot counts, NOT units made. None made yet — made to order after a sample is approved and a maker quote is in writing.",
+   "preorder_slots": {
+    "Keychain": {
+     "slot_total": 500,
+     "slots_left": 500
+    },
+    "Plushie": {
+     "slot_total": 30,
+     "slots_left": 30
+    },
+    "Purse": {
+     "slot_total": 10,
+     "slots_left": 10
+    },
+    "Book bag": {
+     "slot_total": 30,
+     "slots_left": 30
+    },
+    "Full set": {
+     "slot_total": 10,
+     "slots_left": 10
+    }
+   },
+   "preorder_slots_draft": true,
+   "none_made_yet": true,
+   "soul_name": "Tag",
+   "name_note": "Working name from the Betty Plush 222 product line (2026-12-05) — the user renames freely.",
+   "brand_labels": {
+    "Keychain": "Pocket Soul",
+    "Plushie": "Keeper Soul",
+    "Purse": "Carry Soul",
+    "Book bag": "Journey Soul",
+    "Full set": "Full Soul Collection Set"
+   },
+   "shop_section": "shop"
+  },
+  {
+   "name": "Cocoa, the Weaver Soul",
+   "name_draft": true,
+   "desc": "She braided everybody else’s story into the cloth. Hers was the one thread missing. Full four-piece set.",
+   "stitch": "Betty Plush stitched in, not just a tag.",
+   "flagship": false,
+   "product": true,
+   "queue_label": "New 2026-12-05 - Box-Braid Weaver (Betty Plush 222 product line)",
+   "soul": true,
+   "story_draft": false,
+   "story_source": "Published story on Pope Uncommon (buyasoul.substack.com/p/cocoa-the-weaver-who-counted-herself) — Betty Plush 222 product line; no prices, no terms, no made claims.",
+   "story": "Cocoa was a weaver, box braids down her back with gold cuffs and cowrie shells clicking soft while she worked. Every cloth she made held somebody's story — a wedding, a homecoming, a grandmother's name worked into the border where only family would know to look. People came from three towns over for Cocoa's weaving, and she never turned one away. But if you asked her to show you the cloth that held her own story, she would laugh and change the subject. There wasn't one. She had spent so long counting everybody else in that she had never counted herself.\n\nOne evening Betty came to the loom with a single gold thread and laid it across Cocoa's hands. “Weave this one for you,” Betty said. Cocoa sat there a long time. Then she started — slow at first, then sure — and the cloth that came off that loom was the warmest thing she had ever made.\n\nCocoa still weaves everybody's story. Now hers runs through all of them, one gold thread, right where it belongs.",
+   "pictures": [
+    {
+     "label": "Cocoa, the Weaver Soul plushie",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/ae4a9b55-9868-44a5-ab65-5d57ad638ff3_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Keeper Soul plushie, 14 × 10 × 6 in. Nothing physical made yet.",
+     "flag": null
+    },
+    {
+     "label": "Cocoa, the Weaver Soul keychain",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/b485ba22-df57-462a-bb36-1682952e2a51_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Pocket Soul keychain, 4.5 × 3.5 × 2 in. Nothing physical made yet.",
+     "flag": null
+    },
+    {
+     "label": "Cocoa, the Weaver Soul purse",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/f2227ea7-ce4c-4406-8364-f9ea6745de5a_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Carry Soul purse, 8 × 10 × 4 in, 22 in strap drop. Nothing physical made yet.",
+     "flag": null
+    },
+    {
+     "label": "Cocoa, the Weaver Soul book bag",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/0065a2e2-0fbe-42dd-aef3-6abac280ca4b_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Journey Soul book bag, 16 × 12 × 5.5 in. Nothing physical made yet.",
+     "flag": null
+    }
+   ],
+   "design": "Box-Braid Weaver",
+   "editions": {
+    "keychain": {
+     "slot_total": 500,
+     "slots_left": 500,
+     "edition_total": 500,
+     "left_count": 500
+    },
+    "plushie": {
+     "slot_total": 30,
+     "slots_left": 30,
+     "edition_total": 30,
+     "left_count": 30
+    },
+    "purse": {
+     "slot_total": 10,
+     "slots_left": 10,
+     "edition_total": 10,
+     "left_count": 10
+    },
+    "bookbag": {
+     "slot_total": 30,
+     "slots_left": 30,
+     "edition_total": 30,
+     "left_count": 30
+    },
+    "full_set": {
+     "slot_total": 10,
+     "slots_left": 10,
+     "edition_total": 10,
+     "left_count": 10
+    }
+   },
+   "edition_note": "DRAFT preorder slots — these are slot counts, NOT units made. None made yet — made to order after a sample is approved and a maker quote is in writing.",
+   "preorder_slots": {
+    "Keychain": {
+     "slot_total": 500,
+     "slots_left": 500
+    },
+    "Plushie": {
+     "slot_total": 30,
+     "slots_left": 30
+    },
+    "Purse": {
+     "slot_total": 10,
+     "slots_left": 10
+    },
+    "Book bag": {
+     "slot_total": 30,
+     "slots_left": 30
+    },
+    "Full set": {
+     "slot_total": 10,
+     "slots_left": 10
+    }
+   },
+   "preorder_slots_draft": true,
+   "none_made_yet": true,
+   "soul_name": "Cocoa",
+   "name_note": "Working name from the Betty Plush 222 product line (2026-12-05) — the user renames freely.",
+   "brand_labels": {
+    "Keychain": "Pocket Soul",
+    "Plushie": "Keeper Soul",
+    "Purse": "Carry Soul",
+    "Book bag": "Journey Soul",
+    "Full set": "Full Soul Collection Set"
+   },
+   "shop_section": "shop"
+  },
+  {
+   "name": "Velour, the Singer Soul",
+   "name_draft": true,
+   "desc": "Every note was for somebody else. She had never once sung just to hear herself. Full four-piece set.",
+   "stitch": "Betty Plush stitched in, not just a tag.",
+   "flagship": false,
+   "product": true,
+   "queue_label": "New 2026-12-05 - Afro-Puff Singer (Betty Plush 222 product line)",
+   "soul": true,
+   "story_draft": false,
+   "story_source": "Published story on Pope Uncommon (buyasoul.substack.com/p/velour-the-singer-who-sang-for-the) — Betty Plush 222 product line; no prices, no terms, no made claims.",
+   "story": "Velour sang with her whole chest, afro puffs high, pink bows bouncing on the high notes. Weddings, funerals, birthdays, the back room of the club on a Friday — if a room needed a feeling, Velour was the one they called, and she never missed. She could make strangers cry in four bars. But ask her what her favourite song was and she would go quiet, because every song she knew belonged to somebody else's moment. She had never sung one just because she wanted to hear it.\n\nAfter the last set one night, the room emptied and Velour stayed on the stage, humming while she packed up. Betty, still at a back table, said, “Sing that one again. The one nobody paid for.” Velour laughed — then she sang it full voice, for an audience of one, and it was the best she had ever sounded.\n\nVelour still sings for the room. Now the first song of the night is hers.",
+   "pictures": [
+    {
+     "label": "Velour, the Singer Soul plushie",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/ea9ee4b8-ec95-4eb8-85ac-d578941594f8_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Keeper Soul plushie, 14 × 10 × 6 in. Nothing physical made yet.",
+     "flag": null
+    },
+    {
+     "label": "Velour, the Singer Soul keychain",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/99406910-fdb3-4e1a-8ce9-effcfda56390_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Pocket Soul keychain, 4.5 × 3.5 × 2 in. Nothing physical made yet.",
+     "flag": null
+    },
+    {
+     "label": "Velour, the Singer Soul purse",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/094ebe84-a9da-49b8-ba2b-8bc166422bcb_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Carry Soul purse, 8 × 10 × 4 in, 22 in strap drop. Nothing physical made yet.",
+     "flag": null
+    },
+    {
+     "label": "Velour, the Singer Soul book bag",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/5764e285-4b78-4f29-854d-e3ec5cfd3609_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Journey Soul book bag, 16 × 12 × 5.5 in. Nothing physical made yet.",
+     "flag": null
+    }
+   ],
+   "design": "Afro-Puff Singer",
+   "editions": {
+    "keychain": {
+     "slot_total": 500,
+     "slots_left": 500,
+     "edition_total": 500,
+     "left_count": 500
+    },
+    "plushie": {
+     "slot_total": 30,
+     "slots_left": 30,
+     "edition_total": 30,
+     "left_count": 30
+    },
+    "purse": {
+     "slot_total": 10,
+     "slots_left": 10,
+     "edition_total": 10,
+     "left_count": 10
+    },
+    "bookbag": {
+     "slot_total": 30,
+     "slots_left": 30,
+     "edition_total": 30,
+     "left_count": 30
+    },
+    "full_set": {
+     "slot_total": 10,
+     "slots_left": 10,
+     "edition_total": 10,
+     "left_count": 10
+    }
+   },
+   "edition_note": "DRAFT preorder slots — these are slot counts, NOT units made. None made yet — made to order after a sample is approved and a maker quote is in writing.",
+   "preorder_slots": {
+    "Keychain": {
+     "slot_total": 500,
+     "slots_left": 500
+    },
+    "Plushie": {
+     "slot_total": 30,
+     "slots_left": 30
+    },
+    "Purse": {
+     "slot_total": 10,
+     "slots_left": 10
+    },
+    "Book bag": {
+     "slot_total": 30,
+     "slots_left": 30
+    },
+    "Full set": {
+     "slot_total": 10,
+     "slots_left": 10
+    }
+   },
+   "preorder_slots_draft": true,
+   "none_made_yet": true,
+   "soul_name": "Velour",
+   "name_note": "Working name from the Betty Plush 222 product line (2026-12-05) — the user renames freely.",
+   "brand_labels": {
+    "Keychain": "Pocket Soul",
+    "Plushie": "Keeper Soul",
+    "Purse": "Carry Soul",
+    "Book bag": "Journey Soul",
+    "Full set": "Full Soul Collection Set"
+   },
+   "shop_section": "shop"
+  },
+  {
+   "name": "Honey, the Beekeeper Soul",
+   "name_draft": true,
+   "desc": "She gave every jar away. Her own shelf stayed empty. Full four-piece set.",
+   "stitch": "Betty Plush stitched in, not just a tag.",
+   "flagship": false,
+   "product": true,
+   "queue_label": "New 2026-12-05 - Honey-Loc Beekeeper (Betty Plush 222 product line)",
+   "soul": true,
+   "story_draft": false,
+   "story_source": "Published story on Pope Uncommon (buyasoul.substack.com/p/honey-the-beekeeper-who-kept-nothing) — Betty Plush 222 product line; no prices, no terms, no made claims.",
+   "story": "Honey kept bees, locs tied back with gold rings, moving slow and calm between the hives while the whole yard hummed around her. Her honey was famous — dark, rich, tasting like every flower on the block at once. And Honey gave it all away. A jar for the neighbour with the cough, a jar for the church kitchen, a jar for anybody who knocked. Her own shelf stayed empty year after year, because keeping a jar for herself felt like taking from somebody who needed it more.\n\nAt harvest, Betty showed up with an empty jar and Honey's name already written on the label. “This one's not for giving,” Betty said. Honey filled it slow, set it on her own shelf, and that night put honey in her tea for the first time in years. It tasted like work she was finally allowed to enjoy.\n\nHoney still gives jars away. Now the first jar of every harvest has her name on it.",
+   "pictures": [
+    {
+     "label": "Honey, the Beekeeper Soul plushie",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/999dc5be-1197-4368-b6b9-962d156581f7_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Keeper Soul plushie, 14 × 10 × 6 in. Nothing physical made yet.",
+     "flag": null
+    },
+    {
+     "label": "Honey, the Beekeeper Soul keychain",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/78a48fcd-a31e-4ab7-8f42-a2bbeae1d457_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Pocket Soul keychain, 4.5 × 3.5 × 2 in. Nothing physical made yet.",
+     "flag": null
+    },
+    {
+     "label": "Honey, the Beekeeper Soul purse",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/ca1e6bf6-1fd8-4a88-b4f8-e69749b5dffe_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Carry Soul purse, 8 × 10 × 4 in, 22 in strap drop. Nothing physical made yet.",
+     "flag": null
+    },
+    {
+     "label": "Honey, the Beekeeper Soul book bag",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/af4c1bf6-306e-4e3d-97a5-f98e0feaa13c_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Journey Soul book bag, 16 × 12 × 5.5 in. Nothing physical made yet.",
+     "flag": null
+    }
+   ],
+   "design": "Honey-Loc Beekeeper",
+   "editions": {
+    "keychain": {
+     "slot_total": 500,
+     "slots_left": 500,
+     "edition_total": 500,
+     "left_count": 500
+    },
+    "plushie": {
+     "slot_total": 30,
+     "slots_left": 30,
+     "edition_total": 30,
+     "left_count": 30
+    },
+    "purse": {
+     "slot_total": 10,
+     "slots_left": 10,
+     "edition_total": 10,
+     "left_count": 10
+    },
+    "bookbag": {
+     "slot_total": 30,
+     "slots_left": 30,
+     "edition_total": 30,
+     "left_count": 30
+    },
+    "full_set": {
+     "slot_total": 10,
+     "slots_left": 10,
+     "edition_total": 10,
+     "left_count": 10
+    }
+   },
+   "edition_note": "DRAFT preorder slots — these are slot counts, NOT units made. None made yet — made to order after a sample is approved and a maker quote is in writing.",
+   "preorder_slots": {
+    "Keychain": {
+     "slot_total": 500,
+     "slots_left": 500
+    },
+    "Plushie": {
+     "slot_total": 30,
+     "slots_left": 30
+    },
+    "Purse": {
+     "slot_total": 10,
+     "slots_left": 10
+    },
+    "Book bag": {
+     "slot_total": 30,
+     "slots_left": 30
+    },
+    "Full set": {
+     "slot_total": 10,
+     "slots_left": 10
+    }
+   },
+   "preorder_slots_draft": true,
+   "none_made_yet": true,
+   "soul_name": "Honey",
+   "name_note": "Working name from the Betty Plush 222 product line (2026-12-05) — the user renames freely.",
+   "brand_labels": {
+    "Keychain": "Pocket Soul",
+    "Plushie": "Keeper Soul",
+    "Purse": "Carry Soul",
+    "Book bag": "Journey Soul",
+    "Full set": "Full Soul Collection Set"
+   },
+   "shop_section": "shop"
+  },
+  {
+   "name": "Indigo, the Wish Collector Soul",
+   "name_draft": true,
+   "desc": "She kept everybody’s wishes safe. She never made one of her own. Full four-piece set.",
+   "stitch": "Betty Plush stitched in, not just a tag.",
+   "flagship": false,
+   "product": true,
+   "queue_label": "New 2026-12-05 - Indigo Wish Collector (Betty Plush 222 product line)",
+   "soul": true,
+   "story_draft": false,
+   "story_source": "Published story on Pope Uncommon (buyasoul.substack.com/p/indigo-the-wish-collector) — Betty Plush 222 product line; no prices, no terms, no made claims.",
+   "story": "Indigo collected wishes the way other people collect coins. Indigo waves in her hair, moon clips catching the light, she kept a little book where she wrote down every wish anybody ever told her — the kid who wanted his dad home, the old lady who wanted one more summer, the girl who wanted to be seen. Indigo guarded that book like it was made of glass. People trusted her with the truest thing they had, and she never once let a wish get lost. But her own page, the last one, stayed blank. Wishing felt like something other people got to do.\n\nOne night under a full moon, Betty sat beside her and opened the book to that last blank page. “Your turn,” Betty said. Indigo held the pen a long time. Then she wrote one line, small and sure, and closed the book smiling like somebody who had just been let in on a secret.\n\nIndigo still collects wishes. Now hers is in the book too, guarded like all the rest.",
+   "pictures": [
+    {
+     "label": "Indigo, the Wish Collector Soul plushie",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/2a8a391f-6007-4448-8364-aeb7771d49ee_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Keeper Soul plushie, 14 × 10 × 6 in. Nothing physical made yet.",
+     "flag": null
+    },
+    {
+     "label": "Indigo, the Wish Collector Soul keychain",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/afa66543-d0d4-405e-a1ea-97a6bc6b71c5_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Pocket Soul keychain, 4.5 × 3.5 × 2 in. Nothing physical made yet.",
+     "flag": null
+    },
+    {
+     "label": "Indigo, the Wish Collector Soul purse",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/aec07e04-c4a6-4bc3-82f4-663538691a0f_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Carry Soul purse, 8 × 10 × 4 in, 22 in strap drop. Nothing physical made yet.",
+     "flag": null
+    },
+    {
+     "label": "Indigo, the Wish Collector Soul book bag",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/cbbf7103-75fb-4d4a-bc4f-2296422135bc_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Journey Soul book bag, 16 × 12 × 5.5 in. Nothing physical made yet.",
+     "flag": null
+    }
+   ],
+   "design": "Indigo Wish Collector",
+   "editions": {
+    "keychain": {
+     "slot_total": 500,
+     "slots_left": 500,
+     "edition_total": 500,
+     "left_count": 500
+    },
+    "plushie": {
+     "slot_total": 30,
+     "slots_left": 30,
+     "edition_total": 30,
+     "left_count": 30
+    },
+    "purse": {
+     "slot_total": 10,
+     "slots_left": 10,
+     "edition_total": 10,
+     "left_count": 10
+    },
+    "bookbag": {
+     "slot_total": 30,
+     "slots_left": 30,
+     "edition_total": 30,
+     "left_count": 30
+    },
+    "full_set": {
+     "slot_total": 10,
+     "slots_left": 10,
+     "edition_total": 10,
+     "left_count": 10
+    }
+   },
+   "edition_note": "DRAFT preorder slots — these are slot counts, NOT units made. None made yet — made to order after a sample is approved and a maker quote is in writing.",
+   "preorder_slots": {
+    "Keychain": {
+     "slot_total": 500,
+     "slots_left": 500
+    },
+    "Plushie": {
+     "slot_total": 30,
+     "slots_left": 30
+    },
+    "Purse": {
+     "slot_total": 10,
+     "slots_left": 10
+    },
+    "Book bag": {
+     "slot_total": 30,
+     "slots_left": 30
+    },
+    "Full set": {
+     "slot_total": 10,
+     "slots_left": 10
+    }
+   },
+   "preorder_slots_draft": true,
+   "none_made_yet": true,
+   "soul_name": "Indigo",
+   "name_note": "Working name from the Betty Plush 222 product line (2026-12-05) — the user renames freely.",
+   "brand_labels": {
+    "Keychain": "Pocket Soul",
+    "Plushie": "Keeper Soul",
+    "Purse": "Carry Soul",
+    "Book bag": "Journey Soul",
+    "Full set": "Full Soul Collection Set"
+   },
+   "shop_section": "shop"
+  },
+  {
+   "name": "Peaches, the Sweetest Soul",
+   "name_draft": true,
+   "desc": "Everybody came to Peaches to feel better. Nobody asked how Peaches felt. Full four-piece set.",
+   "stitch": "Betty Plush stitched in, not just a tag.",
+   "flagship": false,
+   "product": true,
+   "queue_label": "New 2026-12-05 - Peach Curly Southern Sweet (Betty Plush 222 product line)",
+   "soul": true,
+   "story_draft": false,
+   "story_source": "Published story on Pope Uncommon (buyasoul.substack.com/p/peaches-the-sweetest-one-on-the-block) — Betty Plush 222 product line; no prices, no terms, no made claims.",
+   "story": "Peaches was the sweetest one on the block, peach curls bouncing, southern sweet in every word. Bad day? Go see Peaches. Breakup, bad grade, bad news — Peaches had a kind word, a warm plate, and a way of making it feel smaller than it was. Her porch was never empty and her smile never slipped, not where anybody could see. But sweet is a job when you do it for everybody, and some nights Peaches sat on that same porch alone, too tired to be sweet for herself.\n\nOne of those nights Betty came up the steps with two glasses of tea and sat down without asking Peaches for a single thing. “You don't have to be sweet tonight,” Betty said. Peaches laughed, then cried a little, then just sat there being a person instead of a remedy.\n\nPeaches is still the sweetest one on the block. Now she lets people be sweet to her too.",
+   "pictures": [
+    {
+     "label": "Peaches, the Sweetest Soul plushie",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/9eefd60a-ad33-4ab1-9f89-d33c8c8336a3_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Keeper Soul plushie, 14 × 10 × 6 in. Nothing physical made yet.",
+     "flag": null
+    },
+    {
+     "label": "Peaches, the Sweetest Soul keychain",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/28e9e5c5-bd4c-4608-9ca4-0892db67fd64_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Pocket Soul keychain, 4.5 × 3.5 × 2 in. Nothing physical made yet.",
+     "flag": null
+    },
+    {
+     "label": "Peaches, the Sweetest Soul purse",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/b309bae0-df0c-4b70-97fa-6326ffa87dda_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Carry Soul purse, 8 × 10 × 4 in, 22 in strap drop. Nothing physical made yet.",
+     "flag": null
+    },
+    {
+     "label": "Peaches, the Sweetest Soul book bag",
+     "src": "https://substack-post-media.s3.amazonaws.com/public/images/1b51656a-39db-41be-8493-a42127dfb5a0_1920x1280.png",
+     "caption": "Design sheet — stamped Betty Plush PLT 222. Journey Soul book bag, 16 × 12 × 5.5 in. Nothing physical made yet.",
+     "flag": null
+    }
+   ],
+   "design": "Peach Curly Southern Sweet",
+   "editions": {
+    "keychain": {
+     "slot_total": 500,
+     "slots_left": 500,
+     "edition_total": 500,
+     "left_count": 500
+    },
+    "plushie": {
+     "slot_total": 30,
+     "slots_left": 30,
+     "edition_total": 30,
+     "left_count": 30
+    },
+    "purse": {
+     "slot_total": 10,
+     "slots_left": 10,
+     "edition_total": 10,
+     "left_count": 10
+    },
+    "bookbag": {
+     "slot_total": 30,
+     "slots_left": 30,
+     "edition_total": 30,
+     "left_count": 30
+    },
+    "full_set": {
+     "slot_total": 10,
+     "slots_left": 10,
+     "edition_total": 10,
+     "left_count": 10
+    }
+   },
+   "edition_note": "DRAFT preorder slots — these are slot counts, NOT units made. None made yet — made to order after a sample is approved and a maker quote is in writing.",
+   "preorder_slots": {
+    "Keychain": {
+     "slot_total": 500,
+     "slots_left": 500
+    },
+    "Plushie": {
+     "slot_total": 30,
+     "slots_left": 30
+    },
+    "Purse": {
+     "slot_total": 10,
+     "slots_left": 10
+    },
+    "Book bag": {
+     "slot_total": 30,
+     "slots_left": 30
+    },
+    "Full set": {
+     "slot_total": 10,
+     "slots_left": 10
+    }
+   },
+   "preorder_slots_draft": true,
+   "none_made_yet": true,
+   "soul_name": "Peaches",
+   "name_note": "Working name from the Betty Plush 222 product line (2026-12-05) — the user renames freely.",
+   "brand_labels": {
+    "Keychain": "Pocket Soul",
+    "Plushie": "Keeper Soul",
+    "Purse": "Carry Soul",
+    "Book bag": "Journey Soul",
+    "Full set": "Full Soul Collection Set"
+   },
+   "shop_section": "shop"
   }
  ],
  "meta": {
