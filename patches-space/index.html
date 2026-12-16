@@ -1,0 +1,1936 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Pat Arnold — Patches Embroidery and Designs · Your Soul Log</title>
+<meta name="description" content="Pat Arnold's private creative space for Patches Embroidery and Designs, Memphis — made for her by Lakeema Hendricks of Betty Plush.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&family=Playfair+Display:wght@500;700&family=Dancing+Script:wght@600;700&family=Quicksand:wght@500;600;700&family=Cormorant+Garamond:wght@500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fdf3f7;--surface:#fff;--alt:#fbe7f1;--text:#2e1225;--dim:#7a5570;--border:#f0c9dd;--accent:#6d214f;--onaccent:#fff;--bright:#d6337f;--gold:#c9a227;--teal:#12877a}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#22101c;--surface:#33182a;--alt:#422037;--text:#fbeef6;--dim:#d3a7c3;--border:#5c3350;--accent:#f2a7cd;--onaccent:#33182a;--bright:#ff7ab8;--gold:#e3c566}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Nunito,ui-rounded,system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:19px;line-height:1.55;overflow-x:clip;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,[role=button],select,summary,input:not([type=checkbox],[type=radio]){min-height:44px}
+button{font:inherit;cursor:pointer}
+img{max-width:100%}
+.script{font-family:"Pinyon Script",cursive;font-weight:400}
+nav{position:sticky;top:0;z-index:40;background:var(--bg);box-shadow:0 2px 14px rgba(46,18,37,.14);padding:10px 12px}
+nav .row{display:none;flex-wrap:wrap;gap:8px;max-width:1500px;margin:10px auto 0}nav.open .row{display:flex}#menuBtn{background:var(--accent);color:var(--onaccent);border:0;border-radius:999px;padding:12px 22px;font-weight:900;font-size:18px}
+nav button{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:10px 18px;font-weight:900;font-size:17px}
+nav button[aria-current=page]{background:var(--accent);color:var(--onaccent)}
+.wrap{max-width:1180px;margin:auto;padding:34px 18px 70px}
+.wrap.wide{max-width:1500px}
+.sec{display:none}.sec.on{display:block}
+.stitle .script{font-size:clamp(52px,10vw,84px);line-height:.95;color:var(--bright)}
+.stitle h2{margin:4px 0 14px;font-size:clamp(36px,7vw,52px);line-height:1.05;font-weight:900}
+.lede{font-size:21px;max-width:820px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:22px;margin:18px 0;box-shadow:0 6px 24px rgba(46,18,37,.07)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:20px;margin:20px 0}
+.grid.big{grid-template-columns:repeat(auto-fill,minmax(min(440px,100%),1fr))}
+figure{margin:0;background:var(--surface);border:1px solid var(--border);border-radius:22px;overflow:hidden}
+figure img{width:100%;height:auto;display:block;cursor:zoom-in}
+figcaption{padding:16px 18px}
+figcaption b{font-size:22px}
+.btn{display:inline-block;border:0;border-radius:999px;padding:14px 26px;font-weight:900;font-size:19px;background:var(--bright);color:#fff;text-decoration:none;text-align:center}
+.btn.alt{background:var(--surface);color:var(--accent);border:2px solid var(--bright)}
+.btn.plum{background:var(--accent);color:var(--onaccent)}
+.btn:active{transform:scale(.97)}
+.chip{border:2px solid var(--bright);background:var(--surface);color:var(--text);border-radius:999px;padding:10px 18px;font-weight:800;font-size:18px;margin:0 8px 10px 0}
+.chip[aria-pressed=true]{background:var(--bright);color:#fff}
+.pick{width:100%;text-align:left;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:22px;padding:14px}
+.pick img{width:100%;border-radius:14px;display:block}
+.pick[aria-pressed=true]{outline:4px solid var(--bright)}
+.pick b{font-size:21px;display:block;margin-top:10px}
+.pick span{color:var(--dim);font-size:17px}
+.fav{margin-top:12px}
+.star{width:100%;text-align:left;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:16px;padding:16px 18px;font-size:19px;margin:0 0 12px}
+.star[aria-pressed=true]{outline:3px solid var(--gold);background:var(--alt)}
+textarea,input[type=text],input[type=tel],input[type=email],input[type=date],select{width:100%;font:inherit;font-size:19px;padding:14px;border-radius:14px;border:2px solid var(--border);background:var(--surface);color:var(--text);margin:6px 0 14px}
+label{font-weight:900;display:block;margin-top:10px}
+.hero{position:relative;overflow:hidden;background:#2e1225;color:#fff;isolation:isolate}
+.hero>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 26%;animation:zoom 26s ease-in-out infinite alternate}
+@keyframes zoom{from{transform:scale(1.02)}to{transform:scale(1.14)}}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(to top,#2e1225 4%,rgba(46,18,37,.35) 55%,transparent),linear-gradient(to right,rgba(46,18,37,.55),transparent 60%)}
+.hero .inner{position:relative;z-index:2;max-width:1500px;margin:auto;min-height:92svh;display:flex;flex-direction:column;justify-content:flex-end;padding:130px 22px 44px}
+.hero .script{font-size:clamp(64px,14vw,150px);line-height:.9;color:#fbcfe8;text-shadow:0 4px 24px rgba(0,0,0,.5)}
+.hero h1{margin:6px 0;font-size:clamp(42px,9vw,104px);line-height:.98;font-weight:900;text-shadow:0 4px 24px rgba(0,0,0,.55)}
+.hero .tag{font-family:"Pinyon Script",cursive;font-size:clamp(34px,7vw,62px);color:#fce7f3;line-height:1.15}
+.hero p{max-width:780px;font-size:clamp(19px,3vw,26px);font-weight:700}
+.mascot{position:absolute;z-index:3;border-radius:50%;object-fit:cover;border:5px solid rgba(255,255,255,.85);animation:floaty 5.5s ease-in-out infinite}
+.m1{right:16px;top:18px;width:clamp(96px,20vw,210px);height:clamp(96px,20vw,210px)}
+.m2{right:clamp(100px,24vw,280px);top:clamp(100px,18vw,190px);width:clamp(70px,15vw,150px);height:clamp(70px,15vw,150px);animation-direction:reverse;animation-duration:7.5s}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-14px) rotate(2deg)}}
+@media(prefers-reduced-motion:reduce){.hero>img.bg,.mascot{animation:none}}
+.voice{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.voice span{background:rgba(255,255,255,.16);border-radius:999px;padding:9px 18px;font-weight:900;text-transform:uppercase;letter-spacing:.04em;font-size:15px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.fullvid{position:relative;background:#000;color:#fff}
+.fullvid video{width:100%;height:78svh;object-fit:cover;display:block}
+.fullvid .cap{position:absolute;left:0;right:0;bottom:0;padding:70px 22px 26px;background:linear-gradient(to top,rgba(0,0,0,.82),transparent);pointer-events:none}
+.fullvid .script{font-size:clamp(48px,9vw,84px);color:#fbcfe8;line-height:1}
+video.ep{width:min(460px,100%);border-radius:22px;display:block;margin:16px auto;background:#000}
+.preview{border-radius:24px;overflow:hidden;box-shadow:0 14px 44px rgba(46,18,37,.22);margin:20px 0}
+.preview .ph{display:flex;align-items:center;gap:14px;padding:16px 20px}
+.preview .ph img{width:64px;height:64px;border-radius:50%;object-fit:cover;background:#fff}
+.preview .heroimg{width:100%;height:min(560px,90vw);object-fit:cover;display:block}
+.preview .body{padding:24px 20px;text-align:center}
+.patchesrow{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.patchesrow img{width:96px;height:96px;border-radius:50%;object-fit:cover}
+.svc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:12px}
+.svc div{border:2px dashed currentColor;border-radius:16px;padding:14px;font-weight:900;text-align:center}
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:14px}
+.facts div{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px}
+.facts b{display:block;color:var(--bright);text-transform:uppercase;letter-spacing:.06em;font-size:15px}
+.sendbar{background:var(--accent);color:var(--onaccent);border-radius:22px;padding:24px;margin:26px 0}
+.sendbar .btn{margin:8px 8px 0 0}
+.note{color:var(--dim);font-size:17px}
+.sendbar .note{color:inherit;opacity:.9}
+#lightbox{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;padding:18px}
+#lightbox.on{display:flex}
+#lightbox img{max-height:84svh;max-width:100%;border-radius:16px;background:#fff}
+#lightbox button{position:absolute;top:16px;right:16px;width:52px;height:52px;border-radius:50%;border:0;background:#fff;font-size:24px;font-weight:900}
+#lightbox p{position:absolute;bottom:16px;left:16px;right:16px;text-align:center;color:#fff;font-weight:800}
+.swatches{display:flex;flex-wrap:wrap;gap:10px}
+.sw{width:56px;height:56px;border-radius:50%;border:2px solid rgba(0,0,0,.18);padding:0}
+.sw[aria-pressed=true]{outline:4px solid var(--bright)}
+.tee{border-radius:24px;padding:34px 18px;text-align:center;min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;border:1px solid var(--border)}
+.tee img{width:150px;height:150px;border-radius:50%;object-fit:cover}
+footer{background:#2e1225;color:#fce7f3;text-align:center;padding:44px 20px;font-size:19px}
+footer a{color:#f9a8d4;font-weight:900}
+h3.sub{font-size:30px;margin:34px 0 12px}
+.q{margin:0 0 22px}
+.q p{font-weight:900;font-size:21px;margin:0 0 8px}
+.beat{border-left:6px solid var(--bright);padding:6px 0 6px 18px;margin:16px 0}
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:560px}
+.mem button{padding:0;border:0;border-radius:16px;overflow:hidden;background:var(--alt);aspect-ratio:1}
+.mem img{width:100%;height:100%;object-fit:cover;display:block}
+.mem .back{font-size:34px;display:flex;align-items:center;justify-content:center;height:100%}
+@media(max-width:560px){.mem{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<nav aria-label="Soul Log rooms" id="topnav"><button id="menuBtn" aria-expanded="false" onclick="toggleMenu()">☰ Your 21 rooms — <span id="curRoom">Home</span></button><div class="row" id="nav"></div></nav>
+<main id="main"></main>
+<footer>
+<div class="script" style="font-size:54px">One stitch at a time</div>
+<p><b>Patches Embroidery and Designs</b> · Pat Arnold<br>
+3529 Brantley Rd, Memphis, TN 38109<br>
+<a href="tel:+19012305306">901-230-5306</a> · <a href="mailto:patchesembroidery@gmail.com">patchesembroidery@gmail.com</a><br>
+Mon–Fri 10:00 AM–5:00 PM · Sat 9:00 AM–12:00 PM</p>
+<p>Made for Pat with love by Lakeema Hendricks of Betty Plush — we met at the garment event, and this whole world is yours. 💗</p>
+</footer>
+<div id="lightbox" role="dialog" aria-modal="true"><img alt=""><button aria-label="Close zoom view">✕</button><p></p></div>
+<script>
+
+
+const FACTS = {
+  owner: "Pat Arnold",
+  fullName: "Patricia Rice-Arnold",
+  business: "Patches Embroidery and Designs",
+  tagline: "If you can imagine it, I can put it in stitches.",
+  phone: "901-230-5306",
+  email: "patchesembroidery@gmail.com",
+  address: "3529 Brantley Rd, Memphis, TN 38109",
+  hours: "Mon–Fri 10:00 AM–5:00 PM · Sat 9:00 AM–12:00 PM",
+  website: "http://Patchesembroiderydesigns.com/",
+  websiteLabel: "Patchesembroiderydesigns.com",
+  instagram: "@patches_embroidery",
+  facebookPage: "Patches Embroidery and Designs",
+  facebookPortrait:
+    "https://www.facebook.com/patricia.ricearnold/posts/pfbid028AXp5aLT6R1X5pQavtm55dibe13MmFwtrW1Jez3spVcwgCp2byDo4HSN3zy7by2Kl",
+  years: "10 years in embroidery",
+  rating: "5.0 stars on her public listing (1 review) · listed as inexpensive",
+  mission:
+    "To empower individuals and small businesses through high-quality embroidery, personalized designs.",
+  strengths: ["Quality materials", "Fast turnaround", "Custom designs"],
+  voiceLines: [
+    "Blessed · Creative · Unstoppable",
+    "Memphis Made",
+    "One stitch at a time",
+    "God is still writing my story",
+    "Purpose · Passion · Legacy",
+  ],
+  roles: "Mother · Daughter · Auntie · Friend · Entrepreneur",
+};
+
+const SERVICES = [
+  "Custom Embroidery",
+  "T-Shirts & Casual Wear",
+  "Promotional Products",
+  "Team & Group Apparel",
+  "Patches",
+  "Gifts & More",
+];
+
+
+const LOGOS = [
+  {
+    id: "spool-heart",
+    name: "Spool & Heart Thread",
+    blurb: "Her classic spool, with the thread swirling up into a gold heart.",
+    img: "assets/a71cea0757fce4ce.webp",
+  },
+  {
+    id: "patchwork-heart",
+    name: "Patchwork Heart",
+    blurb: "A quilted heart in pink, plum and gold with a golden needle through it.",
+    img: "assets/204c277765d7c418.webp",
+  },
+  {
+    id: "hoop-bloom",
+    name: "Hoop & Bloom",
+    blurb: "A gold embroidery hoop full of pink blossoms — soft and elegant.",
+    img: "assets/29c6c44684df4c90.webp",
+  },
+  {
+    id: "needle-stack",
+    name: "Needle & Patch Stack",
+    blurb: "A golden needle over a tidy stack of patches, round and square.",
+    img: "assets/92ab7be8c748b6db.webp",
+  },
+  {
+    id: "monogram-wreath",
+    name: "Rose Wreath & Needle",
+    blurb: "A wreath of pink roses and plum leaves with her needle resting at the bottom — made for a monogram in the middle.",
+    img: "assets/a2584dab99c43d72.webp",
+  },
+  {
+    id: "sewing-machine",
+    name: "Her Machine, Her Heart",
+    blurb: "Her sewing machine in plum and pink, its thread floating up into a heart.",
+    img: "assets/1d51144e266eb30b.webp",
+  },
+  {
+    id: "button-bloom",
+    name: "Button & Running Stitch",
+    blurb: "One big pink button, a golden needle, and a running stitch circling it like a patch.",
+    img: "assets/17dfd68909a4c141.webp",
+  },
+  {
+    id: "script-p",
+    name: "The Golden P",
+    blurb: "A single golden script P with cross-stitch kisses and a needle at its tail — pure monogram energy.",
+    img: "assets/27de286c1ec6b18f.webp",
+  },
+];
+
+
+const PATCHES = [
+  { id: "floral-heart", name: "Floral Heart", img: "assets/424535fb8f42a78e.webp" },
+  { id: "gold-cross", name: "Golden Cross", img: "assets/27db8dbcc65ac50f.webp" },
+  { id: "butterfly", name: "Butterfly", img: "assets/f38d10a1e932f8a2.webp" },
+  { id: "memphis-skyline", name: "Memphis Skyline", img: "assets/a674947ca4a33527.webp" },
+  { id: "thread-spool", name: "Thread Spool", img: "assets/3d0808c466bbd476.webp" },
+  { id: "sunflower", name: "Sunflower", img: "assets/8c4eb0ce1a93ec3a.webp" },
+  { id: "crown", name: "Crown", img: "assets/120af5354dab647c.webp" },
+  { id: "praying-hands", name: "Praying Hands", img: "assets/072ba616b461c3b2.webp" },
+  { id: "rose-bouquet", name: "Rose Bouquet", img: "assets/2c426521dc8fe396.webp" },
+  { id: "sewing-machine", name: "Sewing Machine", img: "assets/53516ef335758cca.webp" },
+  { id: "angel-wings", name: "Angel Wings", img: "assets/56501ae1486d8fda.webp" },
+  { id: "music-note", name: "Memphis Music", img: "assets/37feb478522a3ed1.webp" },
+  { id: "dove", name: "Peace Dove", img: "assets/3b4f9e5ddd87b92b.webp" },
+  { id: "gold-scissors", name: "Golden Scissors", img: "assets/6c6db3936e51c4d9.webp" },
+  { id: "big-bow", name: "Big Bow", img: "assets/aa9fcb9820c1b810.webp" },
+  { id: "magnolia", name: "Magnolia", img: "assets/9865de70b59b239c.webp" },
+  { id: "queen-bee", name: "Queen Bee", img: "assets/da4ada69ec3077c5.webp" },
+];
+
+
+const PALETTES = [
+  {
+    id: "her-pink-plum",
+    name: "Her Pink & Plum",
+    blurb: "The colors from her own card — blush, plum and gold thread.",
+    bg: "#fdf3f7",
+    surface: "#ffffff",
+    primary: "#6d214f",
+    accent: "#d6337f",
+    gold: "#c9a227",
+    text: "#2e1225",
+  },
+  {
+    id: "rose-gold",
+    name: "Rose & Gold",
+    blurb: "Warm rose with rich gold — soft, pretty, a little fancy.",
+    bg: "#fdf6ec",
+    surface: "#fffdf8",
+    primary: "#8a4b2a",
+    accent: "#c96f4a",
+    gold: "#b8860b",
+    text: "#33241a",
+  },
+  {
+    id: "plum-royal",
+    name: "Plum Royal",
+    blurb: "Deep plum and violet with gold — purpose, passion, legacy.",
+    bg: "#f4effc",
+    surface: "#ffffff",
+    primary: "#43256e",
+    accent: "#7c4dbc",
+    gold: "#c9a227",
+    text: "#241539",
+  },
+  {
+    id: "memphis-teal",
+    name: "Memphis Teal & Pink",
+    blurb: "River teal with her pink — Memphis made, bright and bold.",
+    bg: "#effaf8",
+    surface: "#ffffff",
+    primary: "#0f5e5c",
+    accent: "#d6337f",
+    gold: "#c9a227",
+    text: "#123330",
+  },
+  {
+    id: "midnight-stitch",
+    name: "Midnight Stitch",
+    blurb: "Dark and dramatic — pink and gold thread glowing on charcoal-plum.",
+    bg: "#241423",
+    surface: "#33202f",
+    primary: "#f2a7cd",
+    accent: "#ff7ab8",
+    gold: "#e3c566",
+    text: "#fbeef6",
+  },
+  {
+    id: "sunflower-fields",
+    name: "Sunflower Fields",
+    blurb: "Sunflower gold and leaf green with a plum heart — bright southern sunshine.",
+    bg: "#fffaf0",
+    surface: "#ffffff",
+    primary: "#7a4a12",
+    accent: "#d98a06",
+    gold: "#b8860b",
+    text: "#2e2110",
+  },
+  {
+    id: "magnolia-cream",
+    name: "Magnolia Cream",
+    blurb: "Cream, sage and soft gold — quiet, elegant, southern-classic.",
+    bg: "#faf7ef",
+    surface: "#ffffff",
+    primary: "#4c5b43",
+    accent: "#7d8f69",
+    gold: "#b08d3c",
+    text: "#262b20",
+  },
+  {
+    id: "berry-sorbet",
+    name: "Berry Sorbet",
+    blurb: "Raspberry, grape and cream — sweet, playful, made for gifts and girls' gear.",
+    bg: "#fdf0f6",
+    surface: "#ffffff",
+    primary: "#7e1e4f",
+    accent: "#e0457b",
+    gold: "#d4a017",
+    text: "#33102a",
+  },
+];
+
+
+const FONTS = [
+  {
+    id: "signature-script",
+    name: "Signature Script",
+    blurb: "Flowing script like the writing on her card, with a warm rounded body.",
+    heading: "'Pinyon Script', cursive",
+    body: "'Nunito', sans-serif",
+  },
+  {
+    id: "classic-elegant",
+    name: "Classic Elegant",
+    blurb: "Timeless serif headlines — the fine-shop look.",
+    heading: "'Playfair Display', serif",
+    body: "'Nunito', sans-serif",
+  },
+  {
+    id: "friendly-hand",
+    name: "Friendly Hand",
+    blurb: "Handwritten and cheerful, like a note from a friend.",
+    heading: "'Dancing Script', cursive",
+    body: "'Quicksand', sans-serif",
+  },
+  {
+    id: "clean-rounded",
+    name: "Clean & Rounded",
+    blurb: "Simple, modern and easy to read everywhere.",
+    heading: "'Quicksand', sans-serif",
+    body: "'Nunito', sans-serif",
+  },
+  {
+    id: "southern-serif",
+    name: "Southern Serif",
+    blurb: "Graceful high-contrast serif — magnolia-elegant, like a fine invitation.",
+    heading: "'Cormorant Garamond', serif",
+    body: "'Nunito', sans-serif",
+  },
+  {
+    id: "notebook-hand",
+    name: "Notebook Hand",
+    blurb: "Big, warm handwriting — like a note pinned to the shop door.",
+    heading: "'Caveat', cursive",
+    body: "'Quicksand', sans-serif",
+  },
+];
+
+
+const THREAD_COLORS = [
+  { id: "blush", name: "Blush Pink", hex: "#f2a7cd" },
+  { id: "hot-pink", name: "Hot Pink", hex: "#d6337f" },
+  { id: "plum", name: "Deep Plum", hex: "#6d214f" },
+  { id: "violet", name: "Violet", hex: "#7c4dbc" },
+  { id: "gold", name: "Gold Thread", hex: "#c9a227" },
+  { id: "teal", name: "River Teal", hex: "#12877a" },
+  { id: "sunflower", name: "Sunflower", hex: "#e8a812" },
+  { id: "sky", name: "Sky Blue", hex: "#5b8dd9" },
+  { id: "cream", name: "Cream", hex: "#f5e6c8" },
+  { id: "charcoal", name: "Charcoal", hex: "#3a3a3a" },
+  { id: "white", name: "White", hex: "#ffffff" },
+  { id: "red", name: "Memphis Red", hex: "#c22f4e" },
+  { id: "burgundy", name: "Burgundy", hex: "#7e1e4f" },
+  { id: "sage", name: "Sage Green", hex: "#7d8f69" },
+  { id: "navy", name: "Navy", hex: "#22355e" },
+  { id: "lavender", name: "Lavender", hex: "#b79ce0" },
+  { id: "coral", name: "Coral", hex: "#ef7d5a" },
+  { id: "silver", name: "Silver Metallic", hex: "#b9bec7" },
+];
+
+const TAGLINES = [
+  {
+    id: "hers",
+    text: "If you can imagine it, I can put it in stitches.",
+    note: "Her own line, from her card — the favorite to beat.",
+  },
+  {
+    id: "one-stitch",
+    text: "One stitch at a time.",
+    note: "From her own brand portrait.",
+  },
+  {
+    id: "memphis-made",
+    text: "Memphis made, stitched with love.",
+    note: "Built from her words: Memphis Made.",
+  },
+  {
+    id: "blessed",
+    text: "Blessed, creative, unstoppable — stitched in Memphis.",
+    note: "Her three words, straight from her portrait.",
+  },
+  {
+    id: "still-writing",
+    text: "God is still writing my story — one stitch at a time.",
+    note: "Her portrait line, joined with her other signature line.",
+  },
+  {
+    id: "purpose",
+    text: "Purpose. Passion. Legacy. Stitched daily in Memphis.",
+    note: "Her three-part promise from her portrait.",
+  },
+  {
+    id: "imagine",
+    text: "You imagine it. Pat stitches it.",
+    note: "A short, punchy take on her own tagline.",
+  },
+  {
+    id: "ten-years",
+    text: "Ten years of stitches, all heart.",
+    note: "Built on her ten years in embroidery.",
+  },
+];
+
+
+const MERCH = [
+  {
+    id: "merch-tee",
+    name: "The Spool-Heart Tee",
+    blurb: "Her spool-and-heart stitched small on a plum tee — the one she'd wear in the shop herself.",
+    img: "assets/1367c23af5cbd797.webp",
+  },
+  {
+    id: "merch-apron",
+    name: "The Shop Apron",
+    blurb: "A blush apron with the needle-and-heart on the pocket. Every stitcher needs her uniform.",
+    img: "assets/282f1e84df77c8c7.webp",
+  },
+  {
+    id: "merch-tote",
+    name: "The Patchwork Tote",
+    blurb: "A cream tote carrying her big patchwork heart — a walking billboard for the shop.",
+    img: "assets/f1c5cfd28816c5ab.webp",
+  },
+  {
+    id: "merch-cap",
+    name: "The Crown & Butterfly Cap",
+    blurb: "A plum cap with her crown and butterfly stitched on front — team-order ready.",
+    img: "assets/e9e5ee2d9df1c0d2.webp",
+  },
+  {
+    id: "merch-hoodie",
+    name: "The Patchwork-Heart Hoodie",
+    blurb: "A plum hoodie with her patchwork heart and golden needle over the pocket — cozy season, covered.",
+    img: "assets/ed4a22c6baa9bf25.webp",
+  },
+  {
+    id: "merch-crewneck",
+    name: "The Crown Crewneck",
+    blurb: "A blush crewneck sweatshirt with the little crown and butterfly — church-anniversary sweet.",
+    img: "assets/e1af27b26c2ab265.webp",
+  },
+  {
+    id: "merch-baby-set",
+    name: "The Baby Butterfly Set",
+    blurb: "A cream blanket and tiny onesie with a stitched butterfly — the baby-shower gift that gets gasps.",
+    img: "assets/483a9ebe50a0acb1.webp",
+  },
+  {
+    id: "merch-backpack",
+    name: "The Patch-Covered Backpack",
+    blurb: "A plum drawstring bag wearing her crown, sunflower, music note and heart — back-to-school ready.",
+    img: "assets/8b6a505e68b70173.webp",
+  },
+];
+
+
+const SIGNS = [
+  {
+    id: "sign-hoop",
+    name: "The Giant Hoop Sign",
+    blurb: "A big embroidery hoop as the shop sign — pink fabric, her spool and heart, ribbons hanging below.",
+    img: "assets/9134a2251ff89c5c.webp",
+  },
+  {
+    id: "sign-window",
+    name: "The Hoop Window",
+    blurb: "A window full of stitched hoops and thread spools under a pink-and-plum awning — the whole storefront as the sign.",
+    img: "assets/167f2122514e5d50.webp",
+  },
+];
+
+
+const SITE_LAYOUTS = [
+  {
+    id: "classic",
+    name: "Classic Pat",
+    blurb: "Her portrait up top, services first, then her patches — warm and familiar.",
+  },
+  {
+    id: "gallery",
+    name: "Patch Gallery",
+    blurb: "A bigger portrait and her patches take the stage before the services — art first.",
+  },
+  {
+    id: "shopfront",
+    name: "Shopfront",
+    blurb: "A centered shop-sign header and a visit strip with her hours — like walking up to the shop.",
+  },
+];
+
+const OCCASIONS = [
+  { id: "occ-mothers", name: "Mother's Day", blurb: "Monogrammed gifts, aprons and totes for the women who raised us." },
+  { id: "occ-wedding", name: "Weddings", blurb: "Bridal party gear, ring-bearer pillows, keepsake handkerchiefs." },
+  { id: "occ-baby", name: "New Babies", blurb: "Baby blankets, onesies and nursery pieces with names and dates." },
+  { id: "occ-grad", name: "Graduations", blurb: "Stoles, caps and class gear for Memphis graduates." },
+  { id: "occ-church", name: "Church Anniversaries", blurb: "Choir robes, usher gear, banners and pastor gifts." },
+  { id: "occ-christmas", name: "Christmas", blurb: "Stockings, tree skirts and personalized family gifts." },
+  { id: "occ-team", name: "Team Season", blurb: "Jerseys, warm-ups and fan gear when the season starts." },
+  { id: "occ-reunion", name: "Family Reunions", blurb: "Matching family tees with the family name stitched proud." },
+];
+
+
+const SEASONS = [
+  {
+    name: "Spring Blooms",
+    months: "March – May",
+    rush: "Mother's Day, Easter church wear, proms and graduations",
+    idea: "Push monogrammed gifts and bridal-party stitching while everybody's celebrating somebody.",
+  },
+  {
+    name: "Summer Heat",
+    months: "June – August",
+    rush: "Family reunions, team season, vacation gear and back-to-school",
+    idea: "Reunion tees and team orders are the big summer money — get them booked early.",
+  },
+  {
+    name: "Fall Kickoff",
+    months: "September – November",
+    rush: "Homecoming, football, church anniversaries and fall festivals",
+    idea: "Church anniversary season — robes, banners and usher gear, plus homecoming mums' stitched cousins.",
+  },
+  {
+    name: "Holiday Rush",
+    months: "December – February",
+    rush: "Christmas gifts, stockings, New Year church programs and Valentine's pieces",
+    idea: "Personalized Christmas gifts are her December gold — a gift guide on the site does the selling.",
+  },
+];
+
+
+const QUESTION_SECTIONS = [
+  "Your Story",
+  "Your Craft",
+  "Your Customers & Orders",
+  "Money & Prices",
+  "Your Shop & Space",
+  "Your New Website",
+  "Dreams & What's Next",
+  "Checking Our Notes",
+  "Just For Fun",
+];
+
+const QUESTIONS = [
+  {
+    id: "story-start",
+    section: "Your Story",
+    prompt: "How did you get started in embroidery, ten years ago?",
+    hint: "Where were you, who taught you, what was the first thing you ever stitched?",
+    kind: "text",
+  },
+  {
+    id: "story-name",
+    section: "Your Story",
+    prompt: "Why “Patches”? Where did the name come from?",
+    kind: "text",
+  },
+  {
+    id: "story-faith",
+    section: "Your Story",
+    prompt:
+      "Your portrait says “God is still writing my story.” What has faith carried you through in this business?",
+    kind: "text",
+  },
+  {
+    id: "story-proud",
+    section: "Your Story",
+    prompt: "What moment in these ten years made you proudest?",
+    kind: "text",
+  },
+  {
+    id: "story-roles",
+    section: "Your Story",
+    prompt:
+      "You wear a lot of hats — mother, daughter, auntie, friend, entrepreneur. Which one shows up most in your work?",
+    kind: "text",
+  },
+  {
+    id: "story-legacy",
+    section: "Your Story",
+    prompt: "When you say “Purpose, Passion, Legacy” — what do you want this business to leave behind?",
+    kind: "text",
+  },
+  {
+    id: "story-first-machine",
+    section: "Your Story",
+    prompt: "Tell us about your first machine. Do you still have it?",
+    kind: "text",
+  },
+  {
+    id: "story-first-customer",
+    section: "Your Story",
+    prompt: "Who was your very first customer — and do you still stitch for them today?",
+    kind: "text",
+  },
+  {
+    id: "craft-favorite",
+    section: "Your Craft",
+    prompt: "What's your favorite thing to stitch, and why?",
+    kind: "text",
+  },
+  {
+    id: "craft-hardest",
+    section: "Your Craft",
+    prompt: "What's the hardest or most unusual order you've ever taken on?",
+    kind: "text",
+  },
+  {
+    id: "craft-services",
+    section: "Your Craft",
+    prompt: "Which of your services do you most want to grow?",
+    hint: "Pick the one you'd love more orders for.",
+    kind: "choice",
+    choices: [...SERVICES],
+  },
+  {
+    id: "craft-monograms",
+    section: "Your Craft",
+    prompt: "Monograms and logos are a big part of your work — what's the secret to a good one?",
+    kind: "text",
+  },
+  {
+    id: "craft-crochet",
+    section: "Your Craft",
+    prompt: "Do you crochet too? Should crochet pieces be part of the shop and the new website?",
+    kind: "text",
+  },
+  {
+    id: "craft-turnaround",
+    section: "Your Craft",
+    prompt:
+      "Your site promises a fast turnaround. What's your usual turnaround time, and does it change for big group orders?",
+    kind: "text",
+  },
+  {
+    id: "craft-digitize",
+    section: "Your Craft",
+    prompt:
+      "When a customer brings you a logo, walk us through it — how does a picture become stitches?",
+    hint: "This becomes the “how it works” story on your new website.",
+    kind: "text",
+  },
+  {
+    id: "craft-mistake",
+    section: "Your Craft",
+    prompt: "Every stitcher has a blooper story. What's yours — the order that went sideways?",
+    kind: "text",
+  },
+  {
+    id: "craft-thread-count",
+    section: "Your Craft",
+    prompt: "Roughly how many thread colors live in your shop right now? Take your best guess.",
+    kind: "text",
+  },
+  {
+    id: "orders-who",
+    section: "Your Customers & Orders",
+    prompt: "Who are your best customers — teams, churches, schools, businesses, families?",
+    kind: "text",
+  },
+  {
+    id: "orders-how",
+    section: "Your Customers & Orders",
+    prompt: "How do people order from you right now?",
+    kind: "choice",
+    choices: [
+      "They call the shop",
+      "They walk in",
+      "Facebook or Instagram messages",
+      "Email",
+      "A mix of everything",
+    ],
+  },
+  {
+    id: "orders-form",
+    section: "Your Customers & Orders",
+    prompt:
+      "Your current website only has a contact form. If your new site had a real order form, what should it ask?",
+    hint: "Garment, sizes, design, deadline — tell us what you need to know up front.",
+    kind: "text",
+  },
+  {
+    id: "orders-prices",
+    section: "Your Customers & Orders",
+    prompt:
+      "Your current site doesn't show any prices. Do you want starting prices on the new site, or “call for a quote”?",
+    kind: "choice",
+    choices: [
+      "Show starting prices",
+      "Call for a quote",
+      "A little of both",
+      "Not sure yet — help me decide",
+    ],
+  },
+  {
+    id: "orders-teams",
+    section: "Your Customers & Orders",
+    prompt:
+      "Team & group apparel is on your card. Which Memphis teams, schools or groups would you love to stitch for?",
+    kind: "text",
+  },
+  {
+    id: "orders-repeat",
+    section: "Your Customers & Orders",
+    prompt: "What brings your customers back — and what do they tell their friends about you?",
+    kind: "text",
+  },
+  {
+    id: "orders-review",
+    section: "Your Customers & Orders",
+    prompt: "Your listing sits at 5.0 stars. What do you think earned that?",
+    kind: "text",
+  },
+  {
+    id: "money-starting",
+    section: "Money & Prices",
+    prompt: "Your site shows no prices today. What should a basic monogram start at on the new site?",
+    hint: "Just a starting point — you can change it any time.",
+    kind: "text",
+  },
+  {
+    id: "money-name-shirt",
+    section: "Money & Prices",
+    prompt: "What does a name or a small design on one shirt usually run?",
+    kind: "text",
+  },
+  {
+    id: "money-team",
+    section: "Money & Prices",
+    prompt: "How do you price a big team or group order — per piece, by stitch count, or as a package?",
+    kind: "text",
+  },
+  {
+    id: "money-rush",
+    section: "Money & Prices",
+    prompt: "Somebody needs it tomorrow. Do you take rush orders?",
+    kind: "choice",
+    choices: ["Yes, with a rush fee", "Yes, same price", "No rush orders", "Depends on the order"],
+  },
+  {
+    id: "money-deposit",
+    section: "Money & Prices",
+    prompt: "Do you take a deposit before you start stitching?",
+    kind: "choice",
+    choices: ["Yes — half up front", "Yes — full payment up front", "No deposit", "Only on big orders"],
+  },
+  {
+    id: "money-pay",
+    section: "Money & Prices",
+    prompt: "How can customers pay you — cash, card, Cash App, Venmo, all of it?",
+    kind: "text",
+  },
+  {
+    id: "money-gift",
+    section: "Money & Prices",
+    prompt: "Do you sell gift certificates? They're an easy Mother's Day and Christmas seller.",
+    kind: "choice",
+    choices: ["Yes, I do", "Not yet — add them to the new site", "Not interested"],
+  },
+  {
+    id: "shop-machines",
+    section: "Your Shop & Space",
+    prompt: "Tell us about your machines — how many do you run, and which one is your baby?",
+    kind: "text",
+  },
+  {
+    id: "shop-space",
+    section: "Your Shop & Space",
+    prompt:
+      "Describe your shop space. What does a customer see — and hear — when they walk in at 3529 Brantley Road?",
+    kind: "text",
+  },
+  {
+    id: "shop-window",
+    section: "Your Shop & Space",
+    prompt: "Your window is your billboard. What would you love people driving by to see in it?",
+    hint: "Peek at the sign ideas in Merch & Signs for inspiration.",
+    kind: "text",
+  },
+  {
+    id: "shop-helper",
+    section: "Your Shop & Space",
+    prompt: "Do you stitch solo, or do you have help in the shop?",
+    kind: "text",
+  },
+  {
+    id: "shop-busy",
+    section: "Your Shop & Space",
+    prompt: "When is the shop busiest — certain days, Saturday mornings, certain seasons?",
+    kind: "text",
+  },
+  {
+    id: "shop-before-come",
+    section: "Your Shop & Space",
+    prompt: "Anything customers should know before they come — parking, which door, call first?",
+    kind: "text",
+  },
+  {
+    id: "shop-tour",
+    section: "Your Shop & Space",
+    prompt: "If we filmed a little tour of your shop for the website, what three things have to be in it?",
+    kind: "text",
+  },
+  {
+    id: "site-feel",
+    section: "Your New Website",
+    prompt: "When somebody lands on your new website, what should they feel in the first five seconds?",
+    kind: "text",
+  },
+  {
+    id: "site-video",
+    section: "Your New Website",
+    prompt:
+      "Your current site's video section still says “Say something interesting about your business here.” If we filmed you for real, what should that video say?",
+    kind: "text",
+  },
+  {
+    id: "site-photos",
+    section: "Your New Website",
+    prompt:
+      "Your current site uses stock photos. Which of your real pieces absolutely have to be on the new site? (Upload them in My Photos & Work!)",
+    kind: "text",
+  },
+  {
+    id: "site-newsletter",
+    section: "Your New Website",
+    prompt:
+      "Your site offers 10% off a first purchase for newsletter signups. Keep that offer on the new site?",
+    kind: "choice",
+    choices: ["Yes, keep the 10% offer", "Change the offer", "Drop the newsletter", "Not sure yet"],
+  },
+  {
+    id: "site-dream",
+    section: "Your New Website",
+    prompt: "If your website could do ONE magic thing for your business, what would it be?",
+    kind: "text",
+  },
+  {
+    id: "site-reviews",
+    section: "Your New Website",
+    prompt: "Should your new site show customer reviews and kind words?",
+    kind: "choice",
+    choices: ["Yes, front and center", "Yes, a small section", "Not yet"],
+  },
+  {
+    id: "site-faq",
+    section: "Your New Website",
+    prompt:
+      "What questions do customers ask you over and over? Your new site can answer them before they even call.",
+    kind: "text",
+  },
+  {
+    id: "dream-year",
+    section: "Dreams & What's Next",
+    prompt: "One year from now, what does Patches look like if everything goes right?",
+    kind: "text",
+  },
+  {
+    id: "dream-teach",
+    section: "Dreams & What's Next",
+    prompt: "Would you ever teach embroidery classes or host stitch nights at the shop?",
+    kind: "choice",
+    choices: ["Yes — classes", "Yes — stitch nights", "Both!", "Not for me"],
+  },
+  {
+    id: "dream-hire",
+    section: "Dreams & What's Next",
+    prompt: "If the orders keep growing, would you bring on help? What would you hand off first?",
+    kind: "text",
+  },
+  {
+    id: "dream-second",
+    section: "Dreams & What's Next",
+    prompt: "Dream big: a second machine? A bigger space? A product line of your own? What's the dream?",
+    kind: "text",
+  },
+  {
+    id: "dream-online",
+    section: "Dreams & What's Next",
+    prompt: "Would you sell ready-made pieces online — patches, gifts, seasonal things — shipped anywhere?",
+    kind: "choice",
+    choices: ["Yes, let's do it", "Maybe later", "No — custom orders only"],
+  },
+  {
+    id: "dream-collab",
+    section: "Dreams & What's Next",
+    prompt: "Who in Memphis would you love to team up with — a boutique, a church, a school, another maker?",
+    kind: "text",
+  },
+  {
+    id: "dream-ten",
+    section: "Dreams & What's Next",
+    prompt: "Ten years got you here. Where do the NEXT ten take you?",
+    kind: "text",
+  },
+  {
+    id: "check-monogram",
+    section: "Checking Our Notes",
+    prompt:
+      "We found an Instagram called “Pats Monogram” (@patsmonograms) that locals recommend for uniforms — but it says it's been around since 1968, and that doesn't match your ten years. Is that you, or a different business?",
+    kind: "choice",
+    choices: ["That's me", "That's not me", "Not sure — let me check"],
+  },
+  {
+    id: "check-email",
+    section: "Checking Our Notes",
+    prompt:
+      "Your card says patchesembroidery@gmail.com. We also saw patchesembroidery59@gmail.com on one listing — is that one yours too, or a mistake out there?",
+    kind: "choice",
+    choices: ["Only the card email is mine", "Both are mine", "Not sure"],
+  },
+  {
+    id: "check-hours",
+    section: "Checking Our Notes",
+    prompt:
+      "Listings show your hours as Mon–Fri 10 to 5 and Saturday 9 to 12. Still right?",
+    kind: "choice",
+    choices: ["Yes, that's right", "No — I'll write the right ones", "They change by season"],
+  },
+  {
+    id: "check-grameen",
+    section: "Checking Our Notes",
+    prompt:
+      "Ms GCP's Grameen America group is a circle of Memphis women business owners helping each other with AI and marketing. Would you like to be part of that circle?",
+    kind: "choice",
+    choices: ["Yes, count me in", "Tell me more first", "Not right now"],
+  },
+  {
+    id: "check-name",
+    section: "Checking Our Notes",
+    prompt:
+      "Listings show your name as Patricia Rice-Arnold. On the new website, which name should customers see?",
+    kind: "choice",
+    choices: ["Pat Arnold", "Patricia Rice-Arnold", "Just Pat"],
+  },
+  {
+    id: "fun-superpower",
+    section: "Just For Fun",
+    prompt: "If your sewing machine had a superpower, what would it be?",
+    kind: "text",
+  },
+  {
+    id: "fun-song",
+    section: "Just For Fun",
+    prompt: "What song is playing in the shop while you stitch?",
+    kind: "text",
+  },
+  {
+    id: "fun-dream-order",
+    section: "Just For Fun",
+    prompt: "Dream order, no limits: who would you stitch for, and what would you make them?",
+    kind: "text",
+  },
+  {
+    id: "fun-advice",
+    section: "Just For Fun",
+    prompt: "What would you tell a woman in Memphis thinking about starting her own business?",
+    kind: "text",
+  },
+  {
+    id: "fun-anything",
+    section: "Just For Fun",
+    prompt: "If you could embroider anything in the world — no rules, no limits — what would it be?",
+    kind: "text",
+  },
+  {
+    id: "fun-mood",
+    section: "Just For Fun",
+    prompt: "Pick a thread color that matches your mood today. (Then go find it in Picks and tap it!)",
+    kind: "text",
+  },
+  {
+    id: "fun-sentence",
+    section: "Just For Fun",
+    prompt: "Finish this sentence: “Nobody stitches a ______ like Pat.”",
+    kind: "text",
+  },
+];
+
+/* ---------------- 100 ways to make money ----------------
+   From the Dec 7, 2026 draft prepared for Pat (workspace/campaign/
+   pat-arnold-soul-log/100-ways-to-make-money-DRAFT.md). Ideas for her to
+   pick from — nothing here is a promise she offers it yet, and no prices
+   are set: prices are hers. Every idea builds on what her card already
+   says she does. */
+
+
+const MONEY_WAYS = [
+  {
+    id: "teams",
+    title: "Team & group apparel — her core, 10 years strong",
+    range: "1–15",
+    ideas: [
+      "School spirit wear — embroidered polos, tees and hoodies for one Memphis school, reordered every semester.",
+      "Sports team uniforms — jerseys, warm-ups and duffel bags with names and numbers stitched in.",
+      "Cheer and dance team jackets — names on the back, team logo on the front.",
+      "Band and choir apparel — matching embroidered shirts for performances and trips.",
+      "Family reunion shirts — one design, every size, ordered as a set with a deadline.",
+      "Church choir robes and stoles — embroidered names, crosses, church logo.",
+      "Fraternity and sorority apparel — letters, line jackets, probate shirts.",
+      "Class reunion packages — shirt + cap + tote in one bundle, priced per person.",
+      "Youth league coach and parent shirts — matching sets for the whole sideline.",
+      "Company picnic and field-day shirts — bulk order, one design, whole staff.",
+      "Club and organization jackets — embroidered crests for motorcycle clubs, veterans groups, lodges.",
+      "Wedding party robes and shirts — bride, bridesmaids, matching sets for the morning of.",
+      "Bachelorette and birthday squad shirts — small runs, fast turnaround.",
+      "School staff appreciation shirts — “Best Teacher” monogrammed gifts, ordered by the PTA.",
+      "Booster club spirit packs — shirt, cap and drawstring bag sold together at games.",
+    ],
+  },
+  {
+    id: "workwear",
+    title: "Workwear & uniforms — steady repeat business",
+    range: "16–27",
+    ideas: [
+      "Small-business logo polos — plumbers, cleaners, salons, food trucks; reorder when they hire.",
+      "Restaurant staff aprons — embroidered names and restaurant logo.",
+      "Medical scrubs with names — monogrammed scrub tops for nurses and techs.",
+      "Salon and barber capes and aprons — shop logo stitched in.",
+      "Real-estate team polos — agent name + brokerage logo.",
+      "Security and event-staff shirts — clear embroidered titles, bulk orders.",
+      "Delivery and driver shirts — company logo, driver name.",
+      "Church usher and greeter vests — embroidered church name.",
+      "Daycare and school staff polos — staff names, school logo.",
+      "Gym and fitness trainer shirts — trainer name + gym logo.",
+      "Name badges, embroidered — soft badges for uniforms instead of plastic pins.",
+      "Work jackets with company logo — embroidered left-chest logo, name on the sleeve.",
+    ],
+  },
+  {
+    id: "patches",
+    title: "Patches — her namesake product",
+    range: "28–39",
+    ideas: [
+      "Custom iron-on patches for jackets and jeans — customer brings the idea, she stitches it.",
+      "Morale patches for first responders and military families.",
+      "School mascot patches — sold at games and school stores.",
+      "Memorial patches — a name and dates stitched for a loved one, for a jacket or quilt.",
+      "Team logo patches — sew-on patches for bags, hats and uniforms.",
+      "Baby milestone patches — month-by-month patches for photo outfits.",
+      "Pet patches — pet's name for collars, vests and bandanas.",
+      "Biker and club patches — large back patches and rockers.",
+      "Patch mystery packs — five surprise patches in a pack, sold online and at the shop.",
+      "Patch-of-the-month club — subscribers get a new Memphis-themed patch every month.",
+      "DIY patch kits — patch + thread + instructions, for craft fairs and gifts.",
+      "Hat patches — leather or embroidered patches pressed onto caps.",
+    ],
+  },
+  {
+    id: "gifts",
+    title: "Personal, monogrammed & gift embroidery",
+    range: "40–54",
+    ideas: [
+      "Monogrammed towels and bath sets — wedding and housewarming gifts.",
+      "Baby blankets with name and birth date stitched in.",
+      "Baby onesies and bibs — monogrammed gift sets.",
+      "Wedding handkerchiefs — names and date stitched for the couple.",
+      "Anniversary pillows — names and year stitched on a keepsake pillow.",
+      "Graduation stoles and caps — name, school, year.",
+      "Monogrammed tote bags — everyday bags with initials.",
+      "Embroidered Christmas stockings — family names, ordered every November.",
+      "Holiday ornaments — stitched ornaments with a name and year.",
+      "Pet bandanas with the pet's name.",
+      "Embroidered denim jackets — customer brings a jacket, she adds art on the back.",
+      "Quilt labels and quilt squares — stitched labels for handmade quilts.",
+      "Memorial pillows — from a loved one's shirt, with a name stitched in.",
+      "Housewarming door hangers and pillows — family name stitched.",
+      "Prom and homecoming keepsakes — embroidered sashes and clutches.",
+    ],
+  },
+  {
+    id: "faith",
+    title: "Faith & church — her real voice",
+    range: "55–62",
+    ideas: [
+      "Church anniversary shirts — congregation-wide order for the big day.",
+      "Pastor appreciation gifts — monogrammed robe, stole or Bible cover.",
+      "Bible covers with name stitched in.",
+      "Prayer shawls with a stitched blessing or name.",
+      "Church conference and convention apparel — matching shirts for the whole trip.",
+      "Gospel choir uniforms — matching embroidered tops.",
+      "Faith-based gift line — “Blessed,” “God is still writing my story” stitched on tees, totes and pillows.",
+      "Vacation Bible School shirts — kids' shirts, one design, whole week.",
+    ],
+  },
+  {
+    id: "memphis",
+    title: "Events, seasons & local Memphis",
+    range: "63–72",
+    ideas: [
+      "Memphis-themed apparel — “Memphis Made” tees, caps and totes for locals and tourists.",
+      "Beale Street and Grizzlies-style fan gear — city pride embroidery (her own designs, no team logos without license).",
+      "Festival vendor booth — patches, caps and tees at Memphis festivals and markets.",
+      "Holiday gift bundles — monogrammed stocking + ornament + towel in one box.",
+      "Black History Month line — stitched designs celebrating Memphis history.",
+      "Back-to-school packs — monogrammed backpack, lunch bag and shirt.",
+      "Senior-year packages — class shirt, stole and cap decoration in one bundle.",
+      "Promposals and graduation gifts — stitched keepsakes ordered in spring.",
+      "Juneteenth and community celebration shirts — group orders for the day.",
+      "Corporate holiday gifts — embroidered gifts with a company logo for clients and staff.",
+    ],
+  },
+  {
+    id: "online",
+    title: "Online, AI & the new website — the growth engine",
+    range: "73–84",
+    ideas: [
+      "Online ordering on her own site — customers pick a product, upload their image, and pay without calling.",
+      "Appointment booking on the site — customers book a fitting or drop-off time; no more phone tag.",
+      "On-site image generator — a customer types an idea or a logo and watches it sketched right on her site, then books the stitching.",
+      "“Design it with Pat” video calls — paid 15-minute sessions where she helps a customer finish their design.",
+      "Etsy shop for patches and monogrammed gifts — Memphis designs sold nationwide while she sleeps.",
+      "Instagram and TikTok shop — patches and tees sold straight from her posts.",
+      "Reels of the stitching itself — machine running, thread changing, finished piece revealed; orders come from the comments.",
+      "Before-and-after posts — plain shirt in, finished piece out; the best ad she already owns.",
+      "Email list from her site — 10% off first order (she already offers it) brings people back for holidays and reunions.",
+      "Embroidery job boards — bid on commission jobs posted online for custom stitching.",
+      "Local business outreach — one email a week to a Memphis business that needs logo apparel.",
+      "Gift cards on her site — sold online, redeemed in the shop.",
+    ],
+  },
+  {
+    id: "teaching",
+    title: "Teaching, workshops & community",
+    range: "85–92",
+    ideas: [
+      "“Learn to embroider” beginner classes in her shop — Saturday mornings, all supplies included.",
+      "Kids' stitching camp — summer week, kids leave with a patch they made.",
+      "Patch-making birthday parties — kids stitch their own patch at the party.",
+      "Church and school group workshops — she teaches a group, they each take home a piece.",
+      "Monogramming masterclass — advanced class for people who want to sell their own stitching.",
+      "Machine-embroidery troubleshooting sessions — paid help for people stuck on their own machines.",
+      "Grameen group stitch circle — the women in Ms GCP's group bring their business ideas; she stitches samples for them.",
+      "Community sewing nights — open table once a month, new customers walk in and stay.",
+    ],
+  },
+  {
+    id: "recurring",
+    title: "Recurring, bundles & business-to-business",
+    range: "93–100",
+    ideas: [
+      "Subscription patch club — monthly patch in the mail, billed every month.",
+      "Uniform refresh contracts — a business reorders the same polos every quarter, automatically.",
+      "School yearly contract — one school's spirit wear, every year, same designs.",
+      "Team season packages — full season's apparel in one order, one invoice.",
+      "Corporate swag boxes — embroidered cap + shirt + tote in a box for new hires.",
+      "Wholesale patches to Memphis boutiques and gift shops — her patches on their shelves, her name on the tag.",
+      "White-label stitching for other sellers — she stitches what other shops sell, paid per piece.",
+      "“One stitch at a time” story products — her own line, her own words on every piece, sold as the brand she already is.",
+    ],
+  },
+];
+
+/* ---------------- the design lane: tees she could sell ----------------
+   Original designs made for Pat by her Soul Log team. She already has the
+   machines, the thread and ten years of hands — these are finished designs
+   shown on finished shirts, ready for her to stitch and stock. She picks
+   which ones she wants to sell first; nothing is priced here, prices are
+   hers. */
+
+
+const FUNNY_TEES = [
+  {
+    id: "funny-sewciopath",
+    name: "Sewciopath",
+    blurb: "For the stitcher who's one project away from the edge — and proud of it. The one everybody tags their sewing friend in.",
+    img: "assets/780295cfda05a2bb.webp",
+  },
+  {
+    id: "funny-sharp",
+    name: "Pretty Things, Sharp Objects",
+    blurb: "Sweet and a little dangerous — scissors up front. Gift-shop gold for crafty women.",
+    img: "assets/df7a0a7070e93de3.webp",
+  },
+  {
+    id: "funny-therapy",
+    name: "Thread Therapy — In Session",
+    blurb: "Cheaper than therapy and you get a shirt. Spool on the couch, needle listening.",
+    img: "assets/68a14140625f813b.webp",
+  },
+  {
+    id: "funny-fabric",
+    name: "Will Work For Fabric",
+    blurb: "Every quilter and stitcher alive pleads guilty. A stack of fabric says it all.",
+    img: "assets/5a546b64bce8dd30.webp",
+  },
+];
+
+const FAITH_TEES = [
+  {
+    id: "faith-blessed",
+    name: "Blessed · Creative · Unstoppable",
+    blurb: "Her own three words from her portrait, wreathed in roses. This one is already hers — it just needed a shirt.",
+    img: "assets/8766880f261117a6.webp",
+  },
+  {
+    id: "faith-story",
+    name: "God Is Still Writing My Story",
+    blurb: "Her signature line with a needle writing across an open book. Church groups will order these by the dozen.",
+    img: "assets/9d2f3b55c603b9a5.webp",
+  },
+  {
+    id: "faith-cross",
+    name: "One Stitch At A Time",
+    blurb: "Her other signature line around a golden cross wrapped in roses — anniversary and pastor-gift ready.",
+    img: "assets/537f100440233e98.webp",
+  },
+  {
+    id: "faith-dove",
+    name: "Faith Over Fear",
+    blurb: "A dove carrying pink thread. For every woman walking through something — which is every woman.",
+    img: "assets/75a16a7bd45140d0.webp",
+  },
+];
+
+const MEMPHIS_TEES = [
+  {
+    id: "memphis-made",
+    name: "Memphis Made",
+    blurb: "Skyline, pyramid and bridge in her pink and gold — her own voice line, finally on a shirt. Tourist and hometown money.",
+    img: "assets/3e67e15ca3ef214b.webp",
+  },
+  {
+    id: "memphis-901",
+    name: "The 901 Crown",
+    blurb: "Big 901, crown on the 9, needle through the 0. The one that gets photographed at games.",
+    img: "assets/65056c0f6def69d4.webp",
+  },
+  {
+    id: "memphis-guitar",
+    name: "Stitched In The 901",
+    blurb: "A guitar wrapped in her thread — Beale Street energy, stitched not printed. Nobody else in town sells this.",
+    img: "assets/8033b4e2535e2594.webp",
+  },
+  {
+    id: "memphis-magnolia",
+    name: "Memphis Magnolia Script",
+    blurb: "Her city in flowing script with a magnolia through the letters — the pretty one, for the boutique crowd.",
+    img: "assets/7e2e40872bc77a69.webp",
+  },
+];
+
+/* ---------------- her brand, everywhere ---------------- */
+
+
+const BRANDING = [
+  {
+    id: "brand-board",
+    name: "The Brand Board",
+    blurb: "Her whole look on one board — logo, colors, thread, patches. Everything she makes should match this.",
+    img: "assets/337b9324bede7b82.webp",
+  },
+  {
+    id: "brand-packaging",
+    name: "The Unboxing",
+    blurb: "Pink bag, tissue, gold heart sticker, hang tag tied with thread. Customers photograph this before they open it.",
+    img: "assets/a2cac46c6ae98939.webp",
+  },
+  {
+    id: "brand-stickers",
+    name: "Stickers & Hang Tags",
+    blurb: "Her spool, heart, crown and machine as stickers — one in every bag turns customers into billboards.",
+    img: "assets/47a4e6379fc53afd.webp",
+  },
+  {
+    id: "brand-bag",
+    name: "The Bag That Walks",
+    blurb: "Pat handing over the pink bag. Every bag leaving Brantley Road advertises the shop for free.",
+    img: "assets/0c77db491285fc55.webp",
+  },
+];
+
+/* ---------------- viral quotes ---------------- */
+
+const QUOTE_CARDS = [
+  {
+    id: "quote-imagine",
+    name: "“If you can imagine it, I can put it in stitches.”",
+    blurb: "Her tagline, on a card made to be shared.",
+    img: "assets/222b86a0adfb908e.webp",
+  },
+  {
+    id: "quote-blessed",
+    name: "“Blessed · Creative · Unstoppable”",
+    blurb: "Her three words, with the spool and the crown.",
+    img: "assets/4b868cbbe57ac6ca.webp",
+  },
+  {
+    id: "quote-stitch",
+    name: "“One stitch at a time.”",
+    blurb: "For the days the pile looks bigger than the day.",
+    img: "assets/1daa99525f6ce986.webp",
+  },
+  {
+    id: "quote-memphis",
+    name: "“Memphis Made”",
+    blurb: "Skyline, guitar, magnolia — home, stitched.",
+    img: "assets/e3324e9b8c66c143.webp",
+  },
+];
+
+const VIRAL_QUOTES = [
+  "If you can imagine it, I can put it in stitches.",
+  "Blessed · Creative · Unstoppable",
+  "One stitch at a time.",
+  "Memphis Made — and it shows.",
+  "God is still writing my story.",
+  "Purpose · Passion · Legacy",
+  "A plain shirt is just a stitch waiting to happen.",
+  "Ten years, one needle, zero shortcuts.",
+  "Your logo, but make it thread.",
+  "We don't do boring. We do embroidered.",
+  "Bring me the idea. I'll bring the stitches.",
+  "Stitched in the 901.",
+];
+
+/* ---------------- idea lists she can star ---------------- */
+
+const VIRAL_IDEAS = [
+  "Before-and-after reveals: plain shirt in, finished piece out — the reveal is the whole video.",
+  "Stain-cover challenges: followers send their worst stain, Pat covers it with a patch, filmed start to finish.",
+  "The 60-second monogram: race the clock stitching a name while the timer screams.",
+  "Ripped-jeans rescue day: one Saturday a month, walk-ins bring one ripped item, fixed while they watch.",
+  "Patch of the month: a new Memphis patch drops monthly — the 901 Crown first — and the town collects them.",
+  "Name that stitch: followers guess what she's stitching from a close-up; winner gets it free.",
+  "Two shirts enter: followers vote which design she stitches live on Friday.",
+  "The giant order stack: film the tower of folded team shirts before delivery — proof of work, Memphis style.",
+  "Grandma-test it: hand a finished piece to the toughest critic in the family and film her face.",
+  "Stitch my logo: local businesses send logos, she stitches one a week and tags them — free reach both ways.",
+  "Glow-thread night pieces: designs that glow under blacklight for party and probate season.",
+  "The unboxing stitch: every shipped order gets a 10-second video of its last stitch going in.",
+];
+
+const SOCIAL_IDEAS = [
+  "Post the machine, not just the product — people stop scrolling for the needle moving.",
+  "One reel a week: Monday's stack of blanks, Friday's finished stack. Same angle, every week.",
+  "Caption every post with a question — “What would you put on yours?” doubles the comments.",
+  "Go live for the last ten stitches of a big order; the reveal at the end is the hook.",
+  "Pin a “Start Here” post: what she stitches, where (3529 Brantley Rd), and the phone number — 901-230-5306.",
+  "Repost every customer photo wearing her work — their friends are her next customers.",
+  "Stitch-night stories: polls in Stories — this color or that one — then stitch the winner.",
+  "A monthly “Memphis Made” post tagging the team, church or business she stitched for.",
+  "Hashtag home base: #MemphisMade #StitchedInThe901 #PatchesEmbroidery on every single post.",
+  "Film Patches & Patchy “working” the counter — the mascots are built to be shared.",
+  "Birthday and anniversary shout-outs for repeat customers — small posts, huge loyalty.",
+  "Post prices sometimes. “Starting at…” posts end the phone tag and start the orders.",
+];
+
+const LOCAL_IDEAS = [
+  "One free stitched sample to one Memphis business a week — a polo with their logo — with a card in the bag.",
+  "Church anniversary season kit: show up with three samples (robe, banner, gift) before the committee meets.",
+  "Booster-club bundle: walk into one school with spirit-pack samples priced per kid.",
+  "Referral cards in every bag: “Give a friend 10% — get 10% back” — printed on her pink tags.",
+  "A patch on the counter jar: $5 grab patches by the register turn waiting time into money.",
+  "Team-mom network: one happy team mom with samples is worth a season of ads.",
+  "Partner with a Memphis boutique: her patches on their shelves, her name on the tag.",
+  "The Grameen circle: stitch logo samples for the women in Ms GCP's group — they all need branding too.",
+  "Festival booth twice a year: patches, caps and the mascots — let the town meet Patches & Patchy.",
+  "Leave-behinds: a stitched keychain with her card at every business she visits in the 901.",
+  "Review wall: print the kind words, frame them by the counter, photograph them for the website.",
+  "A standing “second Saturday” open house: coffee, the machine running, orders taken on the spot.",
+];
+
+/* ---------------- in this town: the storytime ----------------
+   Episode 1's full script, exactly as it runs as captions in the finished
+   60-second video: nine beats, Patches (pink yarn ball) narrating, ending
+   on Pat herself, big and proud with her Memphis jacket, and the flip line. The words are burned in as
+   captions, and the finished cut carries a narration voice (fast,
+   deadpan, pitched up) — a real human voice can still replace it. */
+
+const TOWN_BEATS = [
+  {
+    beat: "1 · The rule (0:00–0:10)",
+    line: "In this town, everybody throws away their ripped jeans. Except me. Huss, huss, huss.",
+  },
+  {
+    beat: "2 · Roll call (0:10–0:20)",
+    line: "You see Linda the needle. One rip in her jeans, straight in the trash. Kevin the spool. One hole in his shirt, gone. My grandma the pincushion. Her favorite jacket, elbow worn clean through, gone. Even the mayor, a big button, threw out a whole suit because one button popped off.",
+  },
+  {
+    beat: "3 · The exception (0:20–0:25)",
+    line: "But me? I keep mine. Because I know a lady on Brantley Road.",
+  },
+  {
+    beat: "4 · The plan / grind (0:25–0:35)",
+    line: "Day by day, I carried my ripped jeans to her shop. Five hundred stitches before breakfast. Huss, huss, huss.",
+  },
+  {
+    beat: "5 · The big day (0:35–0:45)",
+    line: "Then came the biggest cookout of the year. The whole town laughed at my patched jeans. “Who's the yarn ball in the rags?” Then the mayor needed fifty custom shirts by Friday, and every shop in town said no.",
+  },
+  {
+    beat: "6 · The win (0:45–0:50)",
+    line: "I took him to Pat. She stitched all fifty by Friday. Fifty shirts. All by herself. The music stopped. The whole town went silent.",
+  },
+  {
+    beat: "7 · The callback (0:50–0:53)",
+    line: "While you were out throwing clothes away... I was making money.",
+  },
+  {
+    beat: "8 · The flip (0:53–0:57)",
+    line: "Now the whole town brings their ripped clothes to 3529 Brantley Road instead of the trash. In this town, nobody throws away their ripped jeans anymore. Except the trash can. It's out of a job.",
+  },
+  {
+    beat: "9 · Last line (0:50–1:00, over Pat herself, big and proud)",
+    line: "And me? I make money now.",
+  },
+];
+
+const EPISODE2_BEATS = [
+  {
+    beat: "1 · The rule (first two seconds)",
+    line: "“In this town, every team wears matching shirts… except mine. Huss. Huss. Huss.” — this time Patchy narrates, and he does not blink the whole episode.",
+  },
+  {
+    beat: "2 · The roll call",
+    line: "The Bobbin Street Bobbins — thread spools, matching teal, names in gold. The Thimble Thrashers — matching silver, obviously. The Scissor Sisters softball team — matching pink, ironed. Even the Pincushion Pins bowling team matches, and half of them can't see over the ball return. Every team photo in this town looks like a yearbook. Every team but one.",
+  },
+  {
+    beat: "3 · The exception",
+    line: "Patchy's team is called the Loose Threads, and the name is a warning. Bea's shirt is inside out. Ned's is his grandfather's — it fits like a tent. Penny's has a mustard stain shaped exactly like Tennessee. The pink one belongs to Patches, who is not even ON the team, she just shows up. And Patchy is the captain. Patchy is the problem.",
+  },
+  {
+    beat: "4 · The problem & the plan",
+    line: "The problem: last season, the referee called Patchy OUT — not because he missed the ball, but because nobody could tell his team from the crowd, and the crowd got the point. Championship Saturday is in nine days, against the Bobbins. The plan: Patches drags him down Brantley Road to number 3529 — Patches Embroidery and Designs, where Pat Arnold has stitched for ten years and “Team & Group Apparel” is printed right on her card.",
+  },
+  {
+    beat: "5 · The big day",
+    line: "They walk in carrying a grocery bag of random blank shirts — three sizes, four colors, one of them is a pillowcase — and the shop goes quiet. Miss Bobbin snickers into her thread. Pat does not snicker. Pat dumps the bag on the counter, holds up the pillowcase, and says: “If you can imagine it, I can put it in stitches.” Plum shirts. Gold thread. A yarn-ball logo on the chest, names down the back. “Come back Friday.”",
+  },
+  {
+    beat: "6 · The twist",
+    line: "Saturday. The Loose Threads walk onto that field matching — plum and gold, PATCHY across the captain's back, BEA on the smallest shirt in town. Mayor Thimbleton drops his whistle. They lose the game 14 to 2. Nobody remembers the score. By Monday there is a line outside 3529 Brantley Rd: the Bobbins want new shirts, the Thrashers want warm-ups, and the Pincushion Pins are arguing about fonts. Patchy, deadpan: “…We started that.”",
+  },
+  {
+    beat: "7 · The flip (last line)",
+    line: "“In this town, every team wears matching shirts… and now they all get them from Pat.” Patches Embroidery and Designs · Pat Arnold · 3529 Brantley Rd, Memphis · Call her: 901-230-5306 · patchesembroidery@gmail.com · @patches_embroidery — “If you can imagine it, I can put it in stitches.” Huss. Huss. Huss.",
+  },
+];
+
+const TOWN_JOKES = [
+  "In this town, everybody's grandma has a shirt with her grandbabies' names on it — Pat stitched every single one.",
+  "In this town, a stain isn't the end of a shirt. It's the beginning of a patch.",
+  "In this town, the choir doesn't just sing in harmony — their robes match, because Pat did them all in one weekend.",
+  "In this town, nobody wears a plain tee to the family reunion. Nobody. Pat sees to that.",
+  "In this town, when your jeans rip, you don't cry. You call 901-230-5306.",
+  "In this town, the team moms can spot a Pat monogram from across the football field.",
+  "In this town, “I need it by Sunday” is not an emergency. It's a Tuesday.",
+  "In this town, ten years of stitches live at 3529 Brantley Rd — and the line forms early.",
+  "In this town, even the mascots are embroidered. Especially the mascots.",
+  "In this town, a logo isn't finished until it's thread. Print is just a rough draft.",
+];
+
+/* ---------------- the mascots ---------------- */
+
+
+const AD_GALLERY = [
+  {
+    id: "ad-duo-patches",
+    img: "assets/bbf4f68f9c405faa.webp",
+    title: "The Patch Board",
+    caption: "Every patch in the shop, held up by the two who “run” it. Patches picked the board. Patchy picked the order. They fought about it.",
+  },
+  {
+    id: "ad-duo-tees",
+    img: "assets/900c32e24e372294.webp",
+    title: "Fresh Stacks",
+    caption: "Folded, finished, and ready. The duo's favorite smell in the world is a fresh stack of tees.",
+  },
+  {
+    id: "ad-patches-solo",
+    img: "assets/8985b503d910951d.webp",
+    title: "Patches Sells The Heart",
+    caption: "Her best seller and she knows it. That patch is almost as big as her ego.",
+  },
+  {
+    id: "ad-patchy-solo",
+    img: "assets/bf46d3550ec5ce9d.webp",
+    title: "Patchy, Hoop King",
+    caption: "He spins a hoop like a basketball and somehow never drops it. Show-off.",
+  },
+  {
+    id: "ad-duo-machine",
+    img: "assets/3dfc98aeac2102ce.webp",
+    title: "The Pit Crew",
+    caption: "Custom work, full speed. Patches feeds the shirt, Patchy holds the thread, Pat does the actual work.",
+  },
+  {
+    id: "ad-duo-shop",
+    img: "assets/3829d1b9d061bfcf.webp",
+    title: "Open For Business",
+    caption: "3529 Brantley Rd. The hoop sign is up, the mascots are out front, and the door is open.",
+  },
+  {
+    id: "ad-patches-sale",
+    img: "assets/b6d3683d09c8ba52.webp",
+    title: "PATCH DAY ENERGY",
+    caption: "Nobody announces a patch drop like Patches. Nobody.",
+  },
+  {
+    id: "ad-patchy-custom",
+    img: "assets/2cd208f47d8b8140.webp",
+    title: "Custom? Custom.",
+    caption: "Patchy taking credit for a jacket Pat stitched. A tale as old as time.",
+  },
+];
+
+const FUNNY_ADS = [
+  {
+    id: "ad-funny-ripped",
+    img: "assets/5b60c15cc9faf9e8.webp",
+    title: "Jeans Emergency",
+    caption: "“We can save the leg.” Ripped jeans aren't dead — they're pre-patched. Bring them to Pat.",
+  },
+  {
+    id: "ad-funny-stain",
+    img: "assets/73efcc375284aa06.webp",
+    title: "The Stain Cover-Up",
+    caption: "Coffee: 0. Patch: 1. Any stain can be a flower if you believe — and if you call Pat.",
+  },
+  {
+    id: "ad-funny-plain",
+    img: "assets/fdeff03957bb8737.webp",
+    title: "Plain Tee Intervention",
+    caption: "That sad plain tee has suffered long enough. One crown later, it's the best-dressed shirt in Memphis.",
+  },
+  {
+    id: "ad-funny-name",
+    img: "assets/023c01a0abf39a60.webp",
+    title: "Put A Name On It",
+    caption: "A shirt without a name is just a rumor. Monograms make it official.",
+  },
+];
+
+const TOWN_SCENES = [
+  {
+    id: "town-street",
+    img: "assets/2d484d0b638434e6.webp",
+    title: "In This Town: The Strut",
+    caption: "Everybody on this street is wearing something Pat stitched. Everybody.",
+  },
+  {
+    id: "town-church",
+    img: "assets/20c2ef4d47cbd164.webp",
+    title: "In This Town: Sunday",
+    caption: "The choir comes out matching — because somebody on Brantley Road stayed up Saturday night stitching.",
+  },
+  {
+    id: "town-line",
+    img: "assets/2012784ecc7bff8f.webp",
+    title: "In This Town: The Line",
+    caption: "Ripped jeans, plain tees, work shirts — the line at 3529 Brantley Rd forms early, and Patches works it like a red carpet.",
+  },
+];
+
+const PATCHES_LINES = [
+  "I run this shop. Pat just works here.",
+  "I'm not tangled. I'm creatively wound.",
+  "Knot today.",
+  "I came unraveled once. ONCE. We don't talk about it.",
+  "Talk thread to me.",
+  "I'm 90% yarn and 100% in charge.",
+  "That rip? That's not damage, that's a doorway.",
+];
+
+const VIRAL_IMAGES = [
+  {
+    id: "viral-reel",
+    img: "assets/03d466df4dc43183.webp",
+    title: "Film The Stitch",
+    caption: "Phone on a tripod, ring light on, needle moving. The machine is the star — Pat just owns it.",
+  },
+  {
+    id: "viral-before-after",
+    img: "assets/9d3abd2b67e54c1e.webp",
+    title: "The Glow-Up",
+    caption: "Left: a shirt with no story. Right: the same shirt after Pat. This split image is the whole business in one picture.",
+  },
+];
+
+const SOCIAL_SPOTLIGHT = [
+  {
+    id: "social-phone",
+    img: "assets/da90edee623e8557.webp",
+    title: "Her Feed, Working",
+    caption: "A grid of patches, monograms and machines — that's not decoration, that's a storefront that never closes.",
+  },
+  {
+    id: "social-patches-scene",
+    img: "assets/7b2b1d26d0345fc5.webp",
+    title: "Pat & Patches, On Camera",
+    caption: "The mascot was born for this. Pat laughing, Patches posing, camera rolling — instant share material.",
+  },
+];
+
+const PATCHY_LINES = [
+  "…I said what I said.",
+  "I'm not the sidekick. I'm the plot twist.",
+  "Deadpan is a love language.",
+  "I don't do excited. I do ready.",
+  "Patches talks. I deliver.",
+  "One more word and I'm stitching it on your shirt.",
+  "Huss. Huss. Huss. (That's my hype chant. It's quiet. Like me.)",
+];
+
+const PORTRAITS=[
+{img:"assets/c2e2f488a29b604f.webp",title:"At her desk, stitching",caption:"Pat at her worktable on Brantley Road, hoop in hand, a wall of her own patches behind her."},
+{img:"assets/d8cd2b64e1345ccb.webp",title:"The finished piece",caption:"Holding up a denim jacket she finished — Memphis across the back, flowers, a bee, and “Stitch It.”"},
+{img:"assets/1cb9e77d5d676944.webp",title:"Behind the counter",caption:"Pat at her shop counter, handing a tray of fresh patches to a customer — “If you can imagine it, I can put it in stitches.”"},
+{img:"assets/906b9dc76f94e357.webp",title:"Memphis, one stitch at a time",caption:"Up close, stitching the Memphis skyline and the bridge into a hoop."},
+{img:"assets/4d93d3e31100684c.webp",title:"At the shop door",caption:"Waving from the doorway under the giant hoop sign — the Brantley Road welcome."},
+{img:"assets/57b9127de052d256.webp",title:"The big order",caption:"Packing a team order — stacks of finished shirts, the pink bag, the thank-you tag."},
+{img:"assets/ddf216461dc53e67.webp",title:"Market day",caption:"Her festival booth — banner up, tables full, the Memphis skyline behind her."}];
+const SECTIONS=[["home","Home"],["story","Your Story"],["gallery","Pat's Gallery"],["mascots","Patches & Patchy"],["picks","Picks"],["website","My Website"],["merch","Merch & Signs"],["funny","Funny Tees"],["faith","Faith Tees"],["memphis","Memphis Tees"],["branding","Her Brand"],["social","Social Media"],["viral","Viral Ideas"],["ads","Ad Gallery"],["quotes","Viral Quotes"],["questions","Questions"],["calendar","Shop Calendar"],["book","Book & Design"],["money","100 Ways"],["playtime","Playtime"],["work","My Photos & Work"]];
+const S={logo:"spool-heart",palette:"her-pink-plum",font:"signature-script",tagline:"hers",layout:"classic",mascot:"",sign:"",patches:new Set(),threads:new Set(),services:new Set(SERVICES),occasions:new Set(),faves:new Set(),stars:new Set(),answers:{}};
+function openLink(u){const a=document.createElement("a");a.href=u;document.body.appendChild(a);a.click();a.remove()}
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function toggleMenu(){const n=$("#topnav");n.classList.toggle("open");$("#menuBtn").setAttribute("aria-expanded",n.classList.contains("open"))}
+function go(id){const n=$("#topnav");if(n){n.classList.remove("open");const cur=SECTIONS.find(s=>s[0]===id);if(cur)$("#curRoom").textContent=cur[1]}document.querySelectorAll(".sec").forEach(e=>e.classList.toggle("on",e.id==="sec-"+id));document.querySelectorAll("#nav button").forEach(b=>b.setAttribute("aria-current",b.dataset.id===id?"page":"false"));window.scrollTo({top:0,behavior:"smooth"});refreshPreview();updateCounts()}
+$("#nav").innerHTML=SECTIONS.map(([id,l])=>`<button data-id="${id}" onclick="go('${id}')">${l}</button>`).join("");
+function title(script,h,lede){return `<div class="stitle"><div class="script">${script}</div><h2>${h}</h2></div>${lede?`<p class="lede">${lede}</p>`:""}`}
+function fig(img,t,c){return `<figure><img src="${img}" alt="${esc(c||t)}" loading="lazy" onclick="zoom(this)"><figcaption><b>${t}</b>${c?`<br>${c}`:""}</figcaption></figure>`}
+function favBtn(id,label){return `<button class="btn alt fav" data-fav="${id}" aria-pressed="false" onclick="toggleFav(this,'${id}','${esc(label)}')">♡ Make it a favorite</button>`}
+function toggleFav(btn,id,label){const on=S.faves.has(id);on?S.faves.delete(id):S.faves.add(id);btn.setAttribute("aria-pressed",!on);btn.textContent=!on?"♥ Favorite — "+label:"♡ Make it a favorite"}
+function starList(items,prefix){return items.map((t,i)=>{const id=prefix+"-"+i;return `<button class="star" aria-pressed="false" onclick="toggleStar(this,'${id}')"><span aria-hidden="true">☆</span> ${esc(t)}</button>`}).join("")}
+function toggleStar(btn,id){const on=S.stars.has(id);on?S.stars.delete(id):S.stars.add(id);btn.setAttribute("aria-pressed",!on);btn.firstElementChild.textContent=!on?"★":"☆"}
+function zoom(img){const lb=$("#lightbox");lb.querySelector("img").src=img.src;lb.querySelector("img").alt=img.alt;lb.querySelector("p").textContent=img.alt+" — tap anywhere to close";lb.classList.add("on")}
+$("#lightbox").onclick=()=>$("#lightbox").classList.remove("on");
+function sendBar(what){return `<div class="sendbar"><h3 style="font-size:28px;margin:0 0 8px">Send your ${what} back to us 💌</h3>
+<p class="note">This copy of your Soul Log is the shareable one, so it doesn't save on its own — nothing is lost, though. Tap below and your picks and answers ride along in a text or email to Lakeema and the Betty Plush family. Pick our name when your phone asks who to send it to.</p>
+<button class="btn" onclick="sendBack('sms')">📱 Text it back</button>
+<button class="btn alt" onclick="sendBack('mail')">✉️ Email it back</button>
+<button class="btn alt" onclick="copySummary(this)">📋 Copy it instead</button></div>`}
+function summary(){const L=["Hi Lakeema, it's Pat Arnold — here are my Soul Log picks and answers! 💗"];
+const logo=LOGOS.find(l=>l.id===S.logo),pal=PALETTES.find(p=>p.id===S.palette),font=FONTS.find(f=>f.id===S.font),tag=TAGLINES.find(t=>t.id===S.tagline);
+L.push("Logo: "+logo.name,"Colors: "+pal.name,"Lettering: "+font.name,"Tagline: "+tag.text,"Website layout: "+(SITE_LAYOUTS.find(l=>l.id===S.layout)||{}).name);
+if(S.mascot)L.push("Mascot favorite: "+S.mascot);
+if(S.sign)L.push("Shop sign: "+(SIGNS.find(s=>s.id===S.sign)||{}).name);
+if(S.patches.size)L.push("Favorite patches: "+[...S.patches].map(id=>(PATCHES.find(p=>p.id===id)||{}).name).join(", "));
+if(S.threads.size)L.push("Thread colors: "+[...S.threads].map(id=>(THREAD_COLORS.find(t=>t.id===id)||{}).name).join(", "));
+if(S.services.size)L.push("Feature on my website: "+[...S.services].join(", "));
+if(S.occasions.size)L.push("Gift-guide occasions: "+[...S.occasions].map(id=>(OCCASIONS.find(o=>o.id===id)||{}).name).join(", "));
+if(S.faves.size)L.push("Favorites I starred with a heart: "+[...S.faves].join(", "));
+const starText=[...S.stars].map(id=>{const el=document.querySelector(`[onclick*="'${id}'"]`);return el?el.textContent.replace("★","").trim():id});
+if(starText.length)L.push("Ideas I starred:\n• "+starText.join("\n• "));
+const ans=QUESTIONS.filter(q=>(S.answers[q.id]||"").trim());
+if(ans.length){L.push("\nMy answers:");ans.forEach(q=>L.push("Q: "+q.prompt+"\nA: "+S.answers[q.id].trim()))}
+["lane-first-pick","lane-split","lane-never"].forEach(id=>{if((S.answers[id]||"").trim())L.push(id+": "+S.answers[id].trim())});
+return L.join("\n")}
+function sendBack(kind){const body=encodeURIComponent(summary());openLink(kind==="sms"?("sms:?&body="+body):("mailto:?subject="+encodeURIComponent("Pat's Soul Log picks & answers")+"&body="+body))}
+function copySummary(btn){navigator.clipboard&&navigator.clipboard.writeText(summary()).then(()=>btn.textContent="✓ Copied — paste it in a text to us")}
+function updateCounts(){const a=QUESTIONS.filter(q=>(S.answers[q.id]||"").trim()).length;const el=$("#ansCount");if(el)el.textContent=a+"/"+QUESTIONS.length;const p=$("#pickCount");if(p)p.textContent=[S.logo,S.palette,S.font,S.tagline,S.layout,S.mascot].filter(Boolean).length+"/6"}
+function previewHTML(){const pal=PALETTES.find(p=>p.id===S.palette),font=FONTS.find(f=>f.id===S.font),logo=LOGOS.find(l=>l.id===S.logo),tag=TAGLINES.find(t=>t.id===S.tagline);
+const patches=PATCHES.filter(p=>S.patches.has(p.id));const tees=[...FUNNY_TEES,...FAITH_TEES,...MEMPHIS_TEES].filter(t=>S.faves.has(t.id));
+const sign=SIGNS.find(s=>s.id===S.sign);
+return `<div class="preview" style="background:${pal.bg};color:${pal.text};font-family:${font.body}">
+<div class="ph" style="background:${pal.surface}"><img src="${logo.img}" alt="${logo.name} logo"><div><div style="font-family:${font.heading};color:${pal.primary};font-size:34px;line-height:1">Patches</div><div style="letter-spacing:.18em;font-weight:900;font-size:13px;color:${pal.accent}">EMBROIDERY AND DESIGNS</div></div><div style="margin-left:auto;background:${pal.accent};color:#fff;border-radius:999px;padding:8px 16px;font-weight:900">${FACTS.phone}</div></div>
+<div style="background:${pal.surface}"><img class="heroimg" src="assets/44fd16097783cc3d.webp" alt="Pat's animated character at her embroidery desk">
+<div class="body"><p style="font-family:${font.heading};color:${pal.primary};font-size:clamp(30px,6vw,44px);margin:0">${esc(tag.text)}</p>
+<p>Custom embroidery, monograms and logos in Memphis — ${FACTS.years}. Quality materials, fast turnaround, custom designs.</p>
+<span style="background:${pal.accent};color:#fff;border-radius:999px;padding:12px 24px;font-weight:900;display:inline-block">Start an order — ${FACTS.phone}</span></div></div>
+${S.layout==="shopfront"?`<div style="background:${pal.gold};color:#2e1225;text-align:center;font-weight:900;padding:14px">Visit the shop · ${FACTS.address} · ${FACTS.hours}</div>`:""}
+<div class="body"><h3 style="color:${pal.primary};font-size:28px">What Pat Stitches</h3><div class="svc" style="color:${pal.accent}">${[...S.services].map(s=>`<div style="background:${pal.surface};color:${pal.text}">${esc(s)}</div>`).join("")}</div></div>
+<div class="body" style="background:${pal.surface}"><h3 style="color:${pal.primary};font-size:28px">Patch Favorites</h3>${patches.length?`<div class="patchesrow">${patches.map(p=>`<img src="${p.img}" alt="${p.name} embroidered patch">`).join("")}</div>`:`<p>Your favorite patches will live here — pick them in Picks.</p>`}</div>
+${tees.length?`<div class="body"><h3 style="color:${pal.primary};font-size:28px">Tees She'd Sell</h3><div class="grid">${tees.slice(0,4).map(t=>fig(t.img,t.name,"")).join("")}</div></div>`:""}
+${S.occasions.size?`<div class="body" style="background:${pal.surface}"><h3 style="color:${pal.primary};font-size:28px">Stitched For Every Occasion</h3><div class="svc">${OCCASIONS.filter(o=>S.occasions.has(o.id)).map(o=>`<div style="background:${pal.bg};color:${pal.text};border:0;text-align:left"><b style="color:${pal.primary}">${o.name}</b><br><span style="font-weight:600">${o.blurb}</span></div>`).join("")}</div></div>`:""}
+${sign?`<div class="body"><h3 style="color:${pal.primary};font-size:28px">Outside The Shop</h3><img src="${sign.img}" alt="${sign.name} shop sign idea" style="width:100%;border-radius:18px"><p>${sign.name} — the sign she'd love over the door on Brantley Road.</p></div>`:""}
+<div style="background:${pal.primary};color:${pal.bg};text-align:center;padding:22px"><b>Patches Embroidery and Designs</b><br>${FACTS.address}<br>${FACTS.hours}<br>${FACTS.phone} · ${FACTS.email}<br><span style="opacity:.85">One stitch at a time · Memphis Made</span></div></div>`}
+function refreshPreview(){document.querySelectorAll(".previewSlot").forEach(e=>e.innerHTML=previewHTML())}
+function pickGrid(items,key,imgFirst){return `<div class="grid">${items.map(it=>`<button class="pick" data-pick="${key}" data-id="${it.id}" aria-pressed="${S[key]===it.id}" onclick="setPick(this,'${key}','${it.id}')">${it.img?`<img src="${it.img}" alt="${esc(it.name)}" loading="lazy">`:""}<b>${it.name}${S[key]===it.id?" ✓":""}</b><span>${it.blurb||it.note||it.text||""}</span></button>`).join("")}</div>`}
+function setPick(btn,key,id){S[key]=id;document.querySelectorAll(`[data-pick="${key}"]`).forEach(b=>{const on=b.dataset.id===id;b.setAttribute("aria-pressed",on);const bb=b.querySelector("b");if(bb)bb.textContent=bb.textContent.replace(/ ✓$/,"")+(on?" ✓":"")});refreshPreview();updateCounts()}
+function toggleSet(btn,key,id){const set=S[key],on=set.has(id);on?set.delete(id):set.add(id);btn.setAttribute("aria-pressed",!on);refreshPreview()}
+function teeSection(script,h,lede,tees){return `<div class="wrap">${title(script,h,lede)}<div class="grid big">${tees.map(t=>`<div>${fig(t.img,t.name,t.blurb)}${favBtn(t.id,t.name)}</div>`).join("")}</div>${sendBar("favorites")}</div>`}
+function ideaCards(items){return `<div class="grid big">${items.map(a=>fig(a.img,a.title,a.caption)).join("")}</div>`}
+const M={};
+M.home=`<section class="hero"><img class="bg" src="assets/44fd16097783cc3d.webp" alt="Animated Pat Arnold at her embroidery desk, holding a hoop, with crochet hooks, thread spools, a sewing machine and patchwork around her"><div class="shade"></div>
+<img class="mascot m1" src="assets/83f6bca45da1ffe4.webp" alt="Patches, the pink yarn-ball mascot">
+<img class="mascot m2" src="assets/84f4ba75e3f491cc.webp" alt="Patchy, the teal yarn-ball mascot">
+<div class="inner"><div class="script">Welcome, Pat</div><h1>Patches Embroidery and Designs</h1>
+<div class="tag">“${FACTS.tagline}”</div>
+<p>This is your Soul Log — your story, your picks, your pictures, your whole world, made big and stitching itself together as you go. It's yours, Pat. Nobody else's. Made for you by Lakeema Hendricks of Betty Plush, who met you at the garment event the other night. 💗</p>
+<div class="ctas"><button class="btn" onclick="go('questions')">Start telling your story</button><button class="btn alt" onclick="go('picks')">Pick your look</button><button class="btn alt" onclick="go('gallery')">See yourself, big</button></div>
+<div class="voice">${FACTS.voiceLines.map(l=>`<span>${l}</span>`).join("")}</div>
+<p style="text-transform:uppercase;letter-spacing:.18em;font-size:16px">↓ Scroll — your whole world is below</p></div></section>
+<section class="fullvid"><video src="assets/d92d20455f68f755.mp4" poster="assets/c2e2f488a29b604f.webp" autoplay muted loop playsinline controls aria-label="Pat Arnold stitching at her embroidery desk, brought to life"></video>
+<div class="cap"><div class="script">Her desk, alive</div><p style="font-size:21px;font-weight:700;max-width:700px">Pat stitching at her worktable, one stitch at a time. Sound on or off, she keeps stitching.</p></div></section>
+<div class="wrap wide">
+<div class="grid"><div class="card"><div class="script" style="font-size:56px;color:var(--bright)">Your story</div><p style="font-size:34px;font-weight:900;margin:6px 0" id="ansCount">0/${QUESTIONS.length}</p><p>questions answered — every answer helps us build your website in your own words.</p><button class="btn" onclick="go('questions')">Keep going</button></div>
+<div class="card"><div class="script" style="font-size:56px;color:var(--bright)">Your look</div><p style="font-size:34px;font-weight:900;margin:6px 0" id="pickCount">5/6</p><p>picks made — logo, colors, lettering, tagline, layout, mascot.</p><button class="btn" onclick="go('picks')">Pick your look</button></div></div>
+<h3 class="sub">Your website, so far</h3><div class="previewSlot"></div>
+<button class="btn plum" onclick="go('website')">See the full website preview</button>
+<h3 class="sub">Pat, in pictures</h3><div class="grid big">${PORTRAITS.map(p=>fig(p.img,p.title,p.caption)).join("")}</div>
+<button class="btn plum" onclick="go('gallery')">See the whole gallery — big</button>
+<h3 class="sub">Your Soul Log, room by room</h3><div class="grid">
+${[["mascots","Patches & Patchy","Your yarn-ball mascots — loud one, quiet one. Pick your favorite."],["funny","Funny Tees","Sellable shirt designs, made for your machines — pick your first drops."],["viral","Viral Ideas","The “In This Town” storytime, funny service ads, and ideas built to share."],["ads","Ad Gallery","Patches & Patchy advertising the shop — patches, tees, custom work."],["branding","Her Brand","Brand board, bags, stickers, tags — and local Memphis moves."],["money","100 Ways","A hundred ways your needle can earn — star the ones you love."]].map(([id,t,x])=>`<button class="pick" onclick="go('${id}')"><b>${t}</b><span>${x}</span></button>`).join("")}</div>
+${sendBar("picks and answers")}</div>
+<section class="fullvid"><img src="assets/7202e3e1bc5c86d1.webp" alt="Animated Pat teaching an embroidery workshop, three women stitching at a table full of hoops and patchwork" style="width:100%;height:78svh;object-fit:cover;display:block">
+<div class="cap"><div class="script">Pat, the teacher</div><p style="font-size:21px;font-weight:700;max-width:760px">One of the dreams waiting in your Questions. Would you host stitch nights? Tell us in Dreams &amp; What's Next.</p></div></section>`;
+M.story=`<div class="wrap">${title("Ten years of stitches","Your Story")}
+<div class="grid big">${fig("assets/4d93d3e31100684c.webp","Welcome to Brantley Road","Pat at her own shop door — "+FACTS.address+". Ten years of Memphis walking in with an idea and walking out with it stitched. Tap the picture to see her up close.")}
+${fig("assets/1cb9e77d5d676944.webp","The woman behind the counter","Ten years of customers walking in with an idea and walking out with it stitched. The sign behind her says it the way she says it: “If you can imagine it, I can put it in stitches.”")}</div>
+<div class="facts">${[["Business",FACTS.business+" — "+FACTS.years],["Owner",FACTS.owner+" ("+FACTS.fullName+")"],["The shop",FACTS.address],["Hours",FACTS.hours],["Phone",FACTS.phone],["Email",FACTS.email],["Instagram",FACTS.instagram],["Facebook",FACTS.facebookPage],["Word of mouth",FACTS.rating],["Your mission",FACTS.mission],["Known for",FACTS.strengths.join(" · ")],["You are",FACTS.roles]].map(([k,v])=>`<div><b>${k}</b>${esc(v)}</div>`).join("")}</div>
+<div class="card"><h3 class="sub" style="margin-top:0">Your real voice</h3><p>From your own brand portrait — this is how your Soul Log and your new website should sound:</p>
+<ul style="font-size:22px;font-weight:800">${FACTS.voiceLines.map(l=>`<li>✦ ${l}</li>`).join("")}<li>✦ Plans · Goals · Faith · Hustle · Legacy</li></ul>
+<a class="btn alt" href="${FACTS.facebookPortrait}" target="_blank" rel="noreferrer">See your portrait post on Facebook</a></div>
+<div class="card"><h3 class="sub" style="margin-top:0">Why a new website?</h3>
+<p>Your current site is live, but it's still wearing stock photos, its video section still says “Say something interesting about your business here,” and there's no prices and no real order form — just a contact form. Your real story isn't on it anywhere. This Soul Log fixes all of that, with your work and your words.</p>
+<a class="btn alt" href="${FACTS.website}" target="_blank" rel="noreferrer">Visit your current site: ${FACTS.websiteLabel}</a></div>
+<div class="grid big">${fig("assets/7202e3e1bc5c86d1.webp","The next chapter?","Ten years in, the story keeps growing — maybe classes, maybe stitch nights, maybe a room full of women learning the craft from you. Your answers in Dreams & What's Next will write this part.")}
+${fig("assets/906b9dc76f94e357.webp","Memphis, in her hands","The skyline, the bridge, the river — her city, stitched by her hands. This is what “Memphis Made” looks like up close.")}
+${fig("assets/d8cd2b64e1345ccb.webp","The finished piece","That moment every customer waits for — the jacket done, held up for the reveal. Flowers, a bee, and Memphis across the back.")}</div></div>`;
+M.gallery=`<div class="wrap wide">${title("That's our Pat","Pat's Gallery","Pat in anime — at her desk, behind her counter, at the shop door, on market day, and holding her finished work. Tap any picture to see her up close.")}
+<div class="grid big">${PORTRAITS.map(p=>fig(p.img,p.title,p.caption)).join("")}
+${fig("assets/44fd16097783cc3d.webp","Her animated self","The one who greets everybody on the front page of this Soul Log.")}
+${fig("assets/7202e3e1bc5c86d1.webp","Pat, the teacher","A room full of women, learning the craft from her — one of the dreams waiting in her Questions.")}</div></div>`;
+M.mascots=`<div class="wrap">${title("The duo","Meet Patches &amp; Patchy","Every brand needs a face. Yours has two — and both of them are yarn. Patches and Patchy are the mascots of Patches Embroidery and Designs: they star in the ads, front the marketing, and say the things Pat is too polite to say. Here they are, side by side — pick your favorite, or claim the duo.")}
+<div class="grid big">
+${[["Patches","assets/83f6bca45da1ffe4.webp","The pink one","A big ball of pink yarn in a pink crochet outfit, push pins for antennae, crochet hooks for hands, and a grin stitched out of every color thread she could find. Loud, dramatic, allergic to boring. She thinks every problem in the world can be fixed with a patch — and she's mostly right.",PATCHES_LINES],
+["Patchy","assets/84f4ba75e3f491cc.webp","The teal one","A big ball of teal yarn in a crochet hoodie, safety pins everywhere, tongue out, zero excitement about anything — which is exactly why he's funny. Patchy is the deadpan: three words from him land harder than Patches' whole speech. He is never, ever wrong about a shirt.",PATCHY_LINES]].map(([name,img,color,person,lines])=>`<div class="card" style="margin:0"><img src="${img}" alt="${name}, ${color.toLowerCase()} yarn-ball mascot of Patches Embroidery and Designs" style="width:100%;border-radius:18px;cursor:zoom-in" onclick="zoom(this)">
+<h3 style="font-size:34px;margin:14px 0 2px">${name}</h3><p style="color:var(--bright);font-weight:900;margin:0">${color}</p><p>${person}</p>
+<h4>${name} says:</h4><ul>${lines.map(l=>`<li>“${l}”</li>`).join("")}</ul>
+<button class="btn" data-pick="mascot" data-id="${name}" aria-pressed="false" onclick="setPick(this,'mascot','${name}')">${name} is my favorite</button></div>`).join("")}
+</div><button class="btn plum" data-pick="mascot" data-id="The duo — both of them" aria-pressed="false" onclick="setPick(this,'mascot','The duo — both of them')">I claim the duo — both of them</button>
+${sendBar("mascot pick")}</div>`;
+M.picks=`<div class="wrap">${title("This or that, Pat","Make Your Picks","Tap what you love. Your website preview changes as you pick — then send your picks back to us at the bottom so we can build it your way.")}
+<h3 class="sub">1 · Pick your logo</h3>${pickGrid(LOGOS,"logo")}
+<h3 class="sub">2 · Pick your colors</h3><div class="grid">${PALETTES.map(p=>`<button class="pick" data-pick="palette" data-id="${p.id}" aria-pressed="${S.palette===p.id}" onclick="setPick(this,'palette','${p.id}')"><span style="display:flex;gap:8px">${[p.primary,p.accent,p.gold,p.bg].map(c=>`<span style="width:44px;height:44px;border-radius:50%;background:${c};border:1px solid rgba(0,0,0,.15);display:inline-block"></span>`).join("")}</span><b>${p.name}</b><span>${p.blurb}</span></button>`).join("")}</div>
+<h3 class="sub">3 · Pick your lettering</h3><div class="grid">${FONTS.map(f=>`<button class="pick" data-pick="font" data-id="${f.id}" aria-pressed="${S.font===f.id}" onclick="setPick(this,'font','${f.id}')"><span style="font-family:${f.heading};font-size:40px;color:var(--accent)">Patches</span><b>${f.name}</b><span>${f.blurb}</span></button>`).join("")}</div>
+<h3 class="sub">4 · Pick your tagline</h3><div class="grid">${TAGLINES.map(t=>`<button class="pick" data-pick="tagline" data-id="${t.id}" aria-pressed="${S.tagline===t.id}" onclick="setPick(this,'tagline','${t.id}')"><b>“${esc(t.text)}”</b><span>${t.note}</span></button>`).join("")}</div>
+<h3 class="sub">5 · Pick your favorite patches</h3><p class="note">Tap as many as you love — they show up on your website.</p>
+<div class="grid">${PATCHES.map(p=>`<button class="pick" aria-pressed="false" onclick="toggleSet(this,'patches','${p.id}')"><img src="${p.img}" alt="${p.name} embroidered patch" loading="lazy"><b>${p.name}</b></button>`).join("")}</div>
+<h3 class="sub">6 · Pick your thread colors</h3><div class="swatches">${THREAD_COLORS.map(t=>`<button class="sw" style="background:${t.hex}" title="${t.name}" aria-label="Pick ${t.name} thread" aria-pressed="false" onclick="toggleSet(this,'threads','${t.id}')"></button>`).join("")}</div>
+<h3 class="sub">7 · What should your website feature?</h3><div>${SERVICES.map(s=>`<button class="chip" aria-pressed="true" onclick="toggleSet(this,'services','${esc(s)}')">${esc(s)}</button>`).join("")}</div>
+<h3 class="sub">8 · Pick your website layout</h3>${pickGrid(SITE_LAYOUTS,"layout")}
+<h3 class="sub">Watch it change</h3><div class="previewSlot"></div>
+${sendBar("picks")}</div>`;
+M.website=`<div class="wrap">${title("Watch it stitch itself","My Website","This is your new patchwork website, building itself live from your picks — your logo, your colors, your lettering, your patches, your real work. Change anything in Picks and watch this page change with you.")}
+<div class="previewSlot"></div>
+<div class="card"><h3 class="sub" style="margin-top:0">Your order form will ask…</h3>
+<p>Your current site only has a contact form. Your new one gets a real order form:</p>
+<ul style="font-size:20px;font-weight:700">${["Your name & phone","What are we stitching?","Garment or item","Quantity & sizes","Your design or logo","Colors & thread","Need-it-by date","Anything else?"].map(x=>`<li>${x}</li>`).join("")}</ul></div>
+<div class="card"><h3 class="sub" style="margin-top:0">Your gift guide</h3><p>Every occasion is a stitching season. Tap the ones you want in your gift guide:</p>
+<div>${OCCASIONS.map(o=>`<button class="chip" aria-pressed="false" onclick="toggleSet(this,'occasions','${o.id}')">${o.name}</button>`).join("")}</div></div>
+<div class="card"><h3 class="sub" style="margin-top:0">Make it yours</h3>
+<div class="ctas"><button class="btn" onclick="go('picks')">Change my picks</button><button class="btn alt" onclick="go('work')">Add my real work</button><button class="btn alt" onclick="go('questions')">Answer more questions</button></div></div>
+${sendBar("website picks")}</div>`;
+M.merch=`<div class="wrap">${title("Wear your work","Merch &amp; Signs","Your stitching, on things people wear and carry — and the sign that stops traffic on Brantley Road.")}
+<h3 class="sub">Merch she'd make</h3><div class="grid big">${MERCH.map(m=>`<div>${fig(m.img,m.name,m.blurb)}${favBtn(m.id,m.name)}</div>`).join("")}</div>
+<h3 class="sub">The sign over the door</h3><p class="lede">Pick the one that feels like your shop — it shows up on your website.</p>
+<div class="grid big">${SIGNS.map(s=>`<button class="pick" data-pick="sign" data-id="${s.id}" aria-pressed="false" onclick="setPick(this,'sign','${s.id}')"><img src="${s.img}" alt="${s.name}" loading="lazy"><b>${s.name}</b><span>${s.blurb}</span></button>`).join("")}</div>
+${sendBar("merch favorites and sign pick")}</div>`;
+M.funny=`<div class="wrap">${title("The design lane","Funny Tees")}
+<div class="card"><h3 class="sub" style="margin-top:0">How this lane works</h3>
+<p>Pat, you already own everything this takes: the machines, the thread, and ten years of hands. These are finished designs shown on finished shirts, ready for you to stitch and stock — funny, faith, and Memphis, twelve in all across the next three rooms. Pick the ones you'd sell first; they appear on your website preview. Nothing is priced here — prices are yours.</p></div>
+<div class="grid big">${FUNNY_TEES.map(t=>`<div>${fig(t.img,t.name,t.blurb)}${favBtn(t.id,t.name)}</div>`).join("")}</div>
+<div class="card"><h3 class="sub" style="margin-top:0">Tell us about the lane</h3>
+${[["lane-first-pick","Of all twelve designs, which three would you put on the rack first?"],["lane-split","How should the money work between our design side and your making side? Say it your way — we'll write it up fair."],["lane-never","Anything you'd never put your name or your needle on? That line matters."]].map(([id,q])=>`<div class="q"><p>${q}</p><textarea rows="3" placeholder="Type it right here…" oninput="S.answers['${id}']=this.value;updateCounts()"></textarea></div>`).join("")}</div>
+${sendBar("tee picks")}</div>`;
+M.faith=teeSection("Stitched in faith","Faith Tees","Your own words, Pat — “God is still writing my story” is already yours. Pick the ones you'd sell first.",FAITH_TEES);
+M.memphis=teeSection("901 forever","Memphis Tees","Memphis pride, stitched instead of printed — that difference is the whole selling point. Pick the ones you'd sell first.",MEMPHIS_TEES);
+M.branding=`<div class="wrap">${title("One look, everywhere","Her Brand","A brand is when the bag, the sticker, the tag and the shirt all match — so Memphis recognizes you before they read your name.")}
+${ideaCards(BRANDING)}
+<h3 class="sub">Local Memphis moves</h3><p class="note">Star the ones you'd actually do.</p>${starList(LOCAL_IDEAS,"local")}
+${sendBar("brand stars")}</div>`;
+M.social=`<div class="wrap">${title("The feed is a storefront","Social Media")}
+${ideaCards(SOCIAL_SPOTLIGHT)}
+<h3 class="sub">Twelve ways to run the feed</h3><p class="note">Star the ones that sound like you.</p>${starList(SOCIAL_IDEAS,"social")}
+${sendBar("social stars")}</div>`;
+M.viral=`<div class="wrap">${title("In this town…","Viral Ideas","The format taking over TikTok: a deadpan storytime narrator, a town full of characters, and one lady on Brantley Road who saves the day. These are yours, Pat — Patches and Patchy star, you win.")}
+<h3 class="sub">Episode 1 — “Everybody throws away their ripped jeans… except me”</h3>
+<p class="lede">The finished cut: one full 60-second video, Patches narrating, ending on you big and proud with your Memphis jacket.</p>
+<video class="ep" src="assets/bdaf1621e0489f92.mp4" poster="assets/2012784ecc7bff8f.webp" controls playsinline preload="metadata" aria-label="In This Town, Episode 1 — the full 60-second storytime"></video>
+${TOWN_BEATS.map(b=>`<div class="beat"><b>${b.beat}</b><br>${esc(b.line)}</div>`).join("")}
+<h3 class="sub">The story cut</h3>
+<video class="ep" src="assets/bfb319ccf0185f83.mp4" poster="assets/2d484d0b638434e6.webp" controls playsinline preload="metadata" aria-label="In This Town story cut"></video>
+<h3 class="sub">Episode 2 — “Every team wears matching shirts except mine”</h3>
+<p class="lede">Patchy narrates this one, and he does not blink the whole episode.</p>
+<video class="ep" src="assets/e6294b9b3e94ea56.mp4" poster="assets/20c2ef4d47cbd164.webp" controls playsinline preload="metadata" aria-label="In This Town, Episode 2"></video>
+${EPISODE2_BEATS.map(b=>`<div class="beat"><b>${b.beat}</b><br>${esc(b.line)}</div>`).join("")}
+<h3 class="sub">Funny ads for real services</h3>${ideaCards(FUNNY_ADS)}
+<h3 class="sub">Around town</h3>${ideaCards(TOWN_SCENES)}
+<h3 class="sub">More “in this town” lines</h3>${starList(TOWN_JOKES,"joke")}
+<h3 class="sub">Twelve more viral plays</h3>${starList(VIRAL_IDEAS,"viral")}
+${ideaCards(VIRAL_IMAGES)}
+${sendBar("viral stars")}</div>`;
+M.ads=`<div class="wrap">${title("The duo at work","Ad Gallery","Patches and Patchy, advertising patchwork — together, solo, and taking credit for work Pat did.")}
+${ideaCards(AD_GALLERY)}${sendBar("favorite ads")}</div>`;
+M.quotes=`<div class="wrap">${title("Say it like you mean it","Viral Quotes","Quote cards built from your own lines, ready to post as-is — star the ones you'd share.")}
+<div class="grid big">${QUOTE_CARDS.map(q=>`<div>${fig(q.img,q.name,q.blurb)}${favBtn(q.id,"this quote card")}</div>`).join("")}</div>
+<h3 class="sub">Lines worth stealing (from yourself)</h3>${starList(VIRAL_QUOTES,"quote")}
+${sendBar("quote stars")}</div>`;
+M.questions=`<div class="wrap">${title("Tell it like it is","Questions For You")}
+<p class="lede"><span id="ansCount2">0</span> of ${QUESTIONS.length} answered. Answer as many or as few as you like, in your own words — then send them back to us with the button at the bottom, and we'll build your website out of your answers. This shareable copy doesn't save by itself, so send before you close it. 💗</p>
+${QUESTION_SECTIONS.map(sec=>`<h3 class="sub">${sec}</h3>`+QUESTIONS.filter(q=>q.section===sec).map(q=>`<div class="q card"><p>${esc(q.prompt)}</p>${q.hint?`<p class="note">${esc(q.hint)}</p>`:""}
+${q.kind==="choice"?`<div>${q.choices.map(c=>`<button class="chip" data-q="${q.id}" aria-pressed="false" onclick="answerChoice(this,'${q.id}','${esc(c).replace(/'/g,"\\'")}')">${esc(c)}</button>`).join("")}</div>`
+:`<textarea rows="3" placeholder="Type it right here…" aria-label="Your answer" oninput="S.answers['${q.id}']=this.value;updateCounts();document.getElementById('ansCount2').textContent=QUESTIONS.filter(x=>(S.answers[x.id]||'').trim()).length"></textarea>`}</div>`).join("")).join("")}
+${sendBar("answers")}</div>`;
+function answerChoice(btn,id,val){S.answers[id]=val;document.querySelectorAll(`[data-q="${id}"]`).forEach(b=>b.setAttribute("aria-pressed",b===btn));updateCounts();const e=document.getElementById("ansCount2");if(e)e.textContent=QUESTIONS.filter(x=>(S.answers[x.id]||"").trim()).length}
+M.calendar=`<div class="wrap">${title("Plan it in stitches","Shop Calendar","Your year, pinned down — order deadlines, church anniversaries, market days, and the seasons that fill the shop.")}
+<div class="grid">${SEASONS.map(s=>`<div class="card" style="margin:0"><div class="script" style="font-size:48px;color:var(--bright)">${s.name}</div><p><b>${s.months}</b></p><p><b>The rush:</b> ${s.rush}</p><p>${s.idea}</p></div>`).join("")}</div>
+<h3 class="sub">Stitched for every occasion</h3>
+<div class="grid">${OCCASIONS.map(o=>`<div class="card" style="margin:0"><b style="font-size:23px">${o.name}</b><p>${o.blurb}</p><button class="chip" aria-pressed="false" onclick="toggleSet(this,'occasions','${o.id}')">Put it in my gift guide</button></div>`).join("")}</div>
+<div class="card"><h3 class="sub" style="margin-top:0">Pin a date</h3>
+<label>What's coming up?<input type="text" id="calWhat" placeholder="Church anniversary, market day, team deadline…"></label>
+<label>When?<input type="date" id="calWhen"></label>
+<p class="note">This sends the date to Pat's own phone and email, so it's in the book.</p>
+<button class="btn" onclick="sendToPat('calendar')">📅 Text this date to Pat</button></div>
+${sendBar("calendar picks")}</div>`;
+M.book=`<div class="wrap">${title("Come sit with Pat","Book &amp; Design","This is the front counter of the future website, right here in the Soul Log — design a piece, book a time, and it all goes straight to Pat.")}
+<div class="card"><h3 class="sub" style="margin-top:0">🎨 Design Studio</h3>
+<p>Try a design on a tee — pick a color, type your words, choose a patch.</p>
+<div class="tee" id="teePrev" style="background:#ffffff;color:#2e1225"><img id="teePatch" src="assets/424535fb8f42a78e.webp" alt="Chosen patch on the tee"><div id="teeText" style="font-family:'Dancing Script',cursive;font-size:40px;font-weight:700">Memphis Made</div></div>
+<label>Tee color</label><div class="swatches">${[["White tee","#ffffff"],["Pink tee","#f6c6dd"],["Plum tee","#6d214f"],["Navy tee","#22355e"],["Black tee","#241423"]].map(([n,c])=>`<button class="sw" style="background:${c}" title="${n}" aria-label="${n}" onclick="teeColor('${c}')"></button>`).join("")}</div>
+<label>Your words<input type="text" id="designText" value="Memphis Made" oninput="document.getElementById('teeText').textContent=this.value"></label>
+<label>Lettering<select id="designFont" onchange="document.getElementById('teeText').style.fontFamily=this.value">
+<option value="'Dancing Script',cursive">Friendly Hand</option><option value="'Playfair Display',serif">Classic Serif</option><option value="'Pinyon Script',cursive">Script</option><option value="'Caveat',cursive">Notebook</option></select></label>
+<label>Patch<select id="designPatch" onchange="document.getElementById('teePatch').src=this.value">${PATCHES.map(p=>`<option value="${p.img}">${p.name}</option>`).join("")}</select></label>
+<button class="btn" onclick="sendToPat('design')">🧵 Text this design to Pat</button>
+<button class="btn alt" onclick="sendToPat('designMail')">✉️ Email it to Pat</button></div>
+<div class="card"><h3 class="sub" style="margin-top:0">📸 Already have your design?</h3>
+<p>Pick a photo of it to preview here, then attach that same photo to your text or email to Pat — pictures can't ride along in the link, so attach it before you hit send.</p>
+<input type="file" accept="image/*" aria-label="Choose a photo of your design" onchange="previewFile(this,'designPhoto')">
+<div id="designPhoto"></div>
+<button class="btn" onclick="sendToPat('design')">Text Pat about my design</button></div>
+<div class="card"><h3 class="sub" style="margin-top:0">📅 Book a stitching appointment</h3>
+<label>Your name<input type="text" id="bkName" placeholder="Your name"></label>
+<label>Your phone<input type="tel" id="bkPhone" placeholder="901-555-0100"></label>
+<label>What are we stitching?<input type="text" id="bkWhat" placeholder="Team shirts, a monogram, a jacket…"></label>
+<label>Preferred day<input type="date" id="bkDate"></label>
+<label>Anything else?<textarea id="bkNote" rows="3" placeholder="Sizes, colors, deadline…"></textarea></label>
+<p class="note">Shop hours: ${FACTS.hours} · ${FACTS.address}</p>
+<button class="btn" onclick="sendToPat('booking')">📱 Text my booking to Pat</button>
+<button class="btn alt" onclick="sendToPat('bookingMail')">✉️ Email my booking to Pat</button></div></div>`;
+function teeColor(c){const t=document.getElementById("teePrev");t.style.background=c;t.style.color=(c==="#ffffff"||c==="#f6c6dd")?"#2e1225":"#fff"}
+function previewFile(input,id){const f=input.files[0];if(!f)return;const url=URL.createObjectURL(f);document.getElementById(id).innerHTML=`<img src="${url}" alt="Your chosen photo, previewed here" style="width:100%;border-radius:18px;margin:12px 0"><p class="note">Looking good! Remember to attach this photo to your text or email.</p>`}
+function sendToPat(kind){let msg="";
+if(kind.startsWith("design")){const p=document.getElementById("designPatch");msg=`Hi Pat! I designed a piece in your Soul Log: “${document.getElementById("designText").value}” with the ${p.options[p.selectedIndex].text} patch. Can you stitch it for me?`}
+else if(kind.startsWith("booking")){msg=`Hi Pat, I'd like to book a stitching appointment.\nName: ${document.getElementById("bkName").value}\nPhone: ${document.getElementById("bkPhone").value}\nWhat: ${document.getElementById("bkWhat").value}\nPreferred day: ${document.getElementById("bkDate").value}\nNotes: ${document.getElementById("bkNote").value}`}
+else if(kind==="calendar"){msg=`Pat's shop calendar: ${document.getElementById("calWhat").value} — ${document.getElementById("calWhen").value}`}
+const body=encodeURIComponent(msg);
+openLink(kind.endsWith("Mail")?`mailto:${FACTS.email}?subject=${encodeURIComponent("From Pat's Soul Log")}&body=${body}`:`sms:+19012305306?&body=${body}`)}
+M.money=`<div class="wrap">${title("One stitch at a time","100 Ways to Make Money","A hundred ways your needle can earn, Pat — every one built on what your card already says you do. Star the ones you love and send them back; we'll help you chase the starred ones first. No prices set here — prices are yours.")}
+${MONEY_WAYS.map((c,ci)=>`<h3 class="sub">${c.range} · ${c.title}</h3>`+c.ideas.map((idea,i)=>{const n=MONEY_WAYS.slice(0,ci).reduce((a,x)=>a+x.ideas.length,0)+i+1;return `<button class="star" aria-pressed="false" onclick="toggleStar(this,'money-${n}')"><span aria-hidden="true">☆</span> <b>${n}.</b> ${esc(idea)}</button>`}).join("")).join("")}
+${sendBar("starred money ideas")}</div>`;
+M.playtime=`<div class="wrap">${title("Take a little break","Playtime","A little play between stitches — mix threads, match patches, count stitches, make a monogram.")}
+<div class="card"><h3 class="sub" style="margin-top:0">🧵 Thread Mixer</h3>
+<p>Tap a spool slot, then tap a thread color to fill it. Mix your perfect trio.</p>
+<div style="display:flex;gap:10px" id="spools"></div>
+<div id="trioBar" style="height:44px;border-radius:14px;margin:14px 0"></div>
+<p id="trioNames" style="font-weight:900;text-align:center"></p>
+<div class="swatches">${THREAD_COLORS.map(t=>`<button class="sw" style="background:${t.hex}" title="${t.name}" aria-label="Put ${t.name} in the chosen spool" onclick="fillSpool('${t.hex}')"></button>`).join("")}</div></div>
+<div class="card"><h3 class="sub" style="margin-top:0">🪡 Patch Match</h3>
+<p>Flip two cards. Match the patches. Patches is watching and judging, lovingly.</p>
+<div class="mem" id="mem"></div><p id="memMsg" style="font-weight:900"></p>
+<button class="btn alt" onclick="dealMem()">Shuffle &amp; play again</button></div>
+<div class="card"><h3 class="sub" style="margin-top:0">🧶 Stitch Counter</h3>
+<p style="font-size:64px;font-weight:900;margin:6px 0" id="stitchN">0</p>
+<button class="btn" onclick="stitch(1)">+1 stitch</button> <button class="btn alt" onclick="stitch(10)">+10</button> <button class="btn alt" onclick="stitch(-9999)">Start over</button></div>
+<div class="card"><h3 class="sub" style="margin-top:0">✒️ Monogram Maker</h3>
+<label>Initials<input type="text" id="monoIn" maxlength="3" value="PRA" oninput="document.getElementById('monoOut').textContent=this.value.toUpperCase()"></label>
+<div style="text-align:center;border:3px dashed var(--bright);border-radius:50%;width:230px;height:230px;margin:16px auto;display:flex;align-items:center;justify-content:center">
+<span id="monoOut" style="font-family:'Pinyon Script',cursive;font-size:76px;color:var(--accent)">PRA</span></div></div></div>`;
+let spools=["#d6337f","#6d214f","#c9a227"],activeSpool=0,stitchCount=0;
+function drawSpools(){$("#spools").innerHTML=spools.map((c,i)=>`<button aria-label="Spool slot ${i+1}" aria-pressed="${activeSpool===i}" onclick="activeSpool=${i};drawSpools()" style="flex:1;height:72px;border-radius:16px;background:${c};border:0;outline:${activeSpool===i?"4px solid var(--accent)":"1px solid var(--border)"}"></button>`).join("");
+$("#trioBar").style.background=`linear-gradient(90deg,${spools.join(",")})`;
+$("#trioNames").textContent="Your trio: "+spools.map(h=>(THREAD_COLORS.find(t=>t.hex===h)||{}).name||h).join(" · ")}
+function fillSpool(hex){spools[activeSpool]=hex;drawSpools()}
+function stitch(n){stitchCount=n<0?0:stitchCount+n;$("#stitchN").textContent=stitchCount}
+let memOpen=[],memDone=0,memLock=false;
+function dealMem(){const picks=PATCHES.slice(0,6);const deck=[...picks,...picks].sort(()=>Math.random()-.5);memOpen=[];memDone=0;
+$("#mem").innerHTML=deck.map((p,i)=>`<button data-pid="${p.id}" aria-label="Face-down patch card" onclick="flipMem(this)"><span class="back">🧵</span><img src="${p.img}" alt="${p.name} patch" style="display:none"></button>`).join("");
+$("#memMsg").textContent=""}
+function flipMem(btn){if(memLock||btn.dataset.done||memOpen.includes(btn))return;btn.querySelector("img").style.display="block";btn.querySelector(".back").style.display="none";memOpen.push(btn);
+if(memOpen.length===2){const[a,b]=memOpen;if(a.dataset.pid===b.dataset.pid){a.dataset.done=b.dataset.done=1;memOpen=[];memDone++;$("#memMsg").textContent=memDone===6?"🎉 All six matched! Patches approves. Huss, huss, huss.":memDone+" of 6 matched — keep going!"}else{memLock=true;setTimeout(()=>{[a,b].forEach(x=>{x.querySelector("img").style.display="none";x.querySelector(".back").style.display="flex"});memOpen=[];memLock=false},900)}}}
+M.work=`<div class="wrap">${title("Your real work shines","My Photos &amp; Work","Upload photos of pieces you've actually stitched, and add the services you offer — your real work, no stock photos. Preview them here, then text or email them to Lakeema so they land on your website.")}
+<div class="card"><h3 class="sub" style="margin-top:0">📸 A photo of my work</h3>
+<input type="file" accept="image/*" multiple aria-label="Choose photos of your work" onchange="previewMany(this)">
+<div id="workPhotos" class="grid"></div>
+<label>What is it?<input type="text" id="workTitle" placeholder="Memphis jacket, team shirts, baby blanket…"></label>
+<label>Tell its story<textarea id="workStory" rows="3" placeholder="Who was it for? What made it special?"></textarea></label>
+<button class="btn" onclick="sendWork()">📱 Text it to Lakeema</button>
+<p class="note">Attach the photo(s) to the text before you send — pictures can't ride along in the link.</p></div>
+<div class="card"><h3 class="sub" style="margin-top:0">🧵 A service I offer</h3>
+<label>Service<input type="text" id="svcName" placeholder="Monograms, team apparel, memorial patches…"></label>
+<label>Details<textarea id="svcDesc" rows="3" placeholder="What it includes, how long it takes…"></textarea></label>
+<label>Starting price (optional)<input type="text" id="svcPrice" placeholder="Starting at $…"></label>
+<button class="btn" onclick="sendService()">📱 Text this service to Lakeema</button></div>
+${sendBar("photos and services")}</div>`;
+function previewMany(input){$("#workPhotos").innerHTML=[...input.files].map(f=>`<figure><img src="${URL.createObjectURL(f)}" alt="Your work, previewed here"></figure>`).join("")}
+function sendWork(){const msg=`Hi Lakeema, it's Pat! Here's a piece of my real work for the website: ${document.getElementById("workTitle").value}. ${document.getElementById("workStory").value} (Photo attached!)`;openLink("sms:?&body="+encodeURIComponent(msg))}
+function sendService(){const msg=`Hi Lakeema, it's Pat! Add this service to my website: ${document.getElementById("svcName").value}. ${document.getElementById("svcDesc").value} ${document.getElementById("svcPrice").value}`;openLink("sms:?&body="+encodeURIComponent(msg))}
+$("#main").innerHTML=SECTIONS.map(([id])=>`<section class="sec" id="sec-${id}">${M[id]}</section>`).join("");
+drawSpools();dealMem();refreshPreview();updateCounts();go("home");
+</script>
+</body>
+</html>

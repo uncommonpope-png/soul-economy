@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Patches Embroidery and Designs — Memphis</title>
+<meta name="description" content="Custom embroidery in Memphis by Pat Arnold. Jackets, patches, tees, team apparel and gifts. If you can imagine it, I can put it in stitches.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Nunito:wght@600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--plum:#4a1236;--plum2:#6d214f;--pink:#d6337f;--blush:#fdf0f6;--gold:#c9a227;--ink:#2e1225;--thread:#f3b8d4}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{font-family:Nunito,system-ui,sans-serif;background:var(--blush);color:var(--ink);font-size:19px;line-height:1.55;overflow-x:clip;max-width:100vw}
+img{display:block;max-width:100%}a{color:inherit}
+::selection{background:var(--pink);color:#fff}
+nav{position:fixed;inset:0 0 auto;max-width:100vw;overflow:hidden;z-index:60;display:flex;align-items:center;gap:14px;padding:10px 16px;background:rgba(74,18,54,.94);backdrop-filter:blur(10px);color:#fff;box-shadow:0 8px 30px rgba(46,8,34,.35)}
+nav .brand{font-family:"Dancing Script",cursive;font-size:30px;line-height:1;white-space:nowrap}
+nav .links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none;min-width:0;flex:1 1 auto;justify-content:flex-end}
+nav .links::-webkit-scrollbar{display:none}
+nav .links a{padding:10px 13px;border-radius:999px;font-weight:900;font-size:15px;text-decoration:none;white-space:nowrap;transition:background .2s}
+nav .links a:hover,nav .links a:focus-visible{background:var(--pink)}
+nav .call{background:var(--gold);color:var(--plum);padding:11px 16px;border-radius:999px;font-weight:900;text-decoration:none;white-space:nowrap;font-size:15px}
+.progress{position:fixed;top:0;left:0;height:5px;background:linear-gradient(90deg,var(--gold),var(--pink),#ffd7ea);z-index:70;width:0}
+@media(max-width:760px){nav .brand{font-size:24px}nav{flex-wrap:wrap;gap:6px 8px;padding:10px 12px}nav .links{order:3;flex:1 1 100%;flex-wrap:wrap;overflow:visible;justify-content:flex-start}nav .links a{padding:8px 10px;font-size:14px}nav .call{margin-left:auto;padding:9px 12px}}
+.hero{position:relative;min-height:100svh;display:grid;align-items:end;overflow:hidden;background:var(--plum)}
+.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%;transform:scale(1.08);animation:heroZoom 18s ease-in-out infinite alternate}
+@keyframes heroZoom{to{transform:scale(1.16) translateY(-1.5%)}}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(74,18,54,.12) 30%,rgba(46,8,34,.9) 82%)}
+.hero .in{position:relative;z-index:2;color:#fff;padding:110px 22px 44px;max-width:1180px;margin:auto;width:100%}
+.hero .k{font-weight:900;letter-spacing:.18em;text-transform:uppercase;color:#ffd7ea;font-size:15px}
+.hero h1{font-family:"Dancing Script",cursive;font-size:clamp(64px,13vw,150px);line-height:.92;text-shadow:0 6px 30px rgba(0,0,0,.5)}
+.hero .tag{font-family:"Playfair Display",serif;font-size:clamp(24px,4.4vw,42px);font-weight:700;max-width:760px;margin:14px 0 8px}
+.hero p{max-width:640px;font-weight:700;color:#ffe9f4}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.badges span{background:rgba(255,255,255,.16);border:2px dashed #ffd7ea;border-radius:999px;padding:8px 16px;font-weight:900;font-size:15px;backdrop-filter:blur(4px)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:54px;padding:13px 24px;border-radius:999px;background:var(--pink);color:#fff;font-weight:900;text-decoration:none;border:3px dashed #ffd7ea;font-size:18px;cursor:pointer;font-family:inherit;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(214,51,127,.4)}
+.btn.gold{background:var(--gold);color:var(--plum);border-color:#fff3c4}.btn.ghost{background:rgba(255,255,255,.14);border-color:#fff}
+.mascot{border-radius:24px 24px 0 0;position:absolute;z-index:3;right:2vw;bottom:0;width:min(300px,38vw);filter:drop-shadow(0 18px 24px rgba(0,0,0,.45));animation:bob 4s ease-in-out infinite}
+.mascot2{right:auto;left:1vw;width:min(150px,15vw);animation-delay:1.2s;z-index:1}
+@media(min-width:761px){.hero .in{padding-left:180px}}
+@keyframes bob{50%{transform:translateY(-14px) rotate(-1.5deg)}}
+.scrollCue{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:4;color:#ffd7ea;font-weight:900;font-size:14px;letter-spacing:.14em;text-transform:uppercase;animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{50%{transform:translateX(-50%) translateY(7px)}}
+@media(max-width:760px){.mascot{width:140px}.mascot2{display:none}.hero .in{padding-top:190px;padding-bottom:150px}.scrollCue{display:none}}
+.marquee{background:var(--pink);color:#fff;font-weight:900;overflow:hidden;white-space:nowrap;padding:12px 0;font-size:18px}
+.marquee div{display:inline-block;animation:mq 26s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
+.marquee.goldM{background:var(--gold);color:var(--plum)}
+section{padding:76px 22px}.wrap{max-width:1180px;margin:auto}
+h2{font-family:"Dancing Script",cursive;font-size:clamp(48px,8vw,84px);line-height:1;color:var(--plum2)}
+.eyebrow{font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:var(--pink);font-size:14px;margin-bottom:6px}
+.lead{font-size:21px;font-weight:700;max-width:800px;margin:12px 0 30px}
+.stitchLine{height:0;border-top:4px dashed var(--thread);max-width:1180px;margin:0 auto}
+.stats{background:var(--plum);color:#fff;padding:44px 22px}
+.stats .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:24px;text-align:center}
+.stats b{font-family:"Playfair Display",serif;font-size:clamp(38px,6vw,58px);display:block;color:#ffd7ea;line-height:1}
+.stats span{font-weight:900;color:#ffe9f4}
+.tunnelWrap{background:radial-gradient(ellipse at 50% 45%,#8a2a63,#2e0822 72%);color:#fff;padding:0}
+.tunnelHead{padding:76px 22px 0;text-align:center}.tunnelHead h2{color:#ffd7ea}.tunnelHead .lead{margin-inline:auto;color:#ffe9f4}.tunnelHead .eyebrow{color:#ffd7ea}
+.tunnel{height:560vh;position:relative}
+.tunnelStage{position:sticky;top:0;height:100svh;overflow:hidden;perspective:900px}
+.ring{position:absolute;left:50%;top:50%;border:3px dashed rgba(255,183,217,.45);border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+.star{position:absolute;border-radius:50%;background:#ffd7ea;opacity:.8;pointer-events:none}
+.jacket{position:absolute;left:50%;top:50%;width:min(430px,78vw);border-radius:26px;overflow:hidden;border:5px solid #fff;box-shadow:0 30px 70px rgba(0,0,0,.55);will-change:transform,opacity;background:#fff}
+.jacket img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.jacket figcaption{position:absolute;inset:auto 0 0;padding:34px 18px 14px;background:linear-gradient(transparent,rgba(46,8,34,.92));color:#fff;font-weight:900;font-size:21px}
+.jacket figcaption small{display:block;font-weight:700;color:#ffd7ea;font-size:15px}
+.tunnelHint{position:absolute;left:0;right:0;bottom:26px;text-align:center;font-weight:900;color:#ffd7ea;z-index:5;text-shadow:0 2px 12px #000}
+.tunnelCount{position:absolute;top:86px;right:18px;z-index:5;background:rgba(46,8,34,.7);border:2px dashed #ffd7ea;color:#fff;border-radius:999px;padding:7px 16px;font-weight:900;font-size:15px}
+.watch{background:var(--plum);color:#fff}.watch h2{color:#ffd7ea}
+.vids{display:grid;grid-template-columns:1.25fr 1fr;gap:22px}
+.vids figure{border-radius:28px;overflow:hidden;border:5px solid #ffd7ea;background:#000}
+.vids video{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.vids figcaption{padding:16px 20px;background:#fff;color:var(--ink);font-weight:900;font-size:20px}
+.vids figcaption small{display:block;color:var(--plum2);font-weight:700}
+@media(max-width:820px){.vids{grid-template-columns:1fr}}
+.menuGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.card{background:#fff;border-radius:26px;overflow:hidden;border:3px dashed #f3b8d4;box-shadow:0 14px 34px rgba(109,33,79,.14);transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-5px);box-shadow:0 24px 44px rgba(109,33,79,.22)}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.card .b{padding:18px 20px 22px}.card h3{font-size:24px;color:var(--plum2)}.card p{font-weight:600}
+.card a{display:inline-flex;margin-top:12px;min-height:44px;align-items:center;padding:9px 18px;border-radius:999px;background:var(--pink);color:#fff;font-weight:900;text-decoration:none}
+.builder{background:linear-gradient(160deg,#4a1236,#6d214f 60%,#8a2a63);color:#fff}
+.builder h2{color:#ffd7ea}.builder .lead{color:#ffe9f4}.builder .eyebrow{color:#ffd7ea}
+.buildGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+.preview{position:sticky;top:96px;border-radius:30px;overflow:hidden;border:5px solid #ffd7ea;background:#fff;box-shadow:0 30px 60px rgba(0,0,0,.4)}
+.preview .stage{position:relative}
+.preview .stage>img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.preview .patchOn{position:absolute;left:50%;top:38%;width:34%;aspect-ratio:1;object-fit:cover;border-radius:50%;border:4px dashed #fff;transform:translate(-50%,-50%);box-shadow:0 14px 30px rgba(0,0,0,.4)}
+.preview .nameOn{position:absolute;left:0;right:0;top:60%;text-align:center;font-family:"Dancing Script",cursive;font-size:clamp(40px,7vw,64px);font-weight:700;text-shadow:0 3px 14px rgba(0,0,0,.55);padding:0 16px;word-break:break-word}
+.preview .cap{padding:16px 20px;color:var(--ink);font-weight:900;font-size:19px;background:#fff}
+.pickLabel{font-weight:900;color:#ffd7ea;margin:22px 0 10px;font-size:18px}
+.pickRow{display:flex;flex-wrap:wrap;gap:10px}
+.pick{min-height:48px;padding:10px 18px;border-radius:999px;border:3px dashed #ffd7ea;background:rgba(255,255,255,.1);color:#fff;font:inherit;font-weight:900;cursor:pointer}
+.pick.on{background:var(--pink);border-color:#fff}
+.pickPatch{width:64px;height:64px;border-radius:50%;padding:0;overflow:hidden;border:3px dashed #ffd7ea;background:none;cursor:pointer}
+.pickPatch img{width:100%;height:100%;object-fit:cover}
+.pickPatch.on{border:4px solid var(--gold);transform:scale(1.1)}
+.swatch{width:52px;height:52px;border-radius:50%;border:3px dashed #fff;cursor:pointer;padding:0}
+.swatch.on{outline:4px solid var(--gold);transform:scale(1.12)}
+.builder input{width:100%;padding:15px 16px;border-radius:16px;border:3px solid #ffd7ea;font:inherit;font-weight:800;background:#fff;color:var(--ink);min-height:56px}
+@media(max-width:880px){.buildGrid{grid-template-columns:1fr}.preview{position:static}}
+.wall{background:#fff}
+.patches{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+.patches figure{text-align:center;font-weight:900;color:var(--plum2);cursor:pointer}
+.patches img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;border:4px dashed var(--pink);transition:transform .35s}
+.patches figure:hover img,.patches figure:focus-visible img{transform:scale(1.07) rotate(-3deg)}
+.tees{background:linear-gradient(160deg,#fff7fb,#ffe3f0)}
+.teeGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
+.teeGrid figure{background:#fff;border-radius:26px;overflow:hidden;border:3px dashed #f3b8d4;box-shadow:0 14px 34px rgba(109,33,79,.14);cursor:pointer}
+.teeGrid img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .4s}
+.teeGrid figure:hover img{transform:scale(1.05)}
+.teeGrid figcaption{padding:14px 18px;font-weight:900;color:var(--plum2);font-size:19px}
+.teeGrid figcaption small{display:block;color:var(--ink);font-weight:700;font-size:15px}
+.gallery{background:var(--plum);color:#fff}.gallery h2{color:#ffd7ea}.gallery .lead{color:#ffe9f4}.gallery .eyebrow{color:#ffd7ea}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.filters button{min-height:48px;padding:10px 20px;border-radius:999px;border:3px dashed #ffd7ea;background:transparent;color:#fff;font:inherit;font-weight:900;cursor:pointer}
+.filters button.on{background:var(--pink);border-color:#fff}
+.gGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.gGrid figure{border-radius:22px;overflow:hidden;border:3px solid rgba(255,215,234,.5);cursor:pointer;position:relative;background:#2e0822}
+.gGrid img{width:100%;aspect-ratio:1;object-fit:cover;transition:transform .4s}
+.gGrid figure:hover img{transform:scale(1.07)}
+.gGrid figcaption{position:absolute;inset:auto 0 0;padding:26px 14px 10px;background:linear-gradient(transparent,rgba(46,8,34,.9));font-weight:900;font-size:16px}
+.learn{background:linear-gradient(160deg,#fff7fb,#ffe3f0)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+.split>img{border-radius:30px;border:5px solid #fff;box-shadow:0 24px 50px rgba(109,33,79,.25);width:100%;aspect-ratio:4/5;object-fit:cover}
+.steps{display:grid;gap:14px;margin-top:20px}
+.step{display:flex;gap:16px;background:#fff;border-radius:20px;padding:16px 18px;border:3px dashed #f3b8d4;font-weight:700}
+.step b{flex:0 0 46px;height:46px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;font-size:22px}
+@media(max-width:860px){.split{grid-template-columns:1fr}}
+.journey{background:#fff}
+.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+.timeline figure{border-radius:24px;overflow:hidden;border:3px dashed #f3b8d4;background:var(--blush)}
+.timeline img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.timeline figcaption{padding:14px 16px;font-weight:800}
+.timeline figcaption b{color:var(--pink);display:block;font-size:20px}
+.occasions{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.occ{background:#fff;border-radius:26px;padding:24px;border:3px dashed #f3b8d4;box-shadow:0 14px 34px rgba(109,33,79,.12)}
+.occ .ic{font-size:38px;line-height:1}
+.occ h3{color:var(--plum2);font-size:23px;margin:10px 0 6px}
+.occ p{font-weight:600}
+.occ a{display:inline-flex;margin-top:12px;min-height:44px;align-items:center;padding:9px 18px;border-radius:999px;background:var(--plum2);color:#fff;font-weight:900;text-decoration:none}
+.meet{background:var(--plum);color:#fff}.meet h2{color:#ffd7ea}
+.duo{display:flex;gap:10px;align-items:end;justify-content:center}
+.duo figure{cursor:pointer;text-align:center}
+.duo img{width:min(300px,44vw);filter:drop-shadow(0 16px 22px rgba(0,0,0,.4));transition:transform .3s}
+.duo figure:active img{transform:scale(.94) rotate(-2deg)}
+.duo figcaption{font-weight:900;font-size:22px;padding-top:8px}
+.speech{background:#fff;color:var(--plum2);border-radius:22px;padding:16px 20px;font-weight:900;font-size:20px;text-align:center;margin-top:18px;border:3px dashed var(--pink);min-height:66px;display:grid;place-items:center}
+.faq{background:#fff}
+.faq details{background:var(--blush);border:3px dashed #f3b8d4;border-radius:20px;padding:6px 20px;margin-bottom:14px}
+.faq summary{font-weight:900;color:var(--plum2);font-size:20px;padding:14px 0;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:" ✂";color:var(--pink)}
+.faq details p{font-weight:700;padding:0 0 16px}
+.orderGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px}.orderGrid>*{min-width:0}
+label{font-weight:900;color:var(--plum2);display:block;margin:16px 0 6px}
+input,textarea{width:100%;padding:15px 16px;border-radius:16px;border:3px solid #f3b8d4;font:inherit;font-weight:700;background:#fff;min-height:54px;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{min-height:48px;padding:11px 18px;border-radius:999px;border:3px dashed var(--pink);background:#fff;font:inherit;font-weight:900;cursor:pointer;color:var(--ink)}
+.chip.on{background:var(--pink);color:#fff}
+.visit{background:#fff;border-radius:28px;padding:28px;border:3px dashed #f3b8d4;font-weight:700}
+.visit h3{font-size:28px;color:var(--plum2);margin-bottom:10px}
+.visit a.big{display:block;font-size:clamp(26px,5vw,38px);font-weight:900;color:var(--pink);text-decoration:none;padding:8px 0}
+.visit .btn{margin-top:14px}
+@media(max-width:860px){.orderGrid{grid-template-columns:1fr}}
+footer{background:#2e0822;color:#ffd7ea;text-align:center;padding:44px 22px calc(110px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));font-weight:700}
+footer .script{font-family:"Dancing Script",cursive;font-size:44px;color:#fff}
+footer a{color:#fff;font-weight:900}
+.callBar{position:fixed;left:12px;right:12px;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:55;display:none;gap:10px}
+.callBar a{flex:1;text-align:center;padding:16px;border-radius:999px;font-weight:900;text-decoration:none;font-size:18px;box-shadow:0 16px 34px rgba(46,8,34,.45)}
+.callBar .c1{background:var(--gold);color:var(--plum);border:3px dashed #fff3c4}
+.callBar .c2{background:var(--pink);color:#fff;border:3px dashed #ffd7ea}
+@media(max-width:760px){.callBar{display:flex}}
+.lightbox{position:fixed;inset:0;z-index:90;background:rgba(30,4,22,.94);display:none;place-items:center;padding:20px}
+.lightbox.open{display:grid}
+.lightbox figure{max-width:min(920px,94vw);text-align:center;color:#fff}
+.lightbox img{max-height:76svh;width:auto;max-width:100%;margin:auto;border-radius:24px;border:5px solid #ffd7ea;object-fit:contain}
+.lightbox figcaption{font-weight:900;font-size:22px;padding:16px 8px 4px}
+.lightbox .x{position:absolute;top:16px;right:16px;width:56px;height:56px;border-radius:50%;border:3px dashed #ffd7ea;background:var(--pink);color:#fff;font-size:26px;font-weight:900;cursor:pointer}
+.lightbox .navb{position:absolute;top:50%;transform:translateY(-50%);width:56px;height:56px;border-radius:50%;border:3px dashed #ffd7ea;background:rgba(109,33,79,.85);color:#fff;font-size:26px;font-weight:900;cursor:pointer}
+.lightbox .prev{left:12px}.lightbox .next{right:12px}
+.reveal{opacity:0;transform:translateY(34px);transition:.8s}.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style></head><body>
+<div class="progress" id="progress"></div>
+<nav><span class="brand">Patches ✂ Memphis</span>
+<div class="links"><a href="#jackets">Jackets</a><a href="#watch">Watch Her Stitch</a><a href="#menu">Menu</a><a href="#builder">Design Yours</a><a href="#patches">Patches</a><a href="#tees">Tees</a><a href="#gallery">Gallery</a><a href="#learn">Learn</a><a href="#meet">Meet Pat</a><a href="#order">Order</a></div>
+<a class="call" href="tel:+19012305306">☎ 901-230-5306</a></nav>
+
+<header class="hero">
+<img class="bg" src="assets/883bee928a0744ca.webp" alt="Mrs. Patches, Pat Arnold, stitching a pink floral design in her Memphis embroidery shop">
+<div class="shade"></div>
+<img class="mascot mascot2" src="assets/a8cd72b97374fca8.webp" alt="Patchy, the teal yarn mascot">
+<img class="mascot" src="assets/ecdd7d9215296055.webp" alt="Patches, the pink yarn mascot">
+<div class="in">
+<div class="k">Memphis, Tennessee · 10 years in embroidery</div>
+<h1>Patches Embroidery<br>and Designs</h1>
+<div class="tag">“If you can imagine it, I can put it in stitches.”</div>
+<p>Custom jackets, patches, tees, team apparel and gifts — stitched one at a time by Pat Arnold, right here in Memphis.</p>
+<div class="badges"><span>✂ Custom made for you</span><span>🧵 Quality materials</span><span>⚡ Fast turnaround</span><span>💗 Memphis made</span></div>
+<div class="btns"><a class="btn" href="#order">Start My Order</a><a class="btn gold" href="tel:+19012305306">Call 901-230-5306</a><a class="btn ghost" href="#builder">Design Yours First ↓</a></div>
+</div><div class="scrollCue">Scroll — fly through the jackets ↓</div></header>
+
+<div class="marquee"><div>✂ CUSTOM EMBROIDERY &nbsp;•&nbsp; JACKETS &nbsp;•&nbsp; PATCHES &nbsp;•&nbsp; TEES &nbsp;•&nbsp; TEAM APPAREL &nbsp;•&nbsp; MONOGRAMS &nbsp;•&nbsp; GIFTS &nbsp;•&nbsp; MEMPHIS MADE &nbsp;•&nbsp; ONE STITCH AT A TIME &nbsp;•&nbsp; ✂ CUSTOM EMBROIDERY &nbsp;•&nbsp; JACKETS &nbsp;•&nbsp; PATCHES &nbsp;•&nbsp; TEES &nbsp;•&nbsp; TEAM APPAREL &nbsp;•&nbsp; MONOGRAMS &nbsp;•&nbsp; GIFTS &nbsp;•&nbsp; MEMPHIS MADE &nbsp;•&nbsp; ONE STITCH AT A TIME &nbsp;•&nbsp;</div></div>
+
+<div class="stats"><div class="wrap">
+<div><b>10</b><span>years stitching Memphis</span></div>
+<div><b>1 of 1</b><span>every custom piece</span></div>
+<div><b>901</b><span>Memphis proud, always</span></div>
+<div><b>✂</b><span>one stitch at a time</span></div>
+</div></div>
+
+<section class="tunnelWrap" id="jackets">
+<div class="tunnelHead"><div class="eyebrow">The semi-hyperspace tunnel</div><h2>Fly Through the Jackets</h2>
+<p class="lead">Keep scrolling — you’re flying right through Mrs. Patches’ jacket wall. Jackets, tees, hoodies and patches will fly past you. Every one of these started as somebody’s idea.</p></div>
+<div class="tunnel" id="tunnel"><div class="tunnelStage" id="stage">
+<div class="tunnelCount" id="tunnelCount">1 / 10</div>
+<figure class="jacket"><img src="assets/60a59c1227c5c354.webp" alt="Pat holding a denim jacket embroidered with MEMPHIS, a bee and flowers"><figcaption>The Memphis Jacket<small>Her signature — flowers, bee &amp; bold Memphis letters</small></figcaption></figure>
+<figure class="jacket"><img loading="lazy" src="assets/289b8f70864c17a8.webp" alt="Denim jacket with huge pink peonies and gold butterflies embroidered across the back"><figcaption>Blooming Peonies<small>Full-back floral with gold butterflies</small></figcaption></figure>
+<figure class="jacket"><img loading="lazy" src="assets/21a8c40a301b4b86.webp" alt="Plum and pink varsity jacket with embroidered crown and roses"><figcaption>The Royal Varsity<small>Crown, roses &amp; chenille sleeves</small></figcaption></figure>
+<figure class="jacket"><img loading="lazy" src="assets/223787d996e2bf65.webp" alt="Black denim jacket with embroidered guitar, music notes and Memphis skyline patches"><figcaption>Memphis Music<small>Guitar, skyline &amp; magnolias in thread</small></figcaption></figure>
+<figure class="jacket"><img loading="lazy" src="assets/ab758ee535dd7a59.webp" alt="Embroidered hoodie from Patches Embroidery"><figcaption>The Crew Hoodie<small>Matching sets for teams, churches &amp; crews</small></figcaption></figure>
+<figure class="jacket"><img loading="lazy" src="assets/91bf21b16cc7c5fe.webp" alt="Memphis Made embroidered t-shirt"><figcaption>Memphis Made Tee<small>Wear your city in stitches</small></figcaption></figure>
+<figure class="jacket"><img loading="lazy" src="assets/304446a7af48255b.webp" alt="Embroidered crewneck sweatshirt"><figcaption>The Cozy Crewneck<small>Script names, faith &amp; flowers</small></figcaption></figure>
+<figure class="jacket"><img loading="lazy" src="assets/bc072e9d63e260a0.webp" alt="Embroidered backpack"><figcaption>The Book Bag<small>Names and patches that go everywhere</small></figcaption></figure>
+<figure class="jacket"><img loading="lazy" src="assets/b31054ec974de7db.webp" alt="Pat at her market booth full of embroidered goods"><figcaption>Out in Memphis<small>Find her booth — or visit the shop</small></figcaption></figure>
+<figure class="jacket"><img loading="lazy" src="assets/c6d13e6bb8280b0e.webp" alt="Pat showing a Memphis embroidered patch"><figcaption>Your Jacket Next<small>Bring yours in — she’ll make it one of one</small></figcaption></figure>
+<div class="tunnelHint">keep scrolling — the work flies to you ✂</div>
+</div></div></section>
+
+<section class="watch" id="watch"><div class="wrap">
+<div class="eyebrow" style="color:#ffd7ea">Real hands · real thread</div>
+<h2>Watch Mrs. Patches Stitch</h2>
+<p class="lead" style="color:#ffe9f4">This is how every order is born — her hands, her hoop, her machine, one stitch at a time.</p>
+<div class="vids">
+<figure><video src="assets/8f866638833f1620.mp4" poster="assets/883bee928a0744ca.webp" autoplay muted loop playsinline controls></video>
+<figcaption>Stitching a flower, start to finish<small>Watch the needle dance — then she shows you the bloom.</small></figcaption></figure>
+<figure><video src="assets/d92d20455f68f755.mp4" poster="assets/14321c30406b8fe6.webp" autoplay muted loop playsinline controls></video>
+<figcaption>At her desk in the shop<small>Where Memphis ideas turn into thread.</small></figcaption></figure>
+</div></div></section>
+
+<section id="menu"><div class="wrap">
+<div class="eyebrow">What she makes</div>
+<h2>The Menu</h2>
+<p class="lead">Pick what you’re dreaming of. Tap “I want this” and it loads straight into your order below — Pat confirms every price with you personally before a single stitch.</p>
+<div class="menuGrid" id="menuGrid"></div>
+</div></section>
+
+<section class="builder" id="builder"><div class="wrap">
+<div class="eyebrow">Pick law · you choose, it changes live</div>
+<h2>Design Yours Right Here</h2>
+<p class="lead">This-or-this, your way: pick a piece, pick a patch, pick your thread, type your name — watch it come together. Then send it straight to Pat.</p>
+<div class="buildGrid">
+<div class="preview"><div class="stage">
+<img id="pvGarment" src="assets/289b8f70864c17a8.webp" alt="Your design preview">
+<img id="pvPatch" class="patchOn" src="assets/63177a914ae03d08.webp" alt="">
+<div id="pvName" class="nameOn" style="color:#ffd700">Your Name</div>
+</div><div class="cap" id="pvCap">Custom jacket · Floral Heart patch · Gold thread</div></div>
+<div>
+<div class="pickLabel">1 · Pick your piece</div><div class="pickRow" id="pickGarment"></div>
+<div class="pickLabel">2 · Pick your patch</div><div class="pickRow" id="pickPatch"></div>
+<div class="pickLabel">3 · Pick your thread color</div><div class="pickRow" id="pickThread"></div>
+<div class="pickLabel">4 · Your name in script</div>
+<input id="pvInput" maxlength="24" placeholder="Type a name — watch it stitch itself on">
+<div class="btns"><button class="btn gold" id="sendDesign" type="button">Send This Design to Pat ↓</button>
+<a class="btn ghost" href="tel:+19012305306">Talk It Through: 901-230-5306</a></div>
+<p style="font-weight:700;color:#ffe9f4;margin-top:14px">This is a preview to dream with — Pat stitches the real thing by hand and confirms the final design and price with you first.</p>
+</div></div></div></section>
+
+<section class="wall" id="patches"><div class="wrap">
+<div class="eyebrow">Tap any patch to see it big</div>
+<h2>The Patch Wall</h2>
+<p class="lead">Faith, flowers, Memphis pride and a little sparkle. Pick a patch for a jacket, bag, cap — or dream up your own.</p>
+<div class="patches" id="patchWall"></div>
+<div class="btns"><a class="btn" href="#order" data-want="Patches">I Want a Custom Patch</a></div>
+</div></section>
+
+<section class="tees" id="tees"><div class="wrap">
+<div class="eyebrow">Faith · funny · Memphis</div>
+<h2>The Tee Wall</h2>
+<p class="lead">Blessed tees, 901 tees, and one for the sewciopath in your life. Tap any tee to see it up close.</p>
+<div class="teeGrid" id="teeGrid"></div>
+</div></section>
+
+<div class="marquee goldM"><div>💗 BLESSED &nbsp;•&nbsp; CREATIVE &nbsp;•&nbsp; UNSTOPPABLE &nbsp;•&nbsp; PURPOSE &nbsp;•&nbsp; PASSION &nbsp;•&nbsp; LEGACY &nbsp;•&nbsp; GOD IS STILL WRITING MY STORY &nbsp;•&nbsp; 💗 BLESSED &nbsp;•&nbsp; CREATIVE &nbsp;•&nbsp; UNSTOPPABLE &nbsp;•&nbsp; PURPOSE &nbsp;•&nbsp; PASSION &nbsp;•&nbsp; LEGACY &nbsp;•&nbsp; GOD IS STILL WRITING MY STORY &nbsp;•&nbsp;</div></div>
+
+<section class="gallery" id="gallery"><div class="wrap">
+<div class="eyebrow">The whole shop, in pictures</div>
+<h2>The Lookbook</h2>
+<p class="lead">Filter by what you love, tap any picture to see it big, and swipe through the whole collection.</p>
+<div class="filters" id="filters"></div>
+<div class="gGrid" id="gGrid"></div>
+</div></section>
+
+<section class="journey" id="journey"><div class="wrap">
+<div class="eyebrow">From idea to in your hands</div>
+<h2>How Your Order Travels</h2>
+<p class="lead">You bring the idea. Mrs. Patches handles the thread, the hoop, the packing — and the love in every box.</p>
+<div class="timeline">
+<figure class="reveal"><img loading="lazy" src="assets/13455a8c2cf777af.webp" alt="Pat welcoming customers at her shop doorway"><figcaption><b>1 · Come on in</b>Walk in, call, or text your idea — a name, a flower, a whole jacket back.</figcaption></figure>
+<figure class="reveal"><img loading="lazy" src="assets/ec44fda3671ae041.webp" alt="Inside the Patches Embroidery workshop"><figcaption><b>2 · In the workshop</b>Thread colors picked, fabric hooped, design set just for you.</figcaption></figure>
+<figure class="reveal"><img loading="lazy" src="assets/14321c30406b8fe6.webp" alt="Pat stitching at her desk"><figcaption><b>3 · Stitched by Pat</b>One stitch at a time, checked by her own eyes before it leaves.</figcaption></figure>
+<figure class="reveal"><img loading="lazy" src="assets/6867de2e3f18a9d9.webp" alt="Pat packing a finished order"><figcaption><b>4 · Packed with care</b>Folded, wrapped and ready for pickup or gifting.</figcaption></figure>
+<figure class="reveal"><img loading="lazy" src="assets/86d945142604310e.webp" alt="Patches Embroidery branded packaging"><figcaption><b>5 · Yours to wear</b>One of one — nobody else in Memphis has yours.</figcaption></figure>
+</div></div></section>
+
+<section id="occasions"><div class="wrap">
+<div class="eyebrow">For every season of life</div>
+<h2>What Memphis Brings Her</h2>
+<p class="lead">Whatever the occasion, there’s a stitch for it. Tap one and it loads into your order.</p>
+<div class="occasions" id="occGrid"></div>
+</div></section>
+
+<section class="learn" id="learn"><div class="wrap split">
+<img loading="lazy" src="assets/2cc3b008cfd0783b.webp" alt="Pat teaching students to embroider floral designs in hoops at her shop table">
+<div><div class="eyebrow">Lessons with Mrs. Patches</div><h2>Learn to Stitch With Pat</h2>
+<p class="lead">Mrs. Patches doesn’t just stitch it for you — she’ll teach you how. Gather your girls, your church group, or your grandbaby and learn embroidery the warm way.</p>
+<div class="steps">
+<div class="step"><b>1</b><span><strong>Pick your design</strong> — a flower, a cross, your name in script.</span></div>
+<div class="step"><b>2</b><span><strong>Hoop it up</strong> — Pat shows you how to set your fabric and thread your needle.</span></div>
+<div class="step"><b>3</b><span><strong>Stitch together</strong> — running stitch, satin stitch, French knots, step by step.</span></div>
+<div class="step"><b>4</b><span><strong>Take it home</strong> — your finished piece, plus the skill to keep going.</span></div>
+</div>
+<div class="btns"><a class="btn" href="#order" data-want="Embroidery Lessons">Book a Stitching Lesson</a></div>
+</div></div></section>
+
+<section class="meet" id="meet"><div class="wrap split">
+<div><div class="eyebrow" style="color:#ffd7ea">The woman behind the needle</div><h2>Meet Mrs. Patches</h2>
+<p class="lead" style="color:#ffe9f4">Pat Arnold — mother, daughter, auntie, friend, entrepreneur. Ten years of turning Memphis ideas into thread, with quality materials, fast turnaround and designs made just for you.</p>
+<p style="font-weight:800;font-size:22px;color:#ffd7ea">Blessed · Creative · Unstoppable<br>Purpose · Passion · Legacy<br>“God is still writing my story.”</p>
+<div class="duo" style="margin-top:26px">
+<figure id="mascotPink" tabindex="0" role="button" aria-label="Tap Patches the pink mascot"><img loading="lazy" src="assets/ecdd7d9215296055.webp" alt="Patches, the pink yarn mascot"><figcaption>Patches</figcaption></figure>
+<figure id="mascotTeal" tabindex="0" role="button" aria-label="Tap Patchy the teal mascot"><img loading="lazy" src="assets/a8cd72b97374fca8.webp" alt="Patchy, the teal yarn mascot"><figcaption>Patchy</figcaption></figure>
+</div>
+<div class="speech" id="speech">Tap Patches or Patchy — they’ve got something to say 💗</div>
+</div>
+<img loading="lazy" src="assets/d3e939fda4b2b30c.webp" alt="Pat smiling at the counter of her embroidery shop">
+</div></section>
+
+<section class="faq" id="faq"><div class="wrap">
+<div class="eyebrow">Good questions</div>
+<h2>Before You Order</h2>
+<p class="lead">Everything Memphis asks Mrs. Patches — answered plain.</p>
+<details><summary>Can I bring my own jacket or shirt?</summary><p>Yes — bring yours in and she’ll make it one of one. Jackets, tees, caps, totes, baby clothes: if it can go in a hoop, she can stitch it.</p></details>
+<details><summary>How do I get a price?</summary><p>Every piece is custom, so Pat confirms your price personally before a single stitch — no surprises. Call or text 901-230-5306, or build your order below and send it to her.</p></details>
+<details><summary>Can you do matching sets for my group?</summary><p>Absolutely — church groups, teams, family reunions, crews and businesses. Matching hoodies, crewnecks, tees and caps are her specialty.</p></details>
+<details><summary>Do you teach embroidery?</summary><p>Yes! Solo lessons or bring your favorite people. You’ll pick a design, hoop your fabric, and stitch it together step by step — then take your finished piece home.</p></details>
+<details><summary>Where is the shop and when is it open?</summary><p>3529 Brantley Rd, Memphis, TN 38109. Monday–Friday 10:00 AM–5:00 PM, Saturday 9:00 AM–12:00 PM.</p></details>
+<details><summary>I have an idea but no picture. Can you still make it?</summary><p>That’s her favorite kind. “If you can imagine it, I can put it in stitches.” Describe it in the order form below — names, colors, words, the occasion — and she’ll bring it to life.</p></details>
+</div></section>
+
+<section id="order"><div class="wrap">
+<div class="eyebrow">Ready when you are</div>
+<h2>Start Your Order</h2>
+<p class="lead">Tell Pat what you’re imagining. This builds your message — then send it by text or email, or just call her.</p>
+<div class="orderGrid">
+<form id="orderForm">
+<label>What do you want stitched?</label>
+<div class="chips" id="wantChips"></div>
+<label for="item">On what? (jacket, tee, cap, tote, baby set…)</label>
+<input id="item" placeholder="e.g. my denim jacket">
+<label for="idea">Your idea — names, colors, words, occasion</label>
+<textarea id="idea" rows="4" placeholder="e.g. Pink roses and my grandbaby's name in gold script across the back"></textarea>
+<label for="name">Your name</label>
+<input id="name" placeholder="Your name">
+<div class="btns">
+<a class="btn" id="smsBtn" href="sms:+19012305306">Text It to Pat</a>
+<a class="btn gold" id="mailBtn" href="mailto:patchesembroidery@gmail.com">Email It to Pat</a>
+</div>
+<p style="font-weight:700;margin-top:14px" id="orderEcho"></p>
+</form>
+<aside class="visit">
+<h3>Visit the Shop</h3>
+<p>Patches Embroidery and Designs<br>3529 Brantley Rd<br>Memphis, TN 38109</p>
+<a class="big" href="tel:+19012305306">901-230-5306</a>
+<p><a href="mailto:patchesembroidery@gmail.com" style="font-weight:900;color:var(--plum2)">patchesembroidery@gmail.com</a></p>
+<p style="margin-top:12px"><strong>Hours</strong><br>Mon–Fri 10:00 AM–5:00 PM<br>Sat 9:00 AM–12:00 PM</p>
+<p style="margin-top:12px">Instagram <strong>@patches_embroidery</strong><br>Facebook <strong>Patches Embroidery and Designs</strong></p>
+<a class="btn gold" href="https://www.google.com/maps/search/?api=1&query=Patches+Embroidery+and+Designs+3529+Brantley+Rd+Memphis+TN+38109" target="_blank" rel="noopener">Get Directions →</a>
+<img loading="lazy" src="assets/c9d78d7b77421a4d.webp" alt="Patches Embroidery shop window sign" style="border-radius:20px;margin-top:18px;width:100%;aspect-ratio:16/10;object-fit:cover">
+<img loading="lazy" src="assets/b23b3e9102190a1d.webp" alt="Embroidered hoop sign for Patches Embroidery" style="border-radius:20px;margin-top:14px;width:100%;aspect-ratio:16/10;object-fit:cover">
+</aside>
+</div></div></section>
+
+<footer><div class="script">One stitch at a time.</div>
+<p>Patches Embroidery and Designs · Pat Arnold · Memphis, TN · <a href="tel:+19012305306">901-230-5306</a></p>
+<p>3529 Brantley Rd · Mon–Fri 10–5 · Sat 9–12 · @patches_embroidery</p>
+<p>Memphis Made ✂ Blessed · Creative · Unstoppable</p></footer>
+
+<div class="callBar"><a class="c1" href="tel:+19012305306">☎ Call Pat</a><a class="c2" href="#order">Start My Order</a></div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Picture viewer">
+<button class="x" id="lbClose" aria-label="Close">✕</button>
+<button class="navb prev" id="lbPrev" aria-label="Previous picture">‹</button>
+<figure><img id="lbImg" src="assets/63177a914ae03d08.webp" alt="Enlarged picture"><figcaption id="lbCap"></figcaption></figure>
+<button class="navb next" id="lbNext" aria-label="Next picture">›</button>
+</div>
+
+<script>
+var MENU=[
+["Custom Embroidery Jackets","assets/289b8f70864c17a8.webp","Full-back florals, names, crowns, music — bring your jacket or pick one here and leave with a one-of-one."],
+["Patches","assets/63177a914ae03d08.webp","Iron-on and sew-on patches for jackets, bags and caps — or a custom patch with your logo or name."],
+["T-Shirts & Casual Wear","assets/91bf21b16cc7c5fe.webp","Faith tees, Memphis tees, funny tees and family reunion shirts, stitched and printed with love."],
+["Team & Group Apparel","assets/ab758ee535dd7a59.webp","Church groups, teams, crews and businesses — matching hoodies, crewnecks and caps."],
+["Promotional Products","assets/0529768141942c35.webp","Totes, aprons, backpacks and caps with your business name walking all over Memphis."],
+["Baby & Gifts","assets/c0acf1e0afe147be.webp","Baby sets, monogrammed gifts and keepsakes for showers, birthdays and just because."],
+["Monograms & Names","assets/562744c51c087886.webp","Script names and initials in gold, pink or plum thread on almost anything you bring in."],
+["Embroidery Lessons","assets/2cc3b008cfd0783b.webp","Learn stitching and embroidery from Mrs. Patches herself — solo or with your favorite people."]];
+var grid=document.getElementById('menuGrid');
+MENU.forEach(function(m){
+ var d=document.createElement('article');d.className='card reveal';
+ d.innerHTML='<img loading="lazy" src="'+m[1]+'" alt="'+m[0]+'"><div class="b"><h3>'+m[0]+'</h3><p>'+m[2]+'</p><a href="#order" data-want="'+m[0]+'">I want this →</a></div>';
+ grid.appendChild(d);});
+var PATCHES=[["Floral Heart","patch-floral-heart"],["Golden Cross","patch-gold-cross"],["Butterfly","patch-butterfly"],["Memphis Skyline","patch-memphis-skyline"],["Sunflower","patch-sunflower"],["Crown","patch-crown"],["Praying Hands","patch-praying-hands"],["Rose Bouquet","patch-rose-bouquet"],["Angel Wings","patch-angel-wings"],["Memphis Music","patch-music-note"],["Peace Dove","patch-dove"],["Magnolia","patch-magnolia"],["Queen Bee","patch-bee"]];
+var wall=document.getElementById('patchWall');
+PATCHES.forEach(function(p){
+ var f=document.createElement('figure');f.className='reveal';f.tabIndex=0;
+ f.innerHTML='<img loading="lazy" src="assets/'+p[1]+'.webp" alt="'+p[0]+' embroidered patch">'+p[0];
+ f.onclick=function(){openLB('assets/'+p[1]+'.webp',p[0]+' patch — ask Pat to stitch yours')};
+ wall.appendChild(f);});
+var TEES=[["Memphis Made","tee-memphis-made","Wear your city in stitches"],["Blessed","tee-faith-blessed","Faith you can wear every day"],["Golden Cross","tee-faith-cross","Simple, strong, stitched in gold"],["901 Pride","tee-memphis-901","Area code energy, Memphis forever"],["Sewciopath","tee-funny-sewciopath","For the one who’d rather be stitching"]];
+var teeGrid=document.getElementById('teeGrid');
+TEES.forEach(function(t){
+ var f=document.createElement('figure');f.className='reveal';
+ f.innerHTML='<img loading="lazy" src="assets/'+t[1]+'.webp" alt="'+t[0]+' tee"><figcaption>'+t[0]+'<small>'+t[2]+'</small></figcaption>';
+ f.onclick=function(){openLB('assets/'+t[1]+'.webp',t[0]+' tee — '+t[2])};
+ teeGrid.appendChild(f);});
+var GALLERY=[
+["Jackets","assets/60a59c1227c5c354.webp","The Memphis Jacket"],["Jackets","assets/289b8f70864c17a8.webp","Blooming Peonies"],["Jackets","assets/21a8c40a301b4b86.webp","The Royal Varsity"],["Jackets","assets/223787d996e2bf65.webp","Memphis Music"],
+["Tees","assets/91bf21b16cc7c5fe.webp","Memphis Made"],["Tees","assets/911ceb2b08aad7c7.webp","Blessed"],["Tees","assets/76857b9352b5e045.webp","Golden Cross"],["Tees","assets/d45a819bb5a5cef6.webp","901 Pride"],["Tees","assets/06245301f6b16c86.webp","Sewciopath"],
+["Merch","assets/ab758ee535dd7a59.webp","Crew Hoodie"],["Merch","assets/304446a7af48255b.webp","Cozy Crewneck"],["Merch","assets/5f42fc8c52cff733.webp","Everyday Tee"],["Merch","assets/0529768141942c35.webp","Market Tote"],["Merch","assets/562744c51c087886.webp","Script Cap"],["Merch","assets/bc072e9d63e260a0.webp","Book Bag"],["Merch","assets/3399f900f6c73c0f.webp","Kitchen Apron"],["Merch","assets/c0acf1e0afe147be.webp","Baby Set"],
+["Pat at Work","assets/883bee928a0744ca.webp","Mrs. Patches stitching"],["Pat at Work","assets/14321c30406b8fe6.webp","At her desk"],["Pat at Work","assets/2cc3b008cfd0783b.webp","Teaching the craft"],["Pat at Work","assets/d3e939fda4b2b30c.webp","At the counter"],["Pat at Work","assets/b31054ec974de7db.webp","Market booth"],["Pat at Work","assets/6867de2e3f18a9d9.webp","Packing your order"],["Pat at Work","assets/13455a8c2cf777af.webp","Come on in"],["Pat at Work","assets/ec44fda3671ae041.webp","The workshop"],["Pat at Work","assets/86d945142604310e.webp","Packed with love"]];
+var cats=["All","Jackets","Tees","Merch","Pat at Work"],curCat="All";
+var filters=document.getElementById('filters'),gGrid=document.getElementById('gGrid');
+cats.forEach(function(c){
+ var b=document.createElement('button');b.type='button';b.textContent=c;if(c==="All")b.className='on';
+ b.onclick=function(){curCat=c;Array.prototype.forEach.call(filters.children,function(x){x.classList.toggle('on',x.textContent===c)});drawGallery()};
+ filters.appendChild(b);});
+function drawGallery(){
+ gGrid.innerHTML='';
+ GALLERY.filter(function(g){return curCat==="All"||g[0]===curCat}).forEach(function(g){
+  var f=document.createElement('figure');
+  f.innerHTML='<img loading="lazy" src="'+g[1]+'" alt="'+g[2]+'"><figcaption>'+g[2]+'</figcaption>';
+  f.onclick=function(){openLB(g[1],g[2])};
+  gGrid.appendChild(f);});}
+drawGallery();
+var OCC=[["👶","Baby Showers & New Arrivals","Name sets, onesies and keepsake blankets stitched soft for the newest Memphian.","Baby & Gifts"],
+["⛪","Church & Faith Groups","Matching tees, choir crewnecks and anniversary pieces your whole congregation will wear proud.","Team & Group Apparel"],
+["👑","Birthdays & Queens","Crown jackets, script names and sparkle for the birthday girl — any age, all queen.","Custom Embroidery Jackets"],
+["🎓","Graduations & School Pride","Varsity jackets, senior tees and book bags with names that walk the stage in style.","Custom Embroidery Jackets"],
+["💼","Small Business & Crews","Your logo on caps, aprons, totes and hoodies — your name walking all over Memphis.","Promotional Products"],
+["💗","Just Because Gifts","Monogrammed keepsakes for mama, auntie, your best friend — or yourself. You earned it.","Monograms & Names"]];
+var occGrid=document.getElementById('occGrid');
+OCC.forEach(function(o){
+ var d=document.createElement('article');d.className='occ reveal';
+ d.innerHTML='<div class="ic">'+o[0]+'</div><h3>'+o[1]+'</h3><p>'+o[2]+'</p><a href="#order" data-want="'+o[3]+'">Start this one →</a>';
+ occGrid.appendChild(d);});
+/* Builder */
+var GARMENTS=[["Custom Jacket","assets/289b8f70864c17a8.webp"],["Hoodie","assets/ab758ee535dd7a59.webp"],["Crewneck","assets/304446a7af48255b.webp"],["Tee","assets/5f42fc8c52cff733.webp"],["Tote Bag","assets/0529768141942c35.webp"],["Cap","assets/562744c51c087886.webp"],["Book Bag","assets/bc072e9d63e260a0.webp"],["Apron","assets/3399f900f6c73c0f.webp"]];
+var THREADS=[["Gold","#ffd700"],["Hot Pink","#ff4fa3"],["Plum","#a4136e"],["Teal","#12b5a5"],["White","#ffffff"],["Black","#22101c"]];
+var bGarment=GARMENTS[0],bPatch=PATCHES[0],bThread=THREADS[0];
+function pickRow(id,items,render,onPick){
+ var row=document.getElementById(id);
+ items.forEach(function(it,i){
+  var b=render(it);if(i===0)b.classList.add('on');
+  b.onclick=function(){Array.prototype.forEach.call(row.children,function(x){x.classList.remove('on')});b.classList.add('on');onPick(it)};
+  row.appendChild(b);});}
+pickRow('pickGarment',GARMENTS,function(g){var b=document.createElement('button');b.type='button';b.className='pick';b.textContent=g[0];return b},
+ function(g){bGarment=g;document.getElementById('pvGarment').src=g[1];pvUpdate()});
+pickRow('pickPatch',PATCHES,function(p){var b=document.createElement('button');b.type='button';b.className='pickPatch';b.title=p[0];b.setAttribute('aria-label',p[0]+' patch');b.innerHTML='<img loading="lazy" src="assets/'+p[1]+'.webp" alt="">';return b},
+ function(p){bPatch=p;document.getElementById('pvPatch').src='assets/'+p[1]+'.webp';pvUpdate()});
+pickRow('pickThread',THREADS,function(t){var b=document.createElement('button');b.type='button';b.className='swatch';b.title=t[0]+' thread';b.setAttribute('aria-label',t[0]+' thread');b.style.background=t[1];return b},
+ function(t){bThread=t;document.getElementById('pvName').style.color=t[1];pvUpdate()});
+document.getElementById('pvInput').addEventListener('input',function(){
+ document.getElementById('pvName').textContent=this.value.trim()||'Your Name';pvUpdate();});
+function pvUpdate(){
+ var n=document.getElementById('pvInput').value.trim();
+ document.getElementById('pvCap').textContent=bGarment[0]+' · '+bPatch[0]+' patch · '+bThread[0]+' thread'+(n?' · “'+n+'” in script':'');}
+pvUpdate();
+document.getElementById('sendDesign').onclick=function(){
+ var n=document.getElementById('pvInput').value.trim();
+ setWant(bGarment[0]==='Custom Jacket'?'Custom Embroidery Jackets':bGarment[0]==='Tee'?'T-Shirts & Casual Wear':bGarment[0]==='Hoodie'||bGarment[0]==='Crewneck'?'Team & Group Apparel':'Promotional Products');
+ document.getElementById('item').value=bGarment[0].toLowerCase();
+ document.getElementById('idea').value='I designed it on the website: '+bPatch[0]+' patch, '+bThread[0].toLowerCase()+' thread'+(n?', name “'+n+'” in script':'')+'.';
+ updateOrder();
+ document.getElementById('order').scrollIntoView({behavior:'smooth'});};
+/* Order */
+var want="Custom Embroidery Jackets";
+var chips=document.getElementById('wantChips');
+MENU.forEach(function(m){
+ var b=document.createElement('button');b.type='button';b.className='chip'+(m[0]===want?' on':'');b.textContent=m[0];
+ b.onclick=function(){setWant(m[0])};chips.appendChild(b);});
+function setWant(w){want=w;
+ Array.prototype.forEach.call(chips.children,function(c){c.classList.toggle('on',c.textContent===w)});
+ updateOrder();}
+document.addEventListener('click',function(e){
+ var a=e.target.closest?e.target.closest('[data-want]'):null;
+ if(a)setWant(a.getAttribute('data-want'));});
+function msg(){
+ var item=document.getElementById('item').value.trim();
+ var idea=document.getElementById('idea').value.trim();
+ var name=document.getElementById('name').value.trim();
+ var t="Hi Mrs. Patches! I would like: "+want+(item?" on "+item:"")+".";
+ if(idea)t+=" My idea: "+idea;
+ if(name)t+=" — "+name;
+ return t;}
+function updateOrder(){
+ var t=msg();
+ document.getElementById('smsBtn').href='sms:+19012305306?&body='+encodeURIComponent(t);
+ document.getElementById('mailBtn').href='mailto:patchesembroidery@gmail.com?subject='+encodeURIComponent('New order: '+want)+'&body='+encodeURIComponent(t);
+ document.getElementById('orderEcho').textContent='Your message: “'+t+'”';}
+['item','idea','name'].forEach(function(id){document.getElementById(id).addEventListener('input',updateOrder)});
+updateOrder();
+/* Mascots */
+var LINES={pink:["Hi baby, I’m Patches! 💗 Bring Pat your wildest idea — she can stitch it.","Pink thread, gold heart. That’s the Patches way!","Your jacket called. It wants flowers. 🌸","One stitch at a time, honey — that’s how queens are made."],
+teal:["I’m Patchy! Teal thread, big dreams. 🧵","Matching sets? Pat does the whole crew!","Tap the Design Yours section — go play, then send it to Pat!","Memphis made, baby. 901 forever!"]};
+var li={pink:0,teal:0};
+function speak(who){var arr=LINES[who];document.getElementById('speech').textContent=arr[li[who]%arr.length];li[who]++}
+document.getElementById('mascotPink').onclick=function(){speak('pink')};
+document.getElementById('mascotTeal').onclick=function(){speak('teal')};
+/* Lightbox */
+var lb=document.getElementById('lightbox'),lbList=[],lbIdx=0;
+function collectLB(){lbList=GALLERY.map(function(g){return[g[1],g[2]]})}
+collectLB();
+function showLB(){document.getElementById('lbImg').src=lbList[lbIdx][0];
+ document.getElementById('lbImg').alt=lbList[lbIdx][1];
+ document.getElementById('lbCap').textContent=lbList[lbIdx][1]+'  ·  '+(lbIdx+1)+' / '+lbList.length;}
+function openLB(src,cap){
+ var found=-1;lbList.forEach(function(x,i){if(x[0]===src)found=i});
+ if(found<0){lbList=[[src,cap]];lbIdx=0}else lbIdx=found;
+ showLB();lb.classList.add('open');document.body.style.overflow='hidden';}
+function closeLB(){lb.classList.remove('open');document.body.style.overflow='';collectLB()}
+document.getElementById('lbClose').onclick=closeLB;
+document.getElementById('lbPrev').onclick=function(){lbIdx=(lbIdx-1+lbList.length)%lbList.length;showLB()};
+document.getElementById('lbNext').onclick=function(){lbIdx=(lbIdx+1)%lbList.length;showLB()};
+lb.addEventListener('click',function(e){if(e.target===lb)closeLB()});
+document.addEventListener('keydown',function(e){
+ if(!lb.classList.contains('open'))return;
+ if(e.key==='Escape')closeLB();
+ if(e.key==='ArrowLeft')document.getElementById('lbPrev').click();
+ if(e.key==='ArrowRight')document.getElementById('lbNext').click();});
+var touchX=null;
+lb.addEventListener('touchstart',function(e){touchX=e.touches[0].clientX},{passive:true});
+lb.addEventListener('touchend',function(e){
+ if(touchX===null)return;var dx=e.changedTouches[0].clientX-touchX;
+ if(dx>50)document.getElementById('lbPrev').click();
+ if(dx<-50)document.getElementById('lbNext').click();
+ touchX=null;},{passive:true});
+/* Tunnel + progress */
+var stage=document.getElementById('stage'),tunnel=document.getElementById('tunnel');
+var jackets=Array.prototype.slice.call(stage.querySelectorAll('.jacket'));
+for(var i=0;i<9;i++){var r=document.createElement('div');r.className='ring';
+ var s=160+i*200;r.style.width=s+'px';r.style.height=s+'px';stage.insertBefore(r,stage.firstChild);}
+for(var k=0;k<70;k++){var st=document.createElement('div');st.className='star';
+ var sz=2+Math.random()*4;st.style.width=sz+'px';st.style.height=sz+'px';
+ st.style.left=(Math.random()*100)+'%';st.style.top=(Math.random()*100)+'%';
+ st.style.opacity=(0.25+Math.random()*0.7);stage.insertBefore(st,stage.firstChild);}
+var countEl=document.getElementById('tunnelCount'),prog=document.getElementById('progress');
+function fly(){
+ var rect=tunnel.getBoundingClientRect();
+ var total=tunnel.offsetHeight-window.innerHeight;
+ var p=Math.min(1,Math.max(0,-rect.top/total));
+ jackets.forEach(function(j,i){
+  var local=p*(jackets.length-0.15)-i;
+  var z=-local*1400;
+  var x=(i%2?1:-1)*Math.max(0,Math.abs(local))*180;
+  var y=Math.sin(local*1.4)*36;
+  var op=local<-0.85?0:local>0.75?Math.max(0,1-(local-0.75)*4):1;
+  j.style.transform='translate(-50%,-50%) translateX('+x+'px) translateY('+y+'px) translateZ('+z+'px) rotate('+(local*(i%2?7:-7))+'deg)';
+  j.style.opacity=op;j.style.zIndex=100-i;});
+ var cur=Math.min(jackets.length,Math.max(1,Math.round(p*(jackets.length-0.15))+1));
+ countEl.textContent=cur+' / '+jackets.length;
+ var doc=document.documentElement;
+ var max=doc.scrollHeight-window.innerHeight;
+ prog.style.width=(max>0?(window.scrollY/max*100):0)+'%';
+ requestAnimationFrame(fly);}
+fly();
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in')})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+</script></body></html>
