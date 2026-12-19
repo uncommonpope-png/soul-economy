@@ -1270,8 +1270,12 @@ galaxyTexRef=null;
  var g=new THREE.BufferGeometry();
  g.setAttribute('position',new THREE.BufferAttribute(pos,3));
  g.setAttribute('color',new THREE.BufferAttribute(col,3));
- var starMat=new THREE.PointsMaterial({size:.4,vertexColors:true,
-  sizeAttenuation:true,depthWrite:false,transparent:true,opacity:.98,fog:false});
+ var dot2=cnv(64,64,function(x){var rg=x.createRadialGradient(32,32,1,32,32,32);
+  rg.addColorStop(0,'rgba(255,255,255,1)');rg.addColorStop(.4,'rgba(255,255,255,.55)');
+  rg.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=rg;x.fillRect(0,0,64,64);});
+ var starMat=new THREE.PointsMaterial({size:.4,vertexColors:true,map:dot2,
+  sizeAttenuation:true,depthWrite:false,transparent:true,opacity:.98,fog:false,
+  blending:THREE.AdditiveBlending});
  var stars=new THREE.Points(g,starMat);
  scene.add(stars);
  window.__starMat=starMat;})();
@@ -2780,8 +2784,12 @@ function loadPeople(){
   var g=new THREE.BufferGeometry();
   g.setAttribute('position',new THREE.BufferAttribute(pos,3));
   g.setAttribute('color',new THREE.BufferAttribute(col,3));
-  var m=new THREE.PointsMaterial({size:size,vertexColors:true,
-   sizeAttenuation:true,depthWrite:false,transparent:true,opacity:.96,fog:false});
+  var dot=cnv(64,64,function(x){var rg=x.createRadialGradient(32,32,1,32,32,32);
+   rg.addColorStop(0,'rgba(255,255,255,1)');rg.addColorStop(.4,'rgba(255,255,255,.55)');
+   rg.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=rg;x.fillRect(0,0,64,64);});
+  var m=new THREE.PointsMaterial({size:size,vertexColors:true,map:dot,
+   sizeAttenuation:true,depthWrite:false,transparent:true,opacity:.96,fog:false,
+   blending:THREE.AdditiveBlending});
   var pts=new THREE.Points(g,m);pts.frustumCulled=false;scene.add(pts);
   return m;}
  var layerA=starLayer(2600,.34,42,105,false);
@@ -2819,6 +2827,63 @@ function loadPeople(){
     st.mesh.position.set(-24+k*46,34-k*13,26-st.ph*4);
     st.mesh.material.opacity=Math.sin(k*Math.PI)*.95;}
    else st.mesh.material.opacity=0;});});
+})();
+
+
+/* ---- GALAXY v13 (Betty self-build, Pope walkthrough Dec 18):
+   spiral galaxy disc + per-star twinkle shader + additive nebulae.
+   Reference: soft Gaussian point falloff, additive blending,
+   spiral-arm distribution, inner hot / outer cool color blend. ---- */
+(function(){
+ var N=9000,pos=new Float32Array(N*3),col=new Float32Array(N*3),
+     siz=new Float32Array(N),pha=new Float32Array(N);
+ var inner=[1,.85,.55],mid=[1,.45,.75],outer=[.35,.85,1];
+ for(var i=0;i<N;i++){
+  var r=Math.pow(Math.random(),1.6)*46,arm=(i%3)/3*Math.PI*2,
+      ang=arm+r*.055+(Math.random()-.5)*(.55-r*.008),
+      spread=(Math.random()+Math.random()-1)*(1.2+r*.09);
+  pos[i*3]=Math.cos(ang)*r+spread*.6;
+  pos[i*3+1]=46-r*.12+(Math.random()-.5)*(2.2-r*.02);
+  pos[i*3+2]=8+Math.sin(ang)*r*.72+spread;
+  var t=r/46,c=t<.5?[inner[0]+(mid[0]-inner[0])*t*2,inner[1]+(mid[1]-inner[1])*t*2,inner[2]+(mid[2]-inner[2])*t*2]
+                    :[mid[0]+(outer[0]-mid[0])*(t-.5)*2,mid[1]+(outer[1]-mid[1])*(t-.5)*2,mid[2]+(outer[2]-mid[2])*(t-.5)*2];
+  var b=.55+Math.random()*.75;
+  col[i*3]=c[0]*b;col[i*3+1]=c[1]*b;col[i*3+2]=c[2]*b;
+  siz[i]=Math.random()<.035?2.4+Math.random()*2.2:.7+Math.random()*1.3;
+  pha[i]=Math.random()*Math.PI*2;}
+ var g=new THREE.BufferGeometry();
+ g.setAttribute('position',new THREE.BufferAttribute(pos,3));
+ g.setAttribute('color',new THREE.BufferAttribute(col,3));
+ g.setAttribute('aSize',new THREE.BufferAttribute(siz,1));
+ g.setAttribute('aPhase',new THREE.BufferAttribute(pha,1));
+ var mat=new THREE.ShaderMaterial({uniforms:{uTime:{value:0}},
+  vertexShader:'attribute float aSize;attribute float aPhase;varying vec3 vC;varying float vTw;uniform float uTime;'+
+   'void main(){vC=color;vTw=.72+.28*sin(uTime*2.4+aPhase);vec4 mv=modelViewMatrix*vec4(position,1.);'+
+   'gl_PointSize=aSize*vTw*240./max(1.,-mv.z);gl_Position=projectionMatrix*mv;}',
+  fragmentShader:'varying vec3 vC;varying float vTw;'+
+   'void main(){vec2 q=gl_PointCoord-.5;float d=length(q)*2.;'+
+   'float a=exp(-3.2*d*d)*vTw;if(a<.01)discard;gl_FragColor=vec4(vC,a);}',
+  vertexColors:true,transparent:true,depthWrite:false,
+  blending:THREE.AdditiveBlending,fog:false});
+ var pts=new THREE.Points(g,mat);pts.frustumCulled=false;scene.add(pts);
+ extraAnim.push(function(t){mat.uniforms.uTime.value=t;pts.rotation.y=t*.004;});
+ /* bright galactic core */
+ var coreTex=cnv(256,256,function(x,w,h){
+  var rg=x.createRadialGradient(128,128,2,128,128,128);
+  rg.addColorStop(0,'rgba(255,244,214,1)');rg.addColorStop(.25,'rgba(255,190,120,.55)');
+  rg.addColorStop(.6,'rgba(255,90,160,.18)');rg.addColorStop(1,'rgba(255,90,160,0)');
+  x.fillStyle=rg;x.fillRect(0,0,w,h);});
+ var core=new THREE.Sprite(new THREE.SpriteMaterial({map:coreTex,transparent:true,
+  opacity:.5,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}));
+ core.position.set(0,46,8);core.scale.set(22,13,1);scene.add(core);
+ /* extra additive nebula clouds, neon plum/teal/gold */
+ [[0xff2e7e,-34,38,20,64,.34],[0x00ffe0,36,42,-6,70,.3],[0xffc400,0,52,-40,58,.28],
+  [0x7c4dff,-18,30,-30,54,.32],[0xff8fc0,28,26,34,48,.3],[0x22b8ad,-40,44,-14,60,.26]
+ ].forEach(function(nb){
+  var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:coreTex,color:nb[0],
+   transparent:true,opacity:nb[5],depthWrite:false,
+   blending:THREE.AdditiveBlending,fog:false}));
+  sp.position.set(nb[1],nb[2],nb[3]);sp.scale.set(nb[4],nb[4]*.58,1);scene.add(sp);});
 })();
 
 /* ---- phone speed: only nearby rooms render; slab guard ---- */
