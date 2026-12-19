@@ -1565,7 +1565,8 @@ host.addEventListener('pointerup',function(e){
    cur.pos.copy(goal.pos);cur.yaw=goal.yaw;cur.pitch=goal.pitch;
    drag=null;return;}
   var ih=rc.intersectObjects(infoHit,false);
-  if(ih.length){var inf=ih[0].object.userData.info;openInfoCard(inf[0],inf[1],inf[2]);drag=null;return;}
+  if(ih.length){if(ih[0].object.userData.action==='theaterControls'&&window.__showTheaterControls)window.__showTheaterControls();
+   var inf=ih[0].object.userData.info;openInfoCard(inf[0],inf[1],inf[2]);drag=null;return;}
   var plh=rc.intersectObjects(planetHit,false);
   if(plh.length){openInfoCard(plh[0].object.userData.planet,'Open space · Room 2',
    'Orbiting in real open space over THE COLLECTION AGENCY design room — no ceiling, no strings. Drag up anywhere in this room and watch it move.');drag=null;return;}
@@ -2990,6 +2991,10 @@ for(var row=0;row<4;row++)for(var seatI=0;seatI<6;seatI++){
  wbox(rec,.6,.22,.12,std(0xffc400,.8),0,1.08,-.42,-.18);
  [-1,1].forEach(function(sd){wbox(rec,.16,.32,.74,std(0xc2185b,.85),sd*.47,.54,0);
   wcyl(rec,.07,.07,.05,DARKM,sd*.47,.72,.22);});
+ /* v13 embroidered seat backs: heart / PLT / 222 / Betty Plush */
+ var emb=['♥','PLT','222','BETTY PLUSH'][(row+seatI)%4];
+ signPlane(emb,.62,.2,'#3d1735','#ffc400',0,.66,-.49,Math.PI,rec);
+ wbox(rec,.86,.05,.78,new THREE.MeshBasicMaterial({color:0xff2e7e}),0,.1,0);
  var seatHit=wbox(rec,.84,.1,.76,new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}),0,.58,0);
  sitMesh(seatHit,rx,1.22+ry2,rz,Math.PI,.02);}
 for(var al=0;al<8;al++){
@@ -3008,6 +3013,33 @@ var thPlayTry=0;
 extraAnim.push(function(t){
  if(thVideo.paused&&t-thPlayTry>2.5){thPlayTry=t;
   var pp=thVideo.play();if(pp&&pp.catch)pp.catch(function(){});}});
+
+/* v13 Theater controls: tap screen shows play/pause/seek/volume/fullscreen */
+(function(){
+ var bar=document.createElement('div');
+ bar.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:96px;z-index:60;display:none;gap:8px;align-items:center;background:rgba(25,10,25,.92);border:2px solid #ffc400;border-radius:16px;padding:10px 12px;color:#fff;font:700 15px Archivo,Arial';
+ bar.innerHTML='<button id="thPlay" style="font-size:20px;background:#ff2e7e;color:#fff;border:0;border-radius:10px;padding:6px 14px">⏸</button>'+
+ '<input id="thSeek" type="range" min="0" max="100" value="0" style="width:130px">'+
+ '<span>🔊</span><input id="thVol" type="range" min="0" max="100" value="0" style="width:70px">'+
+ '<button id="thFull" style="font-size:18px;background:#3d1735;color:#ffc400;border:1px solid #ffc400;border-radius:10px;padding:6px 10px">⛶</button>'+
+ '<button id="thClose" style="font-size:16px;background:none;color:#fff;border:0">✕</button>';
+ document.body.appendChild(bar);
+ window.__showTheaterControls=function(){bar.style.display='flex';};
+ bar.querySelector('#thClose').onclick=function(){bar.style.display='none';};
+ bar.querySelector('#thPlay').onclick=function(){
+  if(thVideo.paused){thVideo.play();this.textContent='⏸';}
+  else{thVideo.pause();this.textContent='▶';}};
+ bar.querySelector('#thSeek').oninput=function(){
+  if(thVideo.duration)thVideo.currentTime=thVideo.duration*this.value/100;};
+ bar.querySelector('#thVol').oninput=function(){
+  thVideo.muted=this.value==0;thVideo.volume=this.value/100;};
+ bar.querySelector('#thFull').onclick=function(){
+  if(thVideo.requestFullscreen)thVideo.requestFullscreen();};
+ setInterval(function(){var sk=bar.querySelector('#thSeek');
+  if(thVideo.duration&&document.activeElement!==sk)
+   sk.value=thVideo.currentTime/thVideo.duration*100;},500);
+ thScreen.userData.action='theaterControls';
+})();
 /* popcorn cart + GCC posters */
 var popCart=new THREE.Group();popCart.position.set(21.9,0,11.2);scene.add(popCart);
 wbox(popCart,.9,.75,.6,std(0xc2185b,.6),0,.55,0);
@@ -3440,23 +3472,24 @@ colliders.push([106.1,108.7,5.5,6.9],[106.1,108.7,9.1,10.5],[110.1,110.9,10.5,11
    Pope repair: full train (locomotive + 4 cars + caboose), wheels,
    lit windows, hearts/money/packages aboard, oval track around the
    NYC table. It never crosses a wall or leaks into another room. */
-var trainCX=9.6,trainCZ=8.05,trainRX=2.75,trainRZ=1.95;
+var trainCX=9,trainCZ=8,trainRX=3.35,trainRZ=3.35,trainY=2.32; /* v13 elevated perimeter trestle: own track, floor/walkway/workers clear */
 function trainPoint(u){return [trainCX+Math.cos(u)*trainRX,
  trainCZ+Math.sin(u)*trainRZ];}
-for(var tie=0;tie<44;tie++){
- var tu=tie/44*Math.PI*2,tp=trainPoint(tu),
+for(var tie=0;tie<72;tie++){
+ var tu=tie/72*Math.PI*2,tp=trainPoint(tu),
      tp2=trainPoint(tu+.05),tang=Math.atan2(tp2[1]-tp[1],tp2[0]-tp[0]);
- var tieMesh=wbox(scene,.18,.045,.78,WOOD,tp[0],.025,tp[1]);
+ var tieMesh=wbox(scene,.13,.04,.52,WOOD,tp[0],trainY,tp[1]);
+ if(tie%6===0){wcyl(scene,.018,.018,3.6-trainY,CHROME,tp[0],(3.6+trainY)/2,tp[1]);wbox(scene,.62,.05,.05,GOLD,tp[0],trainY-.12,tp[1]);}
  tieMesh.rotation.y=-tang;}
 [-.19,.19].forEach(function(off){
  var pts=[];for(var ri2=0;ri2<48;ri2++){var ru=ri2/48*Math.PI*2;
   var rp=trainPoint(ru),rp2=trainPoint(ru+.05),
       dx=rp2[0]-rp[0],dz=rp2[1]-rp[1],dl=Math.hypot(dx,dz)||1;
-  pts.push(new THREE.Vector3(rp[0]-dz/dl*off,.075,rp[1]+dx/dl*off));}
+  pts.push(new THREE.Vector3(rp[0]-dz/dl*off,trainY+.05,rp[1]+dx/dl*off));}
  var rail=new THREE.Mesh(new THREE.TubeGeometry(
   new THREE.CatmullRomCurve3(pts,true),96,.028,8,true),CHROME);
  scene.add(rail);});
-signPlane('SOUL EXPRESS · LOOP',2.2,.38,'#191713','#ffc400',9.6,2.62,5.02,Math.PI);
+signPlane('SOUL EXPRESS · ELEVATED LOOP',2.6,.38,'#191713','#ffc400',9,3.18,4.12,0);
 var trainUnits=[],trainWheels=[];
 function trainWheel(parent,x,z){
  var whGeo=new THREE.CylinderGeometry(.14,.14,.07,20);whGeo.rotateX(Math.PI/2);
@@ -3511,7 +3544,7 @@ function trainCar(kind,color,label){
  }
  /* coupling link to the car behind */
  wcyl(g,.035,.035,.34,CHROME,-.78,.42,0,0,0,Math.PI/2);
- trainUnits.push(g);return g;}
+ g.scale.setScalar(.72);trainUnits.push(g);return g;}
 var loco=trainCar('loco',0xff2e7e,'SOUL EXPRESS');
 trainCar('cargo',0x22b8ad,'BETTY PLUSH');
 trainCar('coach',0x7c4dff,'SOULS ♥');
@@ -3522,7 +3555,7 @@ extraAnim.push(function(t){
  var base=t*.19;
  trainUnits.forEach(function(unit,i){
   var u=base-i*.335,p=trainPoint(u),p2=trainPoint(u+.04);
-  unit.position.set(p[0],Math.abs(Math.sin(t*8+i*1.7))*.012,p[1]);
+  unit.position.set(p[0],trainY+.06+Math.abs(Math.sin(t*8+i*1.7))*.012,p[1]);
   unit.rotation.y=-Math.atan2(p2[1]-p[1],p2[0]-p[0]);});
  trainWheels.forEach(function(wh){wh.rotation.z=-t*6;});});
 infoMesh(loco.children[0],'Soul Express — full train','Manufacturing loop',
