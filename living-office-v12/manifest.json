@@ -1,0 +1,537 @@
+[
+ {
+  "file": "assets/a000.b64",
+  "mime": "application/javascript",
+  "bytes": 1153936
+ },
+ {
+  "file": "assets/a001.b64",
+  "mime": "application/javascript",
+  "bytes": 33648
+ },
+ {
+  "file": "assets/a002.b64",
+  "mime": "image/webp",
+  "bytes": 32120
+ },
+ {
+  "file": "assets/a003.b64",
+  "mime": "image/webp",
+  "bytes": 42300
+ },
+ {
+  "file": "assets/a004.b64",
+  "mime": "image/webp",
+  "bytes": 77796
+ },
+ {
+  "file": "assets/a005.b64",
+  "mime": "image/webp",
+  "bytes": 43436
+ },
+ {
+  "file": "assets/a006.b64",
+  "mime": "image/webp",
+  "bytes": 30168
+ },
+ {
+  "file": "assets/a007.b64",
+  "mime": "image/webp",
+  "bytes": 38144
+ },
+ {
+  "file": "assets/a008.b64",
+  "mime": "image/webp",
+  "bytes": 39500
+ },
+ {
+  "file": "assets/a009.b64",
+  "mime": "image/webp",
+  "bytes": 30620
+ },
+ {
+  "file": "assets/a010.b64",
+  "mime": "image/webp",
+  "bytes": 38236
+ },
+ {
+  "file": "assets/a011.b64",
+  "mime": "image/webp",
+  "bytes": 53576
+ },
+ {
+  "file": "assets/a012.b64",
+  "mime": "image/webp",
+  "bytes": 38136
+ },
+ {
+  "file": "assets/a013.b64",
+  "mime": "image/webp",
+  "bytes": 44128
+ },
+ {
+  "file": "assets/a014.b64",
+  "mime": "image/webp",
+  "bytes": 32512
+ },
+ {
+  "file": "assets/a015.b64",
+  "mime": "image/webp",
+  "bytes": 38736
+ },
+ {
+  "file": "assets/a016.b64",
+  "mime": "image/webp",
+  "bytes": 39992
+ },
+ {
+  "file": "assets/a017.b64",
+  "mime": "image/webp",
+  "bytes": 40444
+ },
+ {
+  "file": "assets/a018.b64",
+  "mime": "image/webp",
+  "bytes": 45372
+ },
+ {
+  "file": "assets/a019.b64",
+  "mime": "image/webp",
+  "bytes": 40880
+ },
+ {
+  "file": "assets/a020.b64",
+  "mime": "image/webp",
+  "bytes": 71356
+ },
+ {
+  "file": "assets/a021.b64",
+  "mime": "image/webp",
+  "bytes": 47840
+ },
+ {
+  "file": "assets/a022.b64",
+  "mime": "image/webp",
+  "bytes": 25720
+ },
+ {
+  "file": "assets/a023.b64",
+  "mime": "image/webp",
+  "bytes": 41720
+ },
+ {
+  "file": "assets/a024.b64",
+  "mime": "image/webp",
+  "bytes": 31752
+ },
+ {
+  "file": "assets/a025.b64",
+  "mime": "image/webp",
+  "bytes": 38040
+ },
+ {
+  "file": "assets/a026.b64",
+  "mime": "image/webp",
+  "bytes": 27500
+ },
+ {
+  "file": "assets/a027.b64",
+  "mime": "image/webp",
+  "bytes": 36864
+ },
+ {
+  "file": "assets/a028.b64",
+  "mime": "image/webp",
+  "bytes": 31488
+ },
+ {
+  "file": "assets/a029.b64",
+  "mime": "image/webp",
+  "bytes": 57276
+ },
+ {
+  "file": "assets/a030.b64",
+  "mime": "image/webp",
+  "bytes": 31992
+ },
+ {
+  "file": "assets/a031.b64",
+  "mime": "image/webp",
+  "bytes": 67296
+ },
+ {
+  "file": "assets/a032.b64",
+  "mime": "image/webp",
+  "bytes": 47008
+ },
+ {
+  "file": "assets/a033.b64",
+  "mime": "image/webp",
+  "bytes": 62096
+ },
+ {
+  "file": "assets/a034.b64",
+  "mime": "image/webp",
+  "bytes": 41152
+ },
+ {
+  "file": "assets/a035.b64",
+  "mime": "image/webp",
+  "bytes": 35940
+ },
+ {
+  "file": "assets/a036.b64",
+  "mime": "image/webp",
+  "bytes": 40920
+ },
+ {
+  "file": "assets/a037.b64",
+  "mime": "image/webp",
+  "bytes": 62936
+ },
+ {
+  "file": "assets/a038.b64",
+  "mime": "image/webp",
+  "bytes": 28240
+ },
+ {
+  "file": "assets/a039.b64",
+  "mime": "image/webp",
+  "bytes": 45352
+ },
+ {
+  "file": "assets/a040.b64",
+  "mime": "image/webp",
+  "bytes": 37600
+ },
+ {
+  "file": "assets/a041.b64",
+  "mime": "image/webp",
+  "bytes": 36456
+ },
+ {
+  "file": "assets/a042.b64",
+  "mime": "image/webp",
+  "bytes": 18416
+ },
+ {
+  "file": "assets/a043.b64",
+  "mime": "image/webp",
+  "bytes": 25880
+ },
+ {
+  "file": "assets/a044.b64",
+  "mime": "image/webp",
+  "bytes": 24228
+ },
+ {
+  "file": "assets/a045.b64",
+  "mime": "image/webp",
+  "bytes": 21688
+ },
+ {
+  "file": "assets/a046.b64",
+  "mime": "image/webp",
+  "bytes": 28448
+ },
+ {
+  "file": "assets/a047.b64",
+  "mime": "image/webp",
+  "bytes": 29096
+ },
+ {
+  "file": "assets/a048.b64",
+  "mime": "image/webp",
+  "bytes": 32704
+ },
+ {
+  "file": "assets/a049.b64",
+  "mime": "image/webp",
+  "bytes": 32128
+ },
+ {
+  "file": "assets/a050.b64",
+  "mime": "image/webp",
+  "bytes": 29240
+ },
+ {
+  "file": "assets/a051.b64",
+  "mime": "image/webp",
+  "bytes": 29096
+ },
+ {
+  "file": "assets/a052.b64",
+  "mime": "image/webp",
+  "bytes": 30760
+ },
+ {
+  "file": "assets/a053.b64",
+  "mime": "image/webp",
+  "bytes": 26912
+ },
+ {
+  "file": "assets/a054.b64",
+  "mime": "image/webp",
+  "bytes": 27264
+ },
+ {
+  "file": "assets/a055.b64",
+  "mime": "image/webp",
+  "bytes": 28520
+ },
+ {
+  "file": "assets/a056.b64",
+  "mime": "image/webp",
+  "bytes": 28340
+ },
+ {
+  "file": "assets/a057.b64",
+  "mime": "image/webp",
+  "bytes": 26472
+ },
+ {
+  "file": "assets/a058.b64",
+  "mime": "image/webp",
+  "bytes": 29864
+ },
+ {
+  "file": "assets/a059.b64",
+  "mime": "image/webp",
+  "bytes": 28068
+ },
+ {
+  "file": "assets/a060.b64",
+  "mime": "image/webp",
+  "bytes": 16016
+ },
+ {
+  "file": "assets/a061.b64",
+  "mime": "image/webp",
+  "bytes": 18552
+ },
+ {
+  "file": "assets/a062.b64",
+  "mime": "image/webp",
+  "bytes": 19536
+ },
+ {
+  "file": "assets/a063.b64",
+  "mime": "image/webp",
+  "bytes": 21728
+ },
+ {
+  "file": "assets/a064.b64",
+  "mime": "image/webp",
+  "bytes": 18552
+ },
+ {
+  "file": "assets/a065.b64",
+  "mime": "image/webp",
+  "bytes": 17176
+ },
+ {
+  "file": "assets/a066.b64",
+  "mime": "application/octet-stream",
+  "bytes": 28760
+ },
+ {
+  "file": "assets/a067.b64",
+  "mime": "application/octet-stream",
+  "bytes": 26084
+ },
+ {
+  "file": "assets/a068.b64",
+  "mime": "application/octet-stream",
+  "bytes": 27864
+ },
+ {
+  "file": "assets/a069.b64",
+  "mime": "application/octet-stream",
+  "bytes": 24808
+ },
+ {
+  "file": "assets/a070.b64",
+  "mime": "application/octet-stream",
+  "bytes": 27192
+ },
+ {
+  "file": "assets/a071.b64",
+  "mime": "application/octet-stream",
+  "bytes": 24972
+ },
+ {
+  "file": "assets/a072.b64",
+  "mime": "application/octet-stream",
+  "bytes": 23028
+ },
+ {
+  "file": "assets/a073.b64",
+  "mime": "application/octet-stream",
+  "bytes": 22472
+ },
+ {
+  "file": "assets/a074.b64",
+  "mime": "application/octet-stream",
+  "bytes": 22380
+ },
+ {
+  "file": "assets/a075.b64",
+  "mime": "application/octet-stream",
+  "bytes": 23356
+ },
+ {
+  "file": "assets/a076.b64",
+  "mime": "application/octet-stream",
+  "bytes": 28468
+ },
+ {
+  "file": "assets/a077.b64",
+  "mime": "application/octet-stream",
+  "bytes": 25960
+ },
+ {
+  "file": "assets/a078.b64",
+  "mime": "image/webp",
+  "bytes": 628780
+ },
+ {
+  "file": "assets/a079.b64",
+  "mime": "image/webp",
+  "bytes": 676300
+ },
+ {
+  "file": "assets/a080.b64",
+  "mime": "image/webp",
+  "bytes": 807064
+ },
+ {
+  "file": "assets/a081.b64",
+  "mime": "image/webp",
+  "bytes": 505856
+ },
+ {
+  "file": "assets/a082.b64",
+  "mime": "image/webp",
+  "bytes": 708564
+ },
+ {
+  "file": "assets/a083.b64",
+  "mime": "image/webp",
+  "bytes": 697716
+ },
+ {
+  "file": "assets/a084.b64",
+  "mime": "image/webp",
+  "bytes": 669136
+ },
+ {
+  "file": "assets/a085.b64",
+  "mime": "image/webp",
+  "bytes": 769092
+ },
+ {
+  "file": "assets/a086.b64",
+  "mime": "image/webp",
+  "bytes": 490996
+ },
+ {
+  "file": "assets/a087.b64",
+  "mime": "image/webp",
+  "bytes": 453572
+ },
+ {
+  "file": "assets/a088.b64",
+  "mime": "application/octet-stream",
+  "bytes": 996604
+ },
+ {
+  "file": "assets/a089.b64",
+  "mime": "application/octet-stream",
+  "bytes": 1135580
+ },
+ {
+  "file": "assets/a090.b64",
+  "mime": "application/octet-stream",
+  "bytes": 986680
+ },
+ {
+  "file": "assets/a091.b64",
+  "mime": "application/octet-stream",
+  "bytes": 1123208
+ },
+ {
+  "file": "assets/a092.b64",
+  "mime": "image/jpeg",
+  "bytes": 59984
+ },
+ {
+  "file": "assets/a093.b64",
+  "mime": "image/jpeg",
+  "bytes": 11876
+ },
+ {
+  "file": "assets/a094.b64",
+  "mime": "image/jpeg",
+  "bytes": 25564
+ },
+ {
+  "file": "assets/a095.b64",
+  "mime": "image/jpeg",
+  "bytes": 7236
+ },
+ {
+  "file": "assets/a096.b64",
+  "mime": "image/jpeg",
+  "bytes": 21708
+ },
+ {
+  "file": "assets/a097.b64",
+  "mime": "application/octet-stream",
+  "bytes": 257464
+ },
+ {
+  "file": "assets/a098.b64",
+  "mime": "application/octet-stream",
+  "bytes": 113116
+ },
+ {
+  "file": "assets/a099.b64",
+  "mime": "application/octet-stream",
+  "bytes": 146800
+ },
+ {
+  "file": "assets/a100.b64",
+  "mime": "application/octet-stream",
+  "bytes": 64816
+ },
+ {
+  "file": "assets/a101.b64",
+  "mime": "application/octet-stream",
+  "bytes": 1939424
+ },
+ {
+  "file": "assets/a102.b64",
+  "mime": "application/octet-stream",
+  "bytes": 701772
+ },
+ {
+  "file": "assets/a103.b64",
+  "mime": "application/octet-stream",
+  "bytes": 419680
+ },
+ {
+  "file": "assets/a104.b64",
+  "mime": "application/octet-stream",
+  "bytes": 53864
+ },
+ {
+  "file": "assets/a105.b64",
+  "mime": "application/octet-stream",
+  "bytes": 8488220,
+  "files": [
+   "assets/a105-part0.b64",
+   "assets/a105-part1.b64",
+   "assets/a105-part2.b64"
+  ]
+ }
+]

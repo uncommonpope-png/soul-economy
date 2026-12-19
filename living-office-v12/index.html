@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Living Office Space</title><style>body{margin:0;background:#1e0a1e;color:#fff;font-family:system-ui;display:grid;place-items:center;height:100vh}</style></head><body><div id="s">Loading Living Office…</div><script>
+(async()=>{try{
+ const [tpl,man]=await Promise.all([fetch('template.html').then(r=>r.text()),fetch('manifest.json').then(r=>r.json())]);
+ let done=0; const parts=await Promise.all(man.map(async a=>{const t=a.files?(await Promise.all(a.files.map(f=>fetch(f).then(r=>r.text())))).join(''):await fetch(a.file).then(r=>r.text());document.getElementById('s').textContent='Loading Living Office… '+Math.round(++done/man.length*100)+'%';return 'data:'+a.mime+';base64,'+t.trim();}));
+ let html=tpl; parts.forEach((p,i)=>{html=html.split('__ASSET_'+i+'__').join(p);});
+ document.open();document.write(html);document.close();
+}catch(e){document.getElementById('s').textContent='Living Office failed to load: '+e.message;}})();
+</script></body></html>
