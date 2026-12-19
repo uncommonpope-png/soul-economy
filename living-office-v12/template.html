@@ -1505,7 +1505,7 @@ var stations={
  chute:{pos:[2.6,1.8,6.9],yaw:-Math.PI/2.6,pitch:.28},
  posters:{pos:[0,1.75,.6],yaw:Math.PI,pitch:.02},
  theater:{pos:[24.4,1.85,4.95],yaw:Math.PI+.45,pitch:.03},
- bedroom:{pos:[32.2,1.7,8],yaw:-Math.PI/2,pitch:-.02},
+ bedroom:{pos:[32.2,1.7,6.2],yaw:-Math.PI/2-.55,pitch:-.06},
  elevator:{pos:[40.2,1.7,8],yaw:-Math.PI/2,pitch:0},
  shop:{pos:[46.2,1.7,8],yaw:-Math.PI/2,pitch:-.02},
  arcade:{pos:[54.2,1.7,8],yaw:-Math.PI/2,pitch:-.02},
@@ -3073,6 +3073,33 @@ canopy.rotation.x=-Math.PI/2;canopy.position.y=2.48;bed.add(canopy);
 var bedHit=wbox(bed,2.2,.12,3.1,new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}),0,.72,0);
 sitMesh(bedHit,36.8,1.05,9.9,Math.PI,.55);
 colliders.push([35.4,38.2,8.2,11.0]);
+
+/* v13 Piece 4: heart bed — sculpted heart headboard, tufting,
+   plum satin, lots of pillows + plushies (Pope walkthrough) */
+(function(){
+ var hb=new THREE.Mesh(heartShapeGeo(2.3,.22),
+  new THREE.MeshStandardMaterial({color:0xff5fa2,roughness:.85}));
+ hb.position.set(0,1.55,-1.72);bed.add(hb);
+ var hb2=new THREE.Mesh(heartShapeGeo(1.9,.1),
+  new THREE.MeshStandardMaterial({color:0xff8fc0,roughness:.9}));
+ hb2.position.set(0,1.5,-1.56);bed.add(hb2);
+ for(var tb=0;tb<14;tb++){var ta=tb/14*Math.PI*2;
+  wsph(bed,.045,GOLD,Math.cos(ta)*.78,1.5+Math.sin(ta)*.62,-1.44);}
+ wbox(bed,2.26,.14,2.2,std(0x3d1735,.55),0,.68,.5); /* plum satin throw */
+ var pillowCols=[0xffffff,0xffb3cd,0xff5fa2,0xffc400,0x22b8ad,0x7c4dff];
+ for(var pi2=0;pi2<18;pi2++){
+  var px=-.85+(pi2%6)*.34,pz=-1.05+Math.floor(pi2/6)*.42;
+  if(pi2%3===0){var hp=new THREE.Mesh(heartShapeGeo(.3,.12),
+   std(pillowCols[pi2%6],.9));hp.position.set(px,.86,pz);
+   hp.rotation.x=-.5;bed.add(hp);}
+  else wsph(bed,.19,std(pillowCols[pi2%6],.95),px,.8,pz,1.2,.55,.9);}
+ for(var pl2=0;pl2<10;pl2++){var pp3=prodPlane((pl2*7)%64,.42,.42);
+  pp3.position.set(-.9+(pl2%5)*.45,.95,.55+Math.floor(pl2/5)*.6);
+  pp3.rotation.y=Math.PI/2;bed.add(pp3);}
+ var rug=new THREE.Mesh(heartShapeGeo(1.7,.04),
+  std(0xffd4e6,.98));rug.rotation.x=-Math.PI/2;
+ rug.position.set(34.6,.03,8);scene.add(rug);
+})();
 /* chandelier + lamps */
 wcyl(scene,.02,.02,.7,GOLD,35,3.25,8);
 var chand=new THREE.Mesh(new THREE.TorusGeometry(.5,.05,12,40),GOLD);
