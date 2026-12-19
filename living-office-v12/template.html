@@ -3040,6 +3040,32 @@ extraAnim.push(function(t){
    sk.value=thVideo.currentTime/thVideo.duration*100;},500);
  thScreen.userData.action='theaterControls';
 })();
+
+/* v13 Theater channel loop: Great Library + all shorts, constant
+   loop, channel change, sound with mute (Pope Dec 19) */
+(function(){
+ thVideo.loop=false;
+ thVideo.addEventListener('ended',function(){
+  theaterTV.setChan(theaterTV.chan+1);});
+ var bar2=document.createElement('div');
+ bar2.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:150px;z-index:60;display:none;gap:8px;align-items:center;background:rgba(25,10,25,.92);border:2px solid #ff2e7e;border-radius:16px;padding:8px 12px;color:#fff;font:700 14px Archivo,Arial;max-width:92vw';
+ bar2.innerHTML='<button id="thPrev" style="background:#3d1735;color:#ffc400;border:1px solid #ffc400;border-radius:10px;padding:6px 12px;font-size:17px">⏮ CH</button>'+
+ '<span id="thChanName" style="min-width:120px;text-align:center"></span>'+
+ '<button id="thNext" style="background:#3d1735;color:#ffc400;border:1px solid #ffc400;border-radius:10px;padding:6px 12px;font-size:17px">CH ⏭</button>'+
+ '<button id="thMute" style="background:#ff2e7e;color:#fff;border:0;border-radius:10px;padding:6px 12px;font-size:17px">🔇 Sound</button>';
+ document.body.appendChild(bar2);
+ function upd(){bar2.querySelector('#thChanName').textContent=
+  (theaterTV.chan+1)+'/12 · '+CHANNELS[theaterTV.chan].name;
+  bar2.querySelector('#thMute').textContent=thVideo.muted?'🔇 Sound':'🔊 Mute';}
+ var oldShow=window.__showTheaterControls;
+ window.__showTheaterControls=function(){oldShow();bar2.style.display='flex';upd();};
+ bar2.querySelector('#thPrev').onclick=function(){theaterTV.setChan(theaterTV.chan-1);upd();};
+ bar2.querySelector('#thNext').onclick=function(){theaterTV.setChan(theaterTV.chan+1);upd();};
+ bar2.querySelector('#thMute').onclick=function(){
+  thVideo.muted=!thVideo.muted;if(!thVideo.muted&&thVideo.volume===0)thVideo.volume=.8;
+  var pp=thVideo.play();if(pp&&pp.catch)pp.catch(function(){});upd();};
+ setInterval(upd,1000);
+})();
 /* popcorn cart + GCC posters */
 var popCart=new THREE.Group();popCart.position.set(21.9,0,11.2);scene.add(popCart);
 wbox(popCart,.9,.75,.6,std(0xc2185b,.6),0,.55,0);
