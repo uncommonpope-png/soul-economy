@@ -4918,6 +4918,425 @@ var lastFrameMs=0;
  sign('MEMPHIS TODAY · PYRAMID',238.5,2.9,4.2,0,3.2);
  sign('ERA LEVER → WALK THROUGH',236,2.35,11.8,Math.PI,3.2);
 })();
+
+/* ================================================================
+   CAST-V14 (additive, Pope Dec 19) — cast/*.glb.b64 lazy-loaded
+   Binary GLB push was rejected on GitHub, so every cast model is
+   base64 text at cast/<name>.glb.b64: fetch -> atob -> Uint8Array
+   -> GLTFLoader.parse. Distance-gated: a model only fetches when
+   the player is within 18m. Height normalized from the measured
+   bbox to its target (characters clamped 0.8-1.9m, NEVER giant),
+   grounded at y=0 unless seated/on a shelf. Mixers live on
+   window.__castMixers and are updated from frame().
+   ================================================================ */
+(function(){
+window.__castMixers=[];window.__castProof=[];
+var CAST_R=18,castEntries=[],castClock={last:0};
+function castSign(txt,w,h,bg,fg,x,y,z,ry){
+ var s=signPlane(txt,w,h,bg,fg,x,y,z,ry||0);
+ s.material.side=THREE.DoubleSide;return s;}
+function addCast(o){
+ o.group=new THREE.Group();
+ o.group.position.set(o.x,o.y||0,o.z);
+ o.group.rotation.y=o.ry||0;scene.add(o.group);
+ o.base={x:o.x,y:o.y||0,z:o.z,ry:o.ry||0};
+ o.state='waiting';castEntries.push(o);
+ if(o.label)castSign(o.label,Math.max(.8,o.label.length*.11),.24,
+  '#191713','#ffc400',o.x,(o.y||0)+(o.h||1.5)+.28,o.z,Math.PI);
+ return o;}
+function pickClip(anims,want){
+ if(!anims||!anims.length)return null;
+ var i,j;
+ for(i=0;i<anims.length;i++)if(anims[i].name===want)return anims[i];
+ var keys=(want||'').split('|');
+ for(j=0;j<keys.length;j++)for(i=0;i<anims.length;i++)
+  if(anims[i].name.toLowerCase().indexOf(keys[j])>=0)return anims[i];
+ return anims[0];}
+function loadCast(o){
+ if(o.state!=='waiting')return;o.state='loading';
+ fetch('cast/'+o.name+'.glb.b64').then(function(r){
+  if(!r.ok)throw new Error('cast '+o.name+' '+r.status);
+  return r.text();
+ }).then(function(txt){
+  var b64=txt.replace(/\s+/g,''),bin=atob(b64),
+   bytes=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  var loader=new THREE.GLTFLoader();
+  if(window.MeshoptDecoder&&loader.setMeshoptDecoder)
+   loader.setMeshoptDecoder(window.MeshoptDecoder);
+  loader.parse(bytes.buffer,'',function(g){
+   var obj=g.scene;
+   obj.traverse(function(m){if(m.isMesh){
+    m.castShadow=false;m.receiveShadow=true;m.frustumCulled=false;}});
+   /* measure + normalize: target height, hard clamp, never giant */
+   var bb=new THREE.Box3().setFromObject(obj),
+    size=new THREE.Vector3(),cen=new THREE.Vector3();
+   bb.getSize(size);bb.getCenter(cen);
+   var lo=o.prop?.3:.8,hi=o.prop?2.8:1.9,
+    target=Math.max(lo,Math.min(hi,o.h||1.5)),
+    sc=size.y>0.001?target/size.y:1;
+   obj.scale.setScalar(sc);
+   obj.position.set(-cen.x*sc,-bb.min.y*sc,-cen.z*sc);
+   o.group.add(obj);o.obj=obj;o.state='loaded';
+   if(g.animations&&g.animations.length){
+    var mixer=new THREE.AnimationMixer(obj);
+    var clip=pickClip(g.animations,o.clip||'idle');
+    if(clip){var act=mixer.clipAction(clip);act.play();
+     act.time=(o.phase||0)%Math.max(.01,clip.duration);}
+    window.__castMixers.push(mixer);o.mixer=mixer;}
+   window.__castProof.push({name:o.name,x:o.x,z:o.z,
+    targetH:+target.toFixed(2),nativeH:+size.y.toFixed(3),
+    scale:+sc.toFixed(4),clips:(g.animations||[]).map(
+     function(c){return c.name;})});
+  },function(e){o.state='failed';
+   window.__castProof.push({name:o.name,error:String(e&&e.message||e)});});
+ }).catch(function(e){o.state='failed';
+  window.__castProof.push({name:o.name,error:String(e&&e.message||e)});});}
+function castGate(){
+ castEntries.forEach(function(o){
+  if(o.state!=='waiting')return;
+  var dx=cur.pos.x-o.group.position.x,dz=cur.pos.z-o.group.position.z;
+  if(dx*dx+dz*dz<CAST_R*CAST_R)loadCast(o);});}
+setInterval(castGate,600);
+
+/* ---------- placements ---------- */
+/* Manufacturing: shoebox walks the line, pingpong facing travel */
+addCast({name:'shoebox',x:6.4,z:9.8,h:1.1,clip:'walk|run|idle',label:'SHOEBOX',
+ move:{type:'pingpong',x1:6.4,x2:11.2,z:9.8,speed:.045,phase:0}});
+/* Theater: seated in recliners facing the north screen (+z) */
+addCast({name:'zappy',x:25.39,y:.55,z:7.13,h:1.35,clip:'sit|idle',label:'ZAPPY'});
+addCast({name:'nibbs-theater',x:26.96,y:.55,z:7.13,h:1.25,clip:'sit|idle',label:'NIBBS'});
+castSign('🍿 POPCORN ♥',1.5,.34,'#ffc400','#191713',26.18,1.72,6.45,Math.PI);
+[25.75,26.6].forEach(function(px){
+ wcyl(scene,.13,.1,.24,std(0xc2185b,.7),px,.78,7.55);
+ wsph(scene,.12,std(0xfff2c4,.95),px,.94,7.55,1,.7,1);});
+/* Design room (Room 2, x-5..5 z4..12): typing at the island desk */
+addCast({name:'typing',x:1.55,y:.08,z:9.15,ry:-Math.PI/2,h:1.65,
+ clip:'typing|type|sit|idle',label:'TYPING'});
+/* PLT Bar dancers + DJ (booth furniture built in DJ-PLAYER below) */
+addCast({name:'tangle',x:138,z:8.3,h:1.5,clip:'dance|idle',label:'TANGLE',
+ move:{type:'dance',amp:.14,phase:0}});
+addCast({name:'bubble',x:141.7,z:8.3,h:1.4,clip:'dance|idle',label:'BUBBLE',
+ move:{type:'dance',amp:.16,phase:2.1}});
+addCast({name:'bunny-dj',x:140,z:11.32,ry:Math.PI,h:1.55,
+ clip:'dance|dj|idle',label:'BUNNY DJ',move:{type:'dj',phase:1}});
+/* Bakery: bear1 at the counter, bear2 decorating */
+addCast({name:'bear1',x:154.9,z:10.25,ry:Math.PI,h:1.6,clip:'idle|wave',
+ label:'BEAR ♥ BAKERY',move:{type:'bob',phase:0}});
+addCast({name:'bear2',x:158.6,z:5.85,ry:0,h:1.45,clip:'idle|work',
+ label:'DECORATING',move:{type:'bob',phase:1.6}});
+wbox(scene,1.5,.07,.8,WOODL,158.6,.78,6.55);
+wcyl(scene,.3,.32,.26,std(0xffb3cd,.8),158.6,.95,6.55);
+wsph(scene,.07,std(0xc2185b,.5),158.6,1.14,6.55);
+castSign('FRESH ♥ DAILY',1.3,.3,'#ffc400','#191713',158.6,1.65,6.55,Math.PI);
+/* Vault: three security patrols, different lanes/speeds */
+[5.7,8,10.3].forEach(function(lz,i){
+ addCast({name:'security'+(i+1),x:70.5+i,z:lz,h:1.75,clip:'walk|patrol|idle',
+  label:'SECURITY '+(i+1),
+  move:{type:'pingpong',x1:70.5,x2:75.5,z:lz,
+   speed:.035+i*.012,phase:i*.33}});});
+/* Kitchen (x13..21, table 17,6.5): stareyes sets the table in a
+   small loop, starhat + ponytail seated at it */
+addCast({name:'stareyes',x:18.4,z:6.5,h:1.5,clip:'walk|idle',label:'STAR EYES',
+ move:{type:'loop',cx:17,cz:6.5,rx:1.45,rz:1.0,speed:.16,phase:0}});
+addCast({name:'starhat',x:16.1,y:.47,z:5.45,ry:0,h:1.45,clip:'sit|idle',label:'STAR HAT'});
+addCast({name:'ponytail',x:17.9,y:.47,z:7.55,ry:Math.PI,h:1.5,clip:'sit|idle',label:'PONYTAIL'});
+/* Chinchilla room (x213..221) */
+addCast({name:'nibbs-chinchilla',x:217,z:7.1,h:.85,clip:'hop|idle',
+ label:'NIBBS',move:{type:'hop',phase:0}});
+addCast({name:'audiocat',x:215.1,z:9.7,ry:.6,h:.95,clip:'dance|idle',
+ label:'♪ AUDIOCAT',move:{type:'dance',amp:.09,phase:.8}});
+/* Adoption: deal-girl walks a small loop (dialogue below) */
+var dealGirl=addCast({name:'deal-girl',x:123.7,z:8,h:1.6,clip:'walk|idle',
+ label:'DEAL GIRL ♥ TAP ME',
+ move:{type:'loop',cx:121,cz:8,rx:2.7,rz:1.15,speed:.13,phase:0}});
+/* bunnygoths varied across Adoption + Shop */
+[['bunnygoth-pink',117.5,6.35,.5],['bunnygoth-lavender',124.5,9.6,-.7],
+ ['bunnygoth-blue',119,5.55,2.6],['bunnygoth-mint',46.35,6.0,.9],
+ ['bunnygoth-black',52.15,6.15,-2.2]].forEach(function(b,i){
+ addCast({name:b[0],x:b[1],z:b[2],ry:b[3],h:1.45,clip:'dance|idle',
+  label:'BUNNYGOTH',move:{type:'dance',amp:.07,phase:i*1.3}});});
+/* Entrance greeter: betty-face, small, on a pedestal by the door */
+wcyl(scene,.34,.42,.95,std(0x7c1d4e,.6),2.3,.48,3.25);
+wcyl(scene,.44,.44,.07,GOLD,2.3,.99,3.25);
+addCast({name:'betty-face',x:2.3,y:1.03,z:3.25,ry:Math.PI,h:.65,prop:true,
+ clip:'idle|talk',label:'BETTY ♥'});
+castSign('BETTY ♥ WELCOME',1.6,.36,'#ffc400','#191713',2.3,.62,2.78,Math.PI);
+
+/* ---------- STORE-AISLES (Shop x45..53) ----------
+   Three cast aisle walls zigzag the middle (walkable gaps kept),
+   cat + GCC products on shelf rows with price sign planes.
+   Existing 64 picture products on the north/south walls stay. */
+[['wall-gccpink',46.9,6.6],['wall-adoption',49.3,9.4],
+ ['wall-plt222',51.55,6.6]].forEach(function(w){
+ addCast({name:w[0],x:w[1],z:w[2],ry:Math.PI/2,h:2.6,prop:true,clip:'idle'});
+ colliders.push([w[1]-.22,w[1]+.22,w[2]-1.35,w[2]+1.35]);});
+castSign('★ GOD CROWN CASH ★',2.6,.42,'#191713','#ffc400',46.9,2.95,6.6,Math.PI/2);
+castSign('♥ SOUL ADOPTION ♥',2.6,.42,'#ff5fa2','#ffffff',49.3,2.95,9.4,Math.PI/2);
+castSign('PLT 222',2.2,.42,'#191713','#ff5fa2',51.55,2.95,6.6,Math.PI/2);
+castSign('CAT SET $100 / $400 / $800 / $650',3.6,.4,'#ffc400','#191713',49,3.2,8,Math.PI);
+castSign('GCC TRIO $999 SET ONLY · MONEY BAG $75 · CASH STACK $60',
+ 4.6,.4,'#191713','#ffc400',49,2.72,8,Math.PI);
+/* shelf rows flanking the aisle walls */
+[5.55,10.45].forEach(function(sz){
+ [.42,1.02,1.62].forEach(function(sy){
+  wbox(scene,6.4,.06,.62,WOOD,49,sy,sz);});
+ [-3.1,0,3.1].forEach(function(dx){
+  wbox(scene,.08,1.95,.62,DARKM,49+dx,.98,sz);});
+ colliders.push([45.8,52.2,sz-.36,sz+.36]);});
+var storeProds=[
+ ['prod-cat-keychain','$100 CAT KEYCHAIN'],['prod-cat-plushie','$400 CAT PLUSHIE'],
+ ['prod-cat-purse','$800 CAT PURSE'],['prod-cat-bookbag','$650 CAT BOOK BAG'],
+ ['prod-gcc-god','GOD $999 TRIO'],['prod-gcc-crown','CROWN $999 TRIO'],
+ ['prod-gcc-cash','CASH $999 TRIO'],['prod-gcc-cap','GCC CAP'],
+ ['prod-gcc-duffel','DUFFEL $240'],['prod-gcc-bookbag','BOOK BAG $195'],
+ ['prod-gcc-moneybag','MONEY BAG $75'],['prod-gcc-cashstack','CASH STACK $60'],
+ ['prod-gcc-sneaker','GCC SNEAKER'],['prod-gcc-boot','GCC BOOT'],
+ ['prod-gcc-chain','GCC CHAIN'],['prod-gcc-keychain','GCC KEYCHAIN']];
+storeProds.forEach(function(p,i){
+ var row=i<8?0:1,col=i%8,sz=row?10.45:5.55,
+  px=46.15+col*.82,level=col%2,sy=level?1.05:.45;
+ addCast({name:p[0],x:px,y:sy,z:sz,ry:row?Math.PI:0,h:.52,prop:true,clip:'idle'});
+ castSign(p[1],.78,.17,'#ffc400','#191713',px,sy-.14,
+  sz+(row?-.36:.36),row?Math.PI:0);});
+castSign('GCC $999 TRIO · ATTACHMENTS $75 / $60 / $195 / $240',
+ 4.2,.34,'#ff2e7e','#ffffff',49,2.25,5.2,0);
+
+/* ---------- DJ-PLAYER (PLT Bar x135..145) ----------
+   Booth at x140, back wall: spinning turntable discs, speaker
+   cones that throb (WebAudio analyser when uploaded audio plays,
+   96 BPM pulse otherwise). Panel opens near the bar: Spotify
+   search/embed links (legal streams, no pirated mp3), upload
+   your own audio, next/prev through the queue. */
+var djDiscs=[],djCones=[];
+(function(){
+ var booth=new THREE.Group();booth.position.set(140,0,10.85);scene.add(booth);
+ wbox(booth,2.6,.95,.8,std(0x191713,.55),0,.48,0);
+ wbox(booth,2.7,.08,.9,std(0xff2e7e,.5),0,1.0,0);
+ castSign('★ BUNNY DJ ★ PLT BAR',2.2,.36,'#ff2e7e','#ffffff',140,.62,10.42,Math.PI);
+ [-.62,.62].forEach(function(dx){
+  var disc=wcyl(booth,.4,.4,.05,DARKM,dx,1.08,0);
+  var lab=wcyl(booth,.15,.15,.06,std(0xffc400,.6),dx,1.09,0);
+  wbox(disc,.5,.02,.08,new THREE.MeshBasicMaterial({color:0xff2e7e}),0,.04,0);
+  djDiscs.push(disc);djDiscs.push(lab);});
+ [-1.75,1.75].forEach(function(dx){
+  wbox(scene,.72,2.1,.72,DARKM,140+dx,1.05,11.05);
+  [.55,1.2,1.8].forEach(function(sy){
+   var cone=new THREE.Mesh(new THREE.ConeGeometry(.27,.24,24),
+    std(0xff5fa2,.65));
+   cone.position.set(140+dx,sy,10.62);cone.rotation.x=-Math.PI/2;
+   scene.add(cone);djCones.push(cone);});});
+ colliders.push([138.6,141.4,10.35,11.9]);
+})();
+var djTracks=[
+ {title:'Larry June — PLT Bar set',kind:'spotify',
+  url:'https://open.spotify.com/search/Larry%20June'},
+ {title:'Curren$y — Airborne Aquarium',kind:'spotify',
+  url:'https://open.spotify.com/search/Curren%24y%20Airborne%20Aquarium'},
+ {title:'Curren$y — Carry On',kind:'spotify',
+  url:'https://open.spotify.com/search/Curren%24y%20Carry%20On'}];
+var djIdx=0,djAudio=new Audio(),djCtx=null,djAnalyser=null,djPlaying=false;
+var djBtn=document.createElement('button');
+djBtn.textContent='🎧 DJ PLAYER';
+djBtn.style.cssText='position:fixed;right:14px;bottom:96px;z-index:70;display:none;'+
+ 'background:#ff2e7e;color:#fff;border:2px solid #ffc400;border-radius:999px;'+
+ 'padding:12px 18px;font:900 16px Archivo,Arial;box-shadow:0 6px 24px rgba(0,0,0,.45)';
+document.body.appendChild(djBtn);
+var djPanel=document.createElement('div');
+djPanel.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:150px;'+
+ 'z-index:71;display:none;width:min(430px,94vw);background:rgba(18,8,26,.96);'+
+ 'border:2px solid #ff2e7e;border-radius:18px;padding:14px;color:#fff;'+
+ 'font:700 15px Archivo,Arial;text-align:center';
+djPanel.innerHTML='<div style="font-size:19px;color:#ffc400">🎧 PLT BAR · BUNNY DJ</div>'+
+ '<div id="djNow" style="margin:8px 0;min-height:22px"></div>'+
+ '<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">'+
+ '<button id="djPrev" style="background:#3d1735;color:#fff;border:1px solid #ff2e7e;border-radius:10px;padding:9px 14px;font-size:17px">⏮</button>'+
+ '<button id="djPlay" style="background:#ff2e7e;color:#fff;border:0;border-radius:10px;padding:9px 18px;font-size:17px">▶ Play</button>'+
+ '<button id="djNext" style="background:#3d1735;color:#fff;border:1px solid #ff2e7e;border-radius:10px;padding:9px 14px;font-size:17px">⏭</button>'+
+ '<a id="djSpot" target="_blank" rel="noopener" style="background:#1db954;color:#fff;border-radius:10px;padding:9px 14px;text-decoration:none">Spotify ↗</a>'+
+ '<button id="djClose" style="background:none;color:#fff;border:0;font-size:17px">✕</button></div>'+
+ '<div id="djList" style="text-align:left;margin:10px 4px;line-height:1.7"></div>'+
+ '<label style="display:block;background:#3d1735;border:1px dashed #ffc400;border-radius:12px;padding:10px;cursor:pointer">'+
+ '⬆ Upload your own audio<input id="djUp" type="file" accept="audio/*" multiple style="display:none"></label>'+
+ '<div style="opacity:.75;font-size:12px;margin-top:8px">Streams open in Spotify. Uploaded files play here and drive the speakers.</div>';
+document.body.appendChild(djPanel);
+function djRender(){
+ var t=djTracks[djIdx];
+ djPanel.querySelector('#djNow').textContent='♪ '+(djIdx+1)+'/'+djTracks.length+' · '+t.title;
+ var sp=djPanel.querySelector('#djSpot');
+ if(t.kind==='spotify'){sp.style.display='';sp.href=t.url;}
+ else sp.style.display='none';
+ djPanel.querySelector('#djPlay').textContent=
+  t.kind==='spotify'?'▶ Open in Spotify':(djPlaying?'⏸ Pause':'▶ Play');
+ djPanel.querySelector('#djList').innerHTML=djTracks.map(function(tr,i){
+  return '<div data-dj="'+i+'" style="cursor:pointer;'+
+   (i===djIdx?'color:#ffc400':'')+'">'+(i===djIdx?'▶ ':'· ')+
+   tr.title.replace(/</g,'&lt;')+'</div>';}).join('');
+ djPanel.querySelectorAll('[data-dj]').forEach(function(el){
+  el.onclick=function(){djSelect(+el.dataset.dj,true);};});}
+function djEnsureAudio(){
+ if(djCtx)return;
+ try{djCtx=new (window.AudioContext||window.webkitAudioContext)();
+  var src=djCtx.createMediaElementSource(djAudio);
+  djAnalyser=djCtx.createAnalyser();djAnalyser.fftSize=256;
+  src.connect(djAnalyser);djAnalyser.connect(djCtx.destination);
+ }catch(e){djAnalyser=null;}}
+function djSelect(i,autoplay){
+ djIdx=(i+djTracks.length)%djTracks.length;
+ var t=djTracks[djIdx];
+ if(t.kind==='upload'){
+  if(djAudio.src!==t.url)djAudio.src=t.url;
+  if(autoplay){djEnsureAudio();if(djCtx&&djCtx.resume)djCtx.resume();
+   var p=djAudio.play();if(p&&p.catch)p.catch(function(){});djPlaying=true;}
+ }else{djAudio.pause();djPlaying=false;}
+ djRender();}
+djBtn.onclick=function(){
+ djPanel.style.display=djPanel.style.display==='none'?'block':'none';djRender();};
+djPanel.querySelector('#djClose').onclick=function(){djPanel.style.display='none';};
+djPanel.querySelector('#djPrev').onclick=function(){djSelect(djIdx-1,true);};
+djPanel.querySelector('#djNext').onclick=function(){djSelect(djIdx+1,true);};
+djPanel.querySelector('#djPlay').onclick=function(){
+ var t=djTracks[djIdx];
+ if(t.kind==='spotify'){window.open(t.url,'_blank');return;}
+ if(djPlaying){djAudio.pause();djPlaying=false;}
+ else djSelect(djIdx,true);
+ djRender();};
+djAudio.addEventListener('ended',function(){djSelect(djIdx+1,true);});
+djPanel.querySelector('#djUp').addEventListener('change',function(e){
+ var files=[].slice.call(e.target.files||[]);
+ files.forEach(function(f){
+  djTracks.push({title:f.name,kind:'upload',url:URL.createObjectURL(f)});});
+ if(files.length)djSelect(djTracks.length-files.length,true);});
+setInterval(function(){
+ var near=cur.pos.x>134&&cur.pos.x<146;
+ djBtn.style.display=near?'block':'none';
+ if(!near)djPanel.style.display='none';},600);
+window.__castDJ={tracks:djTracks,select:djSelect,
+ get playing(){return djPlaying;}};
+
+/* ---------- ADOPTION-DIALOGUE ----------
+   Tap deal-girl (invisible infoHit box rides her group) or the
+   proximity Talk button. Lines load from
+   adoption/DEAL-GIRL-DIALOGUE.md when present; embedded fallback
+   carries the real prices. */
+var dealLines=[
+ "GREAT DEAL! Welcome to the Adoption Center! We collect souls — now we sell souls. Every plushie here is looking for a home.",
+ "Tap any soul and I'll tell you their story and their price.",
+ "Ninety percent sale energy, one hundred percent soul. Look around!",
+ "Pink Cat Keychain $100: Cute Mashe keychain, heart shades, gold clasp. Clip a soul to your keys — one hundred dollars.",
+ "Pink Cat Plushie $400: The plushie herself, beanie, brooch, turquoise sneakers. Four hundred to adopt her proper.",
+ "Pink Cat Purse $800: Cat-face purse, turquoise bow, gold chain. She carries your money and your soul. Eight hundred.",
+ "Pink Cat Book Bag $650: CUTE MASHE book bag, front pocket, heart shades. Six fifty, walks with you everywhere.",
+ "Full Soul Collection Set $1,950: All four pieces together — keychain, plushie, purse, book bag. The full set, nineteen fifty.",
+ "Bunny Book Bag $650: Fuzzy bunny bag, long ears, Betty Plush pocket. Six fifty.",
+ "God Crown Cash Trio $999 (set only): God, Crown, and Cash. Trio set only, nine ninety-nine. Attachments: money bag $75, cash stack $60, book bag $195, purse $240 — always detachable.",
+ "Entry tier $30/$120/$240/$195, set $585: Cube, Donut, Paw, Pixel Bunny, Dream-eater — the way in. Never lesser, just first.",
+ "She likes you. I can tell.",
+ "Adopt a soul, change a story.",
+ "GREAT DEAL! Come see the souls!",
+ "Drop-prices, high-tech, soul-tech.",
+ "Preorder — ships after March 25, 2027. Full refund if your piece never ships."];
+fetch('adoption/DEAL-GIRL-DIALOGUE.md').then(function(r){
+ if(!r.ok)throw new Error('no dialogue file');return r.text();
+}).then(function(txt){
+ var lines=[],qm,qr=/"([^"]{12,})"/g;
+ while((qm=qr.exec(txt))!==null)lines.push(qm[1].replace(/\s+/g,' '));
+ if(lines.length)dealLines=lines;
+}).catch(function(){});
+var dealHit=new THREE.Mesh(new THREE.BoxGeometry(.9,1.9,.9),
+ new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}));
+dealHit.position.y=.95;dealGirl.group.add(dealHit);
+dealHit.userData.info=['Deal Girl ♥ Soul Adoption','Tap Talk for prices',
+ 'GREAT DEAL! We collect souls — now we sell souls. Flagship $100/$400/$800/$650, full set $1,950. God Crown Cash trio $999 set only, attachments $75/$60/$195/$240. Entry tier $30/$120/$240/$195, set $585. Preorder — ships after March 25, 2027. Full refund if your piece never ships.'];
+infoHit.push(dealHit);
+var dealBtn=document.createElement('button');
+dealBtn.textContent='💬 Talk to Deal Girl';
+dealBtn.style.cssText='position:fixed;right:14px;bottom:96px;z-index:70;display:none;'+
+ 'background:#ff5fa2;color:#fff;border:2px solid #ffc400;border-radius:999px;'+
+ 'padding:12px 18px;font:900 16px Archivo,Arial;box-shadow:0 6px 24px rgba(0,0,0,.45)';
+document.body.appendChild(dealBtn);
+var dealPanel=document.createElement('div');
+dealPanel.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:150px;'+
+ 'z-index:71;display:none;width:min(460px,94vw);background:rgba(30,8,24,.97);'+
+ 'border:2px solid #ff5fa2;border-radius:18px;padding:16px;color:#fff;'+
+ 'font:700 16px Archivo,Arial;text-align:center';
+document.body.appendChild(dealPanel);
+var dealIdx=0;
+function dealShow(){
+ var line=dealLines[dealIdx%dealLines.length];
+ dealPanel.innerHTML='<div style="color:#ffc400;font-size:18px">💗 DEAL GIRL · SOUL ADOPTION</div>'+
+  '<div style="margin:12px 4px;line-height:1.55;min-height:52px">'+
+  line.replace(/</g,'&lt;')+'</div>'+
+  '<div style="display:flex;gap:8px;justify-content:center">'+
+  '<button id="dealNext" style="background:#ff2e7e;color:#fff;border:0;border-radius:10px;padding:10px 20px;font-size:16px">Next ♥</button>'+
+  '<button id="dealClose" style="background:#3d1735;color:#fff;border:1px solid #ff5fa2;border-radius:10px;padding:10px 16px;font-size:16px">Bye</button></div>';
+ dealPanel.style.display='block';
+ dealPanel.querySelector('#dealNext').onclick=function(){dealIdx++;dealShow();};
+ dealPanel.querySelector('#dealClose').onclick=function(){
+  dealPanel.style.display='none';};}
+dealBtn.onclick=function(){dealIdx=0;dealShow();};
+window.__showDealGirl=function(){dealIdx=0;dealShow();};
+setInterval(function(){
+ var dx=cur.pos.x-dealGirl.group.position.x,
+  dz=cur.pos.z-dealGirl.group.position.z,near=dx*dx+dz*dz<16;
+ dealBtn.style.display=near?'block':'none';
+ if(!near)dealPanel.style.display='none';},500);
+
+/* ---------- per-frame cast motion (called from frame()) ---------- */
+var djFreq=null;
+window.__castUpdate=function(t,dt){
+ castGate();
+ castEntries.forEach(function(o){
+  var m=o.move,g=o.group;if(!m)return;
+  if(m.type==='pingpong'){
+   var u=((t*m.speed+(m.phase||0))%2+2)%2,dir=u<1?1:-1,
+    f=u<1?u:2-u;
+   g.position.x=m.x1+(m.x2-m.x1)*f;g.position.z=m.z;
+   g.rotation.y=dir>0?Math.PI/2:-Math.PI/2;
+   g.position.y=o.base.y+Math.abs(Math.sin(t*6+(m.phase||0)*7))*.03;
+  }else if(m.type==='loop'){
+   var a=t*m.speed+(m.phase||0)*6.28;
+   var px=m.cx+Math.cos(a)*m.rx,pz=m.cz+Math.sin(a)*m.rz;
+   var vx=-Math.sin(a)*m.rx,vz=Math.cos(a)*m.rz;
+   g.position.x=px;g.position.z=pz;
+   g.rotation.y=Math.atan2(vx,vz);
+   g.position.y=o.base.y+Math.abs(Math.sin(t*6+a))*.025;
+  }else if(m.type==='dance'){
+   g.position.y=o.base.y+Math.abs(Math.sin(t*4.4+(m.phase||0)))*(m.amp||.1);
+   g.rotation.y=o.base.ry+Math.sin(t*2.2+(m.phase||0))*.55;
+   g.position.x=o.base.x+Math.sin(t*1.1+(m.phase||0))*.12;
+  }else if(m.type==='dj'){
+   g.position.y=o.base.y+Math.abs(Math.sin(t*4.8))*.07;
+   g.rotation.y=o.base.ry+Math.sin(t*2.4)*.4;
+  }else if(m.type==='hop'){
+   g.position.y=o.base.y+Math.abs(Math.sin(t*3.4))*.16;
+   g.rotation.y=o.base.ry+Math.sin(t*.8)*.8;
+  }else if(m.type==='bob'){
+   g.position.y=o.base.y+Math.abs(Math.sin(t*2+(m.phase||0)))*.035;
+   g.rotation.y=o.base.ry+Math.sin(t*.9+(m.phase||0))*.3;
+  }});
+ /* DJ discs spin, speaker cones throb: analyser if audio plays,
+    else a 96 BPM pulse */
+ djDiscs.forEach(function(d){d.rotation.y+=dt*7;});
+ var pulse;
+ if(djAnalyser&&djPlaying&&!djAudio.paused){
+  if(!djFreq)djFreq=new Uint8Array(djAnalyser.frequencyBinCount);
+  djAnalyser.getByteFrequencyData(djFreq);
+  var sum=0,n=Math.min(24,djFreq.length);
+  for(var i=0;i<n;i++)sum+=djFreq[i];
+  pulse=Math.min(1,(sum/n)/150);
+ }else{
+  var beat=(t*96/60)%1;
+  pulse=Math.pow(1-beat,2.2);}
+ djCones.forEach(function(c,i){
+  var s=1+pulse*.38;
+  c.scale.set(s,s,1+pulse*.7);
+  c.position.z=10.62+pulse*.05;});
+ window.__castPulse=pulse;
+};
+castGate();
+})();
+
 function frame(){requestAnimationFrame(frame);if(!heroVisible||document.hidden)return;
  var nowMs=performance.now();if(nowMs-lastFrameMs<32)return;lastFrameMs=nowMs;
  try{
@@ -4935,6 +5354,8 @@ function frame(){requestAnimationFrame(frame);if(!heroVisible||document.hidden)r
   headG.rotation.y=Math.sin(t*.7)*.08;chairG.rotation.y=Math.sin(t*.9)*.02;}
  updateSlideshow(t);
  if(typeof extraAnim!=='undefined')extraAnim.forEach(function(f){f(t,.016);});
+ if(window.__castMixers)window.__castMixers.forEach(function(m){m.update(.016);});
+ if(window.__castUpdate)window.__castUpdate(t,.016);
  planetSpin.forEach(function(m,i){m.rotation.y+=.004+i*.0007;});
  if(typeof planetOrbits!=='undefined')planetOrbits.forEach(function(p){
   p.pivot.rotation.y=p.phase+t*p.speed;p.mesh.rotation.y=t*.12;
