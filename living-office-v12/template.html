@@ -500,10 +500,10 @@ function makeTV(src,label,sub,pos,ry){
  var p=video.play();if(p&&p.catch)p.catch(function(){led.material.color.set(0xffaa00);});
  return entry;
 }
-makeTV('__ASSET_66__','TV 1 · SOUL NOTE','',[0,1.95,-RD/2+.28],0);
-makeTV('__ASSET_67__','TV 2 · ADVERTISEMENTS','',[-RW/2+.28,1.95,0],Math.PI/2);
-makeTV('__ASSET_68__','TV 3 · OUR PRODUCTS','',[RW/2-.28,1.95,0],-Math.PI/2);
-makeTV('__ASSET_69__','THE COLLECTION AGENCY','',[-RW/2+.28,2.02,8.7],Math.PI/2);
+makeTV('media/gl01.mp4','TV 1 · SOUL NOTE','',[0,1.95,-RD/2+.28],0);
+makeTV('media/sh01.mp4','TV 2 · ADVERTISEMENTS','',[-RW/2+.28,1.95,0],Math.PI/2);
+makeTV('media/sh12.mp4','TV 3 · OUR PRODUCTS','',[RW/2-.28,1.95,0],-Math.PI/2);
+makeTV('media/gl11.mp4','THE COLLECTION AGENCY','',[-RW/2+.28,2.02,8.7],Math.PI/2);
 
 /* ---- BIG TV BEHIND DESIGNER: flowing slideshow of ALL products, real pictures ---- */
 var slideCan=document.createElement('canvas');slideCan.width=1024;slideCan.height=576;
@@ -1352,23 +1352,35 @@ document.getElementById('playAll').addEventListener('click',function(){
 /* ---- three independent remotes, one per TV ---- */
 /* ---- 12 media picks ---- */
 var CHANNELS=[
- {name:'Soul Note №1 — RWW Design',type:'Soul-note video',src:'__ASSET_66__',bg:'#191713'},
- {name:'Advertisement — Betty Plush',type:'Advertisement',src:'__ASSET_67__',bg:'#3d1735'},
- {name:'Our Products',type:'Products',src:'__ASSET_68__',bg:'#0a3c42'},
- {name:'Soul Note №2 — Manufacturing · Room 3',type:'Soul-note video',src:'__ASSET_69__',bg:'#28282e'},
- {name:'PLT 222',type:'Advertisement',src:'__ASSET_70__',bg:'#14143c'},
- {name:'Velvet Plum',type:'Advertisement',src:'__ASSET_71__',bg:'#2d1030'},
- {name:'Keychain — $100',type:'Product',src:'__ASSET_72__',bg:'#461428'},
- {name:'Plushie — $400',type:'Product',src:'__ASSET_73__',bg:'#461428'},
- {name:'Purse — $800',type:'Product',src:'__ASSET_74__',bg:'#461428'},
- {name:'Book Bag — $650',type:'Product',src:'__ASSET_75__',bg:'#461428'},
- {name:'Full Soul Set — $1,950',type:'Product',src:'__ASSET_76__',bg:'#1e0a1e'},
- {name:'Your Video Here — upload slot',type:'Upload slot',src:'__ASSET_77__',bg:'#0f322d'}];
+ {name:'Great Library EP1 — It Started on a Block in Amityville',type:'Great Library episode',src:'media/gl01.mp4',bg:'#191713'},
+ {name:'Great Library EP2 — The Money Was Fine, Something Else Wasn\'t',type:'Great Library episode',src:'media/gl02.mp4',bg:'#191713'},
+ {name:'Great Library EP3 — Love Is the Infrastructure Variable',type:'Great Library episode',src:'media/gl03.mp4',bg:'#191713'},
+ {name:'Great Library EP4 — Being Liked Is Not Being Trusted',type:'Great Library episode',src:'media/gl04.mp4',bg:'#191713'},
+ {name:'Great Library EP5 — History Is Context, Not a Strategy',type:'Great Library episode',src:'media/gl05.mp4',bg:'#191713'},
+ {name:'Great Library EP6 — Every Mistake Is a Calculation Error',type:'Great Library episode',src:'media/gl06.mp4',bg:'#191713'},
+ {name:'Great Library EP7 — Profit Is More Than Money',type:'Great Library episode',src:'media/gl07.mp4',bg:'#191713'},
+ {name:'Great Library EP8 — The Thing You Didn\'t Say Grew',type:'Great Library episode',src:'media/gl08.mp4',bg:'#191713'},
+ {name:'Great Library EP9 — Open It With a Question',type:'Great Library episode',src:'media/gl09.mp4',bg:'#191713'},
+ {name:'Great Library EP10 — Avoidance Compounds',type:'Great Library episode',src:'media/gl10.mp4',bg:'#191713'},
+ {name:'Great Library EP11 — PLT Framework — Profit + Love - Tax',type:'Great Library episode',src:'media/gl11.mp4',bg:'#191713'},
+ {name:'Great Library EP12 — Fall Asleep Listening to the Books',type:'Great Library episode',src:'media/gl12.mp4',bg:'#191713'},
+ {name:'Shorts — PLT Framework Short 1',type:'Short-form',src:'media/sh01.mp4',bg:'#3d1735'},
+ {name:'Shorts — PLT Framework Short 2',type:'Short-form',src:'media/sh02.mp4',bg:'#3d1735'},
+ {name:'Shorts — PLT Framework Short 3',type:'Short-form',src:'media/sh03.mp4',bg:'#3d1735'},
+ {name:'Shorts — PLT Framework Short 4',type:'Short-form',src:'media/sh04.mp4',bg:'#3d1735'},
+ {name:'Shorts — PLT Framework Short 5',type:'Short-form',src:'media/sh05.mp4',bg:'#3d1735'},
+ {name:'Shorts — Podcast Teaser',type:'Short-form',src:'media/sh06.mp4',bg:'#3d1735'},
+ {name:'Shorts — Book I Short — 60s 1',type:'Short-form',src:'media/sh07.mp4',bg:'#3d1735'},
+ {name:'Shorts — Book I Short — 60s 2',type:'Short-form',src:'media/sh08.mp4',bg:'#3d1735'},
+ {name:'Shorts — Book I Short — 60s 3',type:'Short-form',src:'media/sh09.mp4',bg:'#3d1735'},
+ {name:'Shorts — PLT Framework Teaser',type:'Short-form',src:'media/sh10.mp4',bg:'#3d1735'},
+ {name:'Shorts — Sleep Library Teaser',type:'Short-form',src:'media/sh11.mp4',bg:'#3d1735'},
+ {name:'Shorts — Betty Lu',type:'Short-form',src:'media/sh12.mp4',bg:'#3d1735'}];
 /* child card: 12 tiny media cards for ONE bound TV */
 var cc=document.getElementById('childCard'),ccGrid=document.getElementById('ccGrid');
 function openChildCard(tv){
  document.getElementById('ccTitle').textContent=tv.label+' — pick media';
- document.getElementById('ccSub').textContent='12 media cards · plays on this TV only';
+ document.getElementById('ccSub').textContent='24 channels · Great Library + Shorts · plays on this TV only';
  ccGrid.innerHTML='';
  tv.channels.forEach(function(c,i){
   var b=document.createElement('button');b.className='media-card'+(i===tv.chan?' on':'');
@@ -2962,7 +2974,7 @@ thLight.position.set(26,3.1,8);scene.add(thLight);
 /* HUGE curved screen on the NORTH wall — opposite the seats,
    never covering the east door to the Pink Bedroom (Pope repair) */
 var thVideo=document.createElement('video');
-thVideo.src='__ASSET_66__';thVideo.loop=true;thVideo.muted=true;
+thVideo.src='media/gl01.mp4';thVideo.loop=true;thVideo.muted=true;
 thVideo.playsInline=true;thVideo.setAttribute('playsinline','');
 thVideo.preload='metadata';
 var thTex=new THREE.VideoTexture(thVideo);thTex.colorSpace=THREE.SRGBColorSpace;
@@ -5702,5 +5714,43 @@ document.getElementById('copyBtn').addEventListener('click',function(){
  function fallback(){var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();
   try{document.execCommand('copy');done();}catch(e){document.getElementById('copied').textContent='Select the text and copy it.';}
   ta.remove();}});
+
+/* ===== SCREEN-MEDIA-V1 (Pope Dec20): real content on every screen.
+   Shorts channel + Great Library episodes, chart placeholders a066-a077
+   killed. Media streams as files (media/*.mp4), never base64 in loader.
+   Autoplay endless loop, channel changeable, proximity perf manager. */
+(function(){
+ var extra=[
+  ['media/gl12.mp4','BEDROOM · SLEEP LIBRARY',38.62],
+  ['media/sh12.mp4','SHOP · BETTY LU',52.62],
+  ['media/sh06.mp4','ARCADE · SHORTS',60.62],
+  ['media/gl03.mp4','LIBRARY · GREAT LIBRARY',68.62],
+  ['media/sh01.mp4','STUDIO · PLT SHORTS',94.62],
+  ['media/sh10.mp4','PLT BAR · SHORTS',144.62],
+  ['media/sh06.mp4','LIVESTREAM · SHORTS',212.62]];
+ extra.forEach(function(e){var tv=makeTV(e[0],e[1],'',[e[2],2.1,6.05],-Math.PI/2);tv.screen.parent.scale.set(.68,.68,.68);});
+ screens.forEach(function(tv,idx){
+  tv.channels=CHANNELS.slice();
+  if(typeof tv.chan!=='number')tv.chan=idx%CHANNELS.length;
+  tv.video.loop=false;tv.video.preload='metadata';
+  if(!tv.setChan){tv.setChan=function(i){tv.chan=(i+tv.channels.length)%tv.channels.length;
+   tv.video.src=tv.channels[tv.chan].src;tv.video.load();
+   var p=tv.video.play();if(p&&p.catch)p.catch(function(){});};}
+  if(tv.label.indexOf('THEATER')!==0)tv.video.addEventListener('ended',function(){tv.setChan(tv.chan+1);});
+  tv.video.addEventListener('playing',function(){tv.__started=true;tv.__farPaused=false;});
+ });
+ window.__screens=screens;window.__channels=CHANNELS;
+ var lastCheck=0;
+ extraAnim.push(function(t){
+  if(t-lastCheck<1)return;lastCheck=t;
+  screens.forEach(function(tv){
+   var wp=new THREE.Vector3();tv.screen.getWorldPosition(wp);
+   var d=wp.distanceTo(camera.position);
+   if(d<20){if(tv.video.paused&&(!tv.__started||tv.__farPaused)){
+     var p=tv.video.play();if(p&&p.catch)p.catch(function(){});}}
+   else if(!tv.video.paused){tv.__farPaused=true;tv.video.pause();}
+  });});
+})();
+
 })();
 </script></body></html>
