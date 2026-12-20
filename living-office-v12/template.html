@@ -1532,7 +1532,10 @@ var stations={
  lounge:{pos:[242.2,1.72,8],yaw:-Math.PI/2-.14,pitch:-.05}};
 var startSt=stations.center;
 try{var rm=(location.hash.match(/room=([a-z0-9]+)/)||[])[1];
- if(rm&&stations[rm])startSt=stations[rm];}catch(e){}
+ if(rm&&stations[rm])startSt=stations[rm];
+ var cm=location.hash.match(/cam=([\-0-9.,]+)/);
+ if(cm){var cp=cm[1].split(',').map(Number);
+  if(cp.length>=5)startSt={pos:[cp[0],cp[1],cp[2]],yaw:cp[3],pitch:cp[4]};}}catch(e){}
 var cur={pos:new THREE.Vector3(startSt.pos[0],startSt.pos[1],startSt.pos[2]),yaw:startSt.yaw,pitch:startSt.pitch};
 var goal={pos:cur.pos.clone(),yaw:startSt.yaw,pitch:startSt.pitch};
 document.querySelectorAll('[data-st]').forEach(function(b){b.addEventListener('click',function(){
@@ -4920,7 +4923,7 @@ var lastFrameMs=0;
 })();
 
 /* ================================================================
-   CAST-V14 (additive, Pope Dec 19) — cast/*.glb.b64 lazy-loaded
+   CAST-V15 (Pope fix Dec 19: right GLB, right place, right colors) — cast/*.glb.b64 lazy-loaded
    Binary GLB push was rejected on GitHub, so every cast model is
    base64 text at cast/<name>.glb.b64: fetch -> atob -> Uint8Array
    -> GLTFLoader.parse. Distance-gated: a model only fetches when
@@ -4941,8 +4944,8 @@ function addCast(o){
  o.group.rotation.y=o.ry||0;scene.add(o.group);
  o.base={x:o.x,y:o.y||0,z:o.z,ry:o.ry||0};
  o.state='waiting';castEntries.push(o);
- if(o.label)castSign(o.label,Math.max(.8,o.label.length*.11),.24,
-  '#191713','#ffc400',o.x,(o.y||0)+(o.h||1.5)+.28,o.z,Math.PI);
+ if(o.label)castSign(o.label,Math.max(.6,o.label.length*.082),.18,
+  '#191713','#ffc400',o.x,(o.y||0)+(o.h||1.5)+.28,o.z,-Math.PI/2);
  return o;}
 function pickClip(anims,want){
  if(!anims||!anims.length)return null;
@@ -4967,21 +4970,35 @@ function loadCast(o){
   loader.parse(bytes.buffer,'',function(g){
    var obj=g.scene;
    obj.traverse(function(m){if(m.isMesh){
-    m.castShadow=false;m.receiveShadow=true;m.frustumCulled=false;}});
+    m.castShadow=false;m.receiveShadow=true;m.frustumCulled=false;
+    var mats=Array.isArray(m.material)?m.material:[m.material];
+    mats.forEach(function(mt){if(!mt||!mt.isMeshStandardMaterial)return;
+     mt.side=THREE.DoubleSide;mt.metalness=0;
+     if(mt.roughness<.55)mt.roughness=.55;
+     mt.envMapIntensity=1.25;
+     /* emissive floor: true colors read in dark rooms, never black */
+     if(mt.color&&mt.emissive)mt.emissive.copy(mt.color).multiplyScalar(.38);});}});
    /* measure + normalize: target height, hard clamp, never giant */
    var bb=new THREE.Box3().setFromObject(obj),
     size=new THREE.Vector3(),cen=new THREE.Vector3();
    bb.getSize(size);bb.getCenter(cen);
-   var lo=o.prop?.3:.8,hi=o.prop?2.8:1.9,
+   var lo=o.prop?.3:.8,hi=o.prop?2.8:2.1,
     target=Math.max(lo,Math.min(hi,o.h||1.5)),
-    sc=size.y>0.001?target/size.y:1;
+    natH=o.nativeH||size.y,
+    sc=natH>0.001?target/natH:1;
    obj.scale.setScalar(sc);
-   obj.position.set(-cen.x*sc,-bb.min.y*sc,-cen.z*sc);
+   /* anchor = character center in native GLB coords (scene-coordinate
+      exports like theater seats would otherwise land rooms away) */
+   var ax=o.anchor?o.anchor[0]:cen.x,ay=o.anchor?o.anchor[1]:bb.min.y,
+    az=o.anchor?o.anchor[2]:cen.z;
+   obj.position.set(-ax*sc,-ay*sc,-az*sc);
    o.group.add(obj);o.obj=obj;o.state='loaded';
    if(g.animations&&g.animations.length){
     var mixer=new THREE.AnimationMixer(obj);
+    if(o.playAll){g.animations.forEach(function(c){
+      mixer.clipAction(c).play();});}
     var clip=pickClip(g.animations,o.clip||'idle');
-    if(clip){var act=mixer.clipAction(clip);act.play();
+    if(clip&&!o.playAll){var act=mixer.clipAction(clip);act.play();
      act.time=(o.phase||0)%Math.max(.01,clip.duration);}
     window.__castMixers.push(mixer);o.mixer=mixer;}
    window.__castProof.push({name:o.name,x:o.x,z:o.z,
@@ -5001,89 +5018,98 @@ setInterval(castGate,600);
 
 /* ---------- placements ---------- */
 /* Manufacturing: shoebox walks the line, pingpong facing travel */
-addCast({name:'shoebox',x:6.4,z:9.8,h:1.1,clip:'walk|run|idle',label:'SHOEBOX',
- move:{type:'pingpong',x1:6.4,x2:11.2,z:9.8,speed:.045,phase:0}});
+addCast({name:'shoebox',x:6.6,z:9.8,h:1.25,clip:'WalkCarry',label:'SHOEBOX',
+ move:{type:'pingpong',x1:6.6,x2:10.8,z:9.8,speed:.045,phase:0}});
+castSign('SEND IT UP ↑ CHUTE',1.7,.34,'#ffc400','#191713',11.65,1.9,9.8,-Math.PI/2);
+wcyl(scene,.34,.42,1.5,std(0x22b8ad,.5),11.65,.75,9.8);
+wcyl(scene,.44,.44,.14,GOLD,11.65,1.55,9.8);
 /* Theater: seated in recliners facing the north screen (+z) */
-addCast({name:'zappy',x:25.39,y:.55,z:7.13,h:1.35,clip:'sit|idle',label:'ZAPPY'});
-addCast({name:'nibbs-theater',x:26.96,y:.55,z:7.13,h:1.25,clip:'sit|idle',label:'NIBBS'});
-castSign('🍿 POPCORN ♥',1.5,.34,'#ffc400','#191713',26.18,1.72,6.45,Math.PI);
-[25.75,26.6].forEach(function(px){
- wcyl(scene,.13,.1,.24,std(0xc2185b,.7),px,.78,7.55);
- wsph(scene,.12,std(0xfff2c4,.95),px,.94,7.55,1,.7,1);});
+/* native rigs sit at template seat coords row2: anchor them there */
+addCast({name:'zappy',x:24.37,y:.45,z:5.95,h:1.22,nativeH:1.5,
+ anchor:[24.37,.49,8.23],clip:'zappy_rig_SeatedNod',label:'ZAPPY'});
+addCast({name:'nibbs-theater',x:25.39,y:.45,z:5.95,h:1.16,nativeH:1.47,
+ anchor:[25.39,.49,8.23],clip:'nibbs_rig_SeatedNod',label:'NIBBS'});
+castSign('🍿 POPCORN ♥',1.5,.34,'#ffc400','#191713',24.88,1.85,5.35,Math.PI);
+[24.72,25.74].forEach(function(px){
+ wcyl(scene,.13,.1,.24,std(0xc2185b,.7),px,.72,6.36);
+ wsph(scene,.12,std(0xfff2c4,.95),px,.88,6.36,1,.7,1);});
 /* Design room (Room 2, x-5..5 z4..12): typing at the island desk */
-addCast({name:'typing',x:1.55,y:.08,z:9.15,ry:-Math.PI/2,h:1.65,
- clip:'typing|type|sit|idle',label:'TYPING'});
+addCast({name:'typing',x:2.35,z:8.7,ry:-Math.PI/2,h:1.95,nativeH:3.86,
+ anchor:[0,-2.87,.37],clip:'idle',label:'TYPING'});
 /* PLT Bar dancers + DJ (booth furniture built in DJ-PLAYER below) */
-addCast({name:'tangle',x:138,z:8.3,h:1.5,clip:'dance|idle',label:'TANGLE',
+addCast({name:'tangle',x:138.6,z:7.7,ry:-1.15,h:1.45,clip:'idle',label:'TANGLE',
  move:{type:'dance',amp:.14,phase:0}});
-addCast({name:'bubble',x:141.7,z:8.3,h:1.4,clip:'dance|idle',label:'BUBBLE',
+addCast({name:'bubble',x:140.8,z:7.9,ry:-1.15,h:1.4,clip:'ClubDance',label:'BUBBLE',
  move:{type:'dance',amp:.16,phase:2.1}});
-addCast({name:'bunny-dj',x:140,z:11.32,ry:Math.PI,h:1.55,
- clip:'dance|dj|idle',label:'BUNNY DJ',move:{type:'dj',phase:1}});
+/* bunny DJ at the EXISTING east booth, GLB carries decks+speakers */
+addCast({name:'bunny-dj',x:143.75,z:10.05,ry:-Math.PI/2,h:2.05,nativeH:4.31,
+ anchor:[0,0,.14],clip:'DJScratch',playAll:true,label:'BUNNY DJ',
+ move:{type:'dj',phase:1}});
 /* Bakery: bear1 at the counter, bear2 decorating */
-addCast({name:'bear1',x:154.9,z:10.25,ry:Math.PI,h:1.6,clip:'idle|wave',
+addCast({name:'bear1',x:155.1,z:10.3,ry:Math.PI,h:1.5,clip:'ServeIdle',
  label:'BEAR ♥ BAKERY',move:{type:'bob',phase:0}});
-addCast({name:'bear2',x:158.6,z:5.85,ry:0,h:1.45,clip:'idle|work',
+addCast({name:'bear2',x:158.6,z:5.8,ry:Math.PI,h:1.42,clip:'DecorateIdle',
  label:'DECORATING',move:{type:'bob',phase:1.6}});
 wbox(scene,1.5,.07,.8,WOODL,158.6,.78,6.55);
 wcyl(scene,.3,.32,.26,std(0xffb3cd,.8),158.6,.95,6.55);
 wsph(scene,.07,std(0xc2185b,.5),158.6,1.14,6.55);
 castSign('FRESH ♥ DAILY',1.3,.3,'#ffc400','#191713',158.6,1.65,6.55,Math.PI);
 /* Vault: three security patrols, different lanes/speeds */
-[5.7,8,10.3].forEach(function(lz,i){
- addCast({name:'security'+(i+1),x:70.5+i,z:lz,h:1.75,clip:'walk|patrol|idle',
-  label:'SECURITY '+(i+1),
-  move:{type:'pingpong',x1:70.5,x2:75.5,z:lz,
+[7.6,8.6,9.6].forEach(function(lz,i){
+ addCast({name:'security'+(i+1),x:70.6+i,z:lz,h:1.55,
+  clip:'Walk_Patrol'+(i+1),label:'SECURITY '+(i+1),
+  move:{type:'pingpong',x1:70.4,x2:75.6,z:lz,
    speed:.035+i*.012,phase:i*.33}});});
 /* Kitchen (x13..21, table 17,6.5): stareyes sets the table in a
    small loop, starhat + ponytail seated at it */
-addCast({name:'stareyes',x:18.4,z:6.5,h:1.5,clip:'walk|idle',label:'STAR EYES',
- move:{type:'loop',cx:17,cz:6.5,rx:1.45,rz:1.0,speed:.16,phase:0}});
-addCast({name:'starhat',x:16.1,y:.47,z:5.45,ry:0,h:1.45,clip:'sit|idle',label:'STAR HAT'});
-addCast({name:'ponytail',x:17.9,y:.47,z:7.55,ry:Math.PI,h:1.5,clip:'sit|idle',label:'PONYTAIL'});
+addCast({name:'stareyes',x:18.7,z:6.5,h:1.42,nativeH:1.62,
+ anchor:[-.45,-.5,0],clip:'SetTable',label:'STAR EYES',
+ move:{type:'loop',cx:17,cz:6.5,rx:1.75,rz:1.3,speed:.16,phase:0}});
+addCast({name:'starhat',x:16.1,y:.5,z:5.45,ry:0,h:1.15,nativeH:1.38,
+ anchor:[-.55,-.38,-.54],clip:'SeatedIdle',label:'STAR HAT'});
+addCast({name:'ponytail',x:17.9,y:.5,z:7.55,ry:Math.PI,h:1.2,nativeH:2.2,
+ anchor:[.94,-.89,0],clip:'SeatedIdle',label:'PONYTAIL'});
 /* Chinchilla room (x213..221) */
-addCast({name:'nibbs-chinchilla',x:217,z:7.1,h:.85,clip:'hop|idle',
- label:'NIBBS',move:{type:'hop',phase:0}});
-addCast({name:'audiocat',x:215.1,z:9.7,ry:.6,h:.95,clip:'dance|idle',
- label:'♪ AUDIOCAT',move:{type:'dance',amp:.09,phase:.8}});
+/* group GLB = Nibbs variant + Audio Cat + chinchillas together */
+addCast({name:'nibbs-chinchilla',x:217,z:8,ry:-Math.PI/2,h:1.62,nativeH:2.19,
+ anchor:[.14,-.13,.27],clip:'idle',playAll:true,
+ label:'NIBBS ♥ AUDIO CAT',move:{type:'bob',phase:0}});
 /* Adoption: deal-girl walks a small loop (dialogue below) */
-var dealGirl=addCast({name:'deal-girl',x:123.7,z:8,h:1.6,clip:'walk|idle',
+var dealGirl=addCast({name:'deal-girl',x:123.7,z:8,h:1.5,clip:'Walk',
  label:'DEAL GIRL ♥ TAP ME',
  move:{type:'loop',cx:121,cz:8,rx:2.7,rz:1.15,speed:.13,phase:0}});
 /* bunnygoths varied across Adoption + Shop */
-[['bunnygoth-pink',117.5,6.35,.5],['bunnygoth-lavender',124.5,9.6,-.7],
- ['bunnygoth-blue',119,5.55,2.6],['bunnygoth-mint',46.35,6.0,.9],
- ['bunnygoth-black',52.15,6.15,-2.2]].forEach(function(b,i){
- addCast({name:b[0],x:b[1],z:b[2],ry:b[3],h:1.45,clip:'dance|idle',
+[['bunnygoth-pink',117.6,6.3,.45],['bunnygoth-lavender',124.4,9.7,-2.5],
+ ['bunnygoth-blue',119.2,9.75,2.75],['bunnygoth-mint',47.6,6.7,-2.2],
+ ['bunnygoth-black',51.2,9.35,-2.0]].forEach(function(b,i){
+ addCast({name:b[0],x:b[1],z:b[2],ry:b[3],h:1.4,clip:'idle',
   label:'BUNNYGOTH',move:{type:'dance',amp:.07,phase:i*1.3}});});
 /* Entrance greeter: betty-face, small, on a pedestal by the door */
-wcyl(scene,.34,.42,.95,std(0x7c1d4e,.6),2.3,.48,3.25);
-wcyl(scene,.44,.44,.07,GOLD,2.3,.99,3.25);
-addCast({name:'betty-face',x:2.3,y:1.03,z:3.25,ry:Math.PI,h:.65,prop:true,
- clip:'idle|talk',label:'BETTY ♥'});
-castSign('BETTY ♥ WELCOME',1.6,.36,'#ffc400','#191713',2.3,.62,2.78,Math.PI);
+wcyl(scene,.34,.42,.95,std(0x7c1d4e,.6),1.7,.48,3.3);
+wcyl(scene,.44,.44,.07,GOLD,1.7,.99,3.3);
+addCast({name:'betty-face',x:1.7,y:1.03,z:3.3,ry:Math.PI,h:.65,prop:true,
+ nativeH:2.33,anchor:[0,-1.5,-.08],clip:'idle',label:'BETTY ♥'});
+castSign('BETTY ♥ WELCOME',1.6,.36,'#ffc400','#191713',1.7,.62,2.83,Math.PI);
 
 /* ---------- STORE-AISLES (Shop x45..53) ----------
    Three cast aisle walls zigzag the middle (walkable gaps kept),
    cat + GCC products on shelf rows with price sign planes.
    Existing 64 picture products on the north/south walls stay. */
-[['wall-gccpink',46.9,6.6],['wall-adoption',49.3,9.4],
- ['wall-plt222',51.55,6.6]].forEach(function(w){
- addCast({name:w[0],x:w[1],z:w[2],ry:Math.PI/2,h:2.6,prop:true,clip:'idle'});
- colliders.push([w[1]-.22,w[1]+.22,w[2]-1.35,w[2]+1.35]);});
-castSign('★ GOD CROWN CASH ★',2.6,.42,'#191713','#ffc400',46.9,2.95,6.6,Math.PI/2);
-castSign('♥ SOUL ADOPTION ♥',2.6,.42,'#ff5fa2','#ffffff',49.3,2.95,9.4,Math.PI/2);
-castSign('PLT 222',2.2,.42,'#191713','#ff5fa2',51.55,2.95,6.6,Math.PI/2);
+[['wall-gccpink',46.9,11.35,Math.PI],['wall-adoption',50.7,11.35,Math.PI],
+ ['wall-plt222',49,4.65,0]].forEach(function(w){
+ addCast({name:w[0],x:w[1],z:w[2],ry:w[3],h:2.2,prop:true,clip:'idle'});});
+castSign('★ GOD CROWN CASH ★',2.6,.42,'#191713','#ffc400',46.9,2.55,10.85,Math.PI);
+castSign('♥ SOUL ADOPTION ♥',2.6,.42,'#ff5fa2','#ffffff',50.7,2.55,10.85,Math.PI);
+castSign('PLT 222',2.2,.42,'#191713','#ff5fa2',49,2.55,5.15,0);
 castSign('CAT SET $100 / $400 / $800 / $650',3.6,.4,'#ffc400','#191713',49,3.2,8,Math.PI);
 castSign('GCC TRIO $999 SET ONLY · MONEY BAG $75 · CASH STACK $60',
  4.6,.4,'#191713','#ffc400',49,2.72,8,Math.PI);
 /* shelf rows flanking the aisle walls */
-[5.55,10.45].forEach(function(sz){
- [.42,1.02,1.62].forEach(function(sy){
-  wbox(scene,6.4,.06,.62,WOOD,49,sy,sz);});
+[5.35,10.65].forEach(function(sz){
+ [.42,1.02].forEach(function(sy){
+  wbox(scene,6.4,.06,.55,WOOD,49,sy,sz);});
  [-3.1,0,3.1].forEach(function(dx){
-  wbox(scene,.08,1.95,.62,DARKM,49+dx,.98,sz);});
- colliders.push([45.8,52.2,sz-.36,sz+.36]);});
+  wbox(scene,.08,1.35,.55,DARKM,49+dx,.68,sz);});});
 var storeProds=[
  ['prod-cat-keychain','$100 CAT KEYCHAIN'],['prod-cat-plushie','$400 CAT PLUSHIE'],
  ['prod-cat-purse','$800 CAT PURSE'],['prod-cat-bookbag','$650 CAT BOOK BAG'],
@@ -5094,7 +5120,7 @@ var storeProds=[
  ['prod-gcc-sneaker','GCC SNEAKER'],['prod-gcc-boot','GCC BOOT'],
  ['prod-gcc-chain','GCC CHAIN'],['prod-gcc-keychain','GCC KEYCHAIN']];
 storeProds.forEach(function(p,i){
- var row=i<8?0:1,col=i%8,sz=row?10.45:5.55,
+ var row=i<8?0:1,col=i%8,sz=row?10.65:5.35,
   px=46.15+col*.82,level=col%2,sy=level?1.05:.45;
  addCast({name:p[0],x:px,y:sy,z:sz,ry:row?Math.PI:0,h:.52,prop:true,clip:'idle'});
  castSign(p[1],.78,.17,'#ffc400','#191713',px,sy-.14,
@@ -5110,23 +5136,13 @@ castSign('GCC $999 TRIO · ATTACHMENTS $75 / $60 / $195 / $240',
    your own audio, next/prev through the queue. */
 var djDiscs=[],djCones=[];
 (function(){
- var booth=new THREE.Group();booth.position.set(140,0,10.85);scene.add(booth);
- wbox(booth,2.6,.95,.8,std(0x191713,.55),0,.48,0);
- wbox(booth,2.7,.08,.9,std(0xff2e7e,.5),0,1.0,0);
- castSign('★ BUNNY DJ ★ PLT BAR',2.2,.36,'#ff2e7e','#ffffff',140,.62,10.42,Math.PI);
- [-.62,.62].forEach(function(dx){
-  var disc=wcyl(booth,.4,.4,.05,DARKM,dx,1.08,0);
-  var lab=wcyl(booth,.15,.15,.06,std(0xffc400,.6),dx,1.09,0);
-  wbox(disc,.5,.02,.08,new THREE.MeshBasicMaterial({color:0xff2e7e}),0,.04,0);
-  djDiscs.push(disc);djDiscs.push(lab);});
- [-1.75,1.75].forEach(function(dx){
-  wbox(scene,.72,2.1,.72,DARKM,140+dx,1.05,11.05);
+ castSign('★ BUNNY DJ ★ PLT BAR',2.2,.36,'#ff2e7e','#ffffff',143.2,.62,10.05,-Math.PI/2);
+ [8.55,11.55].forEach(function(sz){
   [.55,1.2,1.8].forEach(function(sy){
    var cone=new THREE.Mesh(new THREE.ConeGeometry(.27,.24,24),
     std(0xff5fa2,.65));
-   cone.position.set(140+dx,sy,10.62);cone.rotation.x=-Math.PI/2;
+   cone.position.set(143.35,sy,sz);cone.rotation.z=Math.PI/2;
    scene.add(cone);djCones.push(cone);});});
- colliders.push([138.6,141.4,10.35,11.9]);
 })();
 var djTracks=[
  {title:'Larry June — PLT Bar set',kind:'spotify',
@@ -5284,7 +5300,9 @@ setInterval(function(){
 
 /* ---------- per-frame cast motion (called from frame()) ---------- */
 var djFreq=null;
+var castLight=new THREE.PointLight(0xfff2e0,9,10,1.5);scene.add(castLight);
 window.__castUpdate=function(t,dt){
+ castLight.position.set(cur.pos.x,2.9,cur.pos.z);
  castGate();
  castEntries.forEach(function(o){
   var m=o.move,g=o.group;if(!m)return;
@@ -5331,7 +5349,7 @@ window.__castUpdate=function(t,dt){
  djCones.forEach(function(c,i){
   var s=1+pulse*.38;
   c.scale.set(s,s,1+pulse*.7);
-  c.position.z=10.62+pulse*.05;});
+  c.position.x=143.35-pulse*.05;});
  window.__castPulse=pulse;
 };
 castGate();
