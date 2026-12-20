@@ -402,7 +402,7 @@ var renderer=new THREE.WebGLRenderer({antialias:false,powerPreference:'high-perf
 renderer.setPixelRatio(1);
 renderer.shadowMap.enabled=false; /* phone perf: no shadow pass over 29 rooms */
 renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;
-renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
+renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.32;
 host.appendChild(renderer.domElement);
 var scene=new THREE.Scene();scene.background=new THREE.Color(0x04020e);
 var camera=new THREE.PerspectiveCamera(60,1,.05,190);
@@ -1479,7 +1479,8 @@ screens.forEach(function(tv,idx){
 });
 
 /* lights — invisible fixtures only, room stays empty */
-scene.add(new THREE.HemisphereLight(0xffffff,0xbfe8e2,1.15));
+scene.add(new THREE.HemisphereLight(0xfff4fa,0x8a5a7a,2.45));
+scene.add(new THREE.AmbientLight(0xffe8f4,.6));
 var key=new THREE.DirectionalLight(0xffffff,1.6);key.position.set(3,6,4);key.castShadow=true;
 key.shadow.mapSize.set(512,512);key.shadow.camera.left=-7;key.shadow.camera.right=7;
 key.shadow.camera.top=7;key.shadow.camera.bottom=-7;key.shadow.bias=-.0004;scene.add(key);
@@ -1495,12 +1496,12 @@ var stations={
  door:{pos:[0,1.7,1.9],yaw:Math.PI,pitch:-.02},
  design:{pos:[0,1.8,4.75],yaw:Math.PI,pitch:.1},
  computer:{pos:[1.7,1.85,8.7],yaw:Math.PI/2,pitch:.02},
- mfg:{pos:[5.85,1.85,6.1],yaw:-Math.PI/2+.38,pitch:-.03},
+ mfg:{pos:[5.85,1.85,6.1],yaw:-Math.PI/2-.45,pitch:-.03},
  ladies:{pos:[-0.7,1.72,8.7],yaw:Math.PI/2,pitch:-.04},
  conveyor:{pos:[8.2,1.8,8.9],yaw:Math.PI-.55,pitch:-.02},
  train:{pos:[6.15,1.85,5.15],yaw:-Math.PI/2+.5,pitch:-.1},
  nyc:{pos:[9.7,1.85,5.6],yaw:Math.PI,pitch:-.18},
- kitchen:{pos:[15.1,1.72,5.9],yaw:Math.PI-.42,pitch:-.02},
+ kitchen:{pos:[15.1,1.72,5.9],yaw:Math.PI+.5,pitch:-.02},
  space:{pos:[0,1.7,6.6],yaw:Math.PI,pitch:1.02},
  chute:{pos:[2.6,1.8,6.9],yaw:-Math.PI/2.6,pitch:.28},
  posters:{pos:[0,1.75,.6],yaw:Math.PI,pitch:.02},
@@ -1519,7 +1520,7 @@ var stations={
  photo:{pos:[128.2,1.7,8],yaw:-Math.PI/2,pitch:0},
  dj:{pos:[136.2,1.8,8],yaw:-Math.PI/2,pitch:-.02},
  spa:{pos:[146.2,1.7,8],yaw:-Math.PI/2,pitch:-.04},
- bakery:{pos:[154.2,1.7,8],yaw:-Math.PI/2,pitch:-.02},
+ bakery:{pos:[154.2,1.7,8],yaw:-Math.PI/2-.3,pitch:-.02},
  garage:{pos:[162.2,1.8,8],yaw:-Math.PI/2,pitch:-.04},
  observatory:{pos:[172.2,1.7,8],yaw:-Math.PI/2,pitch:.22},
  weather:{pos:[180.2,1.7,8],yaw:-Math.PI/2,pitch:0},
@@ -2952,7 +2953,7 @@ function windowPane(x,y,z,ry,w,h){
  dayNightMats.push(m);return p;}
 
 /* ---- 5 THEATER (x21..31): velvet plum, curved Great Library screen ---- */
-roomShell(21,31,0x3d1735,0x2a0f24,0x24102e,'THEATER · GREAT LIBRARY','#3d1735','#ffc400');
+roomShell(21,31,0x5c2650,0x40203c,0x4a1d42,'THEATER · GREAT LIBRARY','#3d1735','#ffc400');
 [23,26,29].forEach(function(sx){[-1,1].forEach(function(sd){
  wsph(scene,.09,new THREE.MeshBasicMaterial({color:0xffd98a}),sx,2.7,sd<0?4.25:11.75);
  wcyl(scene,.03,.05,.22,GOLD,sx,2.52,sd<0?4.22:11.78);});});
@@ -3232,7 +3233,7 @@ infoMesh(checkout.children[1],'Checkout','Betty Plush Shop',
 colliders.push([50.35,52.75,10.3,11.5]);
 
 /* ---- 9 ARCADE (x53..61): neon playable cabinets ---- */
-roomShell(53,61,0x14142e,0x1c1c3e,0x0d0d22,'ARCADE','#14142e','#00ffe0');
+roomShell(53,61,0x2c2c5e,0x34346e,0x22224a,'ARCADE','#14142e','#00ffe0');
 var arcadeScore={n:0};
 var cabCols=[0xff2e7e,0x00ffe0,0xffc400,0x7c4dff,0x39ff88,0xf2782a];
 var cabNames=['SOUL POP','PLT RACER','HEART STACK','MONEY MAZE','PLUSH PINBALL','STAR SHOOTER'];
@@ -3273,7 +3274,7 @@ for(var pz2=0;pz2<4;pz2++){var pb=wbox(prize,.4,.34,.4,cartonMat,-.66+pz2*.44,1.
 colliders.push([53.9,59.9,10.8,11.9],[53.9,59.9,4.1,5.2],[59.5,60.65,4.6,6.5]);
 
 /* ---- 10 LIBRARY (x61..69): Soul Economy books, fireplace ---- */
-roomShell(61,69,0x4a3421,0x6b4a2a,0x3a2817,'GREAT LIBRARY','#4a3421','#ffe9a8');
+roomShell(61,69,0x7a5636,0x8a6238,0x5e4028,'GREAT LIBRARY','#4a3421','#ffe9a8');
 var bookCols=[0xc2543a,0x1e6b41,0x2b4a8a,0x7c4dff,0xff5fa2,0xffc400,0x22b8ad,0x8a5a33];
 [11.78,4.22].forEach(function(bz,side){
  for(var shelf=0;shelf<4;shelf++){
@@ -3317,7 +3318,7 @@ fireLight.position.set(67.8,1.1,10.35);scene.add(fireLight);
 colliders.push([61.4,68.6,11.3,12.0],[61.4,68.6,4.0,4.7],[67.9,69.0,9.35,11.35]);
 
 /* ---- 11 PLT VAULT (x69..77): round gold door, bars, tax calculator ---- */
-roomShell(69,77,0x2b2f36,0x3d434c,0x23262e,'PLT VAULT','#191713','#ffc400');
+roomShell(69,77,0x525e70,0x646e7e,0x424c5c,'PLT VAULT','#191713','#ffc400');
 var vaultDoor=new THREE.Group();vaultDoor.position.set(76.7,1.55,10.35);
 vaultDoor.rotation.y=-Math.PI/2;scene.add(vaultDoor);
 var vRing=new THREE.Mesh(new THREE.TorusGeometry(1.25,.16,16,56),GOLD);
@@ -3366,7 +3367,7 @@ infoMesh(taxCalc,'Tax calculator','PLT Vault',
 colliders.push([69.6,76.4,10.7,11.9],[75.4,76.4,5.8,6.8],[70.9,74.2,5.6,6.6]);
 
 /* ---- 12 RUNWAY (x77..87): pink catwalk, audience, cameras ---- */
-roomShell(77,87,0x2a0f24,0x3d1735,0x24102e,'RUNWAY','#3d1735','#ff8fc0');
+roomShell(77,87,0x4a1d42,0x5c2650,0x3d1735,'RUNWAY','#3d1735','#ff8fc0');
 wbox(scene,8.6,.22,1.7,std(0xff5fa2,.55),82,.11,8);
 wbox(scene,8.6,.03,.16,new THREE.MeshBasicMaterial({color:0xffc400}),82,.235,7.22);
 wbox(scene,8.6,.03,.16,new THREE.MeshBasicMaterial({color:0xffc400}),82,.235,8.78);
@@ -3402,7 +3403,7 @@ extraAnim.push(function(t){flashes.forEach(function(f,i){
 /* catwalk is low — step right over it, door path stays clear */
 
 /* ---- 13 STUDIO (x87..95): glass mic booth, mixer, waveform ---- */
-roomShell(87,95,0x1c2430,0x2b3442,0x161c26,'STUDIO','#1c2430','#00ffe0');
+roomShell(87,95,0x36445a,0x44546c,0x2c3848,'STUDIO','#1c2430','#00ffe0');
 var booth=new THREE.Group();booth.position.set(92.8,0,9.8);scene.add(booth);
 [[-1.1,-1.1],[1.1,-1.1],[-1.1,1.1],[1.1,1.1]].forEach(function(o){
  wbox(booth,.09,2.7,.09,DARKM,o[0],1.35,o[1]);});
@@ -3624,7 +3625,7 @@ var dnBtn=document.getElementById('dayNight');if(dnBtn)dnBtn.textContent='☾ Ni
 if(dnBtn)dnBtn.addEventListener('click',function(){
  isNight=!isNight;
  scene.background.setHex(isNight?0x04020e:0x87b8d8);
- if(hemiRef)hemiRef.intensity=isNight?1.15:.95;
+ if(hemiRef)hemiRef.intensity=isNight?2.45:2.1;
  dayNightMats.forEach(function(m){m.color.setHex(isNight?0x1c3a5e:0x9fd4ee);});
  sunSprite.material.opacity=isNight?.25:1;
  dnBtn.textContent=isNight?'☾ Night / Day':'☀ Day / Night';});
@@ -3718,7 +3719,7 @@ infoMesh(adoptDesk.children[1],'Soul Adoption desk','Tap a soul to adopt',
 colliders.push([115.6,124.6,10.6,11.9],[115.6,124.6,4.1,5.4],[125.2,126.6,4.05,6.35]);
 
 /* ---- 17 PHOTO STUDIO (x127..135) ---- */
-roomShell(127,135,0x3d1735,0x2a0f24,0x24102e,'PHOTO STUDIO','#3d1735','#ff8fc0');
+roomShell(127,135,0x5c2650,0x40203c,0x4a1d42,'PHOTO STUDIO','#3d1735','#ff8fc0');
 for(var dr=0;dr<7;dr++)wbox(scene,.5,3.4,.14,std(dr%2?0x4a1d42:0x33122c,.95),
  131.9,1.7,5.2+dr*.95);
 signPlane('BETTY ♥ PLT 222',3.4,.55,'#191713','#ff5fa2',131.75,2.75,8,-Math.PI/2);
@@ -3750,7 +3751,7 @@ for(var pm=0;pm<4;pm++){var mark=new THREE.Mesh(new THREE.TorusGeometry(.3,.03,8
 colliders.push([131.2,132.2,6.1,9.9]);
 
 /* ---- 18 PLT BAR (x135..145) ---- */
-roomShell(135,145,0x14101e,0x1c1626,0x0d0a16,'PLT BAR','#14101e','#ff2e7e');
+roomShell(135,145,0x47204a,0x381a3e,0x33122c,'PLT BAR','#14101e','#ff2e7e');
 var danceTiles=[];
 for(var dt2=0;dt2<8;dt2++)for(var dt3=0;dt3<5;dt3++){
  var tile=wbox(scene,.78,.04,.78,new THREE.MeshBasicMaterial({
@@ -3892,7 +3893,7 @@ cake(scene,154.6,.8,8,0xffb3cd,0xff5fa2);
 colliders.push([153.8,158.6,10.8,11.9],[153.8,158.6,4.1,5.2],[159.6,160.9,9.2,11.6]);
 
 /* ---- 21 GARAGE (x161..171): chrome-pink lowrider, hydraulics ---- */
-roomShell(161,171,0x3a4048,0x565e68,0x2b3038,'GARAGE','#191713','#ff8fc0');
+roomShell(161,171,0x5e6874,0x76828e,0x4a545e,'GARAGE','#191713','#ff8fc0');
 signPlane('BETTY PLUSH CUSTOMS',3.6,.5,'#ff2e7e','#ffffff',166,3.0,4.14,0);
 var car=new THREE.Group();car.position.set(166,0,8);scene.add(car);
 var carBody=new THREE.Group();car.add(carBody);
@@ -4046,7 +4047,7 @@ wbox(scene,9,.03,1.1,std(0x7c4dff,.9),192,.015,9.6);
 signPlane('CHOOSE A DOOR ♥',2.6,.4,'#191713','#cabfe0',192,3.0,4.14,0);
 
 /* ---- 25 TROPHY HALL (x197..205) ---- */
-roomShell(197,205,0x1c1a14,0x6e2430,0x141210,'TROPHY HALL','#191713','#ffc400');
+roomShell(197,205,0x4a4030,0x8a3442,0x38302a,'TROPHY HALL','#191713','#ffc400');
 wbox(scene,7.6,.03,1.7,std(0xc2182e,.95),201,.015,8);
 var trophies=[['SKIP','$10,000 Grant'],['SHOPHAND','Submitted'],['COACH K','Christmas Grant'],
  ['GRAMEEN','Soul Logs'],['PINNACLE','Presentation'],['SOUL ECONOMY','PLT 222']];
@@ -4163,7 +4164,7 @@ infoMesh(chins[0].children[0],'Chinchillas','Hop · groom · dust bath',
 colliders.push([215.7,217.1,7.6,8.8],[218.5,219.9,8.6,9.8]);
 
 /* ---- 28 GOD HAND (x221..231): secret bookcase, 12 statues ---- */
-roomShell(221,231,0x141210,0x241f18,0x0d0b09,'GOD HAND','#141210','#ffc400');
+roomShell(221,231,0x3a3428,0x4a4234,0x2e2a22,'GOD HAND','#141210','#ffc400');
 var bookcase=new THREE.Group();bookcase.position.set(222.2,0,11.55);scene.add(bookcase);
 wbox(bookcase,3.2,3.1,.42,WOOD,0,1.55,0);
 for(var bs=0;bs<4;bs++){wbox(bookcase,3.0,.06,.36,WOODL,0,.5+bs*.72,.06);
@@ -4923,7 +4924,7 @@ var lastFrameMs=0;
 })();
 
 /* ================================================================
-   CAST-V15 (Pope fix Dec 19: right GLB, right place, right colors) — cast/*.glb.b64 lazy-loaded
+   CAST-V16 (Pope verdict V14/V15 bad: no giant labels, cast off walk paths, rooms lit) — cast/*.glb.b64 lazy-loaded
    Binary GLB push was rejected on GitHub, so every cast model is
    base64 text at cast/<name>.glb.b64: fetch -> atob -> Uint8Array
    -> GLTFLoader.parse. Distance-gated: a model only fetches when
@@ -4944,8 +4945,7 @@ function addCast(o){
  o.group.rotation.y=o.ry||0;scene.add(o.group);
  o.base={x:o.x,y:o.y||0,z:o.z,ry:o.ry||0};
  o.state='waiting';castEntries.push(o);
- if(o.label)castSign(o.label,Math.max(.6,o.label.length*.082),.18,
-  '#191713','#ffc400',o.x,(o.y||0)+(o.h||1.5)+.28,o.z,-Math.PI/2);
+ /* V16: NO floating name labels — they blocked the view */
  return o;}
 function pickClip(anims,want){
  if(!anims||!anims.length)return null;
@@ -5018,78 +5018,78 @@ setInterval(castGate,600);
 
 /* ---------- placements ---------- */
 /* Manufacturing: shoebox walks the line, pingpong facing travel */
-addCast({name:'shoebox',x:6.6,z:9.8,h:1.25,clip:'WalkCarry',label:'SHOEBOX',
- move:{type:'pingpong',x1:6.6,x2:10.8,z:9.8,speed:.045,phase:0}});
-castSign('SEND IT UP ↑ CHUTE',1.7,.34,'#ffc400','#191713',11.65,1.9,9.8,-Math.PI/2);
+addCast({name:'shoebox',x:7.4,z:9.9,h:1.2,clip:'WalkCarry',label:'SHOEBOX',
+ move:{type:'pingpong',x1:7.4,x2:10.9,z:9.9,speed:.045,phase:0}});
+castSign('SEND IT UP ↑ CHUTE',1.7,.34,'#ffc400','#191713',11.65,2.35,11.85,Math.PI);
 wcyl(scene,.34,.42,1.5,std(0x22b8ad,.5),11.65,.75,9.8);
 wcyl(scene,.44,.44,.14,GOLD,11.65,1.55,9.8);
 /* Theater: seated in recliners facing the north screen (+z) */
 /* native rigs sit at template seat coords row2: anchor them there */
-addCast({name:'zappy',x:24.37,y:.45,z:5.95,h:1.22,nativeH:1.5,
+addCast({name:'zappy',x:24.37,y:.58,z:7.13,h:1.15,nativeH:1.5,
  anchor:[24.37,.49,8.23],clip:'zappy_rig_SeatedNod',label:'ZAPPY'});
-addCast({name:'nibbs-theater',x:25.39,y:.45,z:5.95,h:1.16,nativeH:1.47,
+addCast({name:'nibbs-theater',x:25.39,y:.58,z:7.13,h:1.1,nativeH:1.47,
  anchor:[25.39,.49,8.23],clip:'nibbs_rig_SeatedNod',label:'NIBBS'});
-castSign('🍿 POPCORN ♥',1.5,.34,'#ffc400','#191713',24.88,1.85,5.35,Math.PI);
+
 [24.72,25.74].forEach(function(px){
- wcyl(scene,.13,.1,.24,std(0xc2185b,.7),px,.72,6.36);
- wsph(scene,.12,std(0xfff2c4,.95),px,.88,6.36,1,.7,1);});
+ wcyl(scene,.13,.1,.24,std(0xc2185b,.7),px,.85,7.54);
+ wsph(scene,.12,std(0xfff2c4,.95),px,1.01,7.54,1,.7,1);});
 /* Design room (Room 2, x-5..5 z4..12): typing at the island desk */
-addCast({name:'typing',x:2.35,z:8.7,ry:-Math.PI/2,h:1.95,nativeH:3.86,
+addCast({name:'typing',x:0.9,z:9.0,ry:-Math.PI/2,h:1.5,nativeH:3.86,
  anchor:[0,-2.87,.37],clip:'idle',label:'TYPING'});
 /* PLT Bar dancers + DJ (booth furniture built in DJ-PLAYER below) */
-addCast({name:'tangle',x:138.6,z:7.7,ry:-1.15,h:1.45,clip:'idle',label:'TANGLE',
+addCast({name:'tangle',x:141.2,z:6.9,ry:-2.2,h:1.35,clip:'idle',label:'TANGLE',
  move:{type:'dance',amp:.14,phase:0}});
-addCast({name:'bubble',x:140.8,z:7.9,ry:-1.15,h:1.4,clip:'ClubDance',label:'BUBBLE',
+addCast({name:'bubble',x:142.2,z:9.1,ry:-2.2,h:1.32,clip:'ClubDance',label:'BUBBLE',
  move:{type:'dance',amp:.16,phase:2.1}});
 /* bunny DJ at the EXISTING east booth, GLB carries decks+speakers */
-addCast({name:'bunny-dj',x:143.75,z:10.05,ry:-Math.PI/2,h:2.05,nativeH:4.31,
+addCast({name:'bunny-dj',x:144.1,z:10.05,ry:-Math.PI/2,h:1.85,nativeH:4.31,
  anchor:[0,0,.14],clip:'DJScratch',playAll:true,label:'BUNNY DJ',
  move:{type:'dj',phase:1}});
 /* Bakery: bear1 at the counter, bear2 decorating */
-addCast({name:'bear1',x:155.1,z:10.3,ry:Math.PI,h:1.5,clip:'ServeIdle',
+addCast({name:'bear1',x:157.5,z:8.9,ry:Math.PI,h:1.42,clip:'ServeIdle',
  label:'BEAR ♥ BAKERY',move:{type:'bob',phase:0}});
-addCast({name:'bear2',x:158.6,z:5.8,ry:Math.PI,h:1.42,clip:'DecorateIdle',
+addCast({name:'bear2',x:159.1,z:7.3,ry:Math.PI,h:1.38,clip:'DecorateIdle',
  label:'DECORATING',move:{type:'bob',phase:1.6}});
-wbox(scene,1.5,.07,.8,WOODL,158.6,.78,6.55);
-wcyl(scene,.3,.32,.26,std(0xffb3cd,.8),158.6,.95,6.55);
-wsph(scene,.07,std(0xc2185b,.5),158.6,1.14,6.55);
-castSign('FRESH ♥ DAILY',1.3,.3,'#ffc400','#191713',158.6,1.65,6.55,Math.PI);
+wbox(scene,1.5,.07,.8,WOODL,158.8,.78,7.15);
+wcyl(scene,.3,.32,.26,std(0xffb3cd,.8),158.8,.95,7.15);
+wsph(scene,.07,std(0xc2185b,.5),158.8,1.14,7.15);
+castSign('FRESH ♥ DAILY',1.3,.3,'#ffc400','#191713',158.6,2.5,4.15,0);
 /* Vault: three security patrols, different lanes/speeds */
-[7.6,8.6,9.6].forEach(function(lz,i){
- addCast({name:'security'+(i+1),x:70.6+i,z:lz,h:1.55,
+[7.0,8.6,10.0].forEach(function(lz,i){
+ addCast({name:'security'+(i+1),x:72.2+i*1.2,z:lz,h:1.45,
   clip:'Walk_Patrol'+(i+1),label:'SECURITY '+(i+1),
-  move:{type:'pingpong',x1:70.4,x2:75.6,z:lz,
+  move:{type:'pingpong',x1:72.6,x2:76.1,z:lz,
    speed:.035+i*.012,phase:i*.33}});});
 /* Kitchen (x13..21, table 17,6.5): stareyes sets the table in a
    small loop, starhat + ponytail seated at it */
-addCast({name:'stareyes',x:18.7,z:6.5,h:1.42,nativeH:1.62,
+addCast({name:'stareyes',x:18.7,z:6.5,h:1.35,nativeH:1.62,
  anchor:[-.45,-.5,0],clip:'SetTable',label:'STAR EYES',
- move:{type:'loop',cx:17,cz:6.5,rx:1.75,rz:1.3,speed:.16,phase:0}});
+ move:{type:'loop',cx:17.6,cz:6.5,rx:1.25,rz:1.0,speed:.16,phase:0}});
 addCast({name:'starhat',x:16.1,y:.5,z:5.45,ry:0,h:1.15,nativeH:1.38,
  anchor:[-.55,-.38,-.54],clip:'SeatedIdle',label:'STAR HAT'});
 addCast({name:'ponytail',x:17.9,y:.5,z:7.55,ry:Math.PI,h:1.2,nativeH:2.2,
  anchor:[.94,-.89,0],clip:'SeatedIdle',label:'PONYTAIL'});
 /* Chinchilla room (x213..221) */
 /* group GLB = Nibbs variant + Audio Cat + chinchillas together */
-addCast({name:'nibbs-chinchilla',x:217,z:8,ry:-Math.PI/2,h:1.62,nativeH:2.19,
+addCast({name:'nibbs-chinchilla',x:218.2,z:8.2,ry:-Math.PI/2,h:1.5,nativeH:2.19,
  anchor:[.14,-.13,.27],clip:'idle',playAll:true,
  label:'NIBBS ♥ AUDIO CAT',move:{type:'bob',phase:0}});
 /* Adoption: deal-girl walks a small loop (dialogue below) */
-var dealGirl=addCast({name:'deal-girl',x:123.7,z:8,h:1.5,clip:'Walk',
+var dealGirl=addCast({name:'deal-girl',x:124,z:8,h:1.42,clip:'Walk',
  label:'DEAL GIRL ♥ TAP ME',
- move:{type:'loop',cx:121,cz:8,rx:2.7,rz:1.15,speed:.13,phase:0}});
+ move:{type:'loop',cx:122.6,cz:8,rx:1.7,rz:1.0,speed:.13,phase:0}});
 /* bunnygoths varied across Adoption + Shop */
-[['bunnygoth-pink',117.6,6.3,.45],['bunnygoth-lavender',124.4,9.7,-2.5],
- ['bunnygoth-blue',119.2,9.75,2.75],['bunnygoth-mint',47.6,6.7,-2.2],
+[['bunnygoth-pink',118.9,5.6,.45],['bunnygoth-lavender',124.6,9.9,-2.5],
+ ['bunnygoth-blue',119.4,10.0,2.75],['bunnygoth-mint',49.5,6.8,-2.2],
  ['bunnygoth-black',51.2,9.35,-2.0]].forEach(function(b,i){
- addCast({name:b[0],x:b[1],z:b[2],ry:b[3],h:1.4,clip:'idle',
+ addCast({name:b[0],x:b[1],z:b[2],ry:b[3],h:1.32,clip:'idle',
   label:'BUNNYGOTH',move:{type:'dance',amp:.07,phase:i*1.3}});});
 /* Entrance greeter: betty-face, small, on a pedestal by the door */
-wcyl(scene,.34,.42,.95,std(0x7c1d4e,.6),1.7,.48,3.3);
-wcyl(scene,.44,.44,.07,GOLD,1.7,.99,3.3);
-addCast({name:'betty-face',x:1.7,y:1.03,z:3.3,ry:Math.PI,h:.65,prop:true,
+wcyl(scene,.34,.42,.95,std(0x7c1d4e,.6),-3.6,.48,3.1);
+wcyl(scene,.44,.44,.07,GOLD,-3.6,.99,3.1);
+addCast({name:'betty-face',x:-3.6,y:1.03,z:3.1,ry:Math.PI,h:.65,prop:true,
  nativeH:2.33,anchor:[0,-1.5,-.08],clip:'idle',label:'BETTY ♥'});
-castSign('BETTY ♥ WELCOME',1.6,.36,'#ffc400','#191713',1.7,.62,2.83,Math.PI);
+castSign('BETTY ♥ WELCOME',1.2,.3,'#ffc400','#191713',-3.6,.62,2.63,Math.PI);
 
 /* ---------- STORE-AISLES (Shop x45..53) ----------
    Three cast aisle walls zigzag the middle (walkable gaps kept),
@@ -5101,9 +5101,9 @@ castSign('BETTY ♥ WELCOME',1.6,.36,'#ffc400','#191713',1.7,.62,2.83,Math.PI);
 castSign('★ GOD CROWN CASH ★',2.6,.42,'#191713','#ffc400',46.9,2.55,10.85,Math.PI);
 castSign('♥ SOUL ADOPTION ♥',2.6,.42,'#ff5fa2','#ffffff',50.7,2.55,10.85,Math.PI);
 castSign('PLT 222',2.2,.42,'#191713','#ff5fa2',49,2.55,5.15,0);
-castSign('CAT SET $100 / $400 / $800 / $650',3.6,.4,'#ffc400','#191713',49,3.2,8,Math.PI);
+castSign('CAT SET $100 / $400 / $800 / $650',3.6,.4,'#ffc400','#191713',49,3.15,11.85,Math.PI);
 castSign('GCC TRIO $999 SET ONLY · MONEY BAG $75 · CASH STACK $60',
- 4.6,.4,'#191713','#ffc400',49,2.72,8,Math.PI);
+ 4.6,.4,'#191713','#ffc400',49,3.15,4.15,0);
 /* shelf rows flanking the aisle walls */
 [5.35,10.65].forEach(function(sz){
  [.42,1.02].forEach(function(sy){
@@ -5136,7 +5136,7 @@ castSign('GCC $999 TRIO · ATTACHMENTS $75 / $60 / $195 / $240',
    your own audio, next/prev through the queue. */
 var djDiscs=[],djCones=[];
 (function(){
- castSign('★ BUNNY DJ ★ PLT BAR',2.2,.36,'#ff2e7e','#ffffff',143.2,.62,10.05,-Math.PI/2);
+ 
  [8.55,11.55].forEach(function(sz){
   [.55,1.2,1.8].forEach(function(sy){
    var cone=new THREE.Mesh(new THREE.ConeGeometry(.27,.24,24),
@@ -5300,7 +5300,8 @@ setInterval(function(){
 
 /* ---------- per-frame cast motion (called from frame()) ---------- */
 var djFreq=null;
-var castLight=new THREE.PointLight(0xfff2e0,9,10,1.5);scene.add(castLight);
+var castLight=new THREE.PointLight(0xfff2e0,15,13,1.5);scene.add(castLight);
+/* V16: no per-room point lights (perf) — hemisphere+ambient+follow light carry it */
 window.__castUpdate=function(t,dt){
  castLight.position.set(cur.pos.x,2.9,cur.pos.z);
  castGate();
@@ -5353,6 +5354,310 @@ window.__castUpdate=function(t,dt){
  window.__castPulse=pulse;
 };
 castGate();
+})();
+
+
+/* ================================================================
+   CAST-V17-WAVE01 — WAVE 0 MONEY + WAVE 1 LIGHT (Dec 20, 2026)
+   Commerce: every wall/shelf product taps to a big bold card with
+   whole images, price, preorder terms and a Stripe checkout link.
+   Stripe links are PRICE-KEYED today (flagship/GCC verified in
+   product-db.json + still-plush-db.json). Named per-product links
+   do NOT exist yet (NEW-PRODUCTS-LIST.md: all PENDING, Ms GCP
+   gate) — each piece record carries a named-link slot (3rd field,
+   null today); when hammer lands named links, fill that slot and
+   checkout swaps automatically, no other change. Entry tier has
+   NO Stripe links yet — its buy buttons stay honestly disabled.
+   Light: NeutralToneMapping (true product color), exposure/env
+   retuned, per-room fill lights (distance-gated), giant black
+   labels shrunk, contact-shadow discs. Foundation untouched.
+   ================================================================ */
+(function(){
+var WDB={"cols":[["Drippy","flagship","../featured/bp-378.jpg",[["Purse",800,null,null],["Book bag",650,null,null]]],["Mendie","flagship","../featured/bp-380.jpg",[["Book bag",650,null,null]]],["Denim Patch","flagship","../featured/bp-384.jpg",[["Keychain",100,null,null],["Plushie",400,null,null],["Purse",800,null,null],["Book bag",650,null,null],["Full Soul Collection Set",1950,null,null]]],["Ember Stripe","flagship","../featured/bp-388.jpg",[["Keychain",100,null,null],["Plushie",400,null,null],["Purse",800,null,null],["Book bag",650,null,null],["Full Soul Collection Set",1950,null,null]]],["Pixel Heart","flagship","../featured/bp-393.jpg",[["Keychain",100,null,null],["Plushie",400,null,null],["Purse",800,null,null],["Book bag",650,null,null],["Full Soul Collection Set",1950,null,null]]],["Bell Paws","flagship","../featured/bp-398.jpg",[["Keychain",100,null,null],["Plushie",400,null,null],["Book bag",650,null,null]]],["Nightwing Dawn","flagship","../featured/bp-402.jpg",[["Keychain",100,null,null],["Plushie",400,null,null],["Purse",800,null,null],["Book bag",650,null,null],["Full Soul Collection Set",1950,null,null]]],["Listen","flagship","../featured/bp-407.jpg",[["Purse",800,null,null]]],["thothsbag","flagship","../downloads/images/betty-plush/bp-001.jpg",[["Keychain",100,null,null],["Plushie",400,null,null],["Purse",800,null,null],["Book bag",650,null,null],["Full Soul Collection Set",1950,null,null]]],["Djinn","flagship","../downloads/images/betty-plush/bp-010.jpg",[["Keychain",100,null,null],["Plushie",400,null,null],["Purse",800,null,null],["Book bag",650,null,null],["Full Soul Collection Set",1950,null,null]]],["Dream-eater Charm","entry","../downloads/images/betty-plush/bp-019.jpg",[["Keychain",30,null,null],["Plushie",120,null,null],["Purse",240,null,null],["Book bag",195,null,null],["Full Soul Collection Set",585,null,null]]],["Cloud the Clown","flagship","../downloads/images/betty-plush/bp-022.jpg",[["Keychain",100,null,null],["Plushie",400,null,null],["Purse",800,null,null],["Book bag",650,null,null],["Full Soul Collection Set",1950,null,null]]],["Lavender Fang","flagship","../downloads/images/betty-plush/bp-040.jpg",[["Keychain",100,null,null],["Plushie",400,null,null],["Purse",800,null,null],["Book bag",650,null,null],["Full Soul Collection Set",1950,null,null]]],["Mint Doze","flagship","../downloads/images/betty-plush/bp-047.jpg",[["Keychain",100,null,null],["Plushie",400,null,null],["Purse",800,null,null],["Book bag",650,null,null],["Full Soul Collection Set",1950,null,null]]],["Midnight Star","flagship","../downloads/images/betty-plush/bp-055.jpg",[["Keychain",100,null,null],["Plushie",400,null,null],["Purse",800,null,null],["Book bag",650,null,null],["Full Soul Collection Set",1950,null,null]]],["Cream Puff","flagship","../downloads/images/betty-plush/bp-062.jpg",[["Keychain",100,null,null],["Plushie",400,null,null],["Purse",800,null,null],["Book bag",650,null,null],["Full Soul Collection Set",1950,null,null]]],["Bear Paw Purse","flagship","../downloads/images/betty-plush/bp-071.jpg",[["Keychain",100,null,null],["Plushie",400,null,null],["Purse",800,null,null],["Book bag",650,null,null],["Full Soul Collection Set",1950,null,null]]],["Plush Purp","flagship","../downloads/images/betty-plush/bp-086.jpg",[["Keychain",100,null,null],["Plushie",400,null,null],["Purse",800,null,null],["Book bag",650,null,null],["Full Soul Collection Set",1950,null,null]]],["Petty Su","flagship","../downloads/images/betty-plush/bp-095.jpg",[["Keychain",100,null,null],["Plushie",400,null,null],["Purse",800,null,null],["Book bag",650,null,null],["Full Soul Collection Set",1950,null,null]]],["Ahlil Chocolate Drizzle","flagship","../downloads/images/betty-plush/bp-102.jpg",[["Keychain",100,null,null],["Plushie",400,null,null],["Purse",800,null,null],["Book bag",650,null,null],["Full Soul Collection Set",1950,null,null]]],["Stitch","flagship","../downloads/images/betty-plush/bp-113.jpg",[["Keychain",100,null,null],["Plushie",400,null,null],["Purse",800,null,null],["Book bag",650,null,null],["Full Soul Collection Set",1950,null,null]]],["Bad Wolfie","flagship","../downloads/images/betty-plush/bp-121.jpg",[["Keychain",100,null,null],["Plushie",400,null,null],["Purse",800,null,null],["Book bag",650,null,null],["Full Soul Collection Set",1950,null,null]]],["Pastel Ghost","flagship","../downloads/images/betty-plush/bp-127.jpg",[["Keychain",100,null,null],["Plushie",400,null,null],["Purse",800,null,null],["Book bag",650,null,null],["Full Soul Collection Set",1950,null,null]]],["Lenahorns","flagship","../downloads/images/betty-plush/bp-151.jpg",[["Keychain",100,null,null],["Plushie",400,null,null],["Purse",800,null,null],["Book bag",650,null,null],["Full Soul Collection Set",1950,null,null]]],["Black-and-White Cow","flagship","../downloads/images/betty-plush/bp-157.jpg",[["Keychain",100,null,null],["Plushie",400,null,null],["Purse",800,null,null],["Book bag",650,null,null],["Full Soul Collection Set",1950,null,null]]],["Dino-Cat","flagship","../downloads/images/betty-plush/bp-165.jpg",[["Keychain",100,null,null],["Plushie",400,null,null],["Purse",800,null,null],["Book bag",650,null,null],["Full Soul Collection Set",1950,null,null]]],["Paw","entry","../downloads/images/betty-plush/bp-174.jpg",[["Keychain",30,null,null],["Plushie",120,null,null],["Purse",240,null,null],["Book bag",195,null,null],["Full Soul Collection Set",585,null,null]]],["Sailor","flagship","../downloads/images/betty-plush/bp-183.jpg",[["Keychain",100,null,null],["Plushie",400,null,null],["Purse",800,null,null],["Book bag",650,null,null],["Full Soul Collection Set",1950,null,null]]],["Grey Wolf","flagship","../downloads/images/betty-plush/bp-192.jpg",[["Keychain",100,null,null],["Plushie",400,null,null],["Purse",800,null,null],["Book bag",650,null,null],["Full Soul Collection Set",1950,null,null]]],["Dream-Eater","flagship","../downloads/images/betty-plush/bp-200.jpg",[["Keychain",100,null,null],["Plushie",400,null,null],["Purse",800,null,null],["Book bag",650,null,null],["Full Soul Collection Set",1950,null,null]]],["Lavender Cow","flagship","../downloads/images/betty-plush/bp-209.jpg",[["Keychain",100,null,null],["Plushie",400,null,null],["Purse",800,null,null],["Book bag",650,null,null],["Full Soul Collection Set",1950,null,null]]],["DAKI Kimono","flagship","../downloads/images/betty-plush/bp-217.jpg",[["Keychain",100,null,null],["Plushie",400,null,null],["Purse",800,null,null],["Book bag",650,null,null],["Full Soul Collection Set",1950,null,null]]],["Lavender Swirl","flagship","../downloads/images/betty-plush/bp-226.jpg",[["Keychain",100,null,null],["Plushie",400,null,null],["Purse",800,null,null],["Book bag",650,null,null],["Full Soul Collection Set",1950,null,null]]],["Grey Turtleneck","flagship","../downloads/images/betty-plush/bp-234.jpg",[["Keychain",100,null,null],["Plushie",400,null,null],["Purse",800,null,null],["Book bag",650,null,null],["Full Soul Collection Set",1950,null,null]]],["Gothic Dress","flagship","../downloads/images/betty-plush/bp-242.jpg",[["Keychain",100,null,null],["Plushie",400,null,null],["Purse",800,null,null],["Book bag",650,null,null],["Full Soul Collection Set",1950,null,null]]],["Star School","flagship","../downloads/images/betty-plush/bp-250.jpg",[["Keychain",100,null,null],["Plushie",400,null,null],["Purse",800,null,null],["Book bag",650,null,null],["Full Soul Collection Set",1950,null,null]]],["Twin-Bun","flagship","../downloads/images/betty-plush/bp-258.jpg",[["Keychain",100,null,null],["Plushie",400,null,null],["Purse",800,null,null],["Book bag",650,null,null],["Full Soul Collection Set",1950,null,null]]],["Pixel Bunny","entry","../downloads/images/betty-plush/bp-265.jpg",[["Keychain",30,null,null],["Plushie",120,null,null],["Purse",240,null,null],["Book bag",195,null,null],["Full Soul Collection Set",585,null,null]]],["Hot-Pink Cat","flagship","../downloads/images/betty-plush/bp-273.jpg",[["Keychain",100,null,null],["Plushie",400,null,null],["Purse",800,null,null],["Book bag",650,null,null],["Full Soul Collection Set",1950,null,null]]],["Lavender Butterfly","flagship","../downloads/images/betty-plush/bp-280.jpg",[["Keychain",100,null,null],["Plushie",400,null,null],["Purse",800,null,null],["Book bag",650,null,null],["Full Soul Collection Set",1950,null,null]]],["Soft Pink Bunny","flagship","../downloads/images/betty-plush/bp-289.jpg",[["Keychain",100,null,null],["Plushie",400,null,null],["Purse",800,null,null],["Book bag",650,null,null],["Full Soul Collection Set",1950,null,null]]],["Bat-Wing Gradient","flagship","../downloads/images/betty-plush/bp-297.jpg",[["Keychain",100,null,null],["Plushie",400,null,null],["Purse",800,null,null],["Book bag",650,null,null],["Full Soul Collection Set",1950,null,null]]],["Striped Fox","flagship","../downloads/images/betty-plush/bp-305.jpg",[["Keychain",100,null,null],["Plushie",400,null,null],["Purse",800,null,null],["Book bag",650,null,null],["Full Soul Collection Set",1950,null,null]]],["Cube","entry","../downloads/images/betty-plush/bp-312.jpg",[["Keychain",30,null,null],["Plushie",120,null,null],["Purse",240,null,null],["Book bag",195,null,null],["Full Soul Collection Set",585,null,null]]],["Black-Lime","flagship","../downloads/images/betty-plush/bp-320.jpg",[["Keychain",100,null,null],["Plushie",400,null,null],["Purse",800,null,null],["Book bag",650,null,null],["Full Soul Collection Set",1950,null,null]]],["Shark","flagship","../downloads/images/betty-plush/bp-328.jpg",[["Keychain",100,null,null],["Plushie",400,null,null],["Purse",800,null,null],["Book bag",650,null,null],["Full Soul Collection Set",1950,null,null]]],["Pastel Serpent","flagship","../downloads/images/betty-plush/bp-337.jpg",[["Keychain",100,null,null],["Plushie",400,null,null],["Purse",800,null,null],["Book bag",650,null,null],["Full Soul Collection Set",1950,null,null]]],["Patchwork","flagship","../downloads/images/betty-plush/bp-345.jpg",[["Keychain",100,null,null],["Plushie",400,null,null],["Purse",800,null,null],["Book bag",650,null,null],["Full Soul Collection Set",1950,null,null]]],["Hoodie","flagship","../downloads/images/betty-plush/bp-353.jpg",[["Keychain",100,null,null],["Plushie",400,null,null],["Purse",800,null,null],["Book bag",650,null,null],["Full Soul Collection Set",1950,null,null]]],["Long-Legged","flagship","../downloads/images/betty-plush/bp-360.jpg",[["Keychain",100,null,null],["Plushie",400,null,null],["Purse",800,null,null],["Book bag",650,null,null],["Full Soul Collection Set",1950,null,null]]],["Donut","entry","../downloads/images/betty-plush/bp-369.jpg",[["Keychain",30,null,null],["Plushie",120,null,null],["Purse",240,null,null],["Book bag",195,null,null],["Full Soul Collection Set",585,null,null]]]],"gcc":["God Crown Cash","gcc","__ASSET_84__",[["God Crown Cash Trio (set only)",999,null,null],["Money bag attachment",75,null,null],["Cash stack attachment",60,null,null],["Book bag",195,null,null],["Purse",240,null,null]]],"still":[["Purple Drip \u2014 Still Plush","still","still/purple-drip/grill.webp",[["Keychain",100,null,"still/purple-drip/keychain.webp"],["Plushie",400,null,"still/purple-drip/plushie.webp"],["Purse",800,null,"still/purple-drip/purse.webp"],["Book Bag",650,null,"still/purple-drip/book-bag.webp"],["Full Soul Collection Set",1950,null,"still/purple-drip/set.webp"]],"purple-drip"],["Leopard \u2014 Still Plush","still","still/leopard/grill.webp",[["Keychain",100,null,"still/leopard/keychain.webp"],["Plushie",400,null,"still/leopard/plushie.webp"],["Purse",800,null,"still/leopard/purse.webp"],["Book Bag",650,null,"still/leopard/book-bag.webp"],["Full Soul Collection Set",1950,null,"still/leopard/set.webp"]],"leopard"],["Magenta Drip \u2014 Still Plush","still","still/magenta-drip/grill.webp",[["Keychain",100,null,"still/magenta-drip/keychain.webp"],["Plushie",400,null,"still/magenta-drip/plushie.webp"],["Purse",800,null,"still/magenta-drip/purse.webp"],["Book Bag",650,null,"still/magenta-drip/book-bag.webp"],["Full Soul Collection Set",1950,null,"still/magenta-drip/set.webp"]],"magenta-drip"],["Strawberry \u2014 Still Plush","still","still/strawberry/grill.webp",[["Keychain",100,null,"still/strawberry/keychain.webp"],["Plushie",400,null,"still/strawberry/plushie.webp"],["Purse",800,null,"still/strawberry/purse.webp"],["Book Bag",650,null,"still/strawberry/book-bag.webp"],["Full Soul Collection Set",1950,null,"still/strawberry/set.webp"]],"strawberry"],["Money Roll Pink \u2014 Still Plush","still","still/money-roll-pink/grill.webp",[["Keychain",100,null,"still/money-roll-pink/keychain.webp"],["Plushie",400,null,"still/money-roll-pink/plushie.webp"],["Purse",800,null,"still/money-roll-pink/purse.webp"],["Book Bag",650,null,"still/money-roll-pink/book-bag.webp"],["Full Soul Collection Set",1950,null,"still/money-roll-pink/set.webp"]],"money-roll-pink"],["Red Drip \u2014 Still Plush","still","still/red-drip/grill.webp",[["Keychain",100,null,"still/red-drip/keychain.webp"],["Plushie",400,null,"still/red-drip/plushie.webp"],["Purse",800,null,"still/red-drip/purse.webp"],["Book Bag",650,null,"still/red-drip/book-bag.webp"],["Full Soul Collection Set",1950,null,"still/red-drip/set.webp"]],"red-drip"],["Dark Pink Tongue \u2014 Still Plush","still","still/dark-pink-tongue/grill.webp",[["Keychain",100,null,"still/dark-pink-tongue/keychain.webp"],["Plushie",400,null,"still/dark-pink-tongue/plushie.webp"],["Purse",800,null,"still/dark-pink-tongue/purse.webp"],["Book Bag",650,null,"still/dark-pink-tongue/book-bag.webp"],["Full Soul Collection Set",1950,null,"still/dark-pink-tongue/set.webp"]],"dark-pink-tongue"],["Glitter Pink \u2014 Still Plush","still","still/glitter-pink/grill.webp",[["Keychain",100,null,"still/glitter-pink/keychain.webp"],["Plushie",400,null,"still/glitter-pink/plushie.webp"],["Purse",800,null,"still/glitter-pink/purse.webp"],["Book Bag",650,null,"still/glitter-pink/book-bag.webp"],["Full Soul Collection Set",1950,null,"still/glitter-pink/set.webp"]],"glitter-pink"],["Rainbow Scale Cherry \u2014 Still Plush","still","still/rainbow-scale-cherry/grill.webp",[["Keychain",100,null,"still/rainbow-scale-cherry/keychain.webp"],["Plushie",400,null,"still/rainbow-scale-cherry/plushie.webp"],["Purse",800,null,"still/rainbow-scale-cherry/purse.webp"],["Book Bag",650,null,"still/rainbow-scale-cherry/book-bag.webp"],["Full Soul Collection Set",1950,null,"still/rainbow-scale-cherry/set.webp"]],"rainbow-scale-cherry"],["Rainbow Tongue \u2014 Still Plush","still","still/rainbow-tongue/grill.webp",[["Keychain",100,null,"still/rainbow-tongue/keychain.webp"],["Plushie",400,null,"still/rainbow-tongue/plushie.webp"],["Purse",800,null,"still/rainbow-tongue/purse.webp"],["Book Bag",650,null,"still/rainbow-tongue/book-bag.webp"],["Full Soul Collection Set",1950,null,"still/rainbow-tongue/set.webp"]],"rainbow-tongue"],["Red Tongue \u2014 Still Plush","still","still/red-tongue/grill.webp",[["Keychain",100,null,"still/red-tongue/keychain.webp"],["Plushie",400,null,"still/red-tongue/plushie.webp"],["Purse",800,null,"still/red-tongue/purse.webp"],["Book Bag",650,null,"still/red-tongue/book-bag.webp"],["Full Soul Collection Set",1950,null,"still/red-tongue/set.webp"]],"red-tongue"],["Red Glossy \u2014 Still Plush","still","still/red-glossy/grill.webp",[["Keychain",100,null,"still/red-glossy/keychain.webp"],["Plushie",400,null,"still/red-glossy/plushie.webp"],["Purse",800,null,"still/red-glossy/purse.webp"],["Book Bag",650,null,"still/red-glossy/book-bag.webp"],["Full Soul Collection Set",1950,null,"still/red-glossy/set.webp"]],"red-glossy"],["Rainbow Drip \u2014 Still Plush","still","still/rainbow-drip/grill.webp",[["Keychain",100,null,"still/rainbow-drip/keychain.webp"],["Plushie",400,null,"still/rainbow-drip/plushie.webp"],["Purse",800,null,"still/rainbow-drip/purse.webp"],["Book Bag",650,null,"still/rainbow-drip/book-bag.webp"],["Full Soul Collection Set",1950,null,"still/rainbow-drip/set.webp"]],"rainbow-drip"]]};
+var TERMS='Preorder — ships after March 25, 2027. Full refund if your piece never ships.';
+var PRICEKEY={flagship:{100:'https://buy.stripe.com/7sY3cv3lmakP3QR9LLfnO0w',400:'https://buy.stripe.com/14A9AT8FG78Dafff65fnO0x',800:'https://buy.stripe.com/28EdR99JKboT9bbcXXfnO0y',650:'https://buy.stripe.com/7sY8wPaNOfF99bb2jjfnO0z',1950:'https://buy.stripe.com/dRm9ATcVW50vevv9LLfnO0A'},
+ still:{100:'https://buy.stripe.com/7sY3cv3lmakP3QR9LLfnO0w',400:'https://buy.stripe.com/14A9AT8FG78Dafff65fnO0x',800:'https://buy.stripe.com/28EdR99JKboT9bbcXXfnO0y',650:'https://buy.stripe.com/7sY8wPaNOfF99bb2jjfnO0z',1950:'https://buy.stripe.com/dRm9ATcVW50vevv9LLfnO0A'},
+ gcc:{999:'https://buy.stripe.com/eVq14nbRSeB53QRbTTfnO0D',75:'https://buy.stripe.com/eVqbJ109a78D3QR6zzfnO0F',60:'https://buy.stripe.com/bJe3cv9JKeB53QR5vvfnO0G',195:'https://buy.stripe.com/3cI9ATaNOcsX3QR5vvfnO0E',240:'https://buy.stripe.com/fZu9ATe000Kf0EF0bbfnO0H'},
+ entry:{}};
+function stripeFor(tier,piece){return piece[2]||(PRICEKEY[tier]||{})[piece[1]]||null;}
+function money(n){return '$'+Number(n).toLocaleString('en-US');}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){
+ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+
+/* ---------- WAVE 1 LIGHT ---------- */
+try{
+ renderer.toneMapping=('NeutralToneMapping' in THREE)?THREE.NeutralToneMapping:THREE.ACESFilmicToneMapping;
+ renderer.toneMappingExposure=1.02;
+ if(scene.environmentIntensity!==undefined)scene.environmentIntensity=.22;
+ scene.traverse(function(o){
+  if(o.isHemisphereLight)o.intensity=1.45;
+  if(o.isAmbientLight)o.intensity=.32;
+  if(o.isDirectionalLight)o.intensity=1.0;});
+}catch(e){}
+var fills=[];
+function fill(x,y,z,color,inten,dist){
+ var l=new THREE.PointLight(color,inten,dist||15,1.55);
+ l.position.set(x,y,z);l.visible=false;scene.add(l);
+ fills.push({l:l,x:x});return l;}
+/* washed-white rooms: gentle tinted fill only (global exposure did the cut) */
+fill(49,3.0,8,0xffd7ec,5,13);            /* Shop */
+fill(35,2.9,8,0xffc4dd,5,12);            /* Bedroom */
+fill(121,3.0,8,0xffe3f0,6,14);           /* Adoption */
+/* near-black rooms: real fill so walls/faces/products read */
+fill(140,3.0,8,0xff9ec4,26,16);          /* PLT Bar */
+fill(137.5,2.4,8,0x2fe0d4,12,12);
+fill(26,3.1,8,0xffd9a0,20,15);           /* Theater */
+fill(24,2.2,10.5,0xff8fc0,9,11);
+fill(73,3.0,8,0xffd98a,22,15);           /* Vault */
+fill(75.5,2.2,10.5,0xffe9a8,9,11);
+setInterval(function(){
+ fills.forEach(function(f){f.l.visible=Math.abs(cur.pos.x-f.x)<17;});},400);
+/* giant black labels -> tiny: wide dark-bg sign planes shrink 42% */
+try{scene.traverse(function(o){
+ if(!o.isMesh||!o.geometry||!o.geometry.parameters)return;
+ var gp=o.geometry.parameters;
+ if(!gp.width||gp.width<2.45||!gp.height||gp.height>.62)return;
+ var m=Array.isArray(o.material)?o.material[0]:o.material;
+ if(!m||!m.map||!m.map.image||!m.map.image.getContext)return;
+ try{var px=m.map.image.getContext('2d').getImageData(3,3,1,1).data;
+  if(px[0]<48&&px[1]<48&&px[2]<56)o.scale.multiplyScalar(.58);}catch(e){}
+});}catch(e){}
+/* contact-shadow feel under commerce furniture */
+var discTex2=cnv(256,256,function(x,w,h){
+ var rg=x.createRadialGradient(128,128,10,128,128,128);
+ rg.addColorStop(0,'rgba(0,0,0,.40)');rg.addColorStop(.65,'rgba(0,0,0,.20)');
+ rg.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=rg;x.fillRect(0,0,w,h);});
+function contact2(x,z,sx,sz){
+ var p=new THREE.Mesh(new THREE.PlaneGeometry(sx,sz),
+  new THREE.MeshBasicMaterial({map:discTex2,transparent:true,depthWrite:false}));
+ p.rotation.x=-Math.PI/2;p.position.set(x,.016,z);scene.add(p);}
+contact2(49,10.65,7.2,1.5);contact2(49,5.35,7.2,1.5);
+contact2(51.55,10.85,2.8,1.5);contact2(121,8,5.5,3.4);
+contact2(125.9,5.2,2.8,1.6);contact2(143.9,10.05,2.2,4.2);
+contact2(136.2,11.2,3.4,1.5);contact2(73,8,6.5,4.5);
+contact2(36.8,9.6,3.6,4.4);contact2(52.25,5.1,1.8,2.6);
+
+/* ---------- WAVE 0 MONEY: overlay UI ---------- */
+var css=document.createElement('style');
+css.textContent=[
+ '#waveShop{position:fixed;inset:0;z-index:200;background:rgba(16,3,20,.97);display:none;overflow:auto;font-family:Archivo,Arial,sans-serif}',
+ '#waveShop.open{display:block}',
+ '.ws-wrap{max-width:560px;margin:0 auto;padding:14px 14px 40px;color:#fff}',
+ '.ws-top{position:sticky;top:0;background:#2a0f24;border:3px solid #ffc400;border-radius:16px;padding:10px 14px;display:flex;align-items:center;gap:10px;z-index:2}',
+ '.ws-top h2{margin:0;font-size:26px;line-height:1.1;flex:1}',
+ '.ws-btn{min-height:52px;min-width:52px;border:3px solid #191713;border-radius:999px;background:#ffc400;color:#191713;font-weight:900;font-size:19px;padding:10px 18px;cursor:pointer}',
+ '.ws-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}',
+ '.ws-tile{background:#3d1735;border:3px solid #ff5fa2;border-radius:16px;overflow:hidden;padding:0;text-align:center;color:#fff;cursor:pointer;min-height:52px}',
+ '.ws-tile img{width:100%;height:170px;object-fit:contain;background:#170a1e;display:block}',
+ '.ws-tile b{display:block;font-size:20px;line-height:1.15;padding:8px 6px 2px}',
+ '.ws-tile span{display:block;font-size:19px;font-weight:900;color:#ffd700;padding:0 6px 10px}',
+ '.ws-hero{width:100%;max-height:42vh;object-fit:contain;background:#170a1e;border:3px solid #ffc400;border-radius:16px;margin-top:14px;display:block}',
+ '.ws-sub{font-size:20px;font-weight:800;color:#2fe0d4;margin:10px 0 0}',
+ '.ws-piece{background:#3d1735;border:3px solid #8a5aa0;border-radius:16px;padding:10px;text-align:center}',
+ '.ws-piece img{width:100%;height:170px;object-fit:contain;background:#170a1e;border-radius:10px;display:block}',
+ '.ws-piece b{display:block;font-size:21px;margin-top:8px;line-height:1.15}',
+ '.ws-price{font-size:30px;font-weight:900;color:#ffd700}',
+ '.ws-buy{display:flex;align-items:center;justify-content:center;min-height:56px;background:#2ee6c8;color:#170a1e;font-size:21px;font-weight:900;border-radius:12px;text-decoration:none;margin-top:8px;padding:10px}',
+ '.ws-buy.off{background:#5a4a63;color:#e8dff0}',
+ '.ws-terms{font-size:20px;font-weight:800;line-height:1.45;background:#170a1e;border:2px solid #2fe0d4;border-radius:12px;padding:14px;margin-top:16px}',
+ '.ws-wide{grid-column:1/-1}',
+ '#waveZones{position:fixed;left:50%;transform:translateX(-50%);bottom:150px;z-index:90;display:none;gap:8px;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;width:min(560px,96vw);padding:4px;scrollbar-width:none}',
+ '#waveZones button{flex:0 0 auto;white-space:nowrap;min-height:52px;border:3px solid #191713;border-radius:999px;background:#ff2e7e;color:#fff;font-weight:900;font-size:18px;padding:10px 16px;cursor:pointer;box-shadow:3px 3px 0 #191713}',
+ '#waveZones button.alt{background:#ffc400;color:#191713}'
+].join('\n');
+document.head.appendChild(css);
+var ov=document.createElement('div');ov.id='waveShop';
+ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Betty Plush shop');
+document.body.appendChild(ov);
+var zones=document.createElement('div');zones.id='waveZones';
+document.body.appendChild(zones);
+var backFn=null;
+function show(html,back){
+ backFn=back||null;
+ ov.innerHTML='<div class="ws-wrap">'+html+'</div>';
+ ov.classList.add('open');ov.scrollTop=0;zones.style.display='none';
+ var c=ov.querySelector('[data-ws-close]');
+ if(c)c.addEventListener('click',closeShop);
+ var b=ov.querySelector('[data-ws-back]');
+ if(b)b.addEventListener('click',function(){if(backFn)backFn();});
+}
+function closeShop(){ov.classList.remove('open');ov.innerHTML='';curZone='__';}
+function head(title){
+ return '<div class="ws-top">'+(backFn?'<button class="ws-btn" data-ws-back>← Back</button>':'')+
+  '<h2>'+esc(title)+'</h2><button class="ws-btn" data-ws-close aria-label="Close">✕</button></div>';}
+function fromPrice(col){return Math.min.apply(null,col[3].map(function(p){return p[1];}));}
+function tileHTML(col,idx,kind){
+ return '<button type="button" class="ws-tile" data-ws-col="'+kind+':'+idx+'">'+
+  (col[2]?'<img loading="lazy" alt="'+esc(col[0])+'" src="'+esc(col[2])+'">':'')+
+  '<b>'+esc(col[0])+'</b><span>Collect from '+money(fromPrice(col))+'</span></button>';}
+function bindTiles(){
+ ov.querySelectorAll('[data-ws-col]').forEach(function(b){
+  b.addEventListener('click',function(){
+   var parts=b.getAttribute('data-ws-col').split(':');
+   var kind=parts[0],i=+parts[1];
+   var col=kind==='still'?WDB.still[i]:kind==='gcc'?WDB.gcc:WDB.cols[i];
+   openCollection(col,function(){openShelf(lastShelf);});});});}
+var lastShelf='flagship';
+function openShelf(kind){
+ lastShelf=kind;
+ var title,html;
+ if(kind==='still'){
+  title='BETTY PLUSH STILL PLUSH — ONE WALL · 13 LIPS';
+  html=head(title)+'<p class="ws-sub">Tap a lip — her whole collection, buy each piece or the full set. PLT 222</p><div class="ws-grid">'+
+   WDB.still.map(function(c,i){return tileHTML(c,i,'still');}).join('')+'</div>';
+ }else if(kind==='evergreen'){
+  title='NEW SOULS DROP HERE';
+  html=head(title)+'<p class="ws-sub">This shelf stays empty on purpose — evergreen. Every new soul Pope and Ms GCP drop lands here first, with her own card, pictures and checkout.</p>'+
+   '<div class="ws-terms">Want a soul today? The flagship wall is full right now.</div>'+
+   '<div class="ws-grid"><button type="button" class="ws-tile ws-wide" data-ws-go="flagship"><b>Shop the Flagship Souls</b><span>Keychain $100 · Plushie $400 · Purse $800 · Book Bag $650 · Full Set $1,950</span></button>'+
+   '<button type="button" class="ws-tile ws-wide" data-ws-go="still"><b>Shop Still Plush — 13 Lips</b><span>One wall · tap a lip</span></button></div>';
+ }else{
+  var list=WDB.cols.map(function(c,i){return [c,i];}).filter(function(x){return x[0][1]===kind;});
+  title=kind==='entry'?'ENTRY SOULS — $30 / $120 / $240 / $195 / $585':
+        kind==='adoption'?'SOUL ADOPTION — ADOPT A SOUL ♥':'FLAGSHIP SOULS — $100 / $400 / $800 / $650 / $1,950';
+  html=head(title)+'<p class="ws-sub">'+(kind==='entry'?'The way in — same soul, entry pieces. Checkout links for entry are being set up; flagship checkout is live now.':
+   'We collect souls, now we sell souls. Tap a soul — buy each piece or the Full Soul Collection Set.')+'</p><div class="ws-grid">'+
+   list.map(function(x){return tileHTML(x[0],x[1],'cols');}).join('')+'</div>';
+ }
+ show(html,null);bindTiles();
+ ov.querySelectorAll('[data-ws-go]').forEach(function(b){
+  b.addEventListener('click',function(){openShelf(b.getAttribute('data-ws-go'));});});
+}
+function openCollection(col,back){
+ var tier=col[1];
+ var pieces=col[3].map(function(p,i){
+  var link=stripeFor(tier,p);
+  var img=p[3]||col[2];
+  var wide=(i===col[3].length-1&&col[3].length%2===1)?' ws-wide':'';
+  return '<div class="ws-piece'+wide+'">'+
+   (img?'<img loading="lazy" alt="'+esc(col[0]+' '+p[0])+'" src="'+esc(img)+'">':'')+
+   '<b>'+esc(p[0])+'</b><div class="ws-price">'+money(p[1])+'</div>'+
+   (link?'<a class="ws-buy" href="'+esc(link)+'" target="_blank" rel="noopener">Preorder '+money(p[1])+' → Stripe checkout</a>'
+        :'<span class="ws-buy off">Checkout link pending — staged, not live yet</span>')+'</div>';}).join('');
+ var sub=tier==='still'?'Betty Plush Still Plush · her own set, never mixed · PLT 222':
+  tier==='gcc'?'God Crown Cash · trio set-only $999 · attachments always detachable':
+  tier==='entry'?'Entry Soul Collection':'Flagship Soul Collection';
+ show(head(col[0])+
+  (col[2]?'<img class="ws-hero" alt="'+esc(col[0])+'" src="'+esc(col[2])+'">':'')+
+  '<p class="ws-sub">'+esc(sub)+'</p><div class="ws-grid">'+pieces+'</div>'+
+  '<p class="ws-terms">'+TERMS+'<br>We collect souls, now we sell souls · PLT 222</p>',back);
+}
+function openGCC(){openCollection(WDB.gcc,function(){openShelf('flagship');});}
+window.__waveShop={openShelf:openShelf,openCollection:openCollection,openGCC:openGCC,close:closeShop,db:WDB};
+
+/* existing wall products (Shop 64 + Adoption alcoves) now buy for real */
+var FLAGPIECES=[['Keychain',100,null,null],['Plushie',400,null,null],
+ ['Purse',800,null,null],['Book Bag',650,null,null],['Full Soul Collection Set',1950,null,null]];
+var ENTRYPIECES=[['Keychain',30,null,null],['Plushie',120,null,null],
+ ['Purse',240,null,null],['Book Bag',195,null,null],['Full Soul Collection Set',585,null,null]];
+openProductDetail=function(i,concept){
+ if(i>=9000){waveZone(i-9000);return;}
+ var prod=PRODUCTS[i];if(!prod)return;
+ var entry=prod.price===30||prod.price===120||prod.price===195||prod.price===240;
+ var base=prod.name.replace(/ (Keychain|Plushie|Purse|Book Bag)$/,'');
+ openCollection([base,entry?'entry':'flagship',prod.src,
+  (entry?ENTRYPIECES:FLAGPIECES).map(function(p){return p.slice();})],
+  function(){openShelf(entry?'entry':'flagship');});};
+openProductGrid=function(){openShelf('flagship');};
+
+/* ---------- 3D commerce zones (raycast via pegHit) ---------- */
+function zonePlane(w,h,tex,x,y,z,ry,code){
+ var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),
+  new THREE.MeshBasicMaterial({map:tex,side:THREE.DoubleSide}));
+ m.position.set(x,y,z);m.rotation.y=ry;scene.add(m);
+ m.userData.concept=9000+code;pegHit.push(m);return m;}
+function waveZone(code){
+ if(code===1)openShelf('still');
+ else if(code===2)openShelf('flagship');
+ else if(code===3)openShelf('entry');
+ else if(code===4)openGCC();
+ else if(code===5)openShelf('evergreen');
+ else if(code===6)openShelf('adoption');
+ else if(code>=100&&code<113)openCollection(WDB.still[code-100],
+  function(){openShelf('still');});}
+/* Still Plush ONE wall: 13 lip tiles, Shop north wall over the products */
+signPlane('BETTY PLUSH STILL PLUSH · ONE WALL · 13 LIPS · TAP A LIP',5.6,.34,'#2a0f24','#ff8fc0',49,3.28,11.86,Math.PI);
+WDB.still.forEach(function(c,i){
+ var tx=45.95+i*.51;
+ var tex=new THREE.TextureLoader().load('still/'+c[4]+'/set.webp');
+ tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=4;
+ zonePlane(.46,.46,tex,tx,2.86,11.84,Math.PI,100+i);
+ var tag=new THREE.Mesh(new THREE.PlaneGeometry(.46,.13),
+  new THREE.MeshBasicMaterial({map:labelTex(c[0].replace(' — Still Plush','').toUpperCase(),'#ffc400','#191713')}));
+ tag.position.set(tx,2.56,11.84);tag.rotation.y=Math.PI;scene.add(tag);});
+/* flagship / entry / GCC tap signs, Shop south wall */
+zonePlane(2.5,.42,labelTex('FLAGSHIP $100–$1,950 · TAP TO BUY','#ff2e7e','#ffffff'),47.6,3.05,4.16,0,2);
+zonePlane(2.5,.42,labelTex('ENTRY $30–$585 · TAP','#2fe0d4','#191713'),50.4,3.05,4.16,0,3);
+zonePlane(2.2,.42,labelTex('GOD CROWN CASH $999 · TAP','#191713','#ffc400'),73,2.62,11.86,Math.PI,4);
+zonePlane(2.2,.42,labelTex('ADOPT A SOUL ♥ TAP','#ff5fa2','#ffffff'),121,3.05,11.86,Math.PI,6);
+zonePlane(2.0,.42,labelTex('SHOP SOULS ♥ TAP','#ff2e7e','#ffffff'),35,3.05,11.86,Math.PI,2);
+/* EVERGREEN EMPTY SHELF: Shop SE corner, empty on purpose */
+(function(){
+ var g=new THREE.Group();g.position.set(52.35,0,5.1);g.rotation.y=-Math.PI/2;scene.add(g);
+ [-.75,.75].forEach(function(dx){wbox(g,.08,2.1,.5,DARKM,dx,1.05,0);});
+ [.35,1.0,1.65].forEach(function(sy){wbox(g,1.6,.06,.52,WOOD,0,sy,0);});
+ wbox(g,1.6,.08,.52,GOLD,0,2.14,0);
+ var sign=new THREE.Mesh(new THREE.PlaneGeometry(1.55,.4),
+  new THREE.MeshBasicMaterial({map:labelTex('NEW SOULS DROP HERE','#ffc400','#191713'),side:THREE.DoubleSide}));
+ sign.position.set(0,1.92,.28);g.add(sign);
+ var hit=new THREE.Mesh(new THREE.PlaneGeometry(1.7,2.2),
+  new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide}));
+ hit.position.set(0,1.1,.3);g.add(hit);
+ hit.userData.concept=9005;pegHit.push(hit);
+ var tag=new THREE.Mesh(new THREE.PlaneGeometry(1.55,.3),
+  new THREE.MeshBasicMaterial({map:labelTex('EVERGREEN SHELF · TAP','#2fe0d4','#191713'),side:THREE.DoubleSide}));
+ tag.position.set(0,.62,.28);g.add(tag);})();
+
+/* washed-white kill: plum wainscot + teal trim, Shop walls; plum rug, Bedroom */
+[11.9,4.1].forEach(function(wz){
+ wbox(scene,7.9,1.05,.05,std(0x5c2650,.92),49,.52,wz);
+ wbox(scene,7.9,.07,.06,std(0x2fe0d4,.6),49,1.08,wz);});
+var bedRug=new THREE.Mesh(new THREE.CircleGeometry(1.7,40),std(0x7c1d4e,.97));
+bedRug.rotation.x=-Math.PI/2;bedRug.position.set(34.6,.014,8);scene.add(bedRug);
+var bedRug2=new THREE.Mesh(new THREE.RingGeometry(1.45,1.62,40),
+ new THREE.MeshBasicMaterial({color:0xffc400}));
+bedRug2.rotation.x=-Math.PI/2;bedRug2.position.set(34.6,.02,8);scene.add(bedRug2);
+
+/* ---------- contextual zone buttons (tap >=52px, phone one-thumb) ---------- */
+var zoneSets={
+ shop:[['💋 Still Plush Wall','still',''],['Flagship Souls','flagship','alt'],
+       ['Entry Souls','entry','alt'],['God Crown Cash','gcc',''],
+       ['🌱 New Souls Shelf','evergreen','alt']],
+ adoption:[['♥ Adopt a Soul','adoption',''],['💋 Still Plush','still','alt']],
+ vault:[['👑 God Crown Cash $999','gcc','']],
+ bedroom:[['🛍 Shop Souls','flagship',''],['💋 Still Plush','still','alt']]};
+function roomKey(x){
+ if(x>=45&&x<53)return 'shop';
+ if(x>=115&&x<127)return 'adoption';
+ if(x>=69&&x<77)return 'vault';
+ if(x>=31&&x<39)return 'bedroom';
+ return null;}
+var curZone='__';
+setInterval(function(){
+ var k=roomKey(cur.pos.x);
+ if(k===curZone)return;curZone=k;
+ if(!k){zones.style.display='none';zones.innerHTML='';return;}
+ zones.innerHTML='';
+ zoneSets[k].forEach(function(z){
+  var b=document.createElement('button');b.type='button';
+  b.textContent=z[0];if(z[2])b.className=z[2];
+  b.addEventListener('click',function(){
+   if(z[1]==='gcc')openGCC();else openShelf(z[1]);});
+  zones.appendChild(b);});
+ zones.style.display='flex';},400);
+
+/* deep links: #room=shop&buy=still:purple-drip | buy=shelf:flagship | buy=gcc */
+try{
+ var bm=(location.hash.match(/buy=([a-z0-9:_-]+)/)||[])[1];
+ if(bm){
+  if(bm==='gcc')openGCC();
+  else if(bm.indexOf('shelf:')===0)openShelf(bm.slice(6));
+  else if(bm.indexOf('still:')===0){
+   var slug=bm.slice(6),found=null;
+   WDB.still.forEach(function(c){if(c[4]===slug)found=c;});
+   if(found)openCollection(found,function(){openShelf('still');});
+   else openShelf('still');}
+ }}catch(e){}
 })();
 
 function frame(){requestAnimationFrame(frame);if(!heroVisible||document.hidden)return;
