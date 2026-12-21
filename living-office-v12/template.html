@@ -1254,7 +1254,7 @@ var milkyWay=new THREE.Mesh(new THREE.PlaneGeometry(110,44),
  new THREE.MeshBasicMaterial({map:galaxyTex,transparent:true,opacity:.95,
   depthWrite:false,side:THREE.DoubleSide,fog:false}));
 milkyWay.position.set(0,34,8);milkyWay.rotation.x=Math.PI/2.35;milkyWay.rotation.z=.5;
-milkyWay.visible=false; /* Pope: no flat sky plate — real point-depth Milky Way added in repair pass */
+milkyWay.visible=false;milkyWay.userData.__slabHidden=true; /* Pope: no flat sky plate; CPL-SKY-V1 replaces it */
 galaxyTexRef=null;
 /* star dome with real depth (points at many distances) */
 (function(){
@@ -1277,7 +1277,7 @@ galaxyTexRef=null;
   sizeAttenuation:true,depthWrite:false,transparent:true,opacity:.98,fog:false,
   blending:THREE.AdditiveBlending});
  var stars=new THREE.Points(g,starMat);
- scene.add(stars);
+ stars.userData.__slabHidden=true;stars.visible=false;scene.add(stars); /* CPL-SKY-V1: old dome hidden, no double sky */
  window.__starMat=starMat;})();
 /* nebula clouds drifting far above */
 [[0xff5fa2,-16,20,-6,30],[0x00ffe0,18,24,16,34],[0x7c4dff,-8,27,26,28],
@@ -1288,7 +1288,7 @@ galaxyTexRef=null;
   rg.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=rg;x.fillRect(0,0,w,h);});
  var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,color:nb[0],
   transparent:true,opacity:.34,depthWrite:false,fog:false}));
- sp.position.set(nb[1],nb[2],nb[3]);sp.scale.set(nb[4],nb[4]*.62,1);scene.add(sp);});
+ sp.position.set(nb[1],nb[2],nb[3]);sp.scale.set(nb[4],nb[4]*.62,1);sp.userData.__slabHidden=true;sp.visible=false;scene.add(sp);}); /* CPL-SKY-V1 */
 function planetTex(bands,spot){return cnv(256,128,function(x,w,h){
  bands.forEach(function(c,i){x.fillStyle=c;x.fillRect(0,i*h/bands.length,w,h/bands.length+1);});
  for(var i=0;i<160;i++){x.globalAlpha=.12;x.fillStyle='#fff';
@@ -2807,7 +2807,7 @@ function loadPeople(){
   var m=new THREE.PointsMaterial({size:size,vertexColors:true,map:dot,
    sizeAttenuation:true,depthWrite:false,transparent:true,opacity:.96,fog:false,
    blending:THREE.AdditiveBlending});
-  var pts=new THREE.Points(g,m);pts.frustumCulled=false;scene.add(pts);
+  var pts=new THREE.Points(g,m);pts.frustumCulled=false;pts.userData.__slabHidden=true;pts.visible=false;scene.add(pts); /* CPL-SKY-V1 */
   return m;}
  var layerA=starLayer(2600,.34,42,105,false);
  var layerB=starLayer(1700,.6,36,80,false);
@@ -2829,7 +2829,7 @@ function loadPeople(){
   var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,color:nb[0],
    transparent:true,opacity:.26,depthWrite:false,fog:false}));
   sp.position.set(nb[1],nb[2],nb[3]);sp.scale.set(nb[4],nb[4]*.6,1);
-  scene.add(sp);});
+  sp.userData.__slabHidden=true;sp.visible=false;scene.add(sp);}); /* CPL-SKY-V1 */
  /* shooting stars */
  var streaks=[];
  for(var si=0;si<3;si++){
@@ -2882,7 +2882,7 @@ function loadPeople(){
    'float a=exp(-3.2*d*d)*vTw;if(a<.01)discard;gl_FragColor=vec4(vC,a);}',
   vertexColors:true,transparent:true,depthWrite:false,
   blending:THREE.AdditiveBlending,fog:false});
- var pts=new THREE.Points(g,mat);pts.frustumCulled=false;scene.add(pts);
+ var pts=new THREE.Points(g,mat);pts.frustumCulled=false;pts.userData.__slabHidden=true;pts.visible=false;scene.add(pts); /* CPL-SKY-V1 */
  extraAnim.push(function(t){mat.uniforms.uTime.value=t;pts.rotation.y=t*.004;});
  /* bright galactic core */
  var coreTex=cnv(256,256,function(x,w,h){
@@ -2892,7 +2892,7 @@ function loadPeople(){
   x.fillStyle=rg;x.fillRect(0,0,w,h);});
  var core=new THREE.Sprite(new THREE.SpriteMaterial({map:coreTex,transparent:true,
   opacity:.5,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}));
- core.position.set(0,46,8);core.scale.set(22,13,1);scene.add(core);
+ core.position.set(0,46,8);core.scale.set(22,13,1);core.userData.__slabHidden=true;core.visible=false;scene.add(core); /* CPL-SKY-V1 */
  /* extra additive nebula clouds, neon plum/teal/gold */
  [[0xff2e7e,-34,38,20,64,.34],[0x00ffe0,36,42,-6,70,.3],[0xffc400,0,52,-40,58,.28],
   [0x7c4dff,-18,30,-30,54,.32],[0xff8fc0,28,26,34,48,.3],[0x22b8ad,-40,44,-14,60,.26]
@@ -2900,7 +2900,7 @@ function loadPeople(){
   var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:coreTex,color:nb[0],
    transparent:true,opacity:nb[5],depthWrite:false,
    blending:THREE.AdditiveBlending,fog:false}));
-  sp.position.set(nb[1],nb[2],nb[3]);sp.scale.set(nb[4],nb[4]*.58,1);scene.add(sp);});
+  sp.position.set(nb[1],nb[2],nb[3]);sp.scale.set(nb[4],nb[4]*.58,1);sp.userData.__slabHidden=true;sp.visible=false;scene.add(sp);}); /* CPL-SKY-V1 */
 })();
 
 /* ---- phone speed: only nearby rooms render; slab guard ---- */
@@ -5714,6 +5714,190 @@ document.getElementById('copyBtn').addEventListener('click',function(){
  function fallback(){var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();
   try{document.execCommand('copy');done();}catch(e){document.getElementById('copied').textContent='Select the text and copy it.';}
   ta.remove();}});
+
+/* ===== CPL-SKY-V1 (Pope approved Dec20): fixed CPL planetary sky
+   (spiral galaxies + sky dome/horizon planets + round-star shell,
+   square-star flaw fixed) integrated into Galaxy/Open Space room,
+   Observatory (open dome, glass made transparent) and PLT Bar
+   (mini planetarium ceiling under its solid ceiling). Old star
+   dome / deep-space layers / v13 spiral / nebulae hidden above
+   via __slabHidden (no double sky); orbiting Jupiter/Saturn/Anna
+   planets kept as near layer. SCREEN-MEDIA-V1 + CAST-V18-NAMED
+   named receipts untouched. ===== */
+// CPL GALAXY PACK — integrated CPL-SKY-V1, Pope approved Dec20. Round-star fix in.
+// Source: ~/workspace/cpl/repo/index.html 4745-4946 (sky dome, horizon planets,
+// spiral galaxies, nebulae). Adapted: velvet plum palette (#3d1735 plum,
+// #ff5fa2/#ff2e7e pink, #22b8ad teal, #ffc400 gold), seeded RNG (same sky
+// every visit), room scale (dome r=60 vs CPL 470), phone tiers.
+// Additive: call installCPLGalaxy(THREE, scene, opts) once; tick(dt) in loop.
+// Draw calls: dome1 + planets4 + galaxies3-6 + nebulae3 + stars1 = 12-15.
+function installCPLGalaxy(THREE, scene, opts = {}) {
+  const low = opts.lowTier ?? (matchMedia('(pointer:coarse)').matches && innerWidth < 500);
+  let seed = opts.seed || 222; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const group = new THREE.Group(); group.name = opts.label || 'CPL Galaxy Pack (velvet plum)';
+  if (opts.position) group.position.set(opts.position[0], opts.position[1], opts.position[2]);
+  if (opts.rotationY) group.rotation.y = opts.rotationY;
+  if (opts.rotationX) group.rotation.x = opts.rotationX;
+  if (opts.scale) { const s = opts.scale; if (Array.isArray(s)) group.scale.set(s[0],s[1],s[2]); else group.scale.setScalar(s); }
+  const pointScale = opts.pointScale || 1;
+  const tickers = [];
+
+  // --- sky dome: CPL createUniverseSkyTexture, plum gradient, halved on phone
+  const W = low ? 1024 : 2048, H = W / 2;
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const x = cv.getContext('2d');
+  const grad = x.createLinearGradient(0, 0, 0, H);
+  grad.addColorStop(0, '#17081f'); grad.addColorStop(0.38, '#2a0f2e');
+  grad.addColorStop(0.68, '#12071c'); grad.addColorStop(1, '#07030f');
+  x.fillStyle = grad; x.fillRect(0, 0, W, H);
+  x.globalCompositeOperation = 'lighter';
+  [{ x: .2, y: .32, r: .35, a: '34,184,173', b: '124,77,255' },   // teal/violet
+   { x: .55, y: .44, r: .5, a: '255,95,162', b: '255,46,126' },  // Betty pink
+   { x: .82, y: .3, r: .4, a: '255,196,0', b: '255,95,162' }]    // gold/pink
+  .forEach(c => {
+    const rg = x.createRadialGradient(c.x * W, c.y * H, 0, c.x * W, c.y * H, c.r * W);
+    rg.addColorStop(0, `rgba(${c.a},0.16)`); rg.addColorStop(0.45, `rgba(${c.b},0.07)`);
+    rg.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = rg;
+    x.fillRect(c.x * W - c.r * W, c.y * H - c.r * W, c.r * W * 2, c.r * W * 2);
+  });
+  // No painted stars: at dome scale they stretch into square blocks
+  // (Betty flaw, Dec 20). Real stars are a round-sprite Points shell below.
+  const domeTex = new THREE.CanvasTexture(cv); domeTex.colorSpace = THREE.SRGBColorSpace;
+  const dome = new THREE.Mesh(new THREE.SphereGeometry(60, 48, 24),
+    new THREE.MeshBasicMaterial({ map: domeTex, side: THREE.BackSide, depthWrite: false, fog: false }));
+  dome.name = 'CPL Sky Dome (plum)'; dome.renderOrder = -10; dome.frustumCulled = false; group.add(dome);
+  tickers.push(dt => { dome.rotation.y += dt * 0.004; });
+
+  // --- horizon planets: CPL addHorizonPlanet, rescaled x0.16, plum/pink/teal/gold
+  const bodies = [];
+  function planet(label, px, py, pz, r, color, aura, ring) {
+    const m = new THREE.Mesh(new THREE.SphereGeometry(r, 40, 28),
+      new THREE.MeshBasicMaterial({ color, fog: false }));
+    m.name = label; m.position.set(px, py, pz); group.add(m);
+    const a = new THREE.Mesh(new THREE.SphereGeometry(r * 1.55, 28, 20),
+      new THREE.MeshBasicMaterial({ color: aura, transparent: true, opacity: 0.16,
+        blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
+    m.add(a);
+    if (ring) {
+      const rg = new THREE.Mesh(new THREE.TorusGeometry(r * 1.65, Math.max(0.03, r * 0.035), 14, 96),
+        new THREE.MeshBasicMaterial({ color: aura, transparent: true, opacity: 0.5,
+          blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
+      rg.position.copy(m.position); rg.rotation.x = Math.PI / 2.35; rg.rotation.z = 0.28;
+      group.add(rg); bodies.push({ m: rg, spin: 0.02 });
+    }
+    bodies.push({ m, spin: 0.03 + rnd() * 0.02 });
+  }
+  planet('Crown Planet (teal, ringed)', -15, 9, -26, 5.2, 0x1a7f78, 0x22b8ad, true);
+  planet('Rose Moon (Betty pink)', 15, 11, -34, 3.0, 0xff5fa2, 0xffb3cd, false);
+  tickers.push(dt => bodies.forEach(b => { b.m.rotation.y += dt * b.spin; }));
+
+  // --- spiral galaxies: CPL createSpiralGalaxy verbatim math, plum hues
+  // soft round point sprite — bare PointsMaterial renders square points
+  const pc = document.createElement('canvas'); pc.width = pc.height = 64;
+  const pg = pc.getContext('2d');
+  const pgrad = pg.createRadialGradient(32, 32, 0, 32, 32, 32);
+  pgrad.addColorStop(0, 'rgba(255,255,255,1)');
+  pgrad.addColorStop(0.35, 'rgba(255,255,255,0.65)');
+  pgrad.addColorStop(1, 'rgba(255,255,255,0)');
+  pg.fillStyle = pgrad; pg.fillRect(0, 0, 64, 64);
+  const pointTex = new THREE.CanvasTexture(pc);
+  function galaxy(px, py, pz, hue1, hue2, count, size, opacity) {
+    const pos = new Float32Array(count * 3), col = new Float32Array(count * 3);
+    for (let i = 0; i < count; i++) {
+      const core = i < count * 0.25; let r, a, thick;
+      if (core) { r = rnd() * 0.6; a = rnd() * Math.PI * 2; thick = (rnd() - 0.5) * 0.12; }
+      else {
+        const arm = Math.floor(rnd() * 3), t = Math.pow(rnd(), 0.5) * 4.5 + 0.2;
+        r = 0.6 + t * 0.65; a = (arm / 3) * Math.PI * 2 + t * 1.2 + (rnd() - 0.5) * 0.3;
+        thick = (rnd() - 0.5) * 0.18 * Math.min(1, r / 2);
+      }
+      pos.set([Math.cos(a) * r, thick, Math.sin(a) * r], i * 3);
+      const c = new THREE.Color().setHSL(hue1 + (r / 4.5) * (hue2 - hue1), 0.85,
+        core ? 0.42 + rnd() * 0.2 : 0.28 + rnd() * 0.22);
+      col.set([c.r, c.g, c.b], i * 3);
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    const pts = new THREE.Points(geo, new THREE.PointsMaterial({ size: size * pointScale, vertexColors: true,
+      map: pointTex, alphaTest: 0.01,
+      transparent: true, opacity, blending: THREE.AdditiveBlending,
+      sizeAttenuation: true, depthWrite: false, fog: false }));
+    pts.frustumCulled = false; pts.position.set(px, py, pz); pts.rotation.x = 0.9 + (rnd() - 0.5) * 0.3; // face room
+    group.add(pts);
+    tickers.push(dt => { pts.rotation.z += dt * 0.02; });
+    return pts;
+  }
+  // CPL had 6 / 41k points; phone tier 3 / ~9k, desktop 6 / 41k. Hues: pink .92, plum .83, teal .48, gold .12
+  const gal = low
+    ? [[-7, 8, -16, 0.92, 0.83, 3500, 0.11, 0.95], [8, 10, -20, 0.48, 0.83, 3000, 0.11, 0.9], [0, 13, -24, 0.83, 0.12, 3000, 0.11, 0.95]]
+    : [[-14, 5, -18, 0.92, 0.83, 8000, 0.11, 0.9], [16, 2, -20, 0.83, 0.92, 7000, 0.11, 0.85],
+       [-12, -3, -22, 0.48, 0.83, 6000, 0.11, 0.8], [14, 6, -24, 0.92, 0.12, 7000, 0.11, 0.85],
+       [0, -2, -26, 0.83, 0.48, 8000, 0.11, 0.9], [-20, 1, -10, 0.92, 0.48, 5000, 0.11, 0.7]];
+  gal.forEach(g => galaxy(...g));
+
+  // --- star shell: round soft points on the dome, never painted blocks
+  {
+    const N = low ? 1400 : 2600;
+    const pos = new Float32Array(N * 3), col = new Float32Array(N * 3);
+    for (let i = 0; i < N; i++) {
+      const th = rnd() * Math.PI * 2, ph = Math.acos(2 * rnd() - 1), R = 55;
+      pos.set([R * Math.sin(ph) * Math.cos(th), R * Math.cos(ph), R * Math.sin(ph) * Math.sin(th)], i * 3);
+      const warm = rnd(), b = 0.35 + rnd() * 0.65;
+      col.set([b, b * (0.88 + warm * 0.12), b * (0.92 + (1 - warm) * 0.08)], i * 3);
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    const stars = new THREE.Points(geo, new THREE.PointsMaterial({ size: 0.42 * pointScale, vertexColors: true,
+      map: pointTex, alphaTest: 0.01, transparent: true, opacity: 0.95,
+      blending: THREE.AdditiveBlending, sizeAttenuation: true, depthWrite: false, fog: false }));
+    stars.name = 'CPL Star Shell (round points)'; stars.frustumCulled = false; group.add(stars);
+    tickers.push(dt => { stars.rotation.y += dt * 0.004; });
+  }
+
+  // --- nebula sprites: CPL palettes -> Betty pink/teal/gold, room scale
+  [[ '255,95,162', '61,23,53' ], [ '34,184,173', '20,60,66' ], [ '255,196,0', '120,60,20' ]]
+  .forEach((p, i) => {
+    const c2 = document.createElement('canvas'); c2.width = c2.height = 256;
+    const g2 = c2.getContext('2d'); g2.globalCompositeOperation = 'lighter';
+    let rg = g2.createRadialGradient(128, 128, 10, 128, 128, 128);
+    rg.addColorStop(0, `rgba(${p[0]},0.55)`); rg.addColorStop(0.5, `rgba(${p[1]},0.25)`);
+    rg.addColorStop(1, 'rgba(0,0,0,0)'); g2.fillStyle = rg; g2.fillRect(0, 0, 256, 256);
+    const tex = new THREE.CanvasTexture(c2); tex.colorSpace = THREE.SRGBColorSpace;
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true,
+      blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0.16, fog: false }));
+    const ang = (i / 3) * Math.PI * 2;
+    sp.position.set(Math.cos(ang) * 26, 10 + i * 3, -18 + Math.sin(ang) * 10);
+    sp.scale.set(26, 26, 1); group.add(sp);
+    tickers.push(dt => { sp.material.rotation += dt * 0.01; });
+  });
+
+  scene.add(group);
+  return { group, lowTier: low,
+    points: gal.reduce((s, g) => s + g[5], 0),
+    tick: dt => tickers.forEach(f => f(dt)) };
+}
+
+(function(){
+ var phoneTier = innerWidth < 700 || (matchMedia('(pointer:coarse)').matches && innerWidth < 900);
+ var packs = [];
+ /* Galaxy / Open Space (Room 2, x~0,z~8): full pack, galaxies north overhead */
+ packs.push(installCPLGalaxy(THREE, scene, {lowTier: phoneTier, label:'CPL Sky · Galaxy',
+   position:[0,10,8], rotationY:Math.PI, rotationX:-0.45, seed:222}));
+ /* Observatory (x171..179, no ceiling): scaled reuse, own sky */
+ packs.push(installCPLGalaxy(THREE, scene, {lowTier:true, label:'CPL Sky · Observatory',
+   position:[175,4,8], rotationY:-Math.PI/2, rotationX:-0.45, scale:0.38, pointScale:0.55, seed:777}));
+ setTimeout(function(){
+  scene.traverse(function(o){ if(!o.isMesh||!o.geometry||!o.geometry.parameters) return; var gp=o.geometry.parameters;
+   if((gp.radius===4.6&&Math.abs(o.position.x-175)<1)||(gp.width===0.9&&gp.height===3.4&&Math.abs(o.position.x-176.9)<1)){
+    o.userData.__slabHidden=true; o.visible=false; } }); },2600); /* observatory dome open (east wing builds late): CPL sky overhead */
+ /* PLT Bar (x135..145, solid ceiling): flattened mini sky under ceiling, disco hangs in it */
+ packs.push(installCPLGalaxy(THREE, scene, {lowTier:true, label:'CPL Sky · PLT Bar ceiling',
+   position:[140,3.32,8], rotationY:Math.PI, scale:[0.06,0.018,0.06], pointScale:0.16, seed:999}));
+ window.__cplSky = packs;
+ extraAnim.push(function(t,dt){ packs.forEach(function(p){ p.tick(dt||0.016); }); });
+})();
 
 /* ===== SCREEN-MEDIA-V1 (Pope Dec20): real content on every screen.
    Shorts channel + Great Library episodes, chart placeholders a066-a077
