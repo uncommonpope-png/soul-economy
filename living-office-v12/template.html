@@ -5554,7 +5554,7 @@ function openCollection(col,back){
    '<b>'+esc(p[0].indexOf(col[0])===0?p[0]:col[0]+' '+p[0])+'</b><div class="ws-price">'+money(p[1])+'</div>'+
    (link?'<a class="ws-buy" href="'+esc(link)+'" target="_blank" rel="noopener">Preorder '+esc(p[0])+' '+money(p[1])+' → Stripe</a>'
         :'<span class="ws-buy off" data-pending-link="'+esc(col[0]+'|'+p[0])+'">Preorder '+esc(p[0])+' '+money(p[1])+' — link staging</span>')+'</div>';}).join('');
- var sub=tier==='still'?'Betty Plush Still Plush · her own set, never mixed · PLT 222':
+ var sub=tier==='booboo'?'New soul — display shelf · checkout staging, no fake buy · PLT 222':tier==='still'?'Betty Plush Still Plush · her own set, never mixed · PLT 222':
   tier==='gcc'?'God Crown Cash · trio set-only $999 · attachments always detachable':
   tier==='entry'?'Entry Soul Collection':'Flagship Soul Collection';
  show(head(col[0])+
@@ -6117,6 +6117,7 @@ var HERO_DIR='heroes/';
 function heroSlug(col){
  if(col[1]==='still')return 'still-plush-'+col[4];
  if(col[1]==='gcc')return 'god-crown-cash';
+ if(col[1]==='booboo')return col[4];
  return col[0].toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');}
 function fromPrice2(col){
  var floor={flagship:100,still:100,entry:30,gcc:999}[col[1]];
@@ -6137,6 +6138,12 @@ south.forEach(function(col,i){
  var r=Math.floor(i/8),c=i%8;
  slots.push({col:col,x:46.1+c*.83,y:.39+r*.68,z:4.48,ry:0,h:.58,
   kind:col[1]==='gcc'?'gcc':'cols'});});
+/* Booboo six — Pope Dec 23 2026 get them up NOW. Display shelf only:
+   no Stripe/manifest yet, tap shows honest staging card, no fake buy. */
+[['Booboo','booboo'],['Booboo Noir','booboo-noir'],['Booboo Café','booboo-cafe'],
+ ['Booboo Nurse','booboo-nurse'],['Booboo Star','booboo-star'],['Booboo Cherry','booboo-cherry']]
+.forEach(function(b,i){
+ slots.push({col:[b[0],'booboo',null,[],b[1]],x:52.45,y:1.02,z:5.35+i*.92,ry:-Math.PI/2,h:.62,kind:'booboo'});});
 /* ---- kill the pictures: legacy shop planes + Still tiles + tags */
 var killedPics=0;
 for(var pi=pegHit.length-1;pi>=0;pi--){
@@ -6151,6 +6158,12 @@ scene.traverse(function(o){
     (o.position.z>11.6||o.position.z<4.4))o.visible=false;});
 /* ---- build slots: fallback picture + name/price tag + hit box */
 var group=new THREE.Group();group.name='hero-shelves';scene.add(group);
+(function(){var board=new THREE.Mesh(new THREE.BoxGeometry(.34,.08,5.9),
+ new THREE.MeshStandardMaterial({color:0x2a0a3a,roughness:.7}));
+ board.position.set(52.5,.98,7.65);group.add(board);
+ var sign=new THREE.Mesh(new THREE.PlaneGeometry(2.6,.34),
+  new THREE.MeshBasicMaterial({map:labelTex('BOOBOO · NEW SOULS','#ffc400','#191713'),side:THREE.DoubleSide}));
+ sign.position.set(52.55,2.02,7.65);sign.rotation.y=-Math.PI/2;group.add(sign);})();
 var heroes=[],hitMeshes=[];
 var heroMat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.88,metalness:0});
 function mergeVertexColor(obj){
@@ -6193,7 +6206,7 @@ slots.forEach(function(s,i){
  /* name + from-price tag on the shelf edge */
  var tag=new THREE.Mesh(new THREE.PlaneGeometry(Math.min(.8,s.h*1.5),.15),
   new THREE.MeshBasicMaterial({map:labelTex(
-   s.col[0].replace(' — Still Plush','').toUpperCase()+' - $'+fromPrice2(s.col),
+   s.col[0].replace(' — Still Plush','').toUpperCase()+(s.kind==='booboo'?' - NEW SOUL':' - $'+fromPrice2(s.col)),
    '#ffc400','#191713'),side:THREE.DoubleSide}));
  tag.position.set(0,-.02,.30);wrap.add(tag);
  /* fat-finger hit box rides the wrap, tap via existing pegHit path */
@@ -6209,6 +6222,7 @@ openProductDetail=function(i,concept){
  if(i>=20000&&i<20000+heroes.length){
   var s=heroes[i-20000].slot;
   if(s.kind==='gcc'){openGCC();return;}
+  if(s.kind==='booboo'){openCollection(s.col,function(){openShelf('flagship');});return;}
   openCollection(s.col,function(){
    openShelf(s.kind==='still'?'still':(s.col[1]==='entry'?'entry':'flagship'));});
   return;}
