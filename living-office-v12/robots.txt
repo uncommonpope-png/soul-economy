@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://uncommonpope-png.github.io/soul-economy/living-office-v12/sitemap.xml

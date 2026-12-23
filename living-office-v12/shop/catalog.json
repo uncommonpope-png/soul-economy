@@ -1,0 +1,3006 @@
+[
+ {
+  "slug": "drippy",
+  "name": "Drippy",
+  "tier": "flagship",
+  "line": "Betty Plush",
+  "desc": "Hot-pink furry bunny with black drip tips on ears and body, black bows, heart-pendant necklace, Betty Plush tag.",
+  "img": "img/drippy.jpg",
+  "fromPrice": 650,
+  "apart": 1450,
+  "full": null,
+  "saves": null,
+  "url": "drippy/",
+  "deeplink": "../../#room=shop&buy=col:drippy",
+  "pieces": [
+   {
+    "piece": "purse",
+    "label": "Purse",
+    "price": 800,
+    "stripe": "https://buy.stripe.com/3cIfZh8FGgJdbjj3nnfnO1Q"
+   },
+   {
+    "piece": "bookbag",
+    "label": "Book bag",
+    "price": 650,
+    "stripe": "https://buy.stripe.com/dRm3cvf449gL0EF6zzfnO1V"
+   }
+  ]
+ },
+ {
+  "slug": "mendie",
+  "name": "Mendie",
+  "tier": "flagship",
+  "line": "Betty Plush",
+  "desc": "Pink/yellow gingham split monster covered in buttons, white lace bib, 222 heart, small fangs. Betty Lu and a second model wear matching yellow gingham maid outfits.",
+  "img": "img/mendie.jpg",
+  "fromPrice": 650,
+  "apart": 650,
+  "full": null,
+  "saves": null,
+  "url": "mendie/",
+  "deeplink": "../../#room=shop&buy=col:mendie",
+  "pieces": [
+   {
+    "piece": "bookbag",
+    "label": "Book bag",
+    "price": 650,
+    "stripe": "https://buy.stripe.com/5kQaEX9JK1Ojaff6zzfnO1Z"
+   }
+  ]
+ },
+ {
+  "slug": "denim-patch",
+  "name": "Denim Patch",
+  "tier": "flagship",
+  "line": "Betty Plush",
+  "desc": "Blue denim and black fur stitched patches, pink bows, big black eyes, fangs, pink 222 heart, PLT tag. Full four-piece set.",
+  "img": "img/denim-patch.jpg",
+  "fromPrice": 100,
+  "apart": 1950,
+  "full": 1950,
+  "saves": 0,
+  "url": "denim-patch/",
+  "deeplink": "../../#room=shop&buy=col:denim-patch",
+  "pieces": [
+   {
+    "piece": "keychain",
+    "label": "Keychain",
+    "price": 100,
+    "stripe": "https://buy.stripe.com/bJedR9cVW0KfgDD3nnfnO23"
+   },
+   {
+    "piece": "plushie",
+    "label": "Plushie",
+    "price": 400,
+    "stripe": "https://buy.stripe.com/14AbJ18FGcsXbjjbTTfnO28"
+   },
+   {
+    "piece": "purse",
+    "label": "Purse",
+    "price": 800,
+    "stripe": "https://buy.stripe.com/fZudR9e003Wrdrr4rrfnO2c"
+   },
+   {
+    "piece": "bookbag",
+    "label": "Book bag",
+    "price": 650,
+    "stripe": "https://buy.stripe.com/5kQdR95tu50v8778HHfnO2g"
+   },
+   {
+    "piece": "fullset",
+    "label": "Full Soul Collection Set",
+    "price": 1950,
+    "stripe": "https://buy.stripe.com/7sYcN5g88csXevvbTTfnO2k"
+   }
+  ]
+ },
+ {
+  "slug": "ember-stripe",
+  "name": "Ember Stripe",
+  "tier": "flagship",
+  "line": "Betty Plush",
+  "desc": "Red/black striped fur, ears and long striped tail, red bow tie, 222 heart. Full four-piece set plus QUEUE-39 SET packaging.",
+  "img": "img/ember-stripe.jpg",
+  "fromPrice": 100,
+  "apart": 1950,
+  "full": 1950,
+  "saves": 0,
+  "url": "ember-stripe/",
+  "deeplink": "../../#room=shop&buy=col:ember-stripe",
+  "pieces": [
+   {
+    "piece": "keychain",
+    "label": "Keychain",
+    "price": 100,
+    "stripe": "https://buy.stripe.com/bJe6oH2hi50v9bb2jjfnO2o"
+   },
+   {
+    "piece": "plushie",
+    "label": "Plushie",
+    "price": 400,
+    "stripe": "https://buy.stripe.com/4gM28r09acsX5YZ0bbfnO2s"
+   },
+   {
+    "piece": "purse",
+    "label": "Purse",
+    "price": 800,
+    "stripe": "https://buy.stripe.com/cNi6oH7BC2Sn9bb4rrfnO2w"
+   },
+   {
+    "piece": "bookbag",
+    "label": "Book bag",
+    "price": 650,
+    "stripe": "https://buy.stripe.com/fZu00j09aakP5YZbTTfnO2A"
+   },
+   {
+    "piece": "fullset",
+    "label": "Full Soul Collection Set",
+    "price": 1950,
+    "stripe": "https://buy.stripe.com/fZu3cvbRSgJddrrcXXfnO2E"
+   }
+  ]
+ },
+ {
+  "slug": "pixel-heart",
+  "name": "Pixel Heart",
+  "tier": "flagship",
+  "line": "Betty Plush",
+  "desc": "Black fur with pink pixel blocks and hearts, bunny ears, fangs, pixel 222 heart. Full four-piece set plus QUEUE-34 SET packaging.",
+  "img": "img/pixel-heart.jpg",
+  "fromPrice": 100,
+  "apart": 1950,
+  "full": 1950,
+  "saves": 0,
+  "url": "pixel-heart/",
+  "deeplink": "../../#room=shop&buy=col:pixel-heart",
+  "pieces": [
+   {
+    "piece": "keychain",
+    "label": "Keychain",
+    "price": 100,
+    "stripe": "https://buy.stripe.com/aFacN53lm9gLgDD4rrfnO2J"
+   },
+   {
+    "piece": "plushie",
+    "label": "Plushie",
+    "price": 400,
+    "stripe": "https://buy.stripe.com/5kQ4gzbRSdx1gDD4rrfnO2N"
+   },
+   {
+    "piece": "purse",
+    "label": "Purse",
+    "price": 800,
+    "stripe": "https://buy.stripe.com/6oUfZh3lm1Oj5YZ3nnfnO2R"
+   },
+   {
+    "piece": "bookbag",
+    "label": "Book bag",
+    "price": 650,
+    "stripe": "https://buy.stripe.com/14AeVd1deeB5drr3nnfnO2U"
+   },
+   {
+    "piece": "fullset",
+    "label": "Full Soul Collection Set",
+    "price": 1950,
+    "stripe": "https://buy.stripe.com/9B600j6xy8cH9bb9LLfnO2Y"
+   }
+  ]
+ },
+ {
+  "slug": "bell-paws",
+  "name": "Bell Paws",
+  "tier": "flagship",
+  "line": "Betty Plush",
+  "desc": "Black fluffy monster with pink paw prints, pink bow with gold bell, 222 heart, fangs. Betty Lu arcade model holds plushie and keychain with the book bag on her shoulder. No purse shot in this batch.",
+  "img": "img/bell-paws.jpg",
+  "fromPrice": 100,
+  "apart": 1150,
+  "full": null,
+  "saves": null,
+  "url": "bell-paws/",
+  "deeplink": "../../#room=shop&buy=col:bell-paws",
+  "pieces": [
+   {
+    "piece": "keychain",
+    "label": "Keychain",
+    "price": 100,
+    "stripe": "https://buy.stripe.com/7sYeVd4pqeB58773nnfnO33"
+   },
+   {
+    "piece": "plushie",
+    "label": "Plushie",
+    "price": 400,
+    "stripe": "https://buy.stripe.com/dRmfZh5tueB5drr6zzfnO37"
+   },
+   {
+    "piece": "bookbag",
+    "label": "Book bag",
+    "price": 650,
+    "stripe": "https://buy.stripe.com/9B65kD5tu1Oj8772jjfnO3a"
+   }
+  ]
+ },
+ {
+  "slug": "nightwing-dawn",
+  "name": "Nightwing Dawn",
+  "tier": "flagship",
+  "line": "Betty Plush",
+  "desc": "Black-to-pink ombre monster with bat wings, big black eyes, fangs, hearts and paw prints, 222 heart. Betty Lu rooftop model holds plushie and keychain with the book bag on her shoulder. Full four-piece set.",
+  "img": "img/nightwing-dawn.jpg",
+  "fromPrice": 100,
+  "apart": 1950,
+  "full": 1950,
+  "saves": 0,
+  "url": "nightwing-dawn/",
+  "deeplink": "../../#room=shop&buy=col:nightwing-dawn",
+  "pieces": [
+   {
+    "piece": "keychain",
+    "label": "Keychain",
+    "price": 100,
+    "stripe": "https://buy.stripe.com/bJe7sL4pqgJd877e21fnO3e"
+   },
+   {
+    "piece": "plushie",
+    "label": "Plushie",
+    "price": 400,
+    "stripe": "https://buy.stripe.com/7sYfZh1de3Wr7332jjfnO3i"
+   },
+   {
+    "piece": "purse",
+    "label": "Purse",
+    "price": 800,
+    "stripe": "https://buy.stripe.com/4gMdR93lm78D877ga9fnO3m"
+   },
+   {
+    "piece": "bookbag",
+    "label": "Book bag",
+    "price": 650,
+    "stripe": "https://buy.stripe.com/bJe8wP2higJd1IJ6zzfnO3q"
+   },
+   {
+    "piece": "fullset",
+    "label": "Full Soul Collection Set",
+    "price": 1950,
+    "stripe": "https://buy.stripe.com/fZu6oH5tu78DcnncXXfnO3u"
+   }
+  ]
+ },
+ {
+  "slug": "listen",
+  "name": "Listen",
+  "tier": "flagship",
+  "line": "Betty Plush",
+  "desc": "Light pink/white fluffy bunny purse only, long ears, fangs, 222 heart, black strap, Betty Plush and PLT tags. Single piece in this batch, not a full set.",
+  "img": "img/listen.jpg",
+  "fromPrice": 800,
+  "apart": 800,
+  "full": null,
+  "saves": null,
+  "url": "listen/",
+  "deeplink": "../../#room=shop&buy=col:listen",
+  "pieces": [
+   {
+    "piece": "purse",
+    "label": "Purse",
+    "price": 800,
+    "stripe": "https://buy.stripe.com/dRmfZh6xygJd8775vvfnO3y"
+   }
+  ]
+ },
+ {
+  "slug": "thothsbag",
+  "name": "thothsbag",
+  "tier": "flagship",
+  "line": "Betty Plush",
+  "desc": "Queue batch 4, pic 58. Lavender butterfly monster, black patches, large pleated ruffle wings lavender/black, lavender polka-dot bow, pink heart 222. Keychain/plushie/purse/book bag clean, separate PLT sign + stack exact. Named by Ms GCP 2026-10-28 ~20:48 CDT.",
+  "img": "img/thothsbag.jpg",
+  "fromPrice": 100,
+  "apart": 1950,
+  "full": 1950,
+  "saves": 0,
+  "url": "thothsbag/",
+  "deeplink": "../../#room=shop&buy=col:thothsbag",
+  "pieces": [
+   {
+    "piece": "keychain",
+    "label": "Keychain",
+    "price": 100,
+    "stripe": "https://buy.stripe.com/dRm28raNO64zfzzaPPfnO3C"
+   },
+   {
+    "piece": "plushie",
+    "label": "Plushie",
+    "price": 400,
+    "stripe": "https://buy.stripe.com/4gM7sLf44boTfzz8HHfnO3F"
+   },
+   {
+    "piece": "purse",
+    "label": "Purse",
+    "price": 800,
+    "stripe": "https://buy.stripe.com/00w8wP3lmboTcnn9LLfnO3J"
+   },
+   {
+    "piece": "bookbag",
+    "label": "Book bag",
+    "price": 650,
+    "stripe": "https://buy.stripe.com/eVq14n09adx13QR3nnfnO3P"
+   },
+   {
+    "piece": "fullset",
+    "label": "Full Soul Collection Set",
+    "price": 1950,
+    "stripe": "https://buy.stripe.com/4gM3cv9JKakPbjj9LLfnO3U"
+   }
+  ]
+ },
+ {
+  "slug": "djinn",
+  "name": "Djinn",
+  "tier": "flagship",
+  "line": "Betty Plush",
+  "desc": "Queue batch 3, pic 48 (EVOL Djinn design language only). Light-blue djinn monster, cream jester hood with gold bell, black face, fangy grin, pink heart 222, gold pyramid and money bag, gold cuffs. Separate PLT sign and stack in exact order on all product shots.",
+  "img": "img/djinn.jpg",
+  "fromPrice": 100,
+  "apart": 1950,
+  "full": 1950,
+  "saves": 0,
+  "url": "djinn/",
+  "deeplink": "../../#room=shop&buy=col:djinn",
+  "pieces": [
+   {
+    "piece": "keychain",
+    "label": "Keychain",
+    "price": 100,
+    "stripe": "https://buy.stripe.com/8x2eVdcVWeB5drr8HHfnO3Y"
+   },
+   {
+    "piece": "plushie",
+    "label": "Plushie",
+    "price": 400,
+    "stripe": "https://buy.stripe.com/7sY28r6xy8cHdrraPPfnO42"
+   },
+   {
+    "piece": "purse",
+    "label": "Purse",
+    "price": 800,
+    "stripe": "https://buy.stripe.com/9B628r8FGgJdcnn3nnfnO46"
+   },
+   {
+    "piece": "bookbag",
+    "label": "Book bag",
+    "price": 650,
+    "stripe": "https://buy.stripe.com/9B68wP2hi9gL2MN4rrfnP02"
+   },
+   {
+    "piece": "fullset",
+    "label": "Full Soul Collection Set",
+    "price": 1950,
+    "stripe": "https://buy.stripe.com/8x228r7BCboT3QRcXXfnP06"
+   }
+  ]
+ },
+ {
+  "slug": "dream-eater-charm",
+  "name": "Dream-eater Charm",
+  "tier": "entry",
+  "line": "Betty Plush",
+  "desc": "",
+  "img": "img/dream-eater-charm.jpg",
+  "fromPrice": 30,
+  "apart": 585,
+  "full": 585,
+  "saves": 0,
+  "url": "dream-eater-charm/",
+  "deeplink": "../../#room=shop&buy=col:dream-eater-charm",
+  "pieces": [
+   {
+    "piece": "keychain",
+    "label": "Keychain",
+    "price": 30,
+    "stripe": "https://buy.stripe.com/7sY5kDg8850vbjj9LLfnP0a"
+   },
+   {
+    "piece": "plushie",
+    "label": "Plushie",
+    "price": 120,
+    "stripe": "https://buy.stripe.com/bJeeVd6xy64z3QR8HHfnP0e"
+   },
+   {
+    "piece": "purse",
+    "label": "Purse",
+    "price": 240,
+    "stripe": "https://buy.stripe.com/6oU4gz1de9gL0EF9LLfnP0i"
+   },
+   {
+    "piece": "bookbag",
+    "label": "Book bag",
+    "price": 195,
+    "stripe": "https://buy.stripe.com/4gM7sLg88boTgDD1fffnP0l"
+   },
+   {
+    "piece": "fullset",
+    "label": "Full Soul Collection Set",
+    "price": 585,
+    "stripe": "https://buy.stripe.com/7sYcN56xy64z2MN3nnfnP0p"
+   }
+  ]
+ },
+ {
+  "slug": "cloud-the-clown",
+  "name": "Cloud the Clown",
+  "tier": "flagship",
+  "line": "Betty Plush",
+  "desc": "",
+  "img": "img/cloud-the-clown.jpg",
+  "fromPrice": 100,
+  "apart": 1950,
+  "full": 1950,
+  "saves": 0,
+  "url": "cloud-the-clown/",
+  "deeplink": "../../#room=shop&buy=col:cloud-the-clown",
+  "pieces": [
+   {
+    "piece": "keychain",
+    "label": "Keychain",
+    "price": 100,
+    "stripe": "https://buy.stripe.com/28E4gz5tu64zdrr6zzfnP0t"
+   },
+   {
+    "piece": "plushie",
+    "label": "Plushie",
+    "price": 400,
+    "stripe": "https://buy.stripe.com/cNi3cvg889gL4UV1fffnP0y"
+   },
+   {
+    "piece": "purse",
+    "label": "Purse",
+    "price": 800,
+    "stripe": "https://buy.stripe.com/14A00j6xydx10EFf65fnP0D"
+   },
+   {
+    "piece": "bookbag",
+    "label": "Book bag",
+    "price": 650,
+    "stripe": "https://buy.stripe.com/3cI8wPg8864z8778HHfnP0I"
+   },
+   {
+    "piece": "fullset",
+    "label": "Full Soul Collection Set",
+    "price": 1950,
+    "stripe": "https://buy.stripe.com/00weVd2hi8cHdrr2jjfnP0M"
+   }
+  ]
+ },
+ {
+  "slug": "lavender-fang",
+  "name": "Lavender Fang",
+  "tier": "flagship",
+  "line": "Betty Plush",
+  "desc": "",
+  "img": "img/lavender-fang.jpg",
+  "fromPrice": 100,
+  "apart": 1950,
+  "full": 1950,
+  "saves": 0,
+  "url": "lavender-fang/",
+  "deeplink": "../../#room=shop&buy=col:lavender-fang",
+  "pieces": [
+   {
+    "piece": "keychain",
+    "label": "Keychain",
+    "price": 100,
+    "stripe": "https://buy.stripe.com/5kQfZhe002Sn4UVaPPfnP0Q"
+   },
+   {
+    "piece": "plushie",
+    "label": "Plushie",
+    "price": 400,
+    "stripe": "https://buy.stripe.com/4gM5kD5tueB58777DDfnP0T"
+   },
+   {
+    "piece": "purse",
+    "label": "Purse",
+    "price": 800,
+    "stripe": "https://buy.stripe.com/dRmcN55tu1Oj3QR3nnfnP0X"
+   },
+   {
+    "piece": "bookbag",
+    "label": "Book bag",
+    "price": 650,
+    "stripe": "https://buy.stripe.com/28E6oH8FG8cH2MN3nnfnP11"
+   },
+   {
+    "piece": "fullset",
+    "label": "Full Soul Collection Set",
+    "price": 1950,
+    "stripe": "https://buy.stripe.com/6oU00je008cH8778HHfnP15"
+   }
+  ]
+ },
+ {
+  "slug": "mint-doze",
+  "name": "Mint Doze",
+  "tier": "flagship",
+  "line": "Betty Plush",
+  "desc": "",
+  "img": "img/mint-doze.jpg",
+  "fromPrice": 100,
+  "apart": 1950,
+  "full": 1950,
+  "saves": 0,
+  "url": "mint-doze/",
+  "deeplink": "../../#room=shop&buy=col:mint-doze",
+  "pieces": [
+   {
+    "piece": "keychain",
+    "label": "Keychain",
+    "price": 100,
+    "stripe": "https://buy.stripe.com/3cI3cv7BCdx1evve21fnO1M"
+   },
+   {
+    "piece": "plushie",
+    "label": "Plushie",
+    "price": 400,
+    "stripe": "https://buy.stripe.com/3cI5kD09a0Kf3QR5vvfnO1O"
+   },
+   {
+    "piece": "purse",
+    "label": "Purse",
+    "price": 800,
+    "stripe": "https://buy.stripe.com/9B6bJ1e00dx12MNcXXfnO1R"
+   },
+   {
+    "piece": "bookbag",
+    "label": "Book bag",
+    "price": 650,
+    "stripe": "https://buy.stripe.com/28E28r6xycsX7333nnfnO1T"
+   },
+   {
+    "piece": "fullset",
+    "label": "Full Soul Collection Set",
+    "price": 1950,
+    "stripe": "https://buy.stripe.com/5kQ4gz1de50v8771fffnO1X"
+   }
+  ]
+ },
+ {
+  "slug": "midnight-star",
+  "name": "Midnight Star",
+  "tier": "flagship",
+  "line": "Betty Plush",
+  "desc": "",
+  "img": "img/midnight-star.jpg",
+  "fromPrice": 100,
+  "apart": 1950,
+  "full": 1950,
+  "saves": 0,
+  "url": "midnight-star/",
+  "deeplink": "../../#room=shop&buy=col:midnight-star",
+  "pieces": [
+   {
+    "piece": "keychain",
+    "label": "Keychain",
+    "price": 100,
+    "stripe": "https://buy.stripe.com/fZu7sL9JKeB5cnn9LLfnO21"
+   },
+   {
+    "piece": "plushie",
+    "label": "Plushie",
+    "price": 400,
+    "stripe": "https://buy.stripe.com/dRm8wP2hi9gL8773nnfnO25"
+   },
+   {
+    "piece": "purse",
+    "label": "Purse",
+    "price": 800,
+    "stripe": "https://buy.stripe.com/4gM9AT09agJd0EF4rrfnO29"
+   },
+   {
+    "piece": "bookbag",
+    "label": "Book bag",
+    "price": 650,
+    "stripe": "https://buy.stripe.com/eVq9AT3lmeB5877bTTfnO2d"
+   },
+   {
+    "piece": "fullset",
+    "label": "Full Soul Collection Set",
+    "price": 1950,
+    "stripe": "https://buy.stripe.com/6oU14ncVWakP1IJ4rrfnO2h"
+   }
+  ]
+ },
+ {
+  "slug": "cream-puff",
+  "name": "Cream Puff",
+  "tier": "flagship",
+  "line": "Betty Plush",
+  "desc": "Trio stuffie-room scene, Betty Lu true canon:",
+  "img": "img/cream-puff.jpg",
+  "fromPrice": 100,
+  "apart": 1950,
+  "full": 1950,
+  "saves": 0,
+  "url": "cream-puff/",
+  "deeplink": "../../#room=shop&buy=col:cream-puff",
+  "pieces": [
+   {
+    "piece": "keychain",
+    "label": "Keychain",
+    "price": 100,
+    "stripe": "https://buy.stripe.com/6oUcN5f44gJdevvaPPfnO2l"
+   },
+   {
+    "piece": "plushie",
+    "label": "Plushie",
+    "price": 400,
+    "stripe": "https://buy.stripe.com/3cI8wPcVWeB5bjj4rrfnO2p"
+   },
+   {
+    "piece": "purse",
+    "label": "Purse",
+    "price": 800,
+    "stripe": "https://buy.stripe.com/6oUdR9cVW50v2MNf65fnO2t"
+   },
+   {
+    "piece": "bookbag",
+    "label": "Book bag",
+    "price": 650,
+    "stripe": "https://buy.stripe.com/14A5kDf440KfgDDga9fnO2x"
+   },
+   {
+    "piece": "fullset",
+    "label": "Full Soul Collection Set",
+    "price": 1950,
+    "stripe": "https://buy.stripe.com/4gM3cvg882Sn9bb2jjfnO2B"
+   }
+  ]
+ },
+ {
+  "slug": "bear-paw-purse",
+  "name": "Bear Paw Purse",
+  "tier": "flagship",
+  "line": "Betty Plush",
+  "desc": "",
+  "img": "img/bear-paw-purse.jpg",
+  "fromPrice": 100,
+  "apart": 1950,
+  "full": 1950,
+  "saves": 0,
+  "url": "bear-paw-purse/",
+  "deeplink": "../../#room=shop&buy=col:bear-paw-purse",
+  "pieces": [
+   {
+    "piece": "keychain",
+    "label": "Keychain",
+    "price": 100,
+    "stripe": "https://buy.stripe.com/00wbJ15tu9gLcnnaPPfnO2F"
+   },
+   {
+    "piece": "plushie",
+    "label": "Plushie",
+    "price": 400,
+    "stripe": "https://buy.stripe.com/00w9AT9JKboTdrr5vvfnO2H"
+   },
+   {
+    "piece": "purse",
+    "label": "Purse",
+    "price": 800,
+    "stripe": "https://buy.stripe.com/4gM3cv6xy50vgDD5vvfnO2L"
+   },
+   {
+    "piece": "bookbag",
+    "label": "Book bag",
+    "price": 650,
+    "stripe": "https://buy.stripe.com/00waEXf449gL1IJbTTfnO2P"
+   },
+   {
+    "piece": "fullset",
+    "label": "Full Soul Collection Set",
+    "price": 1950,
+    "stripe": "https://buy.stripe.com/14A3cve000Kf0EFbTTfnO2T"
+   }
+  ]
+ },
+ {
+  "slug": "plush-purp",
+  "name": "Plush Purp",
+  "tier": "flagship",
+  "line": "Betty Plush",
+  "desc": "Plush Purp set at the pink fluffy pyramid:",
+  "img": "img/plush-purp.jpg",
+  "fromPrice": 100,
+  "apart": 1950,
+  "full": 1950,
+  "saves": 0,
+  "url": "plush-purp/",
+  "deeplink": "../../#room=shop&buy=col:plush-purp",
+  "pieces": [
+   {
+    "piece": "keychain",
+    "label": "Keychain",
+    "price": 100,
+    "stripe": "https://buy.stripe.com/6oUdR9cVWfF9aff7DDfnO2X"
+   },
+   {
+    "piece": "plushie",
+    "label": "Plushie",
+    "price": 400,
+    "stripe": "https://buy.stripe.com/dRmeVd9JK2Sn8771fffnO31"
+   },
+   {
+    "piece": "purse",
+    "label": "Purse",
+    "price": 800,
+    "stripe": "https://buy.stripe.com/dRmdR93lmeB54UVe21fnO35"
+   },
+   {
+    "piece": "bookbag",
+    "label": "Book bag",
+    "price": 650,
+    "stripe": "https://buy.stripe.com/aFa7sLaNOeB54UVaPPfnO39"
+   },
+   {
+    "piece": "fullset",
+    "label": "Full Soul Collection Set",
+    "price": 1950,
+    "stripe": "https://buy.stripe.com/bJe00jf44dx1gDD5vvfnO3d"
+   }
+  ]
+ },
+ {
+  "slug": "petty-su",
+  "name": "Petty Su",
+  "tier": "flagship",
+  "line": "Betty Plush",
+  "desc": "One set, inspired by the white/gold cyber fox girl image \u2014 inside our line, not a new line, nothing copied. Our plush monsters, girl-styled: long black hair, fitted white/gold outfit details, dangling charm clusters, fierce. All hearts \"222\", PLT 222 signs + both tags on all four.",
+  "img": "img/petty-su.jpg",
+  "fromPrice": 100,
+  "apart": 1950,
+  "full": 1950,
+  "saves": 0,
+  "url": "petty-su/",
+  "deeplink": "../../#room=shop&buy=col:petty-su",
+  "pieces": [
+   {
+    "piece": "keychain",
+    "label": "Keychain",
+    "price": 100,
+    "stripe": "https://buy.stripe.com/fZu3cvbRS3Wr2MN7DDfnO3g"
+   },
+   {
+    "piece": "plushie",
+    "label": "Plushie",
+    "price": 400,
+    "stripe": "https://buy.stripe.com/00w00j2hi78D3QR3nnfnO3k"
+   },
+   {
+    "piece": "purse",
+    "label": "Purse",
+    "price": 800,
+    "stripe": "https://buy.stripe.com/fZudR909aeB5affcXXfnO3o"
+   },
+   {
+    "piece": "bookbag",
+    "label": "Book bag",
+    "price": 650,
+    "stripe": "https://buy.stripe.com/28EdR93lm50vgDDf65fnO3s"
+   },
+   {
+    "piece": "fullset",
+    "label": "Full Soul Collection Set",
+    "price": 1950,
+    "stripe": "https://buy.stripe.com/14A5kD8FGboT3QR5vvfnO3w"
+   }
+  ]
+ },
+ {
+  "slug": "ahlil-chocolate-drizzle",
+  "name": "Ahlil Chocolate Drizzle",
+  "tier": "flagship",
+  "line": "Betty Plush",
+  "desc": "One set, inspired in words only by the cookies & cream chibi sheet \u2014 inside our line, not a new line, nothing copied, no Oreo marks or text anywhere. Cream and dark chocolate plush monsters, cobalt blue bow, gold/bronze accents, fierce. All hearts \"222\", PLT 222 signs + both tags on both pieces. Outfit pending (worn shot not generatable; displayed-unworn version offered, awaiting her call). Book bag variations built separately, pick pending \u2014 not embedded until picked.",
+  "img": "img/ahlil-chocolate-drizzle.jpg",
+  "fromPrice": 100,
+  "apart": 1950,
+  "full": 1950,
+  "saves": 0,
+  "url": "ahlil-chocolate-drizzle/",
+  "deeplink": "../../#room=shop&buy=col:ahlil-chocolate-drizzle",
+  "pieces": [
+   {
+    "piece": "keychain",
+    "label": "Keychain",
+    "price": 100,
+    "stripe": "https://buy.stripe.com/fZu7sL3lmakP0EF6zzfnO3A"
+   },
+   {
+    "piece": "plushie",
+    "label": "Plushie",
+    "price": 400,
+    "stripe": "https://buy.stripe.com/bJe5kD8FG3Wr5YZ9LLfnO3E"
+   },
+   {
+    "piece": "purse",
+    "label": "Purse",
+    "price": 800,
+    "stripe": "https://buy.stripe.com/9B628r4pq0Kffzze21fnO3I"
+   },
+   {
+    "piece": "bookbag",
+    "label": "Book bag",
+    "price": 650,
+    "stripe": "https://buy.stripe.com/8x26oHe0050vgDDaPPfnO3M"
+   },
+   {
+    "piece": "fullset",
+    "label": "Full Soul Collection Set",
+    "price": 1950,
+    "stripe": "https://buy.stripe.com/28E4gzbRSfF94UV7DDfnO3Q"
+   }
+  ]
+ },
+ {
+  "slug": "stitch",
+  "name": "Stitch",
+  "tier": "flagship",
+  "line": "Betty Plush",
+  "desc": "Patchwork stitched monster set in black, teal, and pink \u2014 X stitches, heart patches, buttons, heart 222, small horns, fangy grin, claws, pointed ears. MONSTERS, not bears: the first bear versions were superseded on Ms GCP's word (\"we don't do bears we do monsters\") and are not filed here. Keychain APPROVED (\"This is good\"); book bag APPROVED (\"The book bag is fire\"); plushie, bag, and packaging filed on her \"add all\" word.",
+  "img": "img/stitch.jpg",
+  "fromPrice": 100,
+  "apart": 1950,
+  "full": 1950,
+  "saves": 0,
+  "url": "stitch/",
+  "deeplink": "../../#room=shop&buy=col:stitch",
+  "pieces": [
+   {
+    "piece": "keychain",
+    "label": "Keychain",
+    "price": 100,
+    "stripe": "https://buy.stripe.com/fZucN56xygJddrraPPfnO3S"
+   },
+   {
+    "piece": "plushie",
+    "label": "Plushie",
+    "price": 400,
+    "stripe": "https://buy.stripe.com/3cI9ATaNOcsX0EF3nnfnO3W"
+   },
+   {
+    "piece": "purse",
+    "label": "Purse",
+    "price": 800,
+    "stripe": "https://buy.stripe.com/6oUeVd4pqeB5cnn5vvfnO3Z"
+   },
+   {
+    "piece": "bookbag",
+    "label": "Book bag",
+    "price": 650,
+    "stripe": "https://buy.stripe.com/6oUfZh9JKcsX7331fffnO43"
+   },
+   {
+    "piece": "fullset",
+    "label": "Full Soul Collection Set",
+    "price": 1950,
+    "stripe": "https://buy.stripe.com/8x25kD1deakPdrrcXXfnO47"
+   }
+  ]
+ },
+ {
+  "slug": "bad-wolfie",
+  "name": "Bad Wolfie",
+  "tier": "flagship",
+  "line": "Betty Plush",
+  "desc": "Wolf merch set, redone as a DIFFERENT monster, not a recolor: tall, slim, long-limbed, big head, small body, long dangly limbs with claws, one gold star eye and one black button eye, fangy grin, small horns, pointed ears. Brown, gold, and black patchwork, X stitches, heart patches, star patches, heart 222, gold heart belt buckle. APPROVED (\"all perfect\"). The v1 set is superseded by this redo. Note: the v2 purse is missing (its generation failed and left no file) and is not filed; the v1 purse does not match this monster.",
+  "img": "img/bad-wolfie.jpg",
+  "fromPrice": 100,
+  "apart": 1950,
+  "full": 1950,
+  "saves": 0,
+  "url": "bad-wolfie/",
+  "deeplink": "../../#room=shop&buy=col:bad-wolfie",
+  "pieces": [
+   {
+    "piece": "keychain",
+    "label": "Keychain",
+    "price": 100,
+    "stripe": "https://buy.stripe.com/14A14n6xy9gL0EF6zzfnP03"
+   },
+   {
+    "piece": "plushie",
+    "label": "Plushie",
+    "price": 400,
+    "stripe": "https://buy.stripe.com/bJe5kD09acsXaffe21fnP07"
+   },
+   {
+    "piece": "purse",
+    "label": "Purse",
+    "price": 800,
+    "stripe": "https://buy.stripe.com/28EcN5f449gLfzzf65fnP0b"
+   },
+   {
+    "piece": "bookbag",
+    "label": "Book bag",
+    "price": 650,
+    "stripe": "https://buy.stripe.com/3cI8wPcVWfF91IJ1fffnP0n"
+   },
+   {
+    "piece": "fullset",
+    "label": "Full Soul Collection Set",
+    "price": 1950,
+    "stripe": "https://buy.stripe.com/dRmcN53lmdx1drrf65fnP0r"
+   }
+  ]
+ },
+ {
+  "slug": "pastel-ghost",
+  "name": "Pastel Ghost",
+  "tier": "flagship",
+  "line": "Betty Plush",
+  "desc": "First run under the Batch Law. New ghost monster shape: soft plump ghost, wavy flowing bottom edge, little wing arms, big glossy eyes, small fangs, pastel blue-to-pink gradient, black patches with pink hearts, star patches, heart 222, pink heart belt buckle. Merch sheet was design language only (pastel blue/pink, ghosts, white wings, hearts, stars); the sheet girl, her hair, her corset outfit, her boots, and all sheet text/credits never crossed. Flags: keychain has no wall PLT sign (PLT carried on tags/charms); plushie PLT sign reads \"PLT-222\" with a hyphen; purse + book bag clean; stack fully legible in all four. Verdicts pending. Set name still hers to give.",
+  "img": "img/pastel-ghost.jpg",
+  "fromPrice": 100,
+  "apart": 1950,
+  "full": 1950,
+  "saves": 0,
+  "url": "pastel-ghost/",
+  "deeplink": "../../#room=shop&buy=col:pastel-ghost",
+  "pieces": [
+   {
+    "piece": "keychain",
+    "label": "Keychain",
+    "price": 100,
+    "stripe": "https://buy.stripe.com/fZu4gz4pqeB54UVaPPfnP0v"
+   },
+   {
+    "piece": "plushie",
+    "label": "Plushie",
+    "price": 400,
+    "stripe": "https://buy.stripe.com/eVqbJ1bRSeB55YZcXXfnP0z"
+   },
+   {
+    "piece": "purse",
+    "label": "Purse",
+    "price": 800,
+    "stripe": "https://buy.stripe.com/28E4gz1degJd877e21fnP0C"
+   },
+   {
+    "piece": "bookbag",
+    "label": "Book bag",
+    "price": 650,
+    "stripe": "https://buy.stripe.com/cNi4gz1decsXcnn5vvfnP0G"
+   },
+   {
+    "piece": "fullset",
+    "label": "Full Soul Collection Set",
+    "price": 1950,
+    "stripe": "https://buy.stripe.com/dRmaEX09a78D733f65fnP0K"
+   }
+  ]
+ },
+ {
+  "slug": "lenahorns",
+  "name": "Lenahorns",
+  "tier": "flagship",
+  "line": "Betty Plush",
+  "desc": "New monster set built from the skull / pink knit / fluffy pink sheets' design language (black + hot pink + white; skulls, bats, bows, hearts, stars, fur trim). New shape, not a palette swap: plump round fluffy black monster, pink accents, bat wings, skull + crossbones patch, pink dotted bow, big glossy eyes, small fangs, heart 222, star patches, belted corset straps. Consistent across all four, distinct from ghost/stitched/wolfie, no bear ears, no sheet character crossed. Flag across all four: PLT + stack share ONE poster (fiverr. / @popeofai / PLT 222 / PROFIT LOVE TAX + 222 / 222) \u2014 all legible, order intact, but not a separate PLT sign.",
+  "img": "img/lenahorns.jpg",
+  "fromPrice": 100,
+  "apart": 1950,
+  "full": 1950,
+  "saves": 0,
+  "url": "lenahorns/",
+  "deeplink": "../../#room=shop&buy=col:lenahorns",
+  "pieces": [
+   {
+    "piece": "keychain",
+    "label": "Keychain",
+    "price": 100,
+    "stripe": "https://buy.stripe.com/eVqbJ19JK64zbjj9LLfnP0O"
+   },
+   {
+    "piece": "plushie",
+    "label": "Plushie",
+    "price": 400,
+    "stripe": "https://buy.stripe.com/5kQdR9aNO9gL0EFcXXfnP0R"
+   },
+   {
+    "piece": "purse",
+    "label": "Purse",
+    "price": 800,
+    "stripe": "https://buy.stripe.com/6oUeVd09a64z877cXXfnP0V"
+   },
+   {
+    "piece": "bookbag",
+    "label": "Book bag",
+    "price": 650,
+    "stripe": "https://buy.stripe.com/aFa4gzbRS0Kffzzf65fnP0Z"
+   },
+   {
+    "piece": "fullset",
+    "label": "Full Soul Collection Set",
+    "price": 1950,
+    "stripe": "https://buy.stripe.com/6oUfZhg882Snbjj0bbfnP13"
+   }
+  ]
+ },
+ {
+  "slug": "black-and-white-cow",
+  "name": "Black-and-White Cow",
+  "tier": "flagship",
+  "line": "Betty Plush",
+  "desc": "Queue batch 3, pic 50 (KARRASS cow design language only). White fluffy cow monster, black spots, floppy ears, tiny cream horns, gold bell collar, pink heart 222, white flower patch, small fangs.",
+  "img": "img/black-and-white-cow.jpg",
+  "fromPrice": 100,
+  "apart": 1950,
+  "full": 1950,
+  "saves": 0,
+  "url": "black-and-white-cow/",
+  "deeplink": "../../#room=shop&buy=col:black-and-white-cow",
+  "pieces": [
+   {
+    "piece": "keychain",
+    "label": "Keychain",
+    "price": 100,
+    "stripe": "https://buy.stripe.com/4gMdR97BC8cH5YZ7DDfnP18"
+   },
+   {
+    "piece": "plushie",
+    "label": "Plushie",
+    "price": 400,
+    "stripe": "https://buy.stripe.com/6oU7sL7BC9gLcnn4rrfnP1a"
+   },
+   {
+    "piece": "purse",
+    "label": "Purse",
+    "price": 800,
+    "stripe": "https://buy.stripe.com/bJe14n7BC3WrfzzbTTfnP1d"
+   },
+   {
+    "piece": "bookbag",
+    "label": "Book bag",
+    "price": 650,
+    "stripe": "https://buy.stripe.com/fZu6oH1deeB5aff0bbfnP1g"
+   },
+   {
+    "piece": "fullset",
+    "label": "Full Soul Collection Set",
+    "price": 1950,
+    "stripe": "https://buy.stripe.com/dRmdR98FG3WrbjjaPPfnP1j"
+   }
+  ]
+ },
+ {
+  "slug": "dino-cat",
+  "name": "Dino-Cat",
+  "tier": "flagship",
+  "line": "Betty Plush",
+  "desc": "Queue batch 3, pic 51 (KARRASS dino-cat design language only). Light-green dino-cat monster, pink ears and belly, pink paw patch, dark-green spikes and tail, pink heart 222, small fangs.",
+  "img": "img/dino-cat.jpg",
+  "fromPrice": 100,
+  "apart": 1950,
+  "full": 1950,
+  "saves": 0,
+  "url": "dino-cat/",
+  "deeplink": "../../#room=shop&buy=col:dino-cat",
+  "pieces": [
+   {
+    "piece": "keychain",
+    "label": "Keychain",
+    "price": 100,
+    "stripe": "https://buy.stripe.com/28E4gz09a8cH0EF5vvfnP1l"
+   },
+   {
+    "piece": "plushie",
+    "label": "Plushie",
+    "price": 400,
+    "stripe": "https://buy.stripe.com/eVqeVd09a50v1IJ9LLfnP1n"
+   },
+   {
+    "piece": "purse",
+    "label": "Purse",
+    "price": 800,
+    "stripe": "https://buy.stripe.com/5kQeVd3lm50v8776zzfnP1p"
+   },
+   {
+    "piece": "bookbag",
+    "label": "Book bag",
+    "price": 650,
+    "stripe": "https://buy.stripe.com/3cIcN54pq78D4UVf65fnP1r"
+   },
+   {
+    "piece": "fullset",
+    "label": "Full Soul Collection Set",
+    "price": 1950,
+    "stripe": "https://buy.stripe.com/6oUbJ1g881Oj0EF9LLfnP1t"
+   }
+  ]
+ },
+ {
+  "slug": "paw",
+  "name": "Paw",
+  "tier": "entry",
+  "line": "Betty Plush",
+  "desc": "Queue batch 3, pic 52 (paw design language only). Cream paw monster, chocolate paw-print patches, oversized fluffy paws with dark brown toe beans, small round ears, pink heart 222.",
+  "img": "img/paw.jpg",
+  "fromPrice": 30,
+  "apart": 585,
+  "full": 585,
+  "saves": 0,
+  "url": "paw/",
+  "deeplink": "../../#room=shop&buy=col:paw",
+  "pieces": [
+   {
+    "piece": "keychain",
+    "label": "Keychain",
+    "price": 30,
+    "stripe": "https://buy.stripe.com/eVq5kD5tu3Wr4UV6zzfnO1P"
+   },
+   {
+    "piece": "plushie",
+    "label": "Plushie",
+    "price": 120,
+    "stripe": "https://buy.stripe.com/aFa00jcVW50vevvcXXfnO1U"
+   },
+   {
+    "piece": "purse",
+    "label": "Purse",
+    "price": 240,
+    "stripe": "https://buy.stripe.com/4gM00j1de2Sn4UV3nnfnO1Y"
+   },
+   {
+    "piece": "bookbag",
+    "label": "Book bag",
+    "price": 195,
+    "stripe": "https://buy.stripe.com/28E4gzbRS78D1IJ4rrfnO22"
+   },
+   {
+    "piece": "fullset",
+    "label": "Full Soul Collection Set",
+    "price": 585,
+    "stripe": "https://buy.stripe.com/dRm4gzaNOdx15YZ2jjfnO26"
+   }
+  ]
+ },
+ {
+  "slug": "sailor",
+  "name": "Sailor",
+  "tier": "flagship",
+  "line": "Betty Plush",
+  "desc": "Queue batch 3, pic 53 (dark purple sailor outfit only, NO weapon in any shot). Dark-purple sailor monster, black sailor collar with big purple bow, pink star patches, heart 222.",
+  "img": "img/sailor.jpg",
+  "fromPrice": 100,
+  "apart": 1950,
+  "full": 1950,
+  "saves": 0,
+  "url": "sailor/",
+  "deeplink": "../../#room=shop&buy=col:sailor",
+  "pieces": [
+   {
+    "piece": "keychain",
+    "label": "Keychain",
+    "price": 100,
+    "stripe": "https://buy.stripe.com/fZufZh5tu0KfcnncXXfnO2a"
+   },
+   {
+    "piece": "plushie",
+    "label": "Plushie",
+    "price": 400,
+    "stripe": "https://buy.stripe.com/eVq3cv9JKdx1733f65fnO2e"
+   },
+   {
+    "piece": "purse",
+    "label": "Purse",
+    "price": 800,
+    "stripe": "https://buy.stripe.com/4gM7sLaNO3WrgDD1fffnO2i"
+   },
+   {
+    "piece": "bookbag",
+    "label": "Book bag",
+    "price": 650,
+    "stripe": "https://buy.stripe.com/cNi8wPg88gJd0EF1fffnO2m"
+   },
+   {
+    "piece": "fullset",
+    "label": "Full Soul Collection Set",
+    "price": 1950,
+    "stripe": "https://buy.stripe.com/7sY3cvcVWakP0EF2jjfnO2r"
+   }
+  ]
+ },
+ {
+  "slug": "grey-wolf",
+  "name": "Grey Wolf",
+  "tier": "flagship",
+  "line": "Betty Plush",
+  "desc": "Queue batch 3, pic 54 (@oysi_myst wolf design language only). Round chubby grey wolf monster, black/white patches, pointy ears, spiked collar + chain, spiderweb patch, heart 222.",
+  "img": "img/grey-wolf.jpg",
+  "fromPrice": 100,
+  "apart": 1950,
+  "full": 1950,
+  "saves": 0,
+  "url": "grey-wolf/",
+  "deeplink": "../../#room=shop&buy=col:grey-wolf",
+  "pieces": [
+   {
+    "piece": "keychain",
+    "label": "Keychain",
+    "price": 100,
+    "stripe": "https://buy.stripe.com/5kQaEX2hieB5drr1fffnO2u"
+   },
+   {
+    "piece": "plushie",
+    "label": "Plushie",
+    "price": 400,
+    "stripe": "https://buy.stripe.com/bJe7sL3lmboT2MNcXXfnO2z"
+   },
+   {
+    "piece": "purse",
+    "label": "Purse",
+    "price": 800,
+    "stripe": "https://buy.stripe.com/6oU8wPf440KfgDD2jjfnO2D"
+   },
+   {
+    "piece": "bookbag",
+    "label": "Book bag",
+    "price": 650,
+    "stripe": "https://buy.stripe.com/4gM5kDf443Wrdrr2jjfnO2I"
+   },
+   {
+    "piece": "fullset",
+    "label": "Full Soul Collection Set",
+    "price": 1950,
+    "stripe": "https://buy.stripe.com/9B6aEX6xycsXaff3nnfnO2M"
+   }
+  ]
+ },
+ {
+  "slug": "dream-eater",
+  "name": "Dream-Eater",
+  "tier": "flagship",
+  "line": "Betty Plush",
+  "desc": "Queue batch 3, pic 56 (Glittermoon dream-eater design language only; \"DEVOUR MY DREAMS\" text never crosses). Pastel blue dream monster, pastel checker panels, crescent moon horns, pink star + cloud patches, long curled dark-purple tentacle tail with pink underside, heart 222.",
+  "img": "img/dream-eater.jpg",
+  "fromPrice": 100,
+  "apart": 1950,
+  "full": 1950,
+  "saves": 0,
+  "url": "dream-eater/",
+  "deeplink": "../../#room=shop&buy=col:dream-eater",
+  "pieces": [
+   {
+    "piece": "keychain",
+    "label": "Keychain",
+    "price": 100,
+    "stripe": "https://buy.stripe.com/9B614naNO3Wr2MNcXXfnO2Q"
+   },
+   {
+    "piece": "plushie",
+    "label": "Plushie",
+    "price": 400,
+    "stripe": "https://buy.stripe.com/7sYbJ14pq0Kf3QRaPPfnO2V"
+   },
+   {
+    "piece": "purse",
+    "label": "Purse",
+    "price": 800,
+    "stripe": "https://buy.stripe.com/9B68wP1deboTaff3nnfnO30"
+   },
+   {
+    "piece": "bookbag",
+    "label": "Book bag",
+    "price": 650,
+    "stripe": "https://buy.stripe.com/aFaaEXf440Kf4UV0bbfnO34"
+   },
+   {
+    "piece": "fullset",
+    "label": "Full Soul Collection Set",
+    "price": 1950,
+    "stripe": "https://buy.stripe.com/14AdR98FG78DevvbTTfnO38"
+   }
+  ]
+ },
+ {
+  "slug": "lavender-cow",
+  "name": "Lavender Cow",
+  "tier": "flagship",
+  "line": "Betty Plush",
+  "desc": "Queue batch 3, pic 57 (@uglysaya cow design language only). Wide squat loaf-shaped lavender cow monster, lavender-grey spots, upright horns, cow ears, bell choker, heart belt buckle, heart 222. Deliberately different from the queue-50 cow.",
+  "img": "img/lavender-cow.jpg",
+  "fromPrice": 100,
+  "apart": 1950,
+  "full": 1950,
+  "saves": 0,
+  "url": "lavender-cow/",
+  "deeplink": "../../#room=shop&buy=col:lavender-cow",
+  "pieces": [
+   {
+    "piece": "keychain",
+    "label": "Keychain",
+    "price": 100,
+    "stripe": "https://buy.stripe.com/cNi4gz3lm1Ojfzz5vvfnO3c"
+   },
+   {
+    "piece": "plushie",
+    "label": "Plushie",
+    "price": 400,
+    "stripe": "https://buy.stripe.com/9B6fZh6xydx1gDD1fffnO3h"
+   },
+   {
+    "piece": "purse",
+    "label": "Purse",
+    "price": 800,
+    "stripe": "https://buy.stripe.com/4gM14ng88boT5YZcXXfnO3l"
+   },
+   {
+    "piece": "bookbag",
+    "label": "Book bag",
+    "price": 650,
+    "stripe": "https://buy.stripe.com/3cI28r7BC1Oj4UV4rrfnO3p"
+   },
+   {
+    "piece": "fullset",
+    "label": "Full Soul Collection Set",
+    "price": 1950,
+    "stripe": "https://buy.stripe.com/4gM9ATcVW2Sn5YZf65fnO3t"
+   }
+  ]
+ },
+ {
+  "slug": "daki-kimono",
+  "name": "DAKI Kimono",
+  "tier": "flagship",
+  "line": "Betty Plush",
+  "desc": "Queue batch 1, pic 28. DAKI kimono design-language set. Monster fur color drifts across pieces.",
+  "img": "img/daki-kimono.jpg",
+  "fromPrice": 100,
+  "apart": 1950,
+  "full": 1950,
+  "saves": 0,
+  "url": "daki-kimono/",
+  "deeplink": "../../#room=shop&buy=col:daki-kimono",
+  "pieces": [
+   {
+    "piece": "keychain",
+    "label": "Keychain",
+    "price": 100,
+    "stripe": "https://buy.stripe.com/3cIaEX5tu1Oj5YZga9fnO3x"
+   },
+   {
+    "piece": "plushie",
+    "label": "Plushie",
+    "price": 400,
+    "stripe": "https://buy.stripe.com/dRmfZh3lm78D0EFcXXfnO3B"
+   },
+   {
+    "piece": "purse",
+    "label": "Purse",
+    "price": 800,
+    "stripe": "https://buy.stripe.com/9B6bJ17BC78D3QR0bbfnO3G"
+   },
+   {
+    "piece": "bookbag",
+    "label": "Book bag",
+    "price": 650,
+    "stripe": "https://buy.stripe.com/fZu00jf44boT5YZ5vvfnO3K"
+   },
+   {
+    "piece": "fullset",
+    "label": "Full Soul Collection Set",
+    "price": 1950,
+    "stripe": "https://buy.stripe.com/4gMeVd3lmdx19bb3nnfnO3O"
+   }
+  ]
+ },
+ {
+  "slug": "lavender-swirl",
+  "name": "Lavender Swirl",
+  "tier": "flagship",
+  "line": "Betty Plush",
+  "desc": "Queue batch 1, pic 29. Lavender/white swirl monster, flower market.",
+  "img": "img/lavender-swirl.jpg",
+  "fromPrice": 100,
+  "apart": 1950,
+  "full": 1950,
+  "saves": 0,
+  "url": "lavender-swirl/",
+  "deeplink": "../../#room=shop&buy=col:lavender-swirl",
+  "pieces": [
+   {
+    "piece": "keychain",
+    "label": "Keychain",
+    "price": 100,
+    "stripe": "https://buy.stripe.com/eVqdR909adx1733ga9fnO3T"
+   },
+   {
+    "piece": "plushie",
+    "label": "Plushie",
+    "price": 400,
+    "stripe": "https://buy.stripe.com/bJe6oHbRS2SnbjjcXXfnO3X"
+   },
+   {
+    "piece": "purse",
+    "label": "Purse",
+    "price": 800,
+    "stripe": "https://buy.stripe.com/6oUaEX2hicsXfzz6zzfnO41"
+   },
+   {
+    "piece": "bookbag",
+    "label": "Book bag",
+    "price": 650,
+    "stripe": "https://buy.stripe.com/7sY14n2hi2Snaff5vvfnO45"
+   },
+   {
+    "piece": "fullset",
+    "label": "Full Soul Collection Set",
+    "price": 1950,
+    "stripe": "https://buy.stripe.com/28E3cv9JK50v5YZga9fnP01"
+   }
+  ]
+ },
+ {
+  "slug": "grey-turtleneck",
+  "name": "Grey Turtleneck",
+  "tier": "flagship",
+  "line": "Betty Plush",
+  "desc": "Queue batch 1, pic 30. Grey turtleneck monster, night crosswalk. All products clean.",
+  "img": "img/grey-turtleneck.jpg",
+  "fromPrice": 100,
+  "apart": 1950,
+  "full": 1950,
+  "saves": 0,
+  "url": "grey-turtleneck/",
+  "deeplink": "../../#room=shop&buy=col:grey-turtleneck",
+  "pieces": [
+   {
+    "piece": "keychain",
+    "label": "Keychain",
+    "price": 100,
+    "stripe": "https://buy.stripe.com/28E9AT09afF92MN6zzfnP05"
+   },
+   {
+    "piece": "plushie",
+    "label": "Plushie",
+    "price": 400,
+    "stripe": "https://buy.stripe.com/eVq9AT6xy9gLevvf65fnP09"
+   },
+   {
+    "piece": "purse",
+    "label": "Purse",
+    "price": 800,
+    "stripe": "https://buy.stripe.com/00w9ATcVW50v1IJe21fnP0d"
+   },
+   {
+    "piece": "bookbag",
+    "label": "Book bag",
+    "price": 650,
+    "stripe": "https://buy.stripe.com/7sY7sL9JK64zgDD2jjfnP0h"
+   },
+   {
+    "piece": "fullset",
+    "label": "Full Soul Collection Set",
+    "price": 1950,
+    "stripe": "https://buy.stripe.com/8x228r2hi0Kfcnn0bbfnP0m"
+   }
+  ]
+ },
+ {
+  "slug": "gothic-dress",
+  "name": "Gothic Dress",
+  "tier": "flagship",
+  "line": "Betty Plush",
+  "desc": "Queue batch 1, pic 31. Black/pink gothic dress monster, old chapel steps.",
+  "img": "img/gothic-dress.jpg",
+  "fromPrice": 100,
+  "apart": 1950,
+  "full": 1950,
+  "saves": 0,
+  "url": "gothic-dress/",
+  "deeplink": "../../#room=shop&buy=col:gothic-dress",
+  "pieces": [
+   {
+    "piece": "keychain",
+    "label": "Keychain",
+    "price": 100,
+    "stripe": "https://buy.stripe.com/4gM4gz1de9gL3QR5vvfnP0q"
+   },
+   {
+    "piece": "plushie",
+    "label": "Plushie",
+    "price": 400,
+    "stripe": "https://buy.stripe.com/9B66oH7BCgJddrr9LLfnP0u"
+   },
+   {
+    "piece": "purse",
+    "label": "Purse",
+    "price": 800,
+    "stripe": "https://buy.stripe.com/8x29ATbRSfF93QR9LLfnP0x"
+   },
+   {
+    "piece": "bookbag",
+    "label": "Book bag",
+    "price": 650,
+    "stripe": "https://buy.stripe.com/eVq8wPbRSakPbjj9LLfnP0B"
+   },
+   {
+    "piece": "fullset",
+    "label": "Full Soul Collection Set",
+    "price": 1950,
+    "stripe": "https://buy.stripe.com/3cI4gz1de2Sndrrf65fnP0F"
+   }
+  ]
+ },
+ {
+  "slug": "star-school",
+  "name": "Star School",
+  "tier": "flagship",
+  "line": "Betty Plush",
+  "desc": "Queue batch 1, pic 32. Star monster school set.",
+  "img": "img/star-school.jpg",
+  "fromPrice": 100,
+  "apart": 1950,
+  "full": 1950,
+  "saves": 0,
+  "url": "star-school/",
+  "deeplink": "../../#room=shop&buy=col:star-school",
+  "pieces": [
+   {
+    "piece": "keychain",
+    "label": "Keychain",
+    "price": 100,
+    "stripe": "https://buy.stripe.com/8x25kDf44boTdrr7DDfnP0J"
+   },
+   {
+    "piece": "plushie",
+    "label": "Plushie",
+    "price": 400,
+    "stripe": "https://buy.stripe.com/eVqcN5e00akPevv8HHfnP0N"
+   },
+   {
+    "piece": "purse",
+    "label": "Purse",
+    "price": 800,
+    "stripe": "https://buy.stripe.com/fZudR94pq3Wr1IJ0bbfnP0S"
+   },
+   {
+    "piece": "bookbag",
+    "label": "Book bag",
+    "price": 650,
+    "stripe": "https://buy.stripe.com/cNi28r4pq2Snaff9LLfnP0W"
+   },
+   {
+    "piece": "fullset",
+    "label": "Full Soul Collection Set",
+    "price": 1950,
+    "stripe": "https://buy.stripe.com/bJe8wPbRSfF9evvga9fnP10"
+   }
+  ]
+ },
+ {
+  "slug": "twin-bun",
+  "name": "Twin-Bun",
+  "tier": "flagship",
+  "line": "Betty Plush",
+  "desc": "Queue batch 1, pic 33. Black/white twin-bun monster, dance room.",
+  "img": "img/twin-bun.jpg",
+  "fromPrice": 100,
+  "apart": 1950,
+  "full": 1950,
+  "saves": 0,
+  "url": "twin-bun/",
+  "deeplink": "../../#room=shop&buy=col:twin-bun",
+  "pieces": [
+   {
+    "piece": "keychain",
+    "label": "Keychain",
+    "price": 100,
+    "stripe": "https://buy.stripe.com/7sY7sL6xyfF9drr7DDfnP14"
+   },
+   {
+    "piece": "plushie",
+    "label": "Plushie",
+    "price": 400,
+    "stripe": "https://buy.stripe.com/28E6oHe003Wr0EFcXXfnP17"
+   },
+   {
+    "piece": "purse",
+    "label": "Purse",
+    "price": 800,
+    "stripe": "https://buy.stripe.com/aFa4gz3lm64z8771fffnP1c"
+   },
+   {
+    "piece": "bookbag",
+    "label": "Book bag",
+    "price": 650,
+    "stripe": "https://buy.stripe.com/3cI14n1de9gLgDD6zzfnP1f"
+   },
+   {
+    "piece": "fullset",
+    "label": "Full Soul Collection Set",
+    "price": 1950,
+    "stripe": "https://buy.stripe.com/6oUeVd9JK64z4UVf65fnP1i"
+   }
+  ]
+ },
+ {
+  "slug": "pixel-bunny",
+  "name": "Pixel Bunny",
+  "tier": "entry",
+  "line": "Betty Plush",
+  "desc": "Queue batch 1, pic 34. Black/pink pixel bunny monster, rooftop pool.",
+  "img": "img/pixel-bunny.jpg",
+  "fromPrice": 30,
+  "apart": 585,
+  "full": 585,
+  "saves": 0,
+  "url": "pixel-bunny/",
+  "deeplink": "../../#room=shop&buy=col:pixel-bunny",
+  "pieces": [
+   {
+    "piece": "keychain",
+    "label": "Keychain",
+    "price": 30,
+    "stripe": "https://buy.stripe.com/00wdR93lm2Sncnne21fnP1m"
+   },
+   {
+    "piece": "plushie",
+    "label": "Plushie",
+    "price": 120,
+    "stripe": "https://buy.stripe.com/aFa7sLaNO3Wr8773nnfnP1o"
+   },
+   {
+    "piece": "purse",
+    "label": "Purse",
+    "price": 240,
+    "stripe": "https://buy.stripe.com/7sY6oHf44dx13QRf65fnP1q"
+   },
+   {
+    "piece": "bookbag",
+    "label": "Book bag",
+    "price": 195,
+    "stripe": "https://buy.stripe.com/4gM3cv6xygJd5YZ6zzfnP1s"
+   },
+   {
+    "piece": "fullset",
+    "label": "Full Soul Collection Set",
+    "price": 585,
+    "stripe": "https://buy.stripe.com/6oU8wPcVW64z0EF9LLfnP1u"
+   }
+  ]
+ },
+ {
+  "slug": "hot-pink-cat",
+  "name": "Hot-Pink Cat",
+  "tier": "flagship",
+  "line": "Betty Plush",
+  "desc": "Queue batch 1, pic 35. Hot-pink/denim cat monster, pet shop. Products + packaging clean, minor flags.",
+  "img": "img/hot-pink-cat.jpg",
+  "fromPrice": 100,
+  "apart": 1950,
+  "full": 1950,
+  "saves": 0,
+  "url": "hot-pink-cat/",
+  "deeplink": "../../#room=shop&buy=col:hot-pink-cat",
+  "pieces": [
+   {
+    "piece": "keychain",
+    "label": "Keychain",
+    "price": 100,
+    "stripe": "https://buy.stripe.com/8x26oH1de1Ojcnn8HHfnP1v"
+   },
+   {
+    "piece": "plushie",
+    "label": "Plushie",
+    "price": 400,
+    "stripe": "https://buy.stripe.com/28EaEXcVWgJdgDDf65fnP1w"
+   },
+   {
+    "piece": "purse",
+    "label": "Purse",
+    "price": 800,
+    "stripe": "https://buy.stripe.com/cNi9AT6xy64z3QR1fffnP1x"
+   },
+   {
+    "piece": "bookbag",
+    "label": "Book bag",
+    "price": 650,
+    "stripe": "https://buy.stripe.com/dRmeVd4pqgJdcnncXXfnP1y"
+   },
+   {
+    "piece": "fullset",
+    "label": "Full Soul Collection Set",
+    "price": 1950,
+    "stripe": "https://buy.stripe.com/cNieVd1defF99bb1fffnP1z"
+   }
+  ]
+ },
+ {
+  "slug": "lavender-butterfly",
+  "name": "Lavender Butterfly",
+  "tier": "flagship",
+  "line": "Betty Plush",
+  "desc": "Queue batch 1, pic 36. Lavender/black butterfly monster, butterfly garden. All products clean.",
+  "img": "img/lavender-butterfly.jpg",
+  "fromPrice": 100,
+  "apart": 1950,
+  "full": 1950,
+  "saves": 0,
+  "url": "lavender-butterfly/",
+  "deeplink": "../../#room=shop&buy=col:lavender-butterfly",
+  "pieces": [
+   {
+    "piece": "keychain",
+    "label": "Keychain",
+    "price": 100,
+    "stripe": "https://buy.stripe.com/9B65kD6xyakP2MN6zzfnO1N"
+   },
+   {
+    "piece": "plushie",
+    "label": "Plushie",
+    "price": 400,
+    "stripe": "https://buy.stripe.com/3cIdR94pq64z1IJ3nnfnO1S"
+   },
+   {
+    "piece": "purse",
+    "label": "Purse",
+    "price": 800,
+    "stripe": "https://buy.stripe.com/8x2aEXf448cHcnn4rrfnO1W"
+   },
+   {
+    "piece": "bookbag",
+    "label": "Book bag",
+    "price": 650,
+    "stripe": "https://buy.stripe.com/eVq4gz3lm9gL4UV9LLfnO20"
+   },
+   {
+    "piece": "fullset",
+    "label": "Full Soul Collection Set",
+    "price": 1950,
+    "stripe": "https://buy.stripe.com/6oU8wPcVW1Oj877f65fnO24"
+   }
+  ]
+ },
+ {
+  "slug": "soft-pink-bunny",
+  "name": "Soft Pink Bunny",
+  "tier": "flagship",
+  "line": "Betty Plush",
+  "desc": "Queue batch 1, pic 37. Soft pink/white bunny monster, hotel lobby. Products clean.",
+  "img": "img/soft-pink-bunny.jpg",
+  "fromPrice": 100,
+  "apart": 1950,
+  "full": 1950,
+  "saves": 0,
+  "url": "soft-pink-bunny/",
+  "deeplink": "../../#room=shop&buy=col:soft-pink-bunny",
+  "pieces": [
+   {
+    "piece": "keychain",
+    "label": "Keychain",
+    "price": 100,
+    "stripe": "https://buy.stripe.com/00waEXaNOboTbjj2jjfnO27"
+   },
+   {
+    "piece": "plushie",
+    "label": "Plushie",
+    "price": 400,
+    "stripe": "https://buy.stripe.com/5kQbJ15tueB5fzz7DDfnO2b"
+   },
+   {
+    "piece": "purse",
+    "label": "Purse",
+    "price": 800,
+    "stripe": "https://buy.stripe.com/28E9AT3lm9gL0EFe21fnO2f"
+   },
+   {
+    "piece": "bookbag",
+    "label": "Book bag",
+    "price": 650,
+    "stripe": "https://buy.stripe.com/9B67sLaNOdx15YZf65fnO2j"
+   },
+   {
+    "piece": "fullset",
+    "label": "Full Soul Collection Set",
+    "price": 1950,
+    "stripe": "https://buy.stripe.com/aFa14n8FG50vgDD5vvfnO2n"
+   }
+  ]
+ },
+ {
+  "slug": "bat-wing-gradient",
+  "name": "Bat-Wing Gradient",
+  "tier": "flagship",
+  "line": "Betty Plush",
+  "desc": "Queue batch 2, pic 38. Bat-winged gradient monster, observatory.",
+  "img": "img/bat-wing-gradient.jpg",
+  "fromPrice": 100,
+  "apart": 1950,
+  "full": 1950,
+  "saves": 0,
+  "url": "bat-wing-gradient/",
+  "deeplink": "../../#room=shop&buy=col:bat-wing-gradient",
+  "pieces": [
+   {
+    "piece": "keychain",
+    "label": "Keychain",
+    "price": 100,
+    "stripe": "https://buy.stripe.com/00wbJ14pq0Kf877bTTfnO2q"
+   },
+   {
+    "piece": "plushie",
+    "label": "Plushie",
+    "price": 400,
+    "stripe": "https://buy.stripe.com/5kQ00j7BC78DaffbTTfnO2v"
+   },
+   {
+    "piece": "purse",
+    "label": "Purse",
+    "price": 800,
+    "stripe": "https://buy.stripe.com/bJe7sLe001Oj0EFe21fnO2y"
+   },
+   {
+    "piece": "bookbag",
+    "label": "Book bag",
+    "price": 650,
+    "stripe": "https://buy.stripe.com/4gMfZh4pqfF9cnn2jjfnO2C"
+   },
+   {
+    "piece": "fullset",
+    "label": "Full Soul Collection Set",
+    "price": 1950,
+    "stripe": "https://buy.stripe.com/bJecN56xy50vaffe21fnO2G"
+   }
+  ]
+ },
+ {
+  "slug": "striped-fox",
+  "name": "Striped Fox",
+  "tier": "flagship",
+  "line": "Betty Plush",
+  "desc": "Queue batch 2, pic 39. Striped fox monster, theater lounge.",
+  "img": "img/striped-fox.jpg",
+  "fromPrice": 100,
+  "apart": 1950,
+  "full": 1950,
+  "saves": 0,
+  "url": "striped-fox/",
+  "deeplink": "../../#room=shop&buy=col:striped-fox",
+  "pieces": [
+   {
+    "piece": "keychain",
+    "label": "Keychain",
+    "price": 100,
+    "stripe": "https://buy.stripe.com/7sY3cv2hifF95YZbTTfnO2K"
+   },
+   {
+    "piece": "plushie",
+    "label": "Plushie",
+    "price": 400,
+    "stripe": "https://buy.stripe.com/8x26oHbRS78DdrrbTTfnO2O"
+   },
+   {
+    "piece": "purse",
+    "label": "Purse",
+    "price": 800,
+    "stripe": "https://buy.stripe.com/14A28r7BCboTdrr1fffnO2S"
+   },
+   {
+    "piece": "bookbag",
+    "label": "Book bag",
+    "price": 650,
+    "stripe": "https://buy.stripe.com/fZu14ncVWboTbjjga9fnO2W"
+   },
+   {
+    "piece": "fullset",
+    "label": "Full Soul Collection Set",
+    "price": 1950,
+    "stripe": "https://buy.stripe.com/3cI14ng88fF91IJaPPfnO2Z"
+   }
+  ]
+ },
+ {
+  "slug": "cube",
+  "name": "Cube",
+  "tier": "entry",
+  "line": "Betty Plush",
+  "desc": "Queue batch 2, pic 40. Cube monster, retro arcade. All products clean.",
+  "img": "img/cube.jpg",
+  "fromPrice": 30,
+  "apart": 585,
+  "full": 585,
+  "saves": 0,
+  "url": "cube/",
+  "deeplink": "../../#room=shop&buy=col:cube",
+  "pieces": [
+   {
+    "piece": "keychain",
+    "label": "Keychain",
+    "price": 30,
+    "stripe": "https://buy.stripe.com/28E00jcVW78DgDDaPPfnO32"
+   },
+   {
+    "piece": "plushie",
+    "label": "Plushie",
+    "price": 120,
+    "stripe": "https://buy.stripe.com/9B6bJ17BC0KfgDD9LLfnO36"
+   },
+   {
+    "piece": "purse",
+    "label": "Purse",
+    "price": 240,
+    "stripe": "https://buy.stripe.com/eVqcN52higJd9bbcXXfnO3b"
+   },
+   {
+    "piece": "bookbag",
+    "label": "Book bag",
+    "price": 195,
+    "stripe": "https://buy.stripe.com/5kQcN5bRSdx1drrga9fnO3f"
+   },
+   {
+    "piece": "fullset",
+    "label": "Full Soul Collection Set",
+    "price": 585,
+    "stripe": "https://buy.stripe.com/14A5kD2hi2Sn4UVga9fnO3j"
+   }
+  ]
+ },
+ {
+  "slug": "black-lime",
+  "name": "Black-Lime",
+  "tier": "flagship",
+  "line": "Betty Plush",
+  "desc": "Queue batch 2, pic 41. Wide squat black/lime monster, graffiti rooftop. All products clean.",
+  "img": "img/black-lime.jpg",
+  "fromPrice": 100,
+  "apart": 1950,
+  "full": 1950,
+  "saves": 0,
+  "url": "black-lime/",
+  "deeplink": "../../#room=shop&buy=col:black-lime",
+  "pieces": [
+   {
+    "piece": "keychain",
+    "label": "Keychain",
+    "price": 100,
+    "stripe": "https://buy.stripe.com/6oUbJ17BCeB57337DDfnO3n"
+   },
+   {
+    "piece": "plushie",
+    "label": "Plushie",
+    "price": 400,
+    "stripe": "https://buy.stripe.com/eVq3cv7BCcsX3QR8HHfnO3r"
+   },
+   {
+    "piece": "purse",
+    "label": "Purse",
+    "price": 800,
+    "stripe": "https://buy.stripe.com/dRmeVd4pq64zcnn5vvfnO3v"
+   },
+   {
+    "piece": "bookbag",
+    "label": "Book bag",
+    "price": 650,
+    "stripe": "https://buy.stripe.com/6oUfZhg889gL4UV4rrfnO3z"
+   },
+   {
+    "piece": "fullset",
+    "label": "Full Soul Collection Set",
+    "price": 1950,
+    "stripe": "https://buy.stripe.com/6oU14ncVWakP7336zzfnO3D"
+   }
+  ]
+ },
+ {
+  "slug": "shark",
+  "name": "Shark",
+  "tier": "flagship",
+  "line": "Betty Plush",
+  "desc": "Queue batch 2, pic 42. Shark monster, aquarium. ALL 7.",
+  "img": "img/shark.jpg",
+  "fromPrice": 100,
+  "apart": 1950,
+  "full": 1950,
+  "saves": 0,
+  "url": "shark/",
+  "deeplink": "../../#room=shop&buy=col:shark",
+  "pieces": [
+   {
+    "piece": "keychain",
+    "label": "Keychain",
+    "price": 100,
+    "stripe": "https://buy.stripe.com/bJe5kD2hicsX7334rrfnO3H"
+   },
+   {
+    "piece": "plushie",
+    "label": "Plushie",
+    "price": 400,
+    "stripe": "https://buy.stripe.com/9B628rg88eB58775vvfnO3L"
+   },
+   {
+    "piece": "purse",
+    "label": "Purse",
+    "price": 800,
+    "stripe": "https://buy.stripe.com/aFa3cv3lmboTfzze21fnO3N"
+   },
+   {
+    "piece": "bookbag",
+    "label": "Book bag",
+    "price": 650,
+    "stripe": "https://buy.stripe.com/28E00j8FGeB53QR6zzfnO3R"
+   },
+   {
+    "piece": "fullset",
+    "label": "Full Soul Collection Set",
+    "price": 1950,
+    "stripe": "https://buy.stripe.com/aFa5kDg88csXgDD4rrfnO3V"
+   }
+  ]
+ },
+ {
+  "slug": "pastel-serpent",
+  "name": "Pastel Serpent",
+  "tier": "flagship",
+  "line": "Betty Plush",
+  "desc": "Queue batch 2, pic 43. Pastel serpentine monster, museum hall. Products clean (purse reads round face bag).",
+  "img": "img/pastel-serpent.jpg",
+  "fromPrice": 100,
+  "apart": 1950,
+  "full": 1950,
+  "saves": 0,
+  "url": "pastel-serpent/",
+  "deeplink": "../../#room=shop&buy=col:pastel-serpent",
+  "pieces": [
+   {
+    "piece": "keychain",
+    "label": "Keychain",
+    "price": 100,
+    "stripe": "https://buy.stripe.com/dRm3cve00dx18776zzfnO40"
+   },
+   {
+    "piece": "plushie",
+    "label": "Plushie",
+    "price": 400,
+    "stripe": "https://buy.stripe.com/4gMaEX1deeB54UVe21fnO44"
+   },
+   {
+    "piece": "purse",
+    "label": "Purse",
+    "price": 800,
+    "stripe": "https://buy.stripe.com/eVq3cvbRScsX0EF2jjfnP00"
+   },
+   {
+    "piece": "bookbag",
+    "label": "Book bag",
+    "price": 650,
+    "stripe": "https://buy.stripe.com/4gM9ATbRS3Wrevv2jjfnP04"
+   },
+   {
+    "piece": "fullset",
+    "label": "Full Soul Collection Set",
+    "price": 1950,
+    "stripe": "https://buy.stripe.com/cNi3cv6xy0Kf9bbf65fnP08"
+   }
+  ]
+ },
+ {
+  "slug": "patchwork",
+  "name": "Patchwork",
+  "tier": "flagship",
+  "line": "Betty Plush",
+  "desc": "Queue batch 2, pic 44. Color-block patchwork monster, studio loft.",
+  "img": "img/patchwork.jpg",
+  "fromPrice": 100,
+  "apart": 1950,
+  "full": 1950,
+  "saves": 0,
+  "url": "patchwork/",
+  "deeplink": "../../#room=shop&buy=col:patchwork",
+  "pieces": [
+   {
+    "piece": "keychain",
+    "label": "Keychain",
+    "price": 100,
+    "stripe": "https://buy.stripe.com/9B63cvg88csXgDD9LLfnP0c"
+   },
+   {
+    "piece": "plushie",
+    "label": "Plushie",
+    "price": 400,
+    "stripe": "https://buy.stripe.com/00w28r2hi50v1IJga9fnP0g"
+   },
+   {
+    "piece": "purse",
+    "label": "Purse",
+    "price": 800,
+    "stripe": "https://buy.stripe.com/7sY14nf442Sn1IJaPPfnP0k"
+   },
+   {
+    "piece": "bookbag",
+    "label": "Book bag",
+    "price": 650,
+    "stripe": "https://buy.stripe.com/4gM28r2hiakPdrr7DDfnP0o"
+   },
+   {
+    "piece": "fullset",
+    "label": "Full Soul Collection Set",
+    "price": 1950,
+    "stripe": "https://buy.stripe.com/9B6bJ19JK1Ojbjj4rrfnP0s"
+   }
+  ]
+ },
+ {
+  "slug": "hoodie",
+  "name": "Hoodie",
+  "tier": "flagship",
+  "line": "Betty Plush",
+  "desc": "Queue batch 2, pic 45. Hoodie monster, rooftop dusk. Products clean.",
+  "img": "img/hoodie.jpg",
+  "fromPrice": 100,
+  "apart": 1950,
+  "full": 1950,
+  "saves": 0,
+  "url": "hoodie/",
+  "deeplink": "../../#room=shop&buy=col:hoodie",
+  "pieces": [
+   {
+    "piece": "keychain",
+    "label": "Keychain",
+    "price": 100,
+    "stripe": "https://buy.stripe.com/14A28r6xyakP8777DDfnP0w"
+   },
+   {
+    "piece": "plushie",
+    "label": "Plushie",
+    "price": 400,
+    "stripe": "https://buy.stripe.com/8x214nf448cHevvcXXfnP0A"
+   },
+   {
+    "piece": "purse",
+    "label": "Purse",
+    "price": 800,
+    "stripe": "https://buy.stripe.com/bJe9AT6xy78Dbjjga9fnP0E"
+   },
+   {
+    "piece": "bookbag",
+    "label": "Book bag",
+    "price": 650,
+    "stripe": "https://buy.stripe.com/6oUcN5aNO78Dcnnf65fnP0H"
+   },
+   {
+    "piece": "fullset",
+    "label": "Full Soul Collection Set",
+    "price": 1950,
+    "stripe": "https://buy.stripe.com/fZubJ14pq64z0EF7DDfnP0L"
+   }
+  ]
+ },
+ {
+  "slug": "long-legged",
+  "name": "Long-Legged",
+  "tier": "flagship",
+  "line": "Betty Plush",
+  "desc": "Queue batch 2, pic 46. Slim long-legged monster, artist loft. ALL 7.",
+  "img": "img/long-legged.jpg",
+  "fromPrice": 100,
+  "apart": 1950,
+  "full": 1950,
+  "saves": 0,
+  "url": "long-legged/",
+  "deeplink": "../../#room=shop&buy=col:long-legged",
+  "pieces": [
+   {
+    "piece": "keychain",
+    "label": "Keychain",
+    "price": 100,
+    "stripe": "https://buy.stripe.com/cNi3cve009gL5YZ3nnfnP0P"
+   },
+   {
+    "piece": "plushie",
+    "label": "Plushie",
+    "price": 400,
+    "stripe": "https://buy.stripe.com/aFaeVd4pqdx1drr2jjfnP0U"
+   },
+   {
+    "piece": "purse",
+    "label": "Purse",
+    "price": 800,
+    "stripe": "https://buy.stripe.com/3cI5kD9JKboT8774rrfnP0Y"
+   },
+   {
+    "piece": "bookbag",
+    "label": "Book bag",
+    "price": 650,
+    "stripe": "https://buy.stripe.com/cNi7sLcVW50vevve21fnP12"
+   },
+   {
+    "piece": "fullset",
+    "label": "Full Soul Collection Set",
+    "price": 1950,
+    "stripe": "https://buy.stripe.com/00wcN58FG9gLaffbTTfnP16"
+   }
+  ]
+ },
+ {
+  "slug": "donut",
+  "name": "Donut",
+  "tier": "entry",
+  "line": "Betty Plush",
+  "desc": "Queue batch 2, pic 47. Donut monster, gallery studio. ALL 7.",
+  "img": "img/donut.jpg",
+  "fromPrice": 30,
+  "apart": 585,
+  "full": 585,
+  "saves": 0,
+  "url": "donut/",
+  "deeplink": "../../#room=shop&buy=col:donut",
+  "pieces": [
+   {
+    "piece": "keychain",
+    "label": "Keychain",
+    "price": 30,
+    "stripe": "https://buy.stripe.com/28EeVd4pqakPfzz2jjfnP19"
+   },
+   {
+    "piece": "plushie",
+    "label": "Plushie",
+    "price": 120,
+    "stripe": "https://buy.stripe.com/eVqaEX1dedx1fzzga9fnP1b"
+   },
+   {
+    "piece": "purse",
+    "label": "Purse",
+    "price": 240,
+    "stripe": "https://buy.stripe.com/3cI14n4pq64zbjjf65fnP1e"
+   },
+   {
+    "piece": "bookbag",
+    "label": "Book bag",
+    "price": 195,
+    "stripe": "https://buy.stripe.com/28EfZh9JK78D3QRbTTfnP1h"
+   },
+   {
+    "piece": "fullset",
+    "label": "Full Soul Collection Set",
+    "price": 585,
+    "stripe": "https://buy.stripe.com/5kQ8wPg883Wrfzz7DDfnP1k"
+   }
+  ]
+ },
+ {
+  "slug": "god-crown-cash",
+  "name": "God Crown Cash",
+  "tier": "gcc",
+  "line": "Betty Plush",
+  "desc": "God is God the one. Crown yourself \u2014 stepping into yourself, becoming who you are. Cash: us getting ours, all trying to get cash.",
+  "img": "img/god-crown-cash.jpg",
+  "fromPrice": 60,
+  "apart": 570,
+  "full": null,
+  "saves": null,
+  "url": "god-crown-cash/",
+  "deeplink": "../../#room=vault&buy=gcc",
+  "pieces": [
+   {
+    "piece": "trio",
+    "label": "God Crown Cash Trio (set only)",
+    "price": 999,
+    "stripe": "https://buy.stripe.com/eVq14nbRSeB53QRbTTfnO0D"
+   },
+   {
+    "piece": "moneybag",
+    "label": "Money bag attachment",
+    "price": 75,
+    "stripe": "https://buy.stripe.com/eVqbJ109a78D3QR6zzfnO0F"
+   },
+   {
+    "piece": "cashstack",
+    "label": "Cash stack attachment",
+    "price": 60,
+    "stripe": "https://buy.stripe.com/bJe3cv9JKeB53QR5vvfnO0G"
+   },
+   {
+    "piece": "bookbag",
+    "label": "Book bag",
+    "price": 195,
+    "stripe": "https://buy.stripe.com/3cI9ATaNOcsX3QR5vvfnO0E"
+   },
+   {
+    "piece": "purse",
+    "label": "Purse",
+    "price": 240,
+    "stripe": "https://buy.stripe.com/fZu9ATe000Kf0EF0bbfnO0H"
+   }
+  ]
+ },
+ {
+  "slug": "star-cat",
+  "name": "Star-cat",
+  "tier": "flagship",
+  "line": "Betty Plush",
+  "desc": "Most-saved Pinterest soul; flagship since Dec 8, 2026.",
+  "img": "img/star-cat.jpg",
+  "fromPrice": 100,
+  "apart": 1950,
+  "full": 1950,
+  "saves": 0,
+  "url": "star-cat/",
+  "deeplink": "../../#room=shop&buy=col:star-cat",
+  "pieces": [
+   {
+    "piece": "keychain",
+    "label": "Keychain",
+    "price": 100,
+    "stripe": "https://buy.stripe.com/dRm8wP7BCfF9cnncXXfnP1A"
+   },
+   {
+    "piece": "plushie",
+    "label": "Plushie",
+    "price": 400,
+    "stripe": "https://buy.stripe.com/6oU9AT7BC64z2MN9LLfnP1B"
+   },
+   {
+    "piece": "purse",
+    "label": "Purse",
+    "price": 800,
+    "stripe": "https://buy.stripe.com/dRmfZh4pqeB54UV9LLfnP1C"
+   },
+   {
+    "piece": "bookbag",
+    "label": "Book Bag",
+    "price": 650,
+    "stripe": "https://buy.stripe.com/00weVdcVWboT2MN8HHfnP1D"
+   },
+   {
+    "piece": "fullset",
+    "label": "Full Soul Collection Set",
+    "price": 1950,
+    "stripe": "https://buy.stripe.com/9B6eVd2hi3Wr9bbga9fnP1E"
+   }
+  ]
+ },
+ {
+  "slug": "mouse",
+  "name": "Mouse",
+  "tier": "flagship",
+  "line": "Betty Plush",
+  "desc": "Pinterest soul, 19 saves; flagship since Dec 8, 2026.",
+  "img": "img/mouse.jpg",
+  "fromPrice": 100,
+  "apart": 1950,
+  "full": 1950,
+  "saves": 0,
+  "url": "mouse/",
+  "deeplink": "../../#room=shop&buy=col:mouse",
+  "pieces": [
+   {
+    "piece": "keychain",
+    "label": "Keychain",
+    "price": 100,
+    "stripe": "https://buy.stripe.com/5kQ8wP3lmakP3QRf65fnP1F"
+   },
+   {
+    "piece": "plushie",
+    "label": "Plushie",
+    "price": 400,
+    "stripe": "https://buy.stripe.com/bJe8wP2hi78DaffcXXfnP1G"
+   },
+   {
+    "piece": "purse",
+    "label": "Purse",
+    "price": 800,
+    "stripe": "https://buy.stripe.com/28E28r2hi8cH733bTTfnP1H"
+   },
+   {
+    "piece": "bookbag",
+    "label": "Book Bag",
+    "price": 650,
+    "stripe": "https://buy.stripe.com/9B6bJ1cVW1Oj3QRe21fnP1I"
+   },
+   {
+    "piece": "fullset",
+    "label": "Full Soul Collection Set",
+    "price": 1950,
+    "stripe": "https://buy.stripe.com/bJe7sL6xy64z5YZ4rrfnP1J"
+   }
+  ]
+ },
+ {
+  "slug": "still-plush-purple-drip",
+  "name": "Purple Drip \u2014 Still Plush",
+  "tier": "still",
+  "line": "Betty Plush Still Plush",
+  "desc": "Betty Plush Still Plush. One lip, one full set \u2014 collect the whole soul.",
+  "img": "img/still-plush-purple-drip.jpg",
+  "fromPrice": 100,
+  "apart": 1950,
+  "full": 1950,
+  "saves": 0,
+  "url": "still-plush-purple-drip/",
+  "deeplink": "../../#room=shop&buy=still:purple-drip",
+  "pieces": [
+   {
+    "piece": "keychain",
+    "label": "Keychain",
+    "price": 100,
+    "stripe": "https://buy.stripe.com/14A9AT8FG50vdrr2jjfnO0I"
+   },
+   {
+    "piece": "plushie",
+    "label": "Plushie",
+    "price": 400,
+    "stripe": "https://buy.stripe.com/dRmcN5aNOakP877e21fnO0J"
+   },
+   {
+    "piece": "purse",
+    "label": "Purse",
+    "price": 800,
+    "stripe": "https://buy.stripe.com/8x23cvaNO0Kf9bb7DDfnO0K"
+   },
+   {
+    "piece": "book-bag",
+    "label": "Book Bag",
+    "price": 650,
+    "stripe": "https://buy.stripe.com/4gMdR9bRSakP5YZcXXfnO0L"
+   },
+   {
+    "piece": "full-set",
+    "label": "Full Soul Collection Set",
+    "price": 1950,
+    "stripe": "https://buy.stripe.com/14A14n8FG1OjdrrcXXfnO0M"
+   }
+  ]
+ },
+ {
+  "slug": "still-plush-leopard",
+  "name": "Leopard \u2014 Still Plush",
+  "tier": "still",
+  "line": "Betty Plush Still Plush",
+  "desc": "Betty Plush Still Plush. One lip, one full set \u2014 collect the whole soul.",
+  "img": "img/still-plush-leopard.jpg",
+  "fromPrice": 100,
+  "apart": 1950,
+  "full": 1950,
+  "saves": 0,
+  "url": "still-plush-leopard/",
+  "deeplink": "../../#room=shop&buy=still:leopard",
+  "pieces": [
+   {
+    "piece": "keychain",
+    "label": "Keychain",
+    "price": 100,
+    "stripe": "https://buy.stripe.com/8x27sL9JK3Wr5YZ6zzfnO0N"
+   },
+   {
+    "piece": "plushie",
+    "label": "Plushie",
+    "price": 400,
+    "stripe": "https://buy.stripe.com/28EcN54pq8cHfzz5vvfnO0O"
+   },
+   {
+    "piece": "purse",
+    "label": "Purse",
+    "price": 800,
+    "stripe": "https://buy.stripe.com/4gMdR95tu50vbjjcXXfnO0P"
+   },
+   {
+    "piece": "book-bag",
+    "label": "Book Bag",
+    "price": 650,
+    "stripe": "https://buy.stripe.com/14A5kDaNO2Snbjj3nnfnO0Q"
+   },
+   {
+    "piece": "full-set",
+    "label": "Full Soul Collection Set",
+    "price": 1950,
+    "stripe": "https://buy.stripe.com/6oUdR91de64zcnnga9fnO0R"
+   }
+  ]
+ },
+ {
+  "slug": "still-plush-magenta-drip",
+  "name": "Magenta Drip \u2014 Still Plush",
+  "tier": "still",
+  "line": "Betty Plush Still Plush",
+  "desc": "Betty Plush Still Plush. One lip, one full set \u2014 collect the whole soul.",
+  "img": "img/still-plush-magenta-drip.jpg",
+  "fromPrice": 100,
+  "apart": 1950,
+  "full": 1950,
+  "saves": 0,
+  "url": "still-plush-magenta-drip/",
+  "deeplink": "../../#room=shop&buy=still:magenta-drip",
+  "pieces": [
+   {
+    "piece": "keychain",
+    "label": "Keychain",
+    "price": 100,
+    "stripe": "https://buy.stripe.com/eVqfZh9JK78Ddrr4rrfnO0S"
+   },
+   {
+    "piece": "plushie",
+    "label": "Plushie",
+    "price": 400,
+    "stripe": "https://buy.stripe.com/eVq14naNO0Kf9bbaPPfnO0T"
+   },
+   {
+    "piece": "purse",
+    "label": "Purse",
+    "price": 800,
+    "stripe": "https://buy.stripe.com/6oU4gz7BC2Snbjje21fnO0U"
+   },
+   {
+    "piece": "book-bag",
+    "label": "Book Bag",
+    "price": 650,
+    "stripe": "https://buy.stripe.com/7sYdR94pq0KfbjjbTTfnO0V"
+   },
+   {
+    "piece": "full-set",
+    "label": "Full Soul Collection Set",
+    "price": 1950,
+    "stripe": "https://buy.stripe.com/aFaaEXbRS3Wr1IJ7DDfnO0W"
+   }
+  ]
+ },
+ {
+  "slug": "still-plush-strawberry",
+  "name": "Strawberry \u2014 Still Plush",
+  "tier": "still",
+  "line": "Betty Plush Still Plush",
+  "desc": "Betty Plush Still Plush. One lip, one full set \u2014 collect the whole soul.",
+  "img": "img/still-plush-strawberry.jpg",
+  "fromPrice": 100,
+  "apart": 1950,
+  "full": 1950,
+  "saves": 0,
+  "url": "still-plush-strawberry/",
+  "deeplink": "../../#room=shop&buy=still:strawberry",
+  "pieces": [
+   {
+    "piece": "keychain",
+    "label": "Keychain",
+    "price": 100,
+    "stripe": "https://buy.stripe.com/14A28r3lmcsXbjj4rrfnO0X"
+   },
+   {
+    "piece": "plushie",
+    "label": "Plushie",
+    "price": 400,
+    "stripe": "https://buy.stripe.com/14A3cv4pqeB5fzz4rrfnO0Y"
+   },
+   {
+    "piece": "purse",
+    "label": "Purse",
+    "price": 800,
+    "stripe": "https://buy.stripe.com/3cIfZhf44akP5YZ4rrfnO0Z"
+   },
+   {
+    "piece": "book-bag",
+    "label": "Book Bag",
+    "price": 650,
+    "stripe": "https://buy.stripe.com/eVq28r1de64zdrr5vvfnO10"
+   },
+   {
+    "piece": "full-set",
+    "label": "Full Soul Collection Set",
+    "price": 1950,
+    "stripe": "https://buy.stripe.com/dRm00je00csX7337DDfnO11"
+   }
+  ]
+ },
+ {
+  "slug": "still-plush-money-roll-pink",
+  "name": "Money Roll Pink \u2014 Still Plush",
+  "tier": "still",
+  "line": "Betty Plush Still Plush",
+  "desc": "Betty Plush Still Plush. One lip, one full set \u2014 collect the whole soul.",
+  "img": "img/still-plush-money-roll-pink.jpg",
+  "fromPrice": 100,
+  "apart": 1950,
+  "full": 1950,
+  "saves": 0,
+  "url": "still-plush-money-roll-pink/",
+  "deeplink": "../../#room=shop&buy=still:money-roll-pink",
+  "pieces": [
+   {
+    "piece": "keychain",
+    "label": "Keychain",
+    "price": 100,
+    "stripe": "https://buy.stripe.com/8x2fZhcVW64z7337DDfnO12"
+   },
+   {
+    "piece": "plushie",
+    "label": "Plushie",
+    "price": 400,
+    "stripe": "https://buy.stripe.com/eVqeVd1deeB5gDDf65fnO13"
+   },
+   {
+    "piece": "purse",
+    "label": "Purse",
+    "price": 800,
+    "stripe": "https://buy.stripe.com/7sY8wP3lm1Oj0EF7DDfnO14"
+   },
+   {
+    "piece": "book-bag",
+    "label": "Book Bag",
+    "price": 650,
+    "stripe": "https://buy.stripe.com/00w5kDf441Ojcnn3nnfnO15"
+   },
+   {
+    "piece": "full-set",
+    "label": "Full Soul Collection Set",
+    "price": 1950,
+    "stripe": "https://buy.stripe.com/8x2dR99JKeB5fzz0bbfnO16"
+   }
+  ]
+ },
+ {
+  "slug": "still-plush-red-drip",
+  "name": "Red Drip \u2014 Still Plush",
+  "tier": "still",
+  "line": "Betty Plush Still Plush",
+  "desc": "Betty Plush Still Plush. One lip, one full set \u2014 collect the whole soul.",
+  "img": "img/still-plush-red-drip.jpg",
+  "fromPrice": 100,
+  "apart": 1950,
+  "full": 1950,
+  "saves": 0,
+  "url": "still-plush-red-drip/",
+  "deeplink": "../../#room=shop&buy=still:red-drip",
+  "pieces": [
+   {
+    "piece": "keychain",
+    "label": "Keychain",
+    "price": 100,
+    "stripe": "https://buy.stripe.com/7sY8wPf441Oj4UV0bbfnO17"
+   },
+   {
+    "piece": "plushie",
+    "label": "Plushie",
+    "price": 400,
+    "stripe": "https://buy.stripe.com/8x200jg88fF97338HHfnO18"
+   },
+   {
+    "piece": "purse",
+    "label": "Purse",
+    "price": 800,
+    "stripe": "https://buy.stripe.com/3cIaEX9JK1Oj8776zzfnO19"
+   },
+   {
+    "piece": "book-bag",
+    "label": "Book Bag",
+    "price": 650,
+    "stripe": "https://buy.stripe.com/dRm3cv8FG1Oj8776zzfnO1a"
+   },
+   {
+    "piece": "full-set",
+    "label": "Full Soul Collection Set",
+    "price": 1950,
+    "stripe": "https://buy.stripe.com/aFabJ1aNO78Dbjj9LLfnO1b"
+   }
+  ]
+ },
+ {
+  "slug": "still-plush-dark-pink-tongue",
+  "name": "Dark Pink Tongue \u2014 Still Plush",
+  "tier": "still",
+  "line": "Betty Plush Still Plush",
+  "desc": "Betty Plush Still Plush. One lip, one full set \u2014 collect the whole soul.",
+  "img": "img/still-plush-dark-pink-tongue.jpg",
+  "fromPrice": 100,
+  "apart": 1950,
+  "full": 1950,
+  "saves": 0,
+  "url": "still-plush-dark-pink-tongue/",
+  "deeplink": "../../#room=shop&buy=still:dark-pink-tongue",
+  "pieces": [
+   {
+    "piece": "keychain",
+    "label": "Keychain",
+    "price": 100,
+    "stripe": "https://buy.stripe.com/4gMcN55tu3Wr9bbe21fnO1c"
+   },
+   {
+    "piece": "plushie",
+    "label": "Plushie",
+    "price": 400,
+    "stripe": "https://buy.stripe.com/bJe28r6xy78D2MN7DDfnO1d"
+   },
+   {
+    "piece": "purse",
+    "label": "Purse",
+    "price": 800,
+    "stripe": "https://buy.stripe.com/bJebJ16xyfF93QR0bbfnO1e"
+   },
+   {
+    "piece": "book-bag",
+    "label": "Book Bag",
+    "price": 650,
+    "stripe": "https://buy.stripe.com/dRmfZhe00akP877bTTfnO1f"
+   },
+   {
+    "piece": "full-set",
+    "label": "Full Soul Collection Set",
+    "price": 1950,
+    "stripe": "https://buy.stripe.com/8x26oH2hi8cH3QRaPPfnO1h"
+   }
+  ]
+ },
+ {
+  "slug": "still-plush-glitter-pink",
+  "name": "Glitter Pink \u2014 Still Plush",
+  "tier": "still",
+  "line": "Betty Plush Still Plush",
+  "desc": "Betty Plush Still Plush. One lip, one full set \u2014 collect the whole soul.",
+  "img": "img/still-plush-glitter-pink.jpg",
+  "fromPrice": 100,
+  "apart": 1950,
+  "full": 1950,
+  "saves": 0,
+  "url": "still-plush-glitter-pink/",
+  "deeplink": "../../#room=shop&buy=still:glitter-pink",
+  "pieces": [
+   {
+    "piece": "keychain",
+    "label": "Keychain",
+    "price": 100,
+    "stripe": "https://buy.stripe.com/5kQbJ17BCcsX9bbf65fnO1i"
+   },
+   {
+    "piece": "plushie",
+    "label": "Plushie",
+    "price": 400,
+    "stripe": "https://buy.stripe.com/cNifZhg8864zcnn7DDfnO1j"
+   },
+   {
+    "piece": "purse",
+    "label": "Purse",
+    "price": 800,
+    "stripe": "https://buy.stripe.com/14A3cv4pqgJdcnn2jjfnO1k"
+   },
+   {
+    "piece": "book-bag",
+    "label": "Book Bag",
+    "price": 650,
+    "stripe": "https://buy.stripe.com/4gM8wPg8878D2MN7DDfnO1l"
+   },
+   {
+    "piece": "full-set",
+    "label": "Full Soul Collection Set",
+    "price": 1950,
+    "stripe": "https://buy.stripe.com/28E3cv6xydx11IJaPPfnO1m"
+   }
+  ]
+ },
+ {
+  "slug": "still-plush-rainbow-scale-cherry",
+  "name": "Rainbow Scale Cherry \u2014 Still Plush",
+  "tier": "still",
+  "line": "Betty Plush Still Plush",
+  "desc": "Betty Plush Still Plush. One lip, one full set \u2014 collect the whole soul.",
+  "img": "img/still-plush-rainbow-scale-cherry.jpg",
+  "fromPrice": 100,
+  "apart": 1950,
+  "full": 1950,
+  "saves": 0,
+  "url": "still-plush-rainbow-scale-cherry/",
+  "deeplink": "../../#room=shop&buy=still:rainbow-scale-cherry",
+  "pieces": [
+   {
+    "piece": "keychain",
+    "label": "Keychain",
+    "price": 100,
+    "stripe": "https://buy.stripe.com/aFa14ne00fF95YZf65fnO1n"
+   },
+   {
+    "piece": "plushie",
+    "label": "Plushie",
+    "price": 400,
+    "stripe": "https://buy.stripe.com/fZufZh09aboT7338HHfnO1o"
+   },
+   {
+    "piece": "purse",
+    "label": "Purse",
+    "price": 800,
+    "stripe": "https://buy.stripe.com/eVqcN52hi8cHgDD6zzfnO1p"
+   },
+   {
+    "piece": "book-bag",
+    "label": "Book Bag",
+    "price": 650,
+    "stripe": "https://buy.stripe.com/4gMcN5aNO64z7338HHfnO1q"
+   },
+   {
+    "piece": "full-set",
+    "label": "Full Soul Collection Set",
+    "price": 1950,
+    "stripe": "https://buy.stripe.com/7sYfZhg881Ojdrr9LLfnO1r"
+   }
+  ]
+ },
+ {
+  "slug": "still-plush-rainbow-tongue",
+  "name": "Rainbow Tongue \u2014 Still Plush",
+  "tier": "still",
+  "line": "Betty Plush Still Plush",
+  "desc": "Betty Plush Still Plush. One lip, one full set \u2014 collect the whole soul.",
+  "img": "img/still-plush-rainbow-tongue.jpg",
+  "fromPrice": 100,
+  "apart": 1950,
+  "full": 1950,
+  "saves": 0,
+  "url": "still-plush-rainbow-tongue/",
+  "deeplink": "../../#room=shop&buy=still:rainbow-tongue",
+  "pieces": [
+   {
+    "piece": "keychain",
+    "label": "Keychain",
+    "price": 100,
+    "stripe": "https://buy.stripe.com/dRm5kD1de9gLcnn7DDfnO1s"
+   },
+   {
+    "piece": "plushie",
+    "label": "Plushie",
+    "price": 400,
+    "stripe": "https://buy.stripe.com/00w4gz7BCgJdcnn5vvfnO1t"
+   },
+   {
+    "piece": "purse",
+    "label": "Purse",
+    "price": 800,
+    "stripe": "https://buy.stripe.com/9B67sL2hicsXfzzf65fnO1u"
+   },
+   {
+    "piece": "book-bag",
+    "label": "Book Bag",
+    "price": 650,
+    "stripe": "https://buy.stripe.com/14AdR96xy78Ddrr7DDfnO1v"
+   },
+   {
+    "piece": "full-set",
+    "label": "Full Soul Collection Set",
+    "price": 1950,
+    "stripe": "https://buy.stripe.com/eVq9AT7BCdx1cnn6zzfnO1w"
+   }
+  ]
+ },
+ {
+  "slug": "still-plush-red-tongue",
+  "name": "Red Tongue \u2014 Still Plush",
+  "tier": "still",
+  "line": "Betty Plush Still Plush",
+  "desc": "Betty Plush Still Plush. One lip, one full set \u2014 collect the whole soul.",
+  "img": "img/still-plush-red-tongue.jpg",
+  "fromPrice": 100,
+  "apart": 1950,
+  "full": 1950,
+  "saves": 0,
+  "url": "still-plush-red-tongue/",
+  "deeplink": "../../#room=shop&buy=still:red-tongue",
+  "pieces": [
+   {
+    "piece": "keychain",
+    "label": "Keychain",
+    "price": 100,
+    "stripe": "https://buy.stripe.com/dRm3cv1defF9drr9LLfnO1x"
+   },
+   {
+    "piece": "plushie",
+    "label": "Plushie",
+    "price": 400,
+    "stripe": "https://buy.stripe.com/3cIfZhf44dx15YZf65fnO1y"
+   },
+   {
+    "piece": "purse",
+    "label": "Purse",
+    "price": 800,
+    "stripe": "https://buy.stripe.com/aFa14nbRS1Ojfzzf65fnO1z"
+   },
+   {
+    "piece": "book-bag",
+    "label": "Book Bag",
+    "price": 650,
+    "stripe": "https://buy.stripe.com/eVq14n4pqeB5gDDbTTfnO1A"
+   },
+   {
+    "piece": "full-set",
+    "label": "Full Soul Collection Set",
+    "price": 1950,
+    "stripe": "https://buy.stripe.com/bJe4gz2hi0Kf1IJ8HHfnO1B"
+   }
+  ]
+ },
+ {
+  "slug": "still-plush-red-glossy",
+  "name": "Red Glossy \u2014 Still Plush",
+  "tier": "still",
+  "line": "Betty Plush Still Plush",
+  "desc": "Betty Plush Still Plush. One lip, one full set \u2014 collect the whole soul.",
+  "img": "img/still-plush-red-glossy.jpg",
+  "fromPrice": 100,
+  "apart": 1950,
+  "full": 1950,
+  "saves": 0,
+  "url": "still-plush-red-glossy/",
+  "deeplink": "../../#room=shop&buy=still:red-glossy",
+  "pieces": [
+   {
+    "piece": "keychain",
+    "label": "Keychain",
+    "price": 100,
+    "stripe": "https://buy.stripe.com/3cI14n6xy1OjgDD1fffnO1C"
+   },
+   {
+    "piece": "plushie",
+    "label": "Plushie",
+    "price": 400,
+    "stripe": "https://buy.stripe.com/9B628r5tuboT1IJe21fnO1D"
+   },
+   {
+    "piece": "purse",
+    "label": "Purse",
+    "price": 800,
+    "stripe": "https://buy.stripe.com/5kQ7sL5tu9gL5YZaPPfnO1E"
+   },
+   {
+    "piece": "book-bag",
+    "label": "Book Bag",
+    "price": 650,
+    "stripe": "https://buy.stripe.com/dRm3cv7BC9gLdrrf65fnO1F"
+   },
+   {
+    "piece": "full-set",
+    "label": "Full Soul Collection Set",
+    "price": 1950,
+    "stripe": "https://buy.stripe.com/fZu6oH1de0Kfcnn7DDfnO1G"
+   }
+  ]
+ },
+ {
+  "slug": "still-plush-rainbow-drip",
+  "name": "Rainbow Drip \u2014 Still Plush",
+  "tier": "still",
+  "line": "Betty Plush Still Plush",
+  "desc": "Betty Plush Still Plush. One lip, one full set \u2014 collect the whole soul.",
+  "img": "img/still-plush-rainbow-drip.jpg",
+  "fromPrice": 100,
+  "apart": 1950,
+  "full": 1950,
+  "saves": 0,
+  "url": "still-plush-rainbow-drip/",
+  "deeplink": "../../#room=shop&buy=still:rainbow-drip",
+  "pieces": [
+   {
+    "piece": "keychain",
+    "label": "Keychain",
+    "price": 100,
+    "stripe": "https://buy.stripe.com/eVq3cv7BCdx1cnne21fnO1H"
+   },
+   {
+    "piece": "plushie",
+    "label": "Plushie",
+    "price": 400,
+    "stripe": "https://buy.stripe.com/5kQaEXcVW0Kf8778HHfnO1I"
+   },
+   {
+    "piece": "purse",
+    "label": "Purse",
+    "price": 800,
+    "stripe": "https://buy.stripe.com/9B67sL8FG50v3QRaPPfnO1J"
+   },
+   {
+    "piece": "book-bag",
+    "label": "Book Bag",
+    "price": 650,
+    "stripe": "https://buy.stripe.com/bJe5kD09a3WrdrrbTTfnO1K"
+   },
+   {
+    "piece": "full-set",
+    "label": "Full Soul Collection Set",
+    "price": 1950,
+    "stripe": "https://buy.stripe.com/fZuaEX1degJd4UVe21fnO1L"
+   }
+  ]
+ }
+]
