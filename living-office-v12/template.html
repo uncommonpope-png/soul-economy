@@ -100,7 +100,7 @@ body.ui-hidden .hud,body.ui-hidden .note{opacity:0;pointer-events:none}
 <nav class="stations" id="menuRemote" aria-label="Remote menu" aria-hidden="true" inert>
 <div class="menuhead"><span id="menuTitle">REMOTE</span><button id="menuClose" aria-label="Close remote menu">✕ Close</button></div>
 <div class="tvrow"><button id="menuPower">⏻ Power / Pause</button><button id="menuPrev">⏮ Prev</button><button id="menuNext">Next ⏭</button><button id="menuMedia">🎬 Media picks</button><button id="menuAudio">🔇 Sound</button></div>
-<button data-st="center" class="on">Room Center</button><button data-st="tv1">TV 1 · Soul Note</button><button data-st="tv2">TV 2 · Advertisements</button><button data-st="tv3">TV 3 · Products</button><button data-st="door">Open Door</button><button data-st="design">Design Room</button><button data-st="computer">Computer</button><button data-st="mfg">Room 3 · Manufacturing</button><button data-st="nyc">NYC Toy Table</button><button data-st="kitchen">Room 4 · Inside Kitchen</button><button data-st="space">Open Space · Planets</button><button data-st="chute">Space Chute</button><button data-st="posters">GCC Posters</button><button data-st="theater">Theater · Great Library</button><button data-st="ladies">Typing Ladies</button><button data-st="conveyor">Conveyor · Betty Plush Line</button><button data-st="train">Soul Express Train</button><button data-st="bedroom">Pink Bedroom</button><button data-st="elevator">Elevator Lobby</button><button data-st="shop">Shop · Betty Plush</button><button data-st="arcade">Arcade</button><button data-st="library">Library</button><button data-st="vault">PLT Vault</button><button data-st="runway">Runway</button><button data-st="studio">Studio</button><button data-st="garden">Planet Garden</button><button data-st="rooftop">Rooftop Memphis</button><button data-st="adoption">Soul Adoption</button><button data-st="photo">Photo Studio</button><button data-st="dj">PLT Bar</button><button data-st="spa">Spa</button><button data-st="bakery">Bakery</button><button data-st="garage">Garage</button><button data-st="observatory">Observatory</button><button data-st="weather">Weather</button><button data-st="portal">Portal Hall</button><button data-st="trophy">Trophy Hall</button><button data-st="livestream">Livestream</button><button data-st="chinchilla">Chinchilla</button><button data-st="godhand">God Hand</button><button data-st="timemachine">Memphis Time Machine</button><button data-st="lounge">222 Lounge</button><button id="dayNight">☀ Day / Night</button><button id="playAll">▶ Play all screens</button></nav>
+<button data-st="shop" class="on">🛍 The Shop · Main Room</button><button data-st="center">Front / Main Room</button><button data-st="mfg">Manufacturing</button><button id="dayNight">☀ Day / Night</button><button id="playAll">▶ Play front screens</button></nav>
 <div id="joy" aria-label="Walk joystick"><div id="joyKnob"></div><span>WALK</span></div></header>
 
 
@@ -1380,7 +1380,11 @@ var stations={
  lounge:{pos:[242.2,1.72,8],yaw:-Math.PI/2-.14,pitch:-.05}};
 var startSt=stations.center;
 try{var rm=(location.hash.match(/room=([a-z0-9]+)/)||[])[1];
- if(rm&&stations[rm])startSt=stations[rm];
+ var AL3={front:'center',main:'center',entrance:'center',home:'center',
+  manufacturing:'mfg',factory:'mfg','still-plush':'shop',stillwall:'shop'};
+ rm=AL3[rm]||rm;
+ if(rm&&['center','mfg','shop'].indexOf(rm)>=0)startSt=stations[rm];
+ else startSt=stations.shop; /* THREE-ROOMS: shop is main room */
  var cm=location.hash.match(/cam=([\-0-9.,]+)/);
  if(cm){var cp=cm[1].split(',').map(Number);
   if(cp.length>=5)startSt={pos:[cp[0],cp[1],cp[2]],yaw:cp[3],pitch:cp[4]};}}catch(e){}
@@ -2754,10 +2758,20 @@ function loadPeople(){
 })();
 
 /* ---- phone speed: only nearby rooms render; slab guard ---- */
+window.__THREE_ROOMS={rooms:['center','mfg','shop'],theater:'plug-in-later'};
 window.__cullRooms=function(){
  var cx=camera.position.x;
  scene.children.forEach(function(child){
   if(child.isLight||child.isCamera)return;
+  /* THREE-ROOMS (Pope Dec 23): kitchen/theater/east rooms pulled.
+     Geometry code + asset files preserved; nothing outside
+     front/main+manufacturing (x<13.2) or shop (44.8..53.2) renders. */
+  var gx=child.position.x;
+  if(Math.abs(gx)<.01&&child.children&&child.children.length){
+   var gwp=new THREE.Vector3();child.children[0].getWorldPosition(gwp);gx=gwp.x;}
+  var gw=child.geometry&&child.geometry.parameters&&child.geometry.parameters.width;
+  if(Math.abs(gx)>=.01&&!(gw>14)&&((gx>13.2&&gx<44.8)||gx>53.2)){
+   child.visible=false;return;}
   if(child.userData.__slabHidden){child.visible=false;return;}
   if(!child.userData.__slabChecked){
    child.userData.__slabChecked=true;
@@ -4633,7 +4647,11 @@ window.__eastWing={state:'queued',slices:0,maxSliceMs:0,totalMs:0,startedAt:0,do
   if(st.state==='queued'){st.state='building';st.startedAt=performance.now();
    st._it=buildEastWingGen();}
   var t0=performance.now(),r;
-  do{r=st._it.next();}while(!r.done&&performance.now()-t0<10);
+  st.chunks=st.chunks||0;
+  do{r=st._it.next();st.chunks++;
+     /* THREE-ROOMS: chunk 5 = shop built; stop - no east rooms boot */
+     if(st.chunks>=5){r={done:true};break;}
+    }while(!r.done&&performance.now()-t0<10);
   var ms=performance.now()-t0;st.slices++;st.totalMs+=ms;
   if(ms>st.maxSliceMs)st.maxSliceMs=Math.round(ms*10)/10;
   if(r.done){st.state='done';st.doneAt=performance.now();
@@ -5833,15 +5851,15 @@ bedRug2.rotation.x=-Math.PI/2;bedRug2.position.set(34.6,.02,8);scene.add(bedRug2
    ================================================================ */
 (function(){
 function slug(s){return String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');}
-var ALIAS={entrance:'center',home:'center',bar:'dj','plt-bar':'dj',galaxy:'observatory',
- manufacturing:'mfg',factory:'mfg','222-lounge':'lounge',lounge222:'lounge',
- 'still-plush':'shop',stillwall:'shop','god-crown-cash':'vault',gccroom:'vault'};
-var BUYROOMS={shop:1,vault:1,adoption:1,posters:1,bedroom:1,design:1};
+var ALIAS={entrance:'center',home:'center',front:'center',main:'center',
+ manufacturing:'mfg',factory:'mfg',
+ 'still-plush':'shop',stillwall:'shop','god-crown-cash':'shop',gccroom:'shop'};
+var BUYROOMS={shop:1};
 var LABELS={};document.querySelectorAll('[data-st]').forEach(function(b){
  LABELS[b.dataset.st]=b.textContent.trim();});
 function roomLabel(k){return LABELS[k]||k.replace(/^\w/,function(c){return c.toUpperCase();});}
 function resolveRoom(k){if(!k)return null;k=slug(k);k=ALIAS[k]||k;
- return stations[k]?k:null;}
+ return ['center','mfg','shop'].indexOf(k)>=0?k:'shop';}
 /* ---- collection registry: flagship/entry cols + Still + GCC +
         legacy entry collections (Brown Wolf etc, LEGACYENTRY) ---- */
 var COLS={};
@@ -5849,7 +5867,7 @@ WDB.cols.forEach(function(c){COLS[slug(c[0])]={col:c,room:'shop',
  back:function(){openShelf(c[1]==='entry'?'entry':'flagship');}};});
 WDB.still.forEach(function(c){var s=(c[4]||slug(c[0]));
  COLS[s]={col:c,room:'shop',back:function(){openShelf('still');}};});
-COLS['god-crown-cash']={col:WDB.gcc,room:'vault',
+COLS['god-crown-cash']={col:WDB.gcc,room:'shop',
  back:function(){openShelf('flagship');}};
 COLS['gcc']=COLS['god-crown-cash'];
 Object.keys(LEGACYENTRY).forEach(function(name){
@@ -5939,7 +5957,7 @@ function applyHash(opts){
  var room=resolveRoom(o.room),buy=o.buy||null;
  if(!room&&buy){ /* buy alone still lands in its room */
   var key=buy.replace(/^(col|still|shelf):/,'').split(':')[0];
-  room=buy==='gcc'?'vault':(COLS[key]?COLS[key].room:'shop');}
+  room='shop';}
  if(room){state.room=room;
   if(opts.teleport)teleport(room);else flyToStation(room);}
  state.buy=buy;
@@ -5979,7 +5997,7 @@ function showToast(msg){toast.textContent=msg;toast.style.display='block';
   toast.style.display='none';},2600);}
 function currentRoomKey(){
  var best=null,bd=1e9;
- Object.keys(stations).forEach(function(k){var p=stations[k].pos;
+ ['shop','center','mfg'].forEach(function(k){var p=stations[k].pos;
   var d=Math.hypot(cur.pos.x-p[0],cur.pos.z-p[2]);
   if(d<bd){bd=d;best=k;}});
  return best;}
@@ -6026,8 +6044,7 @@ dirBtn.type='button';dirBtn.textContent='🗺 Map';
 document.body.appendChild(dirBtn);
 var dir=document.createElement('div');dir.id='soulDir';
 dir.setAttribute('role','dialog');dir.setAttribute('aria-label','Soul Directory Map');
-var roomKeys=Object.keys(stations).filter(function(k){
- return ['tv1','tv2','tv3','computer','chute'].indexOf(k)<0;});
+var roomKeys=['shop','center','mfg']; /* THREE-ROOMS */
 var xs=roomKeys.map(function(k){return stations[k].pos[0];});
 var xMin=Math.min.apply(null,xs),xMax=Math.max.apply(null,xs);
 function dotXY(k){var p=stations[k].pos;
@@ -7308,6 +7325,7 @@ function installCPLGalaxy(THREE, scene, opts = {}) {
   if(t-lastCheck<1)return;lastCheck=t;
   screens.forEach(function(tv){
    var wp=new THREE.Vector3();tv.screen.getWorldPosition(wp);
+   if((wp.x>13.2&&wp.x<44.8)||wp.x>53.2)return; /* THREE-ROOMS */
    var d=wp.distanceTo(camera.position);
    if(d<20){
      if(tv.label.indexOf('THEATER')===0&&!tv.__loaded){tv.setChan(tv.chan);}
@@ -7431,6 +7449,7 @@ function installCPLGalaxy(THREE, scene, opts = {}) {
   screens.forEach(function(tv){
    if(!tv.__glMain)return;
    var wp=new THREE.Vector3();tv.screen.getWorldPosition(wp);
+   if((wp.x>13.2&&wp.x<44.8)||wp.x>53.2)return; /* THREE-ROOMS */
    var d=wp.distanceTo(camera.position);
    if(d<20){
     if(!tv.__loaded||!tv.video.src)tv.setChan(tv.chan||0);
@@ -7710,27 +7729,15 @@ extraAnim.push(function(t){if(window.__shopShelvesLive)window.__shopShelvesLive.
 (function(){
 'use strict';
 var STOPS=[
- {st:'center',name:'Entrance',sub:'scroll ↓ walk the world',buy:null,
+ {st:'center',name:'Front / Main Room',sub:'scroll \u2193 manufacturing \u00b7 shop',buy:null,
   pos:[-4.2,2.45,3.3],look:[1.6,.8,-2.6],doorOut:5},
- {st:'theater',name:'Theater · Great Library',sub:'episodes 1–3 playing',buy:null,
-  pos:[21.8,2.35,4.8],look:[26.4,1.25,11.2],doorOut:31},
- {st:'shop',name:'The Shop',sub:'tap a soul · $100 / $400 / $800 / $650',buy:'flagship',
+ {st:'mfg',name:'Manufacturing',sub:'where every soul is made',buy:null,
+  pos:[5.6,2.5,4.6],look:[9.6,.9,10.2],doorOut:13},
+ {st:'shop',name:'The Shop \u00b7 Main Room',sub:'tap a soul \u00b7 $100 / $400 / $800 / $650',buy:'flagship',
   pos:[45.1,2.5,4.5],look:[49.6,.95,9.7],doorOut:53},
- {st:'shop',name:'Still Plush Wall',sub:'13 lips · tap a lip · each its own set',buy:'still',
-  pos:[46.4,2.2,6.6],look:[49.8,2.05,11.8],doorOut:53},
- {st:'library',name:'Great Library',sub:'the story behind every soul',buy:null,
-  pos:[61.7,2.4,4.8],look:[65.4,.95,9.8],doorOut:69},
- {st:'vault',name:'The Vault · God Crown Cash',sub:'God·Crown·Cash trio $999',buy:'gcc',
-  pos:[73.9,2.3,5.0],look:[74.6,1.1,10.4],doorOut:77},
- {st:'adoption',name:'Soul Adoption',sub:'collect a soul · plushie $400 · set $1,950',buy:'adoption',
-  pos:[117.0,2.3,5.2],look:[122.0,.9,10.0],doorOut:127},
- {st:'dj',name:'PLT Bar / DJ',sub:'Profit + Love − Tax',buy:null,
-  pos:[135.8,2.4,4.8],look:[140.6,1.05,9.8],doorOut:145},
- {st:'observatory',name:'Observatory · Galaxy',sub:'top of the house · one sky',buy:null,
-  pos:[171.9,2.0,5.0],look:[175.5,1.7,10.4],doorOut:179},
- {st:'lounge',name:'222 Lounge',sub:'linger · set $1,950',buy:'flagship',
-  pos:[243.8,2.2,4.9],look:[246.6,1.2,10.6],doorOut:251}];
-var START=2; /* Pope: starts INSIDE the shop */
+ {st:'shop',name:'Still Plush Wall',sub:'13 lips \u00b7 tap a lip \u00b7 each its own set',buy:'still',
+  pos:[46.4,2.2,6.6],look:[49.8,2.05,11.8],doorOut:53}];
+var START=2; /* THREE-ROOMS: shop is the main room, boot inside it */ /* Pope: starts INSIDE the shop */
 var BUY={
  flagship:{label:'♥ Buy $100–$1,950',fn:function(){if(window.__waveShop)window.__waveShop.openShelf('flagship');}},
  still:{label:'♥ Buy Still Plush',fn:function(){if(window.__waveShop)window.__waveShop.openShelf('still');}},
@@ -7745,6 +7752,12 @@ for(var i=0;i<STOPS.length-1;i++){
  if(A.st===B.st){ /* same room: shop -> still wall, gentle arc */
   pts=[V(A.pos),V([45.5,2.6,6.4]),V(B.pos)];
   looks=[V(A.look),V([48.6,1.7,10.6]),V(B.look)];
+ }else if(Math.abs(B.pos[0]-A.pos[0])>20){
+  /* THREE-ROOMS flyover: rise out, cross above pulled rooms, land */
+  var mx=(A.pos[0]+B.pos[0])/2;
+  pts=[V(A.pos),V([A.pos[0]+2,7.5,8]),V([mx,9,8]),
+       V([B.pos[0]-2,7.5,8]),V(B.pos)];
+  looks=[V(A.look),V([mx,1,8]),V(B.look)];
  }else{
   pts=[V(A.pos),
        V([A.doorOut-1.4,2.15,8]),
@@ -7756,7 +7769,7 @@ for(var i=0;i<STOPS.length-1;i++){
          V([B.pos[0]+3,1.4,8.6]),
          V(B.look)];
  }
- SEGS.push({curve:new THREE.CatmullRomCurve3(pts,false,'centripetal',.5),
+ SEGS.push({fly:Math.abs(B.pos[0]-A.pos[0])>20,A:A,B:B,curve:new THREE.CatmullRomCurve3(pts,false,'centripetal',.5),
             look:new THREE.CatmullRomCurve3(looks,false,'centripetal',.5)});}
 function smoother(u){return u*u*u*(u*(u*6-15)+10);}
 function poseAt(t){
@@ -7764,6 +7777,8 @@ function poseAt(t){
  var idx=Math.min(STOPS.length-2,Math.floor(t)),u=t-idx;
  if(t>=STOPS.length-1){idx=STOPS.length-2;u=1;}
  var e=smoother(u),seg=SEGS[idx];
+ if(seg.fly){var S=u<.5?seg.A:seg.B;
+  return{pos:V(S.pos),look:V(S.look),idx:idx,u:u,fly:true};}
  return{pos:seg.curve.getPoint(e),look:seg.look.getPoint(e),idx:idx,u:u};}
 /* ---- CSS: pinned world, no cards, tiny chrome ---- */
 var css=document.createElement('style');css.id='scrollTourCss';
@@ -7798,6 +7813,8 @@ var resumeBtn=el('button','stResume','↕ Scroll World');resumeBtn.type='button'
 var cap=el('div','stCap');
 var buyBtn=el('button','stBuy','');buyBtn.type='button';
 var mapEl=el('div','stMap');
+var fadeEl=el('div','stFade');
+fadeEl.style.cssText='position:fixed;inset:0;background:#16051f;opacity:0;pointer-events:none;z-index:123';
 mapEl.innerHTML='<button type="button" data-act="free">Stay · Free Walk</button><button type="button" data-act="shop">🛍 Shop / List — all souls</button>'+STOPS.map(function(s,i){
  return '<button type="button" data-stop="'+i+'">'+(i+1)+' · '+s.name+'</button>';}).join('');
 var active=false,tCur=START,tTarget=START,lastT=performance.now(),dirty=true,buyKind=null;
@@ -7813,6 +7830,7 @@ function sheetOpen(){
  return false;}
 function applyPose(){
  var p=poseAt(tCur);
+ fadeEl.style.opacity=p.fly?Math.max(0,1-Math.abs(p.u-.5)*3.2).toFixed(2):'0';
  goal.pos.copy(p.pos);cur.pos.copy(p.pos);
  var dx=p.look.x-p.pos.x,dy=p.look.y-p.pos.y,dz=p.look.z-p.pos.z;
  var yaw=Math.atan2(-dx,-dz);
@@ -7930,7 +7948,7 @@ try{var rm=(location.hash.match(/room=([a-z0-9]+)/)||[])[1];
   if(STOPS[j].st===rm){startT=j;break;}}catch(e){}
 enter(startT);
 window.__scrollTour={
- version:'V2-WIDE-SHOP-FIRST',
+ version:'THREE-ROOMS-SHOP-MAIN',
  stops:STOPS.map(function(s){return{name:s.name,st:s.st,pos:s.pos,look:s.look,buy:s.buy};}),
  state:function(){return{active:active,t:+tCur.toFixed(3),target:+tTarget.toFixed(3),
   near:Math.round(tCur),caption:cap.textContent,
