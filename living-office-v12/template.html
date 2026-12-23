@@ -137,7 +137,7 @@ window.__bumpLoadGen=function(reason){
   if(a.p>=6&&a.gen<window.__loadGen){window.__loadStats.aborted++;
    try{a.ctrl.abort();}catch(e){}delete window.__loadAbort[id];}}
  return window.__loadGen;};
-window.__loadQ={active:0,max:(matchMedia('(pointer:coarse)').matches?2:3),q:[],
+window.__loadQ={active:0,max:6,q:[],
  run:function(){var Q=window.__loadQ;
   while(Q.active<Q.max&&Q.q.length){Q.q.sort(function(a,b){return a.p-b.p;});
    var job=Q.q.shift();Q.active++;
@@ -1355,7 +1355,7 @@ var stations={
  theater:{pos:[23.4,1.85,4.7],yaw:Math.PI+.35,pitch:.03},
  bedroom:{pos:[32.2,1.7,6.2],yaw:-Math.PI/2-.55,pitch:-.06},
  elevator:{pos:[40.2,1.7,8],yaw:-Math.PI/2,pitch:0},
- shop:{pos:[49,1.7,6.4],yaw:Math.PI,pitch:-.02}, /* MOBILITY: arrive facing Still wall + north shelves, buy pills in view */
+ shop:{pos:[45.6,3.0,4.7],yaw:Math.PI-.72,pitch:-.38}, /* MOBILITY: arrive facing Still wall + north shelves, buy pills in view */
  arcade:{pos:[54.2,1.7,8],yaw:-Math.PI/2,pitch:-.02},
  library:{pos:[62.2,1.7,8],yaw:-Math.PI/2,pitch:.02},
  vault:{pos:[70.2,1.7,8],yaw:-Math.PI/2,pitch:0},
@@ -1481,7 +1481,7 @@ function collide(p,prev){
     East hall x5..241 z4..12, partitions below, door z=6 at x=5,
     door z=8 at every other partition, 222 Lounge x241..251, final wall x=251 solid. */
  var R=.32;
- p.y=Math.max(.95,Math.min(2.0,p.y)); /* eye height: never fall/see through floor */
+ p.y=Math.max(.95,Math.min(p.x>39&&p.x<65?5.2:2.0,p.y)); /* mall high view */ /* eye height: never fall/see through floor */
  if(p.z<4){ /* Room 1 */
   p.x=Math.max(-5+R,Math.min(5-R,p.x));
   p.z=Math.max(-4+R,p.z);
@@ -1492,7 +1492,7 @@ function collide(p,prev){
   if(p.x<5&&prev.z>=4+R&&p.z<4+R&&Math.abs(p.x)>.45)p.z=4+R;
   if(prev.x<5&&p.x>=5&&p.z<4+R+.01&&prev.z<4)p.x=5-R;
  }
- [5,13,21,31,39,45,53,61,69,77,87,95,105,115,127,135,145,153,161,171,179,187,197,205,213,221,231,241].forEach(function(wx){
+ [5,13,21,31,39,69,77,87,95,105,115,127,135,145,153,161,171,179,187,197,205,213,221,231,241].forEach(function(wx){
   var doorZ=wx===5?6:8;
   /* where does this step's segment cross the partition plane? */
   var crossZ=p.z;
@@ -2770,8 +2770,16 @@ window.__cullRooms=function(){
   if(Math.abs(gx)<.01&&child.children&&child.children.length){
    var gwp=new THREE.Vector3();child.children[0].getWorldPosition(gwp);gx=gwp.x;}
   var gw=child.geometry&&child.geometry.parameters&&child.geometry.parameters.width;
-  if(Math.abs(gx)>=.01&&!(gw>14)&&((gx>13.2&&gx<44.8)||gx>53.2)){
+  if(Math.abs(gx)>=.01&&!(gw>14)&&((gx>13.2&&gx<39.5)||gx>64.5)){
    child.visible=false;return;}
+  /* MALL strip: old east-room shells/props inside mall space hidden.
+     Keep mall shell/boards (wide), heroes, cast, companions, signs. */
+  if(gx>39.5&&gx<64.5&&cx>34&&cx<70){
+   var keep=child.name==='hero-shelves'||child.name==='mall-sign'||
+    (child.name&&child.name.indexOf('cast-')===0)||
+    (child.name&&child.name.indexOf('companion-')===0)||
+    (gw&&gw>=21);
+   if(!keep){child.visible=false;return;}}
   if(child.userData.__slabHidden){child.visible=false;return;}
   if(!child.userData.__slabChecked){
    child.userData.__slabChecked=true;
@@ -2788,7 +2796,7 @@ window.__cullRooms=function(){
   if(Math.abs(x)<.01){child.visible=true;return;}
   if(child.geometry&&child.geometry.parameters&&
      child.geometry.parameters.width>14){child.visible=true;return;}
-  child.visible=Math.abs(x-cx)<26;
+  child.visible=Math.abs(x-cx)<34;
  });
 };
 setInterval(window.__cullRooms,450);
@@ -3093,9 +3101,9 @@ colliders.push([40.1,42.3,10.1,11.1],[40.7,43.3,4.0,4.55]);
 
 yield; /* LANE B chunk */
 /* ---- 8 SHOP (x45..53): all 64 actual products, price tags, cashier ---- */
-roomShell(45,53,0xfff0f6,0xf2c9dc,0xffffff,'BETTY PLUSH SHOP','#ff5fa2','#ffffff');
+roomShell(40,64,0xfff0f6,0xf2c9dc,0xffffff,'BETTY PLUSH MALL','#ff5fa2','#ffffff'); /* MALL 3X Dec23 */
 var shopLight=new THREE.PointLight(0xffffff,11,13,1.6);
-shopLight.position.set(49,3.1,8);scene.add(shopLight);
+shopLight.position.set(52,3.4,8);scene.add(shopLight);
 (function(){
  var per=16;
  for(var i=0;i<64;i++){
@@ -3110,7 +3118,7 @@ shopLight.position.set(49,3.1,8);scene.add(shopLight);
   if(wallSide>0)tag.rotation.y=Math.PI;
   scene.add(tag);}
  [11.86,4.14].forEach(function(sz){
-  for(var r2=0;r2<5;r2++)wbox(scene,6.9,.05,.34,WOOD,49,.36+r2*.68,sz);});
+  for(var r2=0;r2<5;r2++)wbox(scene,21.5,.07,.5,WOOD,52,.36+r2*.68,sz);});
 })();
 var checkout=new THREE.Group();checkout.position.set(51.55,0,10.85);checkout.rotation.y=0;scene.add(checkout);
 wbox(checkout,2.2,.1,.85,std(0x191713,.6),0,1.02,0);
@@ -4912,12 +4920,12 @@ var lastFrameMs=0;
    ================================================================ */
 (function(){
 window.__castMixers=[];window.__castProof=[];
-var CAST_R=16,CAST_EVICT_R=30,CAST_MAX=(matchMedia('(pointer:coarse)').matches?36:42),castEntries=[],castClock={last:0};
+var CAST_R=34,CAST_EVICT_R=30,CAST_MAX=(matchMedia('(pointer:coarse)').matches?36:42),castEntries=[],castClock={last:0};
 function castSign(txt,w,h,bg,fg,x,y,z,ry){
- var s=signPlane(txt,w,h,bg,fg,x,y,z,ry||0);
+ var s=signPlane(txt,w,h,bg,fg,x,y,z,ry||0);if(x>39&&x<65)s.name='mall-sign';
  s.material.side=THREE.DoubleSide;return s;}
 function addCast(o){
- o.group=new THREE.Group();
+ o.group=new THREE.Group();o.group.name='cast-'+o.name;
  o.group.position.set(o.x,o.y||0,o.z);
  o.group.rotation.y=o.ry||0;scene.add(o.group);
  o.base={x:o.x,y:o.y||0,z:o.z,ry:o.ry||0};
@@ -5097,8 +5105,8 @@ var dealGirl=addCast({name:'deal-girl',x:124,z:8,h:1.42,clip:'Walk',
  addCast({name:b[0],x:b[1],z:b[2],ry:b[3],h:1.32,clip:'idle',
   label:'BUNNYGOTH',move:{type:'dance',amp:.07,phase:i*1.3}});});
 /* BETTY SHOP WALK (Pope Dec23): Betty walking visible shop first frame */
-addCast({name:'deal-girl',x:47.3,z:6.6,h:1.55,force:true,clip:'Walk',label:'BETTY',move:{type:'loop',cx:48.7,cz:6.9,rx:1.0,rz:.5,speed:.25,phase:0}});
-castSign('BETTY \u2665 SHOP',1.5,.34,'#ff2e7e','#ffffff',47.8,2.3,6.55,Math.PI);
+addCast({name:'deal-girl',x:46,z:6.4,h:1.7,force:true,clip:'Walk',label:'BETTY',move:{type:'loop',cx:52,cz:6.6,rx:7.5,rz:1.1,speed:.14,phase:0}});
+castSign('BETTY \u2665 MALL',2.2,.45,'#ff2e7e','#ffffff',46,2.7,6.55,Math.PI);
 window.__bettyShopWalk=true;
 /* Entrance greeter: betty-face, small, on a pedestal by the door */
 wcyl(scene,.34,.42,.95,std(0x7c1d4e,.6),-3.6,.48,3.1);
@@ -5113,31 +5121,31 @@ castSign('BETTY ♥ WELCOME',1.2,.3,'#ffc400','#191713',-3.6,.62,2.63,Math.PI);
    Existing 64 picture products on the north/south walls stay. */
 /* AISLES SHOP Dec23 (Pope correction): panels 1-8 become the shop.
    Old in-shop walls stripped. Interior = made modules only. */
-[['wall-gccpink',52.55,9.9,-Math.PI/2,1.9],['wall-adoption',52.55,6.1,-Math.PI/2,1.9],
- ['wall-plt222',52.55,8.0,-Math.PI/2,1.9],
- ['punk-back',49,11.88,Math.PI,3.1],
- ['aisle1-cat',49.0,6.2,0,1.8],['aisle2-gccpink',49.0,8.2,0,1.8],
- ['aisle3-gcc12',49.0,10.2,0,1.8],
- ['aisle-audiocat',45.8,6.2,Math.PI/2,1.35],
- ['aisle-gccassets',45.8,10.2,Math.PI/2,1.35],
- ['aisle-soul',45.8,8.2,Math.PI/2,1.35],
- ['checkout-module',52.2,4.9,-Math.PI/2,1.35]
+[['wall-gccpink',63.5,10.2,-Math.PI/2,3.2],['wall-adoption',63.5,6.0,-Math.PI/2,3.2],
+ ['wall-plt222',63.5,8.1,-Math.PI/2,3.2],
+ ['punk-back',52,11.88,Math.PI,4.2],
+ ['aisle1-cat',46.5,8.2,0,2.5],['aisle2-gccpink',52.0,8.2,0,2.5],
+ ['aisle3-gcc12',57.5,8.2,0,2.5],
+ ['aisle-audiocat',43.5,5.2,Math.PI/2,2.0],
+ ['aisle-gccassets',60.5,10.8,-Math.PI/2,2.0],
+ ['aisle-soul',52.0,5.0,0,1.9],
+ ['checkout-module',62.3,4.9,-Math.PI/2,2.0]
 ].forEach(function(w){
  addCast({name:w[0],x:w[1],z:w[2],ry:w[3],h:w[4],prop:true,force:true,clip:'idle'});});
 window.__shopWalls=['wall-gccpink','wall-adoption','wall-plt222','punk-back',
  'aisle1-cat','aisle2-gccpink','aisle3-gcc12','aisle-audiocat',
  'aisle-gccassets','aisle-soul','checkout-module'];
-castSign('BETTY PLUSH \u2665 SHOP',2.6,.42,'#ff2e7e','#ffffff',49,3.05,11.8,Math.PI);
-castSign('PLT 222',2.2,.42,'#191713','#ff5fa2',45.7,2.9,9.8,Math.PI/2);
-/* Fill empty aisle shelves with made 3JS characters (force-loaded) */
-[['bunnygoth-pink',47.0,0.95,6.2],['bunnygoth-lavender',51.0,0.95,6.2],
- ['bunnygoth-blue',47.0,0.95,8.2],['bunnygoth-mint',51.0,0.95,8.2],
- ['bunnygoth-black',47.0,0.95,10.2],['audiocat',51.0,0.95,10.2],
- ['bear1',49.0,1.45,6.2],['bear2',49.0,1.45,8.2],
- ['security1',49.0,1.45,10.2],['stareyes',48.0,0,6.2],
- ['starhat',50.0,0,6.2],['ponytail',50.0,0,10.2]
+castSign('BETTY PLUSH \u2665 MALL',4.2,.6,'#ff2e7e','#ffffff',52,3.25,11.8,Math.PI);
+castSign('PLT 222',3.0,.55,'#191713','#ff5fa2',40.6,3.0,8.1,Math.PI/2);
+castSign('TAP A SOUL \u2665 BUY IN ROOM',3.6,.5,'#ffc400','#191713',52,3.25,4.25,0);
+[['bunnygoth-pink',44.5,1.35,8.2],['bunnygoth-lavender',48.5,1.35,8.2],
+ ['bunnygoth-blue',50.0,1.35,8.2],['bunnygoth-mint',54.0,1.35,8.2],
+ ['bunnygoth-black',55.5,1.35,8.2],['audiocat',59.5,1.35,8.2],
+ ['bear1',46.5,2.05,8.2],['bear2',52.0,2.05,8.2],
+ ['security1',57.5,2.05,8.2],['stareyes',49.0,0,6.0],
+ ['starhat',55.0,0,10.4],['ponytail',58.5,0,6.0]
 ].forEach(function(c,i){
- addCast({name:c[0],x:c[1],y:c[2],z:c[3],ry:Math.PI,h:c[2]?0.62:1.25,
+ addCast({name:c[0],x:c[1],y:c[2],z:c[3],ry:Math.PI,h:c[2]?0.95:1.45,
   prop:!!c[2],force:true,clip:'idle',label:c[0].toUpperCase(),
   move:c[2]?{type:'bob',phase:i*.7}:{type:'dance',amp:.06,phase:i}});});
 window.__aisleCharacters=12;
@@ -6106,13 +6114,13 @@ window.__deepLink={apply:applyHash,fly:flyToStation,teleport:teleport,
 (function(){
 var DEFS=[
  {key:'pink-poison',label:'Pink Poison ♥',col:'Soft Pink Bunny',
-  src:'b64:companions/soft-pink-bunny.glb.b64',h:.50,dist:2.0,side:-.52,
+  src:'b64:companions/soft-pink-bunny.glb.b64',h:.42,dist:3.6,side:-1.25,
   k:2.4,hop:7.5,phase:0,fallback:0xff5fa2},
  {key:'star-cat',label:'Star-cat ★',col:'Star-cat',
-  src:'b64:companions/star-cat.glb.b64',h:.46,dist:2.25,side:.55,
+  src:'b64:companions/star-cat.glb.b64',h:.40,dist:3.8,side:1.25,
   k:2.1,hop:8.4,phase:2.1,fallback:0x8a5cff},
  {key:'drippy',label:'Drippy 💧',col:'Drippy',
-  src:'b64:companions/drippy.glb.b64',h:.44,dist:2.9,side:.02,
+  src:'b64:companions/drippy.glb.b64',h:.38,dist:4.6,side:.0,
   k:1.8,hop:6.6,phase:4.2,fallback:0x00c2a8}];
 var reducedMotion=false;
 try{reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
@@ -6128,7 +6136,7 @@ function tagSprite(text){
  x.font='900 52px Archivo,Arial';x.fillText(text,256,66);
  var tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;
  var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthWrite:false}));
- sp.scale.set(.60,.15,1);return sp;}
+ sp.scale.set(.44,.11,1);return sp;}
 function fallbackBody(def){
  var g=new THREE.Group();
  var mat=new THREE.MeshStandardMaterial({color:def.fallback,roughness:.85});
@@ -6306,28 +6314,28 @@ function fromPrice2(col){
    the existing shop boards (y .36/1.04/1.72/2.40 + top 3.08). */
 var slots=[];
 WDB.still.forEach(function(col,i){
- slots.push({col:col,x:45.95+i*.51,y:2.43,z:11.55,ry:Math.PI,h:.44,kind:'still'});});
+ slots.push({col:col,x:43.2+i*1.45,y:2.43,z:11.55,ry:Math.PI,h:.62,kind:'still'});});
 var cols=WDB.cols.slice();
 var north=cols.splice(0,24);
 north.forEach(function(col,i){
  var r=Math.floor(i/8),c=i%8;
- slots.push({col:col,x:46.1+c*.83,y:.39+r*.68,z:11.52,ry:Math.PI,h:.58,kind:'cols'});});
+ slots.push({col:col,x:43.0+c*2.55,y:.39+r*.68,z:11.45,ry:Math.PI,h:.85,kind:'cols'});});
 var south=cols.concat([WDB.gcc]);
 south.forEach(function(col,i){
  var r=Math.floor(i/8),c=i%8;
- slots.push({col:col,x:46.1+c*.83,y:.39+r*.68,z:4.48,ry:0,h:.58,
+ slots.push({col:col,x:43.0+c*2.55,y:.39+r*.68,z:4.62,ry:0,h:.85,
   kind:col[1]==='gcc'?'gcc':'cols'});});
 /* Booboo six — Pope Dec 23 2026 get them up NOW. Display shelf only:
    no Stripe/manifest yet, tap shows honest staging card, no fake buy. */
 [['Booboo','booboo'],['Booboo Noir','booboo-noir'],['Booboo Café','booboo-cafe'],
  ['Booboo Nurse','booboo-nurse'],['Booboo Star','booboo-star'],['Booboo Cherry','booboo-cherry']]
 .forEach(function(b,i){
- slots.push({col:[b[0],'booboo',null,[],b[1]],x:52.45,y:1.02,z:5.35+i*.92,ry:-Math.PI/2,h:.62,kind:'booboo'});});
+ slots.push({col:[b[0],'booboo',null,[],b[1]],x:40.85,y:1.02,z:5.0+i*1.15,ry:Math.PI/2,h:.9,kind:'booboo'});});
 /* ---- kill the pictures: legacy shop planes + Still tiles + tags */
 var killedPics=0;
 for(var pi=pegHit.length-1;pi>=0;pi--){
  var m=pegHit[pi],wp=new THREE.Vector3();m.getWorldPosition(wp);
- var legacy=m.userData.concept<64&&wp.x>=45&&wp.x<53&&(wp.z>11.5||wp.z<4.5);
+ var legacy=m.userData.concept<64&&wp.x>=40&&wp.x<64&&(wp.z>11.5||wp.z<4.5);
  var stillTile=m.userData.concept>=90100&&m.userData.concept<90113;
  if(legacy||stillTile){m.visible=false;pegHit.splice(pi,1);killedPics++;}}
 scene.traverse(function(o){
@@ -6339,10 +6347,10 @@ scene.traverse(function(o){
 var group=new THREE.Group();group.name='hero-shelves';scene.add(group);
 (function(){var board=new THREE.Mesh(new THREE.BoxGeometry(.34,.08,5.9),
  new THREE.MeshStandardMaterial({color:0x2a0a3a,roughness:.7}));
- board.position.set(52.5,.98,7.65);group.add(board);
+ board.position.set(40.8,.98,7.9);board.rotation.y=Math.PI/2;group.add(board);
  var sign=new THREE.Mesh(new THREE.PlaneGeometry(2.6,.34),
   new THREE.MeshBasicMaterial({map:labelTex('BOOBOO · NEW SOULS','#ffc400','#191713'),side:THREE.DoubleSide}));
- sign.position.set(52.55,2.02,7.65);sign.rotation.y=-Math.PI/2;group.add(sign);})();
+ sign.position.set(40.75,2.3,7.9);sign.rotation.y=Math.PI/2;group.add(sign);})();
 var heroes=[],hitMeshes=[];
 var heroMat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.88,metalness:0});
 function mergeVertexColor(obj){
@@ -6378,15 +6386,14 @@ slots.forEach(function(s,i){
  wrap.name='hero-'+heroSlug(s.col);group.add(wrap);
  /* fallback picture, only until the GLB lands */
  var fb=new THREE.Mesh(new THREE.PlaneGeometry(s.h*1.05,s.h),
-  new THREE.MeshBasicMaterial({map:window.__placeholderTex(s.col[0].toUpperCase().slice(0,18))}));
+  new THREE.MeshBasicMaterial({map:window.__placeholderTex(s.col[0].toUpperCase().slice(0,18)),side:THREE.FrontSide}));
  fb.position.set(0,s.h/2,-.16);wrap.add(fb);
- if(s.col[2]&&s.col[2].indexOf('data:')!==0)
-  window.__lazyPicture(fb,s.col[2],26,s.col[0].toUpperCase().slice(0,18));
+ fb.visible=false; /* MALL: pictures on shelves stupid - 3JS only */
  /* name + from-price tag on the shelf edge */
  var tag=new THREE.Mesh(new THREE.PlaneGeometry(Math.min(.8,s.h*1.5),.15),
   new THREE.MeshBasicMaterial({map:labelTex(
    s.col[0].replace(' — Still Plush','').toUpperCase()+(s.kind==='booboo'?' - NEW SOUL':' - $'+fromPrice2(s.col)),
-   '#ffc400','#191713'),side:THREE.DoubleSide}));
+   '#ffc400','#191713'),side:THREE.FrontSide}));
  tag.position.set(0,-.02,.30);wrap.add(tag);
  /* fat-finger hit box rides the wrap, tap via existing pegHit path */
  var hit=new THREE.Mesh(new THREE.BoxGeometry(Math.max(.5,s.h*1.15),s.h+.18,.55),
@@ -6428,20 +6435,21 @@ function loadHero(h){
    h.body=body;h.loaded=true;h.fb.visible=false;
   }catch(e){h.failed=true;}
   pump();
- },undefined,function(){active--;h.failed=true;h.loading=false;pump();});
+ },function(){active--;h.failed=true;h.loading=false;pump();},1);
 }
 function pump(){
- if(active>=3)return;
+ if(active>=6)return;
  var pending=heroes.filter(function(h){return !h.loaded&&!h.loading&&!h.failed;});
  pending.sort(function(a,b){
   var da=Math.hypot(a.slot.x-cur.pos.x,a.slot.z-cur.pos.z);
   var db=Math.hypot(b.slot.x-cur.pos.x,b.slot.z-cur.pos.z);
   return da-db;});
- while(active<3&&pending.length)loadHero(pending.shift());
+ while(active<6&&pending.length)loadHero(pending.shift());
+ window.__heroProof={slots:heroes.length,loaded:heroes.filter(function(h){return h.loaded}).length,failed:heroes.filter(function(h){return h.failed}).length};
 }
 setInterval(function(){
- var near=cur.pos.x>36&&cur.pos.x<62;
- group.visible=cur.pos.x>38&&cur.pos.x<60;
+ var near=cur.pos.x>34&&cur.pos.x<70;
+ group.visible=cur.pos.x>34&&cur.pos.x<70;
  if(near&&!loadStarted){loadStarted=true;pump();}
  else if(near)pump();
 },400);
@@ -7065,7 +7073,7 @@ function frame(){requestAnimationFrame(frame);
  __prevFrameMs=nowMs;lastFrameMs=nowMs; window.__frames=(window.__frames||0)+1;
  try{
  var t=(nowMs-start)/1000;walkStep(nowMs,dt);
- goal.pos.y=Math.max(.95,Math.min(2.0,goal.pos.y));
+ goal.pos.y=Math.max(.95,Math.min(goal.pos.x>39&&goal.pos.x<65?5.2:2.0,goal.pos.y));
  cur.pos.copy(goal.pos); /* solid walls: camera never lerps through a wall */
  var dy=((goal.yaw-cur.yaw+Math.PI*3)%(Math.PI*2))-Math.PI;
  var sm=1-Math.exp(-dt*14); /* frame-rate independent turning */
@@ -7322,7 +7330,7 @@ function installCPLGalaxy(THREE, scene, opts = {}) {
   if(t-lastCheck<1)return;lastCheck=t;
   screens.forEach(function(tv){
    var wp=new THREE.Vector3();tv.screen.getWorldPosition(wp);
-   if((wp.x>13.2&&wp.x<44.8)||wp.x>53.2)return; /* THREE-ROOMS */
+   if((wp.x>13.2&&wp.x<39.5)||wp.x>64.5)return; /* THREE-ROOMS */
    var d=wp.distanceTo(camera.position);
    if(d<20){
      if(tv.label.indexOf('THEATER')===0&&!tv.__loaded){tv.setChan(tv.chan);}
@@ -7446,7 +7454,7 @@ function installCPLGalaxy(THREE, scene, opts = {}) {
   screens.forEach(function(tv){
    if(!tv.__glMain)return;
    var wp=new THREE.Vector3();tv.screen.getWorldPosition(wp);
-   if((wp.x>13.2&&wp.x<44.8)||wp.x>53.2)return; /* THREE-ROOMS */
+   if((wp.x>13.2&&wp.x<39.5)||wp.x>64.5)return; /* THREE-ROOMS */
    var d=wp.distanceTo(camera.position);
    if(d<20){
     if(!tv.__loaded||!tv.video.src)tv.setChan(tv.chan||0);
@@ -7731,9 +7739,9 @@ var STOPS=[
  {st:'mfg',name:'Manufacturing',sub:'where every soul is made',buy:null,
   pos:[5.6,2.5,4.6],look:[9.6,.9,10.2],doorOut:13},
  {st:'shop',name:'The Shop \u00b7 Main Room',sub:'tap a soul \u00b7 $100 / $400 / $800 / $650',buy:'flagship',
-  pos:[45.3,2.7,4.4],look:[50.2,.9,9.2],doorOut:53},
+  pos:[45.35,3.35,4.45],look:[49.9,.75,9.1],doorOut:53}, /* SHOP FRAMING Dec23 */
  {st:'shop',name:'Still Plush Wall',sub:'13 lips \u00b7 tap a lip \u00b7 each its own set',buy:'still',
-  pos:[46.4,2.2,6.6],look:[49.8,2.05,11.8],doorOut:53}];
+  pos:[45.7,2.7,5.3],look:[49.3,2.1,11.7],doorOut:53}];
 var START=2; /* THREE-ROOMS: shop is the main room, boot inside it */ /* Pope: starts INSIDE the shop */
 var BUY={
  flagship:{label:'♥ Buy $100–$1,950',fn:function(){if(window.__waveShop)window.__waveShop.openShelf('flagship');}},
@@ -7943,9 +7951,43 @@ var startT=START;
 try{var rm=(location.hash.match(/room=([a-z0-9]+)/)||[])[1];
  if(rm&&rm!=='shop')for(var j=0;j<STOPS.length;j++)
   if(STOPS[j].st===rm){startT=j;break;}}catch(e){}
-enter(startT);
+/* MALL 3X: scroll world removed - one main room, drag look, walk */
+active=false;document.body.classList.remove('scroll-tour');
+mapBtn.style.display='none';cap.style.display='none';buyBtn.style.display='none';
+prog.style.display='none';resumeBtn.style.display='none';
+(function(){
+ var pose={pos:[41.8,2.75,6.0],look:[57,0.35,9.6]};
+ var rm=(location.hash.match(/room=([a-z0-9]+)/)||[])[1];
+ if(rm==='center'||rm==='front'||rm==='main')pose={pos:[-4.2,2.45,3.3],look:[1.6,.8,-2.6]};
+ if(rm==='mfg'||rm==='manufacturing')pose={pos:[5.6,2.5,4.6],look:[9.6,.9,10.2]};
+ goal.pos.set(pose.pos[0],pose.pos[1],pose.pos[2]);cur.pos.copy(goal.pos);
+ var dx=pose.look[0]-pose.pos[0],dy=pose.look[1]-pose.pos[1],dz=pose.look[2]-pose.pos[2];
+ goal.yaw=cur.yaw=Math.atan2(-dx,-dz);goal.pitch=cur.pitch=Math.atan2(dy,Math.hypot(dx,dz));
+ if(typeof camera!=='undefined'){camera.fov=innerWidth<innerHeight?80:62;camera.updateProjectionMatrix();}
+ var ui=document.createElement('div');ui.id='mallUI';
+ ui.innerHTML='<div id="mallTitle">BETTY PLUSH \u2665 MALL</div>'+
+ '<div id="mallHint">Drag to look \u00b7 tap a soul to buy \u00b7 walk the aisles</div>'+
+ '<div id="mallBtns"><button data-r="center">Front</button>'+
+ '<button data-r="mfg">Manufacturing</button>'+
+ '<button data-r="shop" class="on">\u2665 Mall</button>'+
+ '<button id="mallBuy">Buy $100\u2013$1,950</button></div>';
+ var st=document.createElement('style');
+ st.textContent='#mallUI{position:fixed;inset:auto 0 0 0;z-index:130;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 10px calc(12px + env(safe-area-inset-bottom,0px));pointer-events:none}'+
+ '#mallTitle{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:rgba(20,10,30,.82);color:#ff8fc0;border:2px solid #ffc400;border-radius:999px;padding:7px 18px;font:900 17px Archivo,Arial;white-space:nowrap}'+
+ '#mallHint{background:rgba(16,5,24,.72);color:#fff;border-radius:999px;padding:6px 14px;font:800 13px Archivo,Arial}'+
+ '#mallBtns{display:flex;gap:7px;pointer-events:auto;flex-wrap:wrap;justify-content:center}'+
+ '#mallBtns button{min-height:52px;border:3px solid #191713;border-radius:999px;background:#fffdf6;color:#191713;font:900 15px Archivo,Arial;padding:10px 16px;cursor:pointer;box-shadow:3px 3px 0 #191713}'+
+ '#mallBtns button.on{background:#ffc400}#mallBuy{background:#ff2e7e!important;color:#fff!important}'+
+ '#tourChoice,#tourBar,#tourStart,#tourResume,#shopGo,#soulDirBtn,#soulShareBtn,#buyThisRoom,#shopPill,#waveZones,#prompt,.hud,.note,.drag,#modelStatus{display:none!important}'+'#joy{opacity:.55;transform:scale(.8);transform-origin:bottom left}';
+ document.head.appendChild(st);document.body.appendChild(ui);
+ ui.querySelectorAll('button[data-r]').forEach(function(b){
+  b.addEventListener('click',function(){location.hash='room='+b.getAttribute('data-r');location.reload();});});
+ document.getElementById('mallBuy').addEventListener('click',function(){
+  if(window.__waveShop)window.__waveShop.openShelf('flagship');});
+ window.__mall={rooms:['center','mfg','shop'],scroll:false,width:24,
+  pose:pose};})();
 window.__scrollTour={
- version:'THREE-ROOMS-SHOP-MAIN',
+ version:'MALL-3X-NO-SCROLL',
  stops:STOPS.map(function(s){return{name:s.name,st:s.st,pos:s.pos,look:s.look,buy:s.buy};}),
  state:function(){return{active:active,t:+tCur.toFixed(3),target:+tTarget.toFixed(3),
   near:Math.round(tCur),caption:cap.textContent,
