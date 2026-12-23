@@ -106,302 +106,7 @@ body.ui-hidden .hud,body.ui-hidden .note{opacity:0;pointer-events:none}
 <div id="joy" aria-label="Walk joystick"><div id="joyKnob"></div><span>WALK</span></div></header>
 
 
-<section class="remotes" id="remotes"><div class="wrap">
-<h2>Four TVs. Four remotes.</h2>
-<p>Each TV has a tiny physical remote in the room with 10 buttons — three in the main room, one in the design room. Touch it and a child card pops up with 12 tiny media cards — pick one and it plays on that TV only. 4 TVs × 4 remotes × 10 buttons × 12 media picks. Pope's note: the remotes were too big — shrunk in the art pass. The bottom menu IS the remote: hidden until you hit a controller in the room, then it pops up; ✕, tap outside, or Esc closes it. Walk anywhere with the joystick + drag-look, through the door, both rooms.</p>
-<p><button class="copy" id="allProductsBtn">🖱 All products — same card as clicking the mouse</button></p>
-<div class="remote-grid" id="remoteGrid"></div>
-</div></section>
-<main>
-<section id="store"><h2 class="big">Betty Plush — we collect souls, now we sell souls</h2>
-<p class="lede">Adult plush fashion, grown and edgy. Every piece carries the stitched mark. Walk the Living Office, tap a soul on the shop wall, and preorder right there.</p>
-<div class="grid">
-<div class="card yellow"><h3>Flagship collections</h3><p>Keychain $100 · Plushie $400 · Purse $800 · Book Bag $650 · Full Soul Collection Set $1,950.</p></div>
-<div class="card"><h3>Entry tier</h3><p>Cube, Donut, Paw, Pixel Bunny, Dream-eater — Keychain $30 · Plushie $120 · Purse $240 · Book Bag $195 · Full set $585. A separate way in, never lesser.</p></div>
-<div class="card"><h3>God Crown Cash</h3><p>God, Crown, and Cash — trio set only $999. Detachable attachments $75 / $60 / $195 / $240.</p></div>
-<div class="card plum"><h3>Still Plush</h3><p>Thirteen dripping-lip collections, each its own full set — grill, lip, and nail as one design. Find them on the shop wall.</p></div>
-</div>
-<p style="font-size:22px;font-weight:900;margin-top:22px">Preorder — ships after March 25, 2027. Full refund if your piece never ships. Store launch March 25, 2027.</p>
-<p><button class="copy" onclick="document.querySelector('[data-st=shop]').click();window.scrollTo({top:0,behavior:'smooth'})">🖱 Enter the shop</button></p>
-</section>
-<details id="buildlog" style="margin:10px 0 30px"><summary style="font-weight:900;font-size:19px;cursor:pointer;padding:12px 0">Inside the build — room notes, specs &amp; asset credits</summary>
-<section><h2 class="big">The law of this room</h2>
-<p class="lede">Every link Pope gives is a SOUL NOTE. This room holds them — so Betty builds what Pope is actually trying to build.</p>
-<div class="grid">
-<div class="card yellow"><h3>One piece at a time</h3><p>The problem was too much at one time. Work ONE piece, make it perfect, keep adding. Nothing else gets built until the piece in front of us is right.</p></div>
-<div class="card"><h3>First: the room itself</h3><p>Pink floor, turquoise walls, three large flat-screen TVs — and an open door in the fourth wall into a second room: pink walls, turquoise floor, the RWW Design platform built walkable. Computer workstation, mannequin, pegboard, glass capsule, Collection Agency stitch machine, its own TV, and a huge neon spinning globe.</p></div>
-<div class="card"><h3>Then: Soul Note № 1</h3><p>The RWW link goes on the wall first. We walk inside <em>that</em> piece and make it a living world before any other soul note enters the room.</p></div>
-</div>
-
-<h3 style="font-size:32px;margin:36px 0 6px">Soul Note board</h3>
-<div class="board">
-<div class="card yellow"><h3>№ 1 — RWW Design platform</h3><p><b>Building now.</b> First piece inside the room. Walk inside it, make it perfect.</p><p><a href="https://dribbble.com/Elephant_Elements" target="_blank" rel="noopener">Mike Somin on Dribbble ↗</a></p></div>
-<div class="card"><h3>№ 2 — RWW Manufacturing platform</h3><p><b>Built — Room 3, through the capsule-side door.</b> Intake machine, conveyor of varied Betty Plush clothing with real product pictures, factory block, pink heart/money-bag cartons, real animated sewing workers, NYC toy model on a table, and a worker who carries packages to the design-room space chute. Room 4 beyond it: the walk-inside Khrushchevka kitchen.</p><p><a href="https://dribbble.com/shots/26041681-RWW-Infographic-3-Manufacturing-platform" target="_blank" rel="noopener">RWW Infographic | 3. Manufacturing platform ↗</a></p></div>
-<div class="card"><h3>№ 3 — Sketchfab rooms</h3><p>NYC toy table, walk-inside Khrushchevka kitchen, breakfast, Sketchfab couch/plants/mannequin (in Betty Plush clothes), 10 God Crown Cash posters. Pope cut the rest: Sketchfab desk, chair, coffee table, cupboard, computer and the destroyed-city skybox are OUT — the originals are back and the walk is clear. Credits below.</p></div>
-</div>
-<h3 style="font-size:32px;margin:36px 0 14px">What the room holds</h3>
-<div class="slots">
-<div class="slot"><b>Soul Notes</b><span>Every link Pope sends, pinned with what he said about it.</span></div>
-<div class="slot"><b>Pictures</b><span>Reference images Pope sends, framed on the wall.</span></div>
-<div class="slot"><b>Videos</b><span>Clips that show the motion he means.</span></div>
-<div class="slot"><b>Screenshots</b><span>Exact frames to match, not vibes to guess.</span></div>
-<div class="slot"><b>Prompts</b><span>The optimized builder prompt for each piece.</span></div>
-</div></section>
-
-<section><h2 class="big">Soul Note № 1 — the RWW reference, analyzed exact</h2>
-<p class="lede">Mike Somin's RWW infographic series: numbered platforms — 1 Marketplace, 2 Design, 3 Manufacturing, 4 Sourcing &amp; Procurement, 6 Logistics &amp; Transportation, 7 Distribution &amp; Order Fulfillment. Pope pointed at the Design platform.</p>
-<table><tr><th>What it is</th><th>Exact read</th><th>What the builder must do</th></tr>
-<tr><td><b>Composition</b></td><td>One floating isometric platform island per shot. Everything lives on that slab; nothing floats off it. Generous empty margin around the island.</td><td>One platform island, same footprint discipline. Camera orbits the island; scroll travels platform to platform.</td></tr>
-<tr><td><b>Camera</b></td><td>Isometric, ~30° grid, looking down at roughly 35–45°. No perspective drama, no fisheye.</td><td>Start at that exact angle. Drag to orbit, but always returnable to the hero angle.</td></tr>
-<tr><td><b>Palette</b></td><td><span class="sw" style="background:#d8dde2"></span>Cool grey zones <span class="sw" style="background:#ffc400"></span>Signal yellow zones <span class="sw" style="background:#2b2f36"></span>Charcoal structure <span class="sw" style="background:#ffffff"></span>White props</td><td>Grey/yellow zoning is the identity. Zones are color-coded areas of the slab, not decoration sprinkled on top.</td></tr>
-<tr><td><b>Props</b></td><td>Tiny, dense, detailed: desks, screens, shelving, crates, vehicles, machinery, little people. Every prop reads at thumbnail size.</td><td>Modeled props with real silhouettes — beveled, textured, detailed. No generic blocks, cubes or squares standing in for things.</td></tr>
-<tr><td><b>Labels</b></td><td>Infographic callouts with leader lines pointing at zones. Big number, short name.</td><td>Labels anchored in 3D to their zone, readable on a phone, never covering the island.</td></tr>
-<tr><td><b>Light &amp; shadow</b></td><td>Clean studio light, soft contact shadows, flat matte surfaces. The data breathes but hits hard.</td><td>Matte PBR, baked soft shadows, one key light. No glow, no aurora, no dark mode wash.</td></tr>
-<tr><td><b>Spacing</b></td><td>Tight internal spacing, clear paths between zones, nothing overlapping.</td><td>Paths are designed, not leftover. People and vehicles move along them.</td></tr>
-</table>
-<div class="card plum" style="margin-top:20px"><h3>Order of building — do not skip ahead</h3><p><b>1.</b> The exact grey/yellow RWW base, living and walkable. <b>2.</b> Only then, slowly add: velvet plum, Betty, PLT, the women. Each addition is its own piece, made perfect before the next.</p></div>
-</section>
-
-<section><h2 class="big">The room: materials &amp; texturing spec</h2>
-<div class="grid">
-<div class="card"><h3>Shell — Blender-modeled</h3><ul><li>Beveled walls, floor and trim — no knife-sharp CG edges</li><li>Baseboards and crown molding, clean and simple</li><li>Three large flat-screen TVs wall-mounted, one per wall on three walls</li><li>Fourth wall: open door into the design room — pink walls, turquoise floor, TV 4 + remote, neon globe</li><li>Export GLB, real-world scale, origin at floor center</li></ul></div>
-<div class="card"><h3>Materials — matte PBR</h3><ul><li><b>Pink floor</b> — pink planks, matte, real grain</li><li><b>Turquoise walls</b> — turquoise plaster, matte</li><li>TV screens: glass front, dark beveled frame, wall mount</li><li>Every surface: diffuse + normal + roughness + AO maps</li><li>Baked soft shadows; no shiny plastic look</li></ul></div>
-<div class="card"><h3>Textures — CC0 sets</h3><ul><li>ambientCG &amp; Poly Haven texture sets (CC0), tinted pink / turquoise</li><li>Full set per surface, not a lone color map</li><li>Texel density matched across the room</li><li>Record the exact set name per surface</li></ul></div>
-<div class="card"><h3>Screens that PLAY VIDEO</h3><ul><li>Every TV is a real video screen — Three.js <b>VideoTexture</b></li><li>Tap a TV to play / pause that screen</li><li>Each TV has its OWN tiny remote in the room — 10 buttons</li><li>Touch a remote: child card pops up with 12 tiny media cards; pick one, it plays on that TV only</li><li>Soul-note videos play on the room screens</li><li>Screens show advertisements and the products we are making</li></ul></div>
-<div class="card yellow"><h3>What is NOT in the room yet</h3><ul><li>Main room: walls, pink floor, turquoise walls, three TVs, open door</li>
-<li>Through the open door: the design room — workstation left, mannequin/pegboard/tech-pack center, glass capsule right, Collection Agency stitch machine foreground, TV + remote, huge neon spinning globe</li><li>No shelves, no clutter beyond the workstation</li><li>Soul Note № 2 Manufacturing is Room 3; Room 4 is the Khrushchevka kitchen</li><li>Betty character herself — placeholder Rocketbox people for now, not claimed</li><li>The fourth wall holds only the open door to the design room</li></ul></div>
-</div></section>
-
-<section><h2 class="big">Assets: check these sources first</h2>
-<p class="lede">Before modeling from scratch, check for real assets. License is per asset — read it on the exact asset page, every time.</p>
-<div class="grid">
-<div class="card"><h3>Sketchfab</h3><p>Biggest catalog. Filter downloadable + Creative Commons. <b>CC0 / CC BY only</b> for this build; credit CC BY creators. No NC, no ND, no editorial.</p><p><a href="https://help.sketchfab.com/en/articles/16152217-downloading-3d-models" target="_blank" rel="noopener">Sketchfab download &amp; license rules ↗</a></p></div>
-<div class="card"><h3>Poly Haven</h3><p>Models, textures and HDRIs, all CC0 — commercial use, no credit required. First stop for room props and PBR sets.</p><p><a href="https://polyhaven.com/license" target="_blank" rel="noopener">Poly Haven license ↗</a></p></div>
-<div class="card"><h3>ambientCG</h3><p>PBR materials, HDRIs and some models under CC0 1.0. First stop for pink plank and turquoise plaster texture sets.</p></div>
-<div class="card"><h3>Quaternius</h3><p>Free low-poly kits, handmade in Blender. Packs are CC0 or QAL — check which one the pack carries before using it.</p></div>
-<div class="card"><h3>Kenney</h3><p>Clean low-poly kits, CC0, GLB in most packs. Good for matching-style props; keep the pack's colormap texture with the models.</p></div>
-<div class="card yellow"><h3>Fab placeholder replacements — checked Dec 17</h3>
-<p>Pope picked seven free Fab assets to replace the placeholders. Every listing is real, but Fab downloads sit behind an Epic account sign-in, and no account was created or used — so <b>nothing below was downloaded</b>. The room instead carries modeled equivalents built to the same spec: detailed desk + computer set, seated designer, dress-form mannequin, tool pegboard, TVs, neon globe. Glass capsule and stitch machine stay modeled — no sci-fi capsule, no vintage sewing substitute.</p>
-<ul>
-<li><a href="https://www.fab.com/listings/af66091b-0db5-4886-bec6-e599ad6f35a4" target="_blank" rel="noopener">Office Work ↗</a> — desk/chair/computer bundle, CC BY, GLB. Credit the creator on the listing when downloaded.</li>
-<li><a href="https://www.fab.com/listings/7b655095-ca5c-444a-b553-c1c4a85b4925" target="_blank" rel="noopener">Sewing Mannequin ↗</a> — CC BY, GLB. Credit the creator on the listing when downloaded.</li>
-<li><a href="https://www.fab.com/listings/72419306-c842-4ba6-8a73-6b8e26fa0950" target="_blank" rel="noopener">Sitting People ×5 ↗</a> — seated figures, Personal tier free (≤$100k revenue), GLB.</li>
-<li><a href="https://www.fab.com/listings/e2d0df87-0ac6-410a-894e-388edc7ea6ef" target="_blank" rel="noopener">Sleek All-in-One Computer Set ↗</a> — monitor/keyboard/mouse, GLB; verify tier on the listing.</li>
-<li><a href="https://www.fab.com/listings/26d2bbee-86d8-4672-91e9-9a66faa6af54" target="_blank" rel="noopener">Tool Storage Board ↗</a> — pegboard, Personal tier, GLB.</li>
-<li><a href="https://www.fab.com/listings/9703498c-537f-4906-b6ac-8afc9a6a6085" target="_blank" rel="noopener">Game Ready UHD Curved TV ↗</a> — GLB; verify tier on the listing.</li>
-<li><a href="https://www.fab.com/listings/94009d77-012a-4a83-a8e3-6e49a54a7e19" target="_blank" rel="noopener">Antique Globe ↗</a> — verify tier/format on the listing. Our globe stays neon spinning.</li>
-</ul>
-<p>“From Free” on Fab means the Personal tier is free and Professional is paid — use a From-Free asset only while the Personal tier qualifies. With Pope's Epic account, these can be downloaded, credited, and swapped in one piece at a time.</p></div>
-<div class="card yellow"><h3>Sketchfab picks — real GLBs downloaded Dec 17</h3>
-<p>Pope signed in to Sketchfab and the real models came down, compressed/decimated for phone. <b>Pope's Dec 18 cut:</b> only the kitchen, couch, plants and mannequin stay — the Sketchfab desk, chair, coffee table, cupboard, computer and destroyed-city skybox were removed and the originals restored (the skybox sphere was the real-city blocker in the middle of Manufacturing). Kept models are CC BY 4.0 — credit each author:</p>
-<ul>
-<li><a href="https://sketchfab.com/3d-models/new-york-city-lower-manhattan-and-brooklyn-map-af1aa7ea26ba4e79a30c34fd3a9888ab" target="_blank" rel="noopener">NYC Lower Manhattan &amp; Brooklyn map ↗</a> — Richard O, CC BY, OpenStreetMap data. The one that got away: 515MB download failed, so Room 3 keeps the modeled toy model on the table.</li>
-<li><a href="https://sketchfab.com/3d-models/khrushchevka-kitchen-just-stepped-out-for-bread-5178d01f5cda48db94ba92fe88df4a55" target="_blank" rel="noopener">Khrushchevka Kitchen: Just Stepped Out for Bread ↗</a> — artem5763, CC BY 4.0. <b>Real model</b> in Room 4, scaled to a real room you <b>walk inside</b> (491k → ~180k triangles, textures downscaled). Destroyed-city ceiling removed — replacement is Pope's pick later.</li>
-<li><a href="https://sketchfab.com/3d-models/breakfast-special-14f1c741bd0f4c6080a9f8aad443529a" target="_blank" rel="noopener">Breakfast Special ↗</a> — ehcawen, CC Attribution-<b>NonCommercial</b>: commercial use not permitted, so the kitchen-table breakfast is a fresh modeled commercial-safe equivalent.</li>
-<li><a href="https://sketchfab.com/3d-models/elm-low-poly-sofa-f36f413e0ab04b9aabee09eea288002d" target="_blank" rel="noopener">Elm low poly sofa ↗</a> — L_Krajewski, CC BY 4.0. Room 1 sofas ×2.</li>
-<li><a href="https://sketchfab.com/3d-models/potted-plant-83986836419445edb3e507b9eb0c786b" target="_blank" rel="noopener">Potted Plant ↗</a> — laanita, CC BY 4.0. Rooms 1, 2 and 4.</li>
-<li><a href="https://sketchfab.com/3d-models/store-mannequin-a404eb4a7297442d8168004cae1568ee" target="_blank" rel="noopener">Store mannequin ↗</a> — A-in Architecture, CC BY 4.0. Room 1, dressed in Betty Plush clothes.</li>
-<li><b>Real animated people</b> — placeholder women for now while better people are hunted: Microsoft Rocketbox avatars (MIT, © 2020 Microsoft; license in assets/models/ROCKETBOX-LICENSE.txt), animated in-house with typing, sewing, idle, walk and carrying clips, meshopt + WebP for phone, every woman clamped to normal human height (about 1.7 m). Designer typing, island typing, sewing line, greeter, cashier, runway and the east rooms all use them. The pink package lady (Xbot, Adobe Mixamo via the <a href="https://threejs.org/examples/" target="_blank" rel="noopener">three.js examples ↗</a>) stays for now — Pope said fix her later. Money bags are modeled in-house (canvas $/heart texture, rope knot, coins), not a downloaded model.</li>
-<li><b>222 Lounge</b> — new first-class room at the end of the hall (x241–251): curved velvet sofas, curved bar, bar stools, oval coffee table and the 222 jet are Blender-authored GLBs made in-house for the lounge proof, lazy-loaded only when you walk near; floor/wall PBR textures resized for phone. No bloom pass — emissive cove strips, gold ring pendants and contact shadows fake the glow so the phone stays fast.</li>
-</ul></div>
-<div class="card yellow"><h3>The license rule</h3><p>Every asset that enters the room gets logged: source, author, license, link, credit line. If the license can't be read on the asset's own page, the asset doesn't go in.</p></div>
-</div></section>
-
-<section><h2 class="big">The builder prompt — copy this, give it to the builder</h2>
-<p>This creative space <em>is</em> the prompt. When it's done, we hand it to a builder as-is.</p>
-<button class="copy" id="copyBtn">Copy the builder prompt</button> <span id="copied" role="status"></span>
-<pre id="prompt">BUILD: Living Office Space — Piece 1: the room, then Soul Note No.1 (RWW)
-
-WHO THIS IS FOR
-Pope. Every link he gives is a SOUL NOTE. The Living Office Space holds his
-soul notes/links, pictures, videos, screenshots and prompts — a little piece
-of his brain the builder uses to build what he is actually trying to build.
-The problem before was too much at one time. WORK ONE PIECE AT A TIME, make
-each piece perfect, keep adding. Do not build ahead.
-
-STEP 1 — THE ROOM (only this, nothing more)
-A real room in Three.js that Pope walks INSIDE of. Camera moves around IN
-the scene, looking around at the walls — never a slideshow, never stills,
-never flat cards, never generic blocks/squares/cubes standing in for things.
-ONLY things inside now:
-- Walls: TURQUOISE plaster, matte PBR.
-- Floor: PINK planks, matte PBR, real grain.
-- THREE large flat-screen TVs, wall-mounted, one on each of three walls.
-- The FOURTH wall has an OPEN DOOR into a SECOND ROOM: pink walls,
-  turquoise floor (inverse of the main room). Walk through the door.
-  Second room = Soul Note No.1 RWW Design platform, walkable, grey/yellow:
-  design workstation LEFT (upright T-shirt design screen, yellow print
-  area, desk, keyboard, tablet, chair, seated designer in yellow),
-  mannequin + pegboard + tech-pack CENTER, glass capsule RIGHT,
-  Collection Agency stitch machine FOREGROUND, another TV on its wall with its own
-  remote, and a HUGE neon spinning globe of Earth overhead.
-- Shell modeled in Blender: beveled walls/floor/trim, baseboards, crown
-  molding. Export GLB, real-world scale.
-- Texture sets from ambientCG / Poly Haven (CC0): diffuse + normal +
-  roughness + AO for every surface, tinted pink floor / turquoise walls.
-  Baked soft shadows.
-SCREENS ARE VERY IMPORTANT — THEY MUST PLAY VIDEO:
-- Every TV screen is a Three.js VideoTexture playing real video.
-- Tap a TV to play/pause that screen. Play-all control too.
-- Soul-note videos play on the room screens.
-- BIG TV BEHIND THE DESIGNER: flowing slideshow of ALL products using
-  ACTUAL product pictures (catalog photos as screen textures).
-  NO typography / text-only screens, ever.
-- Her laptop shows the Soul Economy page.
-- Click the mouse: child card, all products grid, real pictures +
-  name + price, tap for detail/buy, close and keep walking.
-- Pegboard sheets: future soul product pictures, tap = concept card.
-- Signage: THE COLLECTION AGENCY.
-- Design room furniture is the RWW Design platform piece. One piece, perfect.
-- The full computer workstation lives inside the design room (left).
-- EACH TV GETS ITS OWN TINY PHYSICAL REMOTE IN THE ROOM, 10 BUTTONS.
-  (Pope: the remotes are too big — shrink them later.)
-- THE BOTTOM MENU IS THE REMOTE: hidden by default, pops up ONLY when
-  Pope hits a controller/remote in the room, clear close (X / tap
-  outside / Esc). It must not take away from the build.
-- WALKING IS THE WHOLE POINT: joystick + drag-look, walk place to
-  place inside and around both rooms, through the open door, with
-  collision. Verify on a phone viewport.
-- OPEN SPACE (room 2, Pope final Dec 18): NO ceiling, no fake galaxy
-  plate, no hanging planets. The design room opens into real space:
-  star dome with depth, Milky Way band, nebulae, Jupiter, Saturn,
-  Earth, Moon + Anna's pink / green / yellow / orange planets
-  orbiting and rotating far overhead. Capsule holds a money bag
-  with raining money + Matrix rain. A carrier walks pink packages
-  from Manufacturing to the space chute; packages shoot into space
-  and float among the planets. Kitchen (room 4) is walk-inside at
-  eye height; destroyed-city ceiling gone, replacement Pope's pick.
-- REPAIR LAW (Pope, Dec 18): TRUE GRID. Every room a bounded
-  rectangle, solid opaque floor at eye height, walls SOLID, doors
-  are the only openings — framed, open panel, glowing threshold,
-  sign naming the next room, visible from the entrance. NO walking
-  through walls, NO object crossing a room boundary, NO screen or
-  furniture covering a door. Theater screen on the wall opposite
-  the seats, seats facing it, movie playing, remote picks + sound.
-  Train = full locomotive + 4 cars + caboose on a clear loop,
-  never clipping walls. Conveyor visible: scrolling belt, rollers,
-  garments with real product pictures, heart/money boxes.
-  Typing/sewing/carrying women are real animated GLBs, visible.
-  Room audit (all present, east hall in order): Theater, Pink
-  Bedroom, Elevator Lobby (Betty greeter), Shop (64 products,
-  tap = price/buy card), Arcade, Library, PLT Vault, Runway,
-  Studio, Planet Garden, Rooftop Memphis, Soul Adoption, Photo
-  Studio, PLT Bar, Spa, Bakery, Garage, Observatory, Weather,
-  Portal Hall, Trophy Hall, Livestream, Chinchilla, God Hand,
-  Memphis Time Machine. Remote menu jumps to every room.
-  Sketchfab keepers only: kitchen, couch, plants, mannequin (in
-  Betty Plush clothes). Desk/chair/table/cupboard/computer/skybox
-  OUT, originals restored. Real animated people, no chibi/shapes.
-  Touch the remote -> a child card pops up containing 12 individual tiny
-  media child cards (videos / ads / products / soul-note media thumbnails).
-  Pick one -> it plays on the TV bound to that remote ONLY.
-  4 TVs x 4 remotes x 10 buttons x 12 media picks (TV 4 in the design room). Fully independent:
-  channel list, play/pause, next/prev, volume/mute, upload any video per
-  TV. Changing one TV never touches the other two.
-
-SOUL NOTE QUEUE (board, in order — one piece at a time):
-No.1 RWW Design platform — building now.
-No.2 RWW Manufacturing platform —
-https://dribbble.com/shots/26041681-RWW-Infographic-3-Manufacturing-platform
-built as Room 3 at Pope's final send (Dec 17).
-
-STEP 2 — SOUL NOTE No.1: THE RWW PLATFORM, WALKED INSIDE
-Reference: Mike Somin's RWW infographic, Design platform (series: 1
-Marketplace, 2 Design, 3 Manufacturing, 4 Sourcing & Procurement,
-6 Logistics & Transportation, 7 Distribution & Order Fulfillment).
-Analyze that exact thing and make THAT EXACT THING a living world Pope can
-move around in:
-- One floating isometric platform island; everything lives on the slab.
-- Isometric hero angle (~30° grid, looking down 35–45°); drag to orbit,
-  scroll to travel platform to platform, always returnable to hero angle.
-- Grey zones (#d8dde2) and signal-yellow zones (#ffc400) color-coding areas
-  of the slab; charcoal structure (#2b2f36), white props.
-- Tiny, dense, detailed props: desks, screens, shelving, crates, vehicles,
-  machinery, little people moving along designed paths. Every prop modeled
-  with a real silhouette — beveled and textured in Blender, exported GLB.
-- Infographic labels with leader lines anchored to zones, phone-readable.
-- Clean studio light, soft contact shadows, matte surfaces.
-
-PLACEHOLDER REPLACEMENTS — FAB (Pope, Dec 17)
-Replace placeholders with real free Fab assets, additive only: Office Work
-(af66091b, CC BY GLB), Sewing Mannequin (7b655095, CC BY GLB), Sitting
-People x5 (72419306, Personal free), Sleek Computer Set (e2d0df87),
-Tool Storage Board (26d2bbee, Personal), UHD Curved TV (9703498c),
-Antique Globe (94009d77). Verify license/format on each listing, credit
-CC BY creators, From-Free only while Personal tier qualifies. Download
-needs an Epic account — never create one or buy without Pope. If blocked,
-model equivalents to the same spec and say so; never claim a download.
-Glass capsule + stitch machine stay modeled. Character direction from
-Soul Note No.3 Rayones: chibi glossy vinyl, oversized head, bold simple
-face, dynamic pose, saturated contrast — style only, never copy it.
-
-ASSETS — CHECK BEFORE MODELING FROM SCRATCH
-Sketchfab (downloadable, CC0/CC BY only, credit CC BY; never NC/ND/
-editorial), Poly Haven (CC0), ambientCG (CC0), Quaternius (CC0 or QAL —
-check per pack), Kenney (CC0). License is PER ASSET: read it on the exact
-asset page and log source/author/license/link/credit for everything used.
-
-ORDER — DO NOT SKIP AHEAD
-1) Exact grey/yellow RWW base, living and walkable.
-2) Then slowly, one piece at a time: velvet plum, then Betty, then PLT,
-   then the women. Each piece perfect before the next begins.
-
-PHONE QA (mandatory, before calling anything done)
-- Open it on a phone viewport. Drag to look, tap every station, scroll
-  platform to platform. Text large, bold, high contrast, readable.
-- No sideways scroll, no blank canvas, no flashing background, not too
-  bright to see, controls reachable by thumb.
-- If it doesn't work on the phone, it isn't done — no matter what the
-  desktop shows.</pre>
-</section>
-
-<section><h2 class="big">Acceptance checklist</h2>
-<ul class="check">
-<li>Room loads as a real 3D room; drag looks around inside it on phone and desktop</li>
-<li>Pink floor and turquoise walls, beveled trim, matte PBR that reads as itself</li>
-<li>Three large TVs in the main room; open door in the fourth wall; walk through into the design room (pink walls, turquoise floor)</li>
-<li>Design room like RWW Design: workstation left, mannequin/pegboard/tech-pack center, glass capsule right, Collection Agency stitch machine foreground, TV 4 with its own remote, huge neon spinning Earth globe</li>
-<li>Every TV plays real video (VideoTexture); tap a TV to play/pause it; play-all works</li>
-<li>Screens show soul-note video, advertisements, and the big TV behind the designer flows ALL products as real pictures</li>
-<li>Each TV has its own tiny physical remote in the room with 10 buttons; touching it pops up a child card with 12 tiny media cards; picking one plays only on that TV — 4 TVs × 4 remotes × 10 buttons × 12 media picks</li>
-<li>Computer workstation in the design room: upright design screen with T-shirt UI + yellow print area, keyboard, tablet, chair, seated designer in yellow; tap the screen to change the print color</li>
-<li>Remotes noted as too big — shrink later (Pope)</li>
-<li>Bottom menu is the remote: hidden by default, pops only when a controller/remote in the room is hit; ✕ / tap outside / Esc closes it</li>
-<li>Walk place to place in both rooms through the door: joystick + drag-look, collision with walls and furniture</li>
-<li>Room 2 has NO ceiling: it opens into real space — star dome with depth, Milky Way band, nebulae, Jupiter, Saturn, Earth, Moon + Anna's pink/green/yellow/orange planets orbiting and rotating far overhead, no strings</li>
-<li>Big TV behind the designer: flowing slideshow of ALL products with ACTUAL product pictures — no typography/text-only screens</li>
-<li>Her laptop shows the Soul Economy page; clicking the mouse pops the all-products grid (real pictures, name, price, tap for detail/buy)</li>
-<li>Pegboard sheets carry future soul product pictures; tap a sheet for its concept card</li>
-<li>Signage says THE COLLECTION AGENCY</li>
-<li>Placeholders upgraded to modeled equivalents of Pope's seven free Fab picks (desk/computer, seated designer, mannequin, pegboard, TVs, globe) — Fab download blocked behind Epic sign-in, nothing downloaded or claimed; credits log on this page</li>
-<li>Designer is a real animated woman typing at the workstation (Rocketbox placeholder people, animated in-house); sewing line, greeter, cashier and east rooms likewise — no chibi figures, no shape people, nobody giant</li>
-<li>Soul Note № 2 (RWW Manufacturing) is built as Room 3, through the capsule-side door</li>
-<li>Every surface has diffuse + normal + roughness + AO; soft baked shadows</li>
-<li>Soul Note № 1 (RWW) is the only piece inside; nothing built ahead of it</li>
-<li>RWW island matches the reference: isometric, grey/yellow zones, dense detailed props, anchored labels</li>
-<li>No generic blocks/squares, no slideshow, no stills, no flat page</li>
-<li>Every asset logged with source, author, license and credit line</li>
-<li>Phone QA passed by hand: drag, stations, scroll travel, readable type</li>
-<li>Room 1 TVs: no typography plates; default flowing slideshow of all 64 actual product photos; each remote still picks its own 12 real media</li>
-<li>10 God Crown Cash posters framed gold/pink on Room 1 + Room 2 walls; tap one for the full picture card</li>
-<li>Room 1: Sketchfab Elm couch, potted plants and store mannequin (dressed in Betty Plush clothes) stay; Sketchfab desk/chair/coffee table/cupboard/computer removed, originals restored, walk clear</li>
-<li>Room 3 Manufacturing: intake, conveyor of varied Betty Plush clothing (tees/hoodies/dresses/purses/book bags with real product pictures), factory, pink heart/money-bag boxes, money bags + hearts in the corners, real animated sewing workers, NYC toy table clear in the middle</li>
-<li>NYC Lower Manhattan + Brooklyn toy model on the Room 3 table (Richard O / OpenStreetMap credit on tap)</li>
-<li>Room 4 is the REAL Khrushchevka kitchen GLB (artem5763, CC BY) scaled to a real room — walk INSIDE it at eye height: cabinets, sink, stove, table, snowy window, breakfast on the table</li>
-<li>Destroyed-city skybox REMOVED everywhere (it was blocking Manufacturing); kitchen ceiling replacement is Pope's pick later</li>
-<li>Glass capsule holds a money bag with raining bills/coins and Matrix rain inside the glass</li>
-<li>A real animated carrier picks a pink package in Manufacturing, walks it to the design-room space chute, and it shoots into space and floats among the planets</li>
-<li>Walk all four rooms through every door: joystick + drag-look + collision</li>
-<li>East wing built additive: Theater (curved Great Library screen, 24 pink recliners, tap a seat to sit, popcorn, GCC posters), Pink Bedroom (heart bed canopy, vanity sit, stuffie shelves tap-to-buy, star window), Elevator Lobby (gold doors, soul buttons, ride to roof, Betty greeter waving), Shop (all 64 products with price tags, tap to buy, cashier), Arcade (6 neon playable cabinets, prizes), Library (Soul Economy books, fireplace, ladder, armchairs), PLT Vault (round gold door, money bags, hearts, animated Profit/Love/Tax bars, tax calculator), Runway (models walking in Betty clothes, audience, camera flashes), Studio (glass mic booth, mixer, live waveform), Planet Garden (fountain, flowers, planets overhead, bench), Rooftop Memphis (skyline, river, bridge, sunset, telescope)</li>
-<li>Package train (Soul Express) hauls pink boxes Manufacturing → Shop → Vault; Day/Night toggle on the remote</li>
-<li>Kitchen has a visible framed open door with handle and lit threshold — walk center inside</li>
-<li>Second wing built additive: Soul Adoption gallery, Photo Studio, PLT Bar, Spa, Bakery, Garage lowrider, Observatory, Weather Memphis cylinder, Portal Hall (Pat/Porsha/Jade/Pinnacle/Grameen), Trophy Hall, Livestream with Betty avatar (red curly hair, green crochet top, jeans, gold jewelry, collarbone tattoo), Chinchilla room, God Hand circle of 12 statues, Memphis Time Machine 1900/2026/2126, and the 222 Lounge first-class room at the end of the hall (curved velvet sofas, curved bar, 222 jet at the window wall; tap the gold 222 LOUNGE card in the Elevator Lobby to jump) — all walkable east through labeled doors, remote menu jumps to each. Art pass: velvet plum/turquoise/pink/gold PBR materials, environment lighting, emissive cove strips, gold ring pendants and contact shadows in place, foundation and layout untouched</li>
-<li>Pope has seen it on his phone and said the piece is right before the next piece starts</li>
-</ul>
-<p style="margin-top:28px"><b>Now inside:</b> the design room opens into real space overhead — orbiting planets, Milky Way, nebulae — the big product slideshow TV behind the designer, Soul Economy on her laptop, mouse-click product grid, future souls on the pegboard, a money bag raining cash inside the glass capsule, and a space chute that shoots pink packages to the stars — THE COLLECTION AGENCY. Real animated people throughout: designer typing, sewing line working, carrier walking packages from Manufacturing to the chute. Room 4's kitchen you walk inside; its ceiling replacement is Pope's pick later.</p>
-</section>
-</details>
-</main>
+<div hidden aria-hidden="true"><div id="remoteGrid"></div><button id="allProductsBtn" type="button"></button><button id="copyBtn" type="button"></button><span id="prompt"></span><span id="copied"></span></div>
 <script src="__ASSET_0__"></script>
 <script src="__ASSET_1__"></script>
 <script>
@@ -5954,248 +5659,7 @@ bedRug2.rotation.x=-Math.PI/2;bedRug2.position.set(34.6,.02,8);scene.add(bedRug2
  setInterval(function(){
   b.style.display=(cur.pos.x>=45&&cur.pos.x<53)?'none':'block';},400);
 })();
-/* ================================================================
-   GUIDED TOUR + GUIDE (Pope Dec 22 2026): "it needs to be a
-   guided tour... control the camera and take the person from spot
-   to spot and then let them play in the room and press next room"
-   + refinement: guide person walks visitor through everything
-   like a website, not a game. Each room: guide shows full room
-   (look-around sweep), then asks "Would you like to look around
-   a bit in here, or continue to the next room?" Stay & Play /
-   Move On / Skip to Shop. No answer = guide auto-continues.
-   Guide = deal-girl cast character (already made). Additive:
-   uses stations/cur/goal/scene, touches no commerce code.
-   ================================================================ */
-(function(){
-var STOPS=[
- {st:'center', name:'Entrance — Living Office', say:'Hey love, I am Betty. We collect souls, now we sell souls — flagship keychain $100, plushie $400, purse $800, book bag $650, full set $1,950. Follow me, store first.'},
- {st:'shop', name:'The Shop — Betty Plush Souls', say:'The shop. Every soul here is buyable in this room — tap a buy pill, pick your piece, preorder. Entry souls from $30, flagship from $100.'},
- {st:'shop', pos:[49,1.7,8.6], yaw:0, pitch:-.02, name:'Still Plush Wall', say:'Still Plush — thirteen dripping-lip collections, each its own full set, $100 to $1,950. Tap Still Plush to open one.'},
- {st:'vault', name:'The Vault — God Crown Cash', say:'The Vault. God Crown Cash trio is $999, set-only. Tap the gold pill to claim it.'},
- {st:'theater', name:'Theater — Great Library', say:'Our theater — the Great Library episodes play here, already rolling. Sit a while if you like.'},
- {st:'library', name:'Library', say:'The PLT library — Profit, Love, Tax. The books behind the whole world.'},
- {st:'dj', name:'PLT Bar / DJ', say:'PLT Bar. Music triggers at the door — dance, look around, shop pill works from here too.'},
- {st:'adoption', name:'Adoption', say:'Soul Adoption. Adopt a Soul, or open Still Plush — your pick.'},
- {st:'observatory', name:'Observatory — Galaxy', say:'Look up, love — the galaxy over the Living Office.'},
- {st:'lounge', name:'222 Lounge', say:'Last stop, the 222 Lounge. Stay and play, or I will walk you back to the shop.'}];
-var SHOP_IDX=1,AUTO_MS=12000;
-var css=document.createElement('style');
-css.textContent=
-'#tourChoice{position:fixed;inset:0;z-index:120;display:flex;align-items:flex-end;justify-content:center;background:linear-gradient(transparent 40%,rgba(10,4,18,.72));padding:18px 14px calc(26px + env(safe-area-inset-bottom,0px))}'+
-'#tourChoice .tc-card{width:min(520px,96vw);text-align:center;color:#fff}'+
-'#tourChoice h2{font:900 30px Archivo,Arial;margin:0 0 6px;text-shadow:2px 2px 0 #191713}'+
-'#tourChoice p{font:700 17px Archivo,Arial;margin:0 0 14px;text-shadow:1px 1px 0 #191713}'+
-'#tourChoice button{display:block;width:100%;min-height:64px;margin:10px 0;border:3px solid #191713;border-radius:999px;font:900 22px Archivo,Arial;cursor:pointer;box-shadow:4px 4px 0 #191713}'+
-'#tourGo{background:#ff2e7e;color:#fff}#tourFree{background:#ffc400;color:#191713}'+
-'#tourBar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:110;width:min(560px,96vw);display:none;background:rgba(20,10,30,.94);border:3px solid #ffc400;border-radius:22px;color:#fff;padding:10px 12px;box-shadow:4px 4px 0 rgba(0,0,0,.4)}'+
-'#tourBar .tb-head{display:flex;justify-content:space-between;align-items:center;font:900 18px Archivo,Arial;color:#ffc400}'+
-'#tourBar .tb-say{font:600 15.5px Archivo,Arial;line-height:1.35;margin:4px 0 8px}'+
-'#tourBar .tb-say b{color:#ff8fc0}'+
-'#tourBar .tb-row{display:flex;gap:8px;flex-wrap:wrap}'+
-'#tourBar button{min-height:56px;border:3px solid #191713;border-radius:999px;font:900 17px Archivo,Arial;cursor:pointer;box-shadow:3px 3px 0 #191713;padding:8px 14px}'+
-'#tourMove{flex:1;background:#ff2e7e;color:#fff}#tourStay{background:#ffc400;color:#191713}'+
-'#tourShop{background:#22b8ad;color:#fff}#tourBack,#tourExit{background:#fffdf6;color:#191713}'+
-'#tourBar button:disabled{opacity:.45}'+
-'#tourStart{position:fixed;left:14px;bottom:150px;z-index:95;min-height:56px;border:3px solid #191713;border-radius:999px;background:#ffc400;color:#191713;font:900 18px Archivo,Arial;padding:10px 18px;cursor:pointer;box-shadow:4px 4px 0 #191713}';
-document.head.appendChild(css);
-var bar=document.createElement('div');bar.id='tourBar';
-bar.innerHTML='<div class="tb-head"><span id="tourName"></span><span id="tourProg"></span></div>'+
- '<div class="tb-say" id="tourSay"></div>'+
- '<div class="tb-row"><button id="tourBack" type="button">← Back</button>'+
- '<button id="tourStay" type="button">Stay &amp; Play</button>'+
- '<button id="tourMove" type="button">Move On →</button>'+
- '<button id="tourShop" type="button">🛍 Skip to Shop</button>'+
- '<button id="tourExit" type="button">Exit</button></div>';
-document.body.appendChild(bar);
-var startBtn=document.createElement('button');startBtn.id='tourStart';startBtn.type='button';
-startBtn.textContent='🎬 Guided Tour';document.body.appendChild(startBtn);
-
-/* ---- guide character: deal-girl cast GLB, walks ahead of camera ---- */
-var guide=new THREE.Group();guide.visible=false;scene.add(guide);
-var guideMixer=null,guideWalk=null,guideIdle=null,guideReady=false;
-(function loadGuide(){
- function parse(buf){
-  var loader=new THREE.GLTFLoader();
-  if(window.MeshoptDecoder&&loader.setMeshoptDecoder)
-   loader.setMeshoptDecoder(window.MeshoptDecoder);
-  loader.parse(buf,'',function(g){
-   var obj=g.scene;
-   obj.traverse(function(m){if(m.isMesh){m.castShadow=false;
-    m.receiveShadow=true;m.frustumCulled=false;}});
-   var bb=new THREE.Box3().setFromObject(obj),
-    size=new THREE.Vector3(),cen=new THREE.Vector3();
-   bb.getSize(size);bb.getCenter(cen);
-   var sc=size.y>0.001?1.55/size.y:1;
-   obj.scale.setScalar(sc);
-   obj.position.set(-cen.x*sc,-bb.min.y*sc,-cen.z*sc);
-   guide.add(obj);guideReady=true;
-   if(g.animations&&g.animations.length){
-    guideMixer=new THREE.AnimationMixer(obj);
-    g.animations.forEach(function(c){
-     if(/walk/i.test(c.name)&&!guideWalk)guideWalk=guideMixer.clipAction(c);
-     if(/idle/i.test(c.name)&&!guideIdle)guideIdle=guideMixer.clipAction(c);});
-    if(!guideWalk)guideWalk=guideMixer.clipAction(g.animations[0]);
-    if(!guideIdle)guideIdle=guideWalk;
-    guideIdle.play();}
-   window.__tourGuide={ready:true,clips:g.animations.map(function(c){return c.name;})};
-  },function(e){window.__tourGuide={ready:false,error:String(e&&e.message||e)};});}
- fetch('cast/deal-girl.glb').then(function(r){
-  if(!r.ok)throw new Error('guide '+r.status);return r.arrayBuffer();
- }).then(parse).catch(function(){
-  fetch('cast/deal-girl.glb.b64').then(function(r){return r.text();})
-  .then(function(txt){var bin=atob(txt.replace(/\s+/g,'')),
-    bytes=new Uint8Array(bin.length);
-   for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
-   parse(bytes.buffer);})
-  .catch(function(e){window.__tourGuide={ready:false,error:String(e)};});});
-})();
-var guideMode='idle',guideLast=performance.now();
-function guideAnim(now){
- var dt=Math.min(.05,(now-guideLast)/1000);guideLast=now;
- if(guideMixer)guideMixer.update(dt);
- if(guideReady&&guide.visible){
-  var want=flying?'walk':'idle';
-  if(want!==guideMode){guideMode=want;
-   if(guideWalk&&guideIdle&&guideWalk!==guideIdle){
-    if(want==='walk'){guideIdle.fadeOut(.25);guideWalk.reset().fadeIn(.25).play();}
-    else{guideWalk.fadeOut(.25);guideIdle.reset().fadeIn(.25).play();}}}}
- requestAnimationFrame(guideAnim);}
-requestAnimationFrame(guideAnim);
-function guideAtStop(pose){
- /* stand 2.3m in front of visitor, facing them */
- var fx=-Math.sin(pose.yaw),fz=-Math.cos(pose.yaw);
- /* offset to visitor's left so she stands in frame beside the bar */
- guide.position.set(pose.pos[0]+fx*2.7-fz*1.0,0,pose.pos[2]+fz*2.7+fx*1.0);
- guide.rotation.y=Math.atan2(-fx,-fz)+Math.PI;
- guide.visible=true;}
-
-var idx=-1,flying=false,sweeping=false,rafId=0,autoTimer=0,mode='off';
-function stopPose(s){var b=stations[s.st];
- return{pos:s.pos||b.pos,yaw:(s.yaw!=null?s.yaw:b.yaw),pitch:(s.pitch!=null?s.pitch:b.pitch)};}
-function pathTo(target){
- var pts=[goal.pos.clone()],t=new THREE.Vector3(target[0],target[1],target[2]);
- function add(x,y,z){var p=new THREE.Vector3(x,y,z);
-  if(p.distanceTo(pts[pts.length-1])>.4)pts.push(p);}
- if(goal.pos.z<4&&t.z>=4){add(0,1.7,2.2);add(0,1.7,8);}
- else if(goal.pos.z>=4&&t.z<4){add(0,1.7,8);add(0,1.7,2.2);}
- else if(goal.pos.z>=4){add(goal.pos.x,1.7,8);}
- if(t.z>=4)add(t.x,1.7,8);
- add(t.x,t.y,t.z);
- return pts;}
-function pointAt(pts,segs,dist){
- var acc=0;
- for(var k=0;k<segs.length;k++){
-  if(dist<=acc+segs[k]||k===segs.length-1){
-   var f=segs[k]?Math.min(1,Math.max(0,(dist-acc)/segs[k])):1;
-   return{p:pts[k].clone().lerp(pts[k+1],f),
-          dir:pts[k+1].clone().sub(pts[k])};}
-  acc+=segs[k];}
- return{p:pts[pts.length-1].clone(),dir:new THREE.Vector3(0,0,-1)};}
-function flyTo(i,done){
- var pose=stopPose(STOPS[i]),pts=pathTo(pose.pos),segs=[],total=0;
- for(var k=1;k<pts.length;k++){var d=pts[k].distanceTo(pts[k-1]);segs.push(d);total+=d;}
- var dur=Math.max(1.1,Math.min(6.5,total/8));
- var last=performance.now(),t0=last,elapsed=0;
- flying=true;mode='fly';setBar(i,'fly');
- cancelAnimationFrame(rafId);
- function step(now){
-  var dt=Math.min(.1,(now-last)/1000);last=now;elapsed=(now-t0)/1000; /* wall-clock: completes on schedule even at low fps */
-  var u=Math.min(1,elapsed/dur),e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
-  var at=pointAt(pts,segs,e*total);
-  goal.pos.copy(at.p);cur.pos.copy(at.p);
-  /* guide leads: 2.3m ahead on the path, facing travel */
-  var ga=pointAt(pts,segs,Math.min(total,e*total+2.3));
-  guide.position.set(ga.p.x,0,ga.p.z);
-  if(ga.dir.lengthSq()>.001)
-   guide.rotation.y=Math.atan2(ga.dir.x,ga.dir.z);
-  guide.visible=true;
-  var targetYaw=(u>.82||total<1.5)?pose.yaw:Math.atan2(-at.dir.x,-at.dir.z);
-  var dy=((targetYaw-goal.yaw+Math.PI*3)%(Math.PI*2))-Math.PI;
-  goal.yaw+=dy*(1-Math.exp(-dt*3.2));
-  goal.pitch+=(pose.pitch-goal.pitch)*(1-Math.exp(-dt*3.2));
-  if(u<1){rafId=requestAnimationFrame(step);}
-  else{flying=false;goal.pos.set(pose.pos[0],pose.pos[1],pose.pos[2]);
-   cur.pos.copy(goal.pos);goal.yaw=pose.yaw;goal.pitch=pose.pitch;
-   guideAtStop(pose);if(done)done();}}
- rafId=requestAnimationFrame(step);}
-function sweep(i,done){
- /* full-room look-around: rise to eye cap, pan across the room
-    and back to the selling-point framing */
- var pose=stopPose(STOPS[i]),last=performance.now(),t0=last,elapsed=0,dur=4.2;
- sweeping=true;mode='sweep';setBar(i,'sweep');
- cancelAnimationFrame(rafId);
- function step(now){
-  var dt=Math.min(.1,(now-last)/1000);last=now;elapsed=(now-t0)/1000;
-  var u=Math.min(1,elapsed/dur);
-  var pan=Math.sin(u*Math.PI*2-Math.PI/2); /* -1 -> +1 -> -1... settle 0 at end via envelope */
-  var env=Math.sin(u*Math.PI);
-  goal.yaw=pose.yaw+pan*env*.95;
-  goal.pitch=pose.pitch+env*.12;
-  goal.pos.y=pose.pos[1]+env*.3;cur.pos.copy(goal.pos);
-  if(u<1){rafId=requestAnimationFrame(step);}
-  else{sweeping=false;goal.yaw=pose.yaw;goal.pitch=pose.pitch;
-   goal.pos.y=pose.pos[1];cur.pos.copy(goal.pos);if(done)done();}}
- rafId=requestAnimationFrame(step);}
-function setBar(i,phase){
- var s=STOPS[i];
- document.getElementById('tourName').textContent=s.name;
- document.getElementById('tourProg').textContent=(i+1)+' / '+STOPS.length;
- var say=document.getElementById('tourSay');
- var stay=document.getElementById('tourStay'),
-     move=document.getElementById('tourMove');
- if(phase==='fly'){say.innerHTML='<b>Betty 💋</b> Follow me…';
-  stay.disabled=move.disabled=true;}
- else if(phase==='sweep'){say.innerHTML='<b>Betty 💋</b> '+s.say;
-  stay.disabled=move.disabled=true;}
- else if(phase==='ask'){mode='ask';
-  say.innerHTML='<b>Betty 💋</b> '+s.say+
-   '<br>Would you like to look around a bit in here, or continue to the next room?';
-  stay.disabled=false;stay.textContent='Stay & Play';
-  move.disabled=false;
-  move.textContent=i===STOPS.length-1?'Finish ✓':'Move On →';
-  clearTimeout(autoTimer);
-  autoTimer=setTimeout(function(){if(mode==='ask')go(idx+1);},AUTO_MS);}
- else if(phase==='stay'){mode='stay';
-  say.innerHTML='<b>Betty 💋</b> Take your time, love — I will wait right here. Tap Resume Tour when you are ready.';
-  stay.disabled=false;stay.textContent='▶ Resume Tour';
-  move.disabled=false;move.textContent='Move On →';}
- document.getElementById('tourBack').disabled=
-  phase==='fly'||phase==='sweep'||i===0;}
-function go(i){
- if(flying||sweeping)return;
- clearTimeout(autoTimer);
- if(i>=STOPS.length){exitTour();return;}
- idx=Math.max(0,i);bar.style.display='block';startBtn.style.display='none';
- flyTo(idx,function(){sweep(idx,function(){setBar(idx,'ask');});});}
-function exitTour(){
- cancelAnimationFrame(rafId);clearTimeout(autoTimer);
- flying=sweeping=false;idx=-1;mode='off';guide.visible=false;
- bar.style.display='none';startBtn.style.display='block';}
-document.getElementById('tourMove').addEventListener('click',function(){go(idx+1);});
-document.getElementById('tourStay').addEventListener('click',function(){
- if(mode==='ask'){clearTimeout(autoTimer);setBar(idx,'stay');}
- else if(mode==='stay'){go(idx+1);}});
-document.getElementById('tourShop').addEventListener('click',function(){go(SHOP_IDX);});
-document.getElementById('tourBack').addEventListener('click',function(){go(idx-1);});
-document.getElementById('tourExit').addEventListener('click',exitTour);
-startBtn.addEventListener('click',function(){go(0);});
-window.__tour={go:go,exit:exitTour,stops:STOPS.length,
- setAuto:function(ms){AUTO_MS=ms;},
- state:function(){return{idx:idx,flying:flying,sweeping:sweeping,mode:mode,
-  guideVisible:guide.visible,guideReady:guideReady,
-  guidePos:{x:+guide.position.x.toFixed(2),z:+guide.position.z.toFixed(2)}};}};
-if(!/room=|buy=|cam=/.test(location.hash)){
- var ch=document.createElement('div');ch.id='tourChoice';
- ch.innerHTML='<div class="tc-card"><h2>Betty Plush — Living Office</h2>'+
-  '<p>Betty will walk you through everything, room by room. Or explore yourself.</p>'+
-  '<button id="tourGo" type="button">🎬 Guided Tour with Betty</button>'+
-  '<button id="tourFree" type="button">🚶 Free Walk — I will explore myself</button></div>';
- startBtn.style.display='none';document.body.appendChild(ch);
- document.getElementById('tourGo').addEventListener('click',function(){ch.remove();go(0);});
- document.getElementById('tourFree').addEventListener('click',function(){
-  ch.remove();startBtn.style.display='block';});
-}
-})();
+/* Guided tour card removed Dec 22 2026 — scroll world only. */
 /* ================================================================
    DEEP-LINK ROOMS + SOUL DIRECTORY MAP (Pope Dec 22 2026 picks
    #1/#2 of 30): every room + every collection is a shareable URL
@@ -7949,6 +7413,282 @@ function installCPLGalaxy(THREE, scene, opts = {}) {
   slideIdx:slideIdx,hitCount:shopHit.length,
   screens:screens.filter(function(t){return !isTheater(t);})
    .map(function(t){return t.label;})};
+})();
+
+
+/* ================================================================
+   SCROLL WORLD TOUR (Pope Dec 22 2026) — tour-layer ONLY.
+   Injected inside the world closure of a COPY of
+   living-office-v12/template.html by
+   apply-scroll-tour.py. Touches NO world/assets/template world
+   code: reads existing globals cur/goal/host + openShelf/openGCC,
+   hides card overlays with CSS while active, drives the camera
+   along the EXISTING Tour V2 stops (coords extracted at apply
+   time from guided-tour-v2-2026-12-22/tour-v2-block.js).
+   Scroll/swipe (wheel + vertical touch drag) = camera room to
+   room, scroll back reverses. Canvas pinned full-screen, world
+   dominant: one fading caption line + small price/buy pill at
+   stops, Stay/Free Walk + Rooms map behind small buttons.
+   Tap a product in-world = existing buy, unchanged.
+   ================================================================ */
+(function(){
+'use strict';
+var STOPS=[{"st": "center", "pos": [-0.55, 1.5, 3.55], "yaw": -0.1, "pitch": -0.1, "route": "hf", "name": "Entrance \u2014 Living Office", "buy": null}, {"st": "shop", "pos": [48.55, 1.5, 5.05], "yaw": 3.261593, "pitch": -0.1, "route": "hf", "name": "The Shop \u2014 Betty Plush Souls", "buy": "flagship"}, {"st": "shop", "pos": [46.45, 1.45, 6.75], "yaw": 2.901593, "pitch": 0.03, "route": "hf", "name": "Still Plush Wall", "buy": "still"}, {"st": "vault", "pos": [71.9, 1.52, 6.75], "yaw": 3.381593, "pitch": -0.09, "route": "hf", "name": "The Vault \u2014 God Crown Cash", "buy": "gcc"}, {"st": "theater", "pos": [29.3, 1.55, 5.0], "yaw": 2.791593, "pitch": -0.08, "route": "hf", "name": "Theater \u2014 Great Library", "buy": null}, {"st": "library", "pos": [64.1, 1.52, 6.95], "yaw": 3.341593, "pitch": -0.09, "route": "f", "name": "Library", "buy": null}, {"st": "dj", "pos": [139.1, 1.52, 6.95], "yaw": 3.341593, "pitch": -0.09, "route": "f", "name": "PLT Bar / DJ", "buy": null}, {"st": "adoption", "pos": [120.1, 1.52, 6.95], "yaw": 3.341593, "pitch": -0.09, "route": "hf", "name": "Soul Adoption", "buy": "adoption"}, {"st": "observatory", "pos": [172.55, 1.5, 5.35], "yaw": 3.821593, "pitch": -0.02, "route": "hf", "name": "Observatory \u2014 Galaxy", "buy": null}, {"st": "lounge", "pos": [244.55, 1.52, 6.35], "yaw": 3.441593, "pitch": -0.12, "route": "hf", "name": "222 Lounge", "buy": "flagship"}];
+var SHORT={
+ 'Entrance — Living Office':'scroll to walk the world ↓',
+ 'The Shop — Betty Plush Souls':'tap a soul · from $30',
+ 'Still Plush Wall':'tap a lip · each its own set',
+ 'The Vault — God Crown Cash':'God·Crown·Cash trio $999',
+ 'Theater — Great Library':'Great Library playing',
+ 'Library':'the story behind every soul',
+ 'PLT Bar / DJ':'Profit + Love − Tax',
+ 'Soul Adoption':'collect a soul · from $30',
+ 'Observatory — Galaxy':'top of the house · one sky',
+ '222 Lounge':'linger · set $1,950'};
+var BUY={
+ flagship:{label:'♥ Buy · from $30',fn:function(){if(window.__waveShop)window.__waveShop.openShelf('flagship');}},
+ still:{label:'♥ Buy · Still Plush',fn:function(){if(window.__waveShop)window.__waveShop.openShelf('still');}},
+ gcc:{label:'👑 Buy · $999 trio',fn:function(){if(window.__waveShop)window.__waveShop.openGCC();}},
+ adoption:{label:'♥ Adopt · from $30',fn:function(){if(window.__waveShop)window.__waveShop.openShelf('adoption');}}};
+var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---- corridor path between adjacent stops (same door logic as
+   Tour V2 flyTo/pathTo: out to z=8 hall, across, in through door) ---- */
+function pathBetween(a,b){
+ var pts=[[a.pos[0],a.pos[1],a.pos[2]]];
+ function add(x,y,z){var p=pts[pts.length-1];
+  if(Math.hypot(x-p[0],y-p[1],z-p[2])>.4)pts.push([x,y,z]);}
+ if(a.pos[2]<4&&b.pos[2]>=4){add(0,1.7,2.2);add(0,1.7,8);}
+ else if(a.pos[2]>=4&&b.pos[2]<4){add(0,1.7,8);add(0,1.7,2.2);}
+ else if(a.pos[2]>=4){add(a.pos[0],1.7,8);}
+ if(b.pos[2]>=4)add(b.pos[0],1.7,8);
+ add(b.pos[0],b.pos[1],b.pos[2]);
+ var segs=[],total=0;
+ for(var k=1;k<pts.length;k++){
+  var d=Math.hypot(pts[k][0]-pts[k-1][0],pts[k][1]-pts[k-1][1],pts[k][2]-pts[k-1][2]);
+  segs.push(d);total+=d;}
+ return{pts:pts,segs:segs,total:total};}
+var PATHS=[];
+for(var i=0;i<STOPS.length-1;i++)PATHS.push(pathBetween(STOPS[i],STOPS[i+1]));
+function pointAt(path,dist){
+ var acc=0;
+ for(var k=0;k<path.segs.length;k++){
+  if(dist<=acc+path.segs[k]||k===path.segs.length-1){
+   var f=path.segs[k]?Math.min(1,Math.max(0,(dist-acc)/path.segs[k])):1;
+   var A=path.pts[k],B=path.pts[k+1];
+   return{p:[A[0]+(B[0]-A[0])*f,A[1]+(B[1]-A[1])*f,A[2]+(B[2]-A[2])*f],
+          dir:[B[0]-A[0],B[2]-A[2]]};}
+  acc+=path.segs[k];}
+ var L=path.pts[path.pts.length-1];
+ return{p:L.slice(),dir:[0,-1]};}
+function smoother(u){return u*u*u*(u*(u*6-15)+10);}
+function angLerp(a,b,f){var d=((b-a+Math.PI*3)%(Math.PI*2))-Math.PI;return a+d*f;}
+function poseAt(t){
+ t=Math.max(0,Math.min(STOPS.length-1,t));
+ var idx=Math.min(STOPS.length-2,Math.floor(t)),u=t-idx;
+ if(t>=STOPS.length-1){idx=STOPS.length-2;u=1;}
+ var A=STOPS[idx],B=STOPS[idx+1],path=PATHS[idx],e=smoother(u);
+ var at=pointAt(path,e*path.total);
+ var yaw=angLerp(A.yaw,B.yaw,e),pitch=A.pitch+(B.pitch-A.pitch)*e;
+ /* gaze leads travel mid-segment, settles on the stop framing */
+ var ahead=pointAt(path,Math.min(path.total,e*path.total+4));
+ var dx=ahead.p[0]-at.p[0],dz=ahead.p[2]-at.p[2];
+ if(Math.hypot(dx,dz)>.05){
+  var lookYaw=Math.atan2(-dx,-dz);
+  var w=Math.sin(Math.PI*u)*Math.min(1,path.total/14)*.85;
+  yaw=angLerp(yaw,lookYaw,w);
+  pitch=pitch+(-.04-pitch)*w*.6;}
+ return{pos:at.p,yaw:yaw,pitch:pitch,idx:idx,u:u};}
+
+/* ---- CSS: pin canvas, strip cards, minimal chrome ---- */
+var css=document.createElement('style');css.id='scrollTourCss';
+css.textContent=
+'html,body{height:100dvh;overflow:hidden;overscroll-behavior:none;background:#0a0518}'+'body.scroll-tour{overflow:hidden}'+'.hero{position:fixed!important;inset:0;height:100dvh!important;min-height:0!important;z-index:1}'+'#tourChoice,#tourBar,#tourStart,#tourResume,#tourList{display:none!important}'+
+'body.scroll-tour .hero{position:fixed;inset:0;height:100dvh;min-height:0;z-index:1}'+
+'body.scroll-tour>section,body.scroll-tour>main,body.scroll-tour .hud,'+
+'body.scroll-tour .note,body.scroll-tour .drag,body.scroll-tour #joy,'+
+'body.scroll-tour #modelStatus,body.scroll-tour #tourChoice,'+
+'body.scroll-tour #tourBar,body.scroll-tour #tourStart,'+
+'body.scroll-tour #tourResume,body.scroll-tour #tourList,'+
+'body.scroll-tour #shopGo,body.scroll-tour #buyThisRoom,'+
+'body.scroll-tour #shopPill,body.scroll-tour #waveZones,'+
+'body.scroll-tour #soulDirBtn,body.scroll-tour #soulShareBtn,'+
+'body.scroll-tour .st-hide-existing'+
+'{display:none!important}'+
+'#stProg{position:fixed;top:0;left:0;height:3px;width:0;background:#ff2e7e;z-index:126;pointer-events:none}'+
+'.st-btn{position:fixed;z-index:125;min-height:44px;border:2px solid rgba(255,196,0,.85);border-radius:999px;background:rgba(20,10,30,.72);color:#fff;font:900 15px Archivo,Arial;padding:8px 16px;cursor:pointer;backdrop-filter:blur(4px)}'+
+'#stMapBtn{left:12px;top:calc(12px + env(safe-area-inset-top,0px))}'+
+'#stExit{right:12px;top:calc(12px + env(safe-area-inset-top,0px))}'+
+'#stResume{left:12px;bottom:calc(68px + env(safe-area-inset-bottom,0px));display:none;background:#ff2e7e;border-color:#191713}'+
+'#stCap{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:124;max-width:94vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:rgba(16,5,24,.62);color:#fff;border-radius:999px;padding:8px 16px;font:800 14px Archivo,Arial;pointer-events:none;text-shadow:0 1px 2px #000}'+
+'#stCap b{color:#ffc400}'+
+'#stBuy{position:fixed;right:12px;bottom:calc(62px + env(safe-area-inset-bottom,0px));z-index:125;min-height:48px;border:3px solid #191713;border-radius:999px;background:#ff2e7e;color:#fff;font:900 16px Archivo,Arial;padding:10px 18px;cursor:pointer;box-shadow:3px 3px 0 #191713;opacity:0;pointer-events:none;transition:opacity .25s}'+
+'#stMap{position:fixed;left:12px;top:calc(64px + env(safe-area-inset-top,0px));z-index:127;width:min(300px,86vw);max-height:72dvh;overflow:auto;display:none;background:rgba(16,5,24,.94);border:2px solid #ffc400;border-radius:18px;padding:10px}'+
+'#stMap button{display:block;width:100%;text-align:left;min-height:48px;margin:6px 0;border:2px solid rgba(255,196,0,.6);border-radius:12px;background:transparent;color:#fff;font:800 16px Archivo,Arial;padding:10px 12px;cursor:pointer}'+
+'#stMap button.on{background:#ff2e7e;border-color:#fff}'+
+'body:not(.scroll-tour) #stProg,body:not(.scroll-tour) #stCap,'+
+'body:not(.scroll-tour) #stBuy,body:not(.scroll-tour) #stMap,'+
+'body:not(.scroll-tour) #stMapBtn,body:not(.scroll-tour) #stExit{display:none!important}';
+document.head.appendChild(css);
+
+/* ---- DOM chrome ---- */
+function el(tag,id,txt){var e=document.createElement(tag);e.id=id;
+ if(txt)e.textContent=txt;document.body.appendChild(e);return e;}
+var prog=el('div','stProg');
+var mapBtn=el('button','stMapBtn','☰ Rooms');mapBtn.type='button';
+var exitBtn=el('button','stExit','Stay · Free Walk');exitBtn.type='button';
+var resumeBtn=el('button','stResume','↕ Scroll Tour');resumeBtn.type='button';
+var cap=el('div','stCap');
+var buyBtn=el('button','stBuy','');buyBtn.type='button';
+var mapEl=el('div','stMap');
+var shopBtn=el('a','stShopList','🛍 Shop / List');shopBtn.href='shop/';shopBtn.className='st-btn';shopBtn.style.cssText='left:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));text-decoration:none;display:flex;align-items:center';
+[mapBtn,exitBtn,resumeBtn].forEach(function(b){b.className='st-btn';});
+mapEl.innerHTML=STOPS.map(function(s,i){
+ return '<button type="button" data-stop="'+i+'">'+(i+1)+' · '+s.name+'</button>';}).join('');
+
+/* ---- state ---- */
+var active=false,tCur=0,tTarget=0,lastT=performance.now(),dirty=true,buyKind=null;
+function sheetOpen(){
+ var ws=document.getElementById('waveShop');
+ if(ws&&ws.classList.contains('open'))return true;
+ var sd=document.getElementById('soulDir');
+ if(sd&&sd.style.display&&sd.style.display!=='none')return true;
+ var cc=document.getElementById('childCard');
+ if(cc&&cc.classList.contains('open'))return true;
+ var mr=document.getElementById('menuRemote');
+ if(mr&&mr.classList.contains('open'))return true;
+ return false;}
+function applyPose(){
+ var p=poseAt(tCur);
+ goal.pos.set(p.pos[0],p.pos[1],p.pos[2]);
+ goal.yaw=p.yaw;goal.pitch=p.pitch;
+ cur.pos.copy(goal.pos);
+ /* cur.yaw/pitch left to the frame loop smoother (no snap) */
+ var near=Math.round(tCur),dist=Math.abs(tCur-near);
+ var stopness=1-Math.min(1,dist*2.4);
+ var s=STOPS[near];
+ cap.innerHTML='<b>'+(near+1)+'/'+STOPS.length+' '+s.name.split(' — ')[0]+'</b> · '+(SHORT[s.name]||'');
+ cap.style.opacity=(.38+.62*stopness).toFixed(2);
+ prog.style.width=(tCur/(STOPS.length-1)*100)+'%';
+ var buy=s.buy&&BUY[s.buy]?BUY[s.buy]:null;
+ buyKind=buy?s.buy:null;
+ if(buy){buyBtn.textContent=buy.label;
+  buyBtn.style.opacity=stopness.toFixed(2);
+  buyBtn.style.pointerEvents=dist<.3?'auto':'none';}
+ else{buyBtn.style.opacity='0';buyBtn.style.pointerEvents='none';}
+ mapEl.querySelectorAll('button').forEach(function(b,i){
+  b.classList.toggle('on',i===near);});}
+function tick(now){
+ requestAnimationFrame(tick);
+ var dt=Math.min(.1,Math.max(.001,(now-lastT)/1000));lastT=now;
+ if(!active)return;
+ var diff=tTarget-tCur;
+ if(Math.abs(diff)>.0004||dirty){
+  var rate=reduced?14:3.4;
+  tCur+=diff*(1-Math.exp(-dt*rate));
+  if(Math.abs(tTarget-tCur)<=.0004)tCur=tTarget;
+  applyPose();dirty=false;}}
+requestAnimationFrame(tick);
+function setTarget(t){tTarget=Math.max(0,Math.min(STOPS.length-1,t));}
+function enter(startT){
+ active=true;document.body.classList.add('scroll-tour');
+ /* existing fixed buttons with no id (Deal Girl / DJ) */
+ document.querySelectorAll('button').forEach(function(b){
+  if(/Talk to Deal Girl|DJ PLAYER/.test(b.textContent))
+   b.classList.add('st-hide-existing');});
+ resumeBtn.style.display='none';
+ var ch=document.getElementById('tourChoice');if(ch)ch.remove();
+ if(startT!=null){tCur=tTarget=Math.max(0,Math.min(STOPS.length-1,startT));}
+ dirty=true;applyPose();
+ cur.yaw=goal.yaw;cur.pitch=goal.pitch;
+ window.dispatchEvent(new Event('resize'));}
+function exit(){
+ active=false;document.body.classList.remove('scroll-tour');
+ mapEl.style.display='none';resumeBtn.style.display='block';
+ /* guided tour removed */
+ window.dispatchEvent(new Event('resize'));}
+
+/* ---- input: wheel ---- */
+window.addEventListener('wheel',function(e){
+ if(!active||sheetOpen())return;
+ if(e.target.closest&&e.target.closest('#stMap,button'))return;
+ e.preventDefault();
+ var d=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?innerHeight:1);
+ setTarget(tTarget+d/850);
+},{passive:false,capture:true});
+
+/* ---- input: vertical touch/pointer drag (horizontal = look) ---- */
+var drag=null;
+window.addEventListener('pointerdown',function(e){
+ if(!active||sheetOpen())return;
+ if(!e.target.closest||!e.target.closest('#scene'))return;
+ drag={id:e.pointerId,x:e.clientX,y:e.clientY,lastY:e.clientY,
+       mode:'pending',yaw:goal.yaw,pitch:goal.pitch,vel:0,lastT:performance.now()};
+},true);
+window.addEventListener('pointermove',function(e){
+ if(!active||!drag||e.pointerId!==drag.id)return;
+ var dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+ if(drag.mode==='pending'){
+  if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)*1.2){
+   drag.mode='scroll';goal.yaw=drag.yaw;goal.pitch=drag.pitch;}
+  else if(Math.abs(dx)>10){drag.mode='look';return;}
+  else return;}
+ if(drag.mode!=='scroll')return;
+ e.preventDefault();e.stopPropagation();
+ var step=e.clientY-drag.lastY;drag.lastY=e.clientY;
+ var now=performance.now(),dt=Math.max(8,now-drag.lastT);drag.lastT=now;
+ drag.vel=drag.vel*.7+(-step/dt*1000)*.3; /* px/s, up = forward */
+ setTarget(tTarget-step/420);
+},{capture:true,passive:false});
+function endDrag(e){
+ if(!drag||e.pointerId!==drag.id)return;
+ var wasScroll=drag.mode==='scroll',vel=drag.vel;drag=null;
+ if(!active||!wasScroll)return;
+ e.preventDefault();e.stopPropagation();
+ /* clear the world drag-look state our stopped pointerup orphaned */
+ try{host.dispatchEvent(new PointerEvent('pointercancel',
+  {pointerId:e.pointerId,bubbles:true}));}catch(err){}
+ if(!reduced&&Math.abs(vel)>180)setTarget(tTarget+Math.max(-.6,Math.min(.6,vel/1600)));}
+window.addEventListener('pointerup',endDrag,true);
+window.addEventListener('pointercancel',function(e){
+ if(drag&&e.pointerId===drag.id)drag=null;},true);
+
+/* ---- input: keys ---- */
+window.addEventListener('keydown',function(e){
+ if(!active||sheetOpen())return;
+ if(e.key==='ArrowDown'||e.key==='PageDown'||e.key===' '){
+  e.preventDefault();e.stopPropagation();setTarget(Math.round(tTarget)+1);}
+ else if(e.key==='ArrowUp'||e.key==='PageUp'){
+  e.preventDefault();e.stopPropagation();setTarget(Math.round(tTarget)-1);}
+ else if(e.key==='Escape'&&mapEl.style.display==='block'){
+  mapEl.style.display='none';}
+},true);
+
+/* ---- buttons ---- */
+mapBtn.addEventListener('click',function(){
+ mapEl.style.display=mapEl.style.display==='block'?'none':'block';});
+mapEl.querySelectorAll('button').forEach(function(b){
+ b.addEventListener('click',function(){
+  mapEl.style.display='none';setTarget(+b.getAttribute('data-stop'));});});
+exitBtn.addEventListener('click',exit);
+resumeBtn.addEventListener('click',function(){enter(null);});
+buyBtn.addEventListener('click',function(){
+ if(buyKind&&BUY[buyKind])BUY[buyKind].fn();});
+
+/* ---- boot: start at entrance, or the deep-linked room's stop ---- */
+var startT=0;
+try{var rm=(location.hash.match(/room=([a-z0-9]+)/)||[])[1];
+ if(rm)for(var j=0;j<STOPS.length;j++)if(STOPS[j].st===rm){startT=j;break;}}catch(e){}
+enter(startT);
+window.__scrollTour={
+ stops:STOPS.map(function(s){return{name:s.name,st:s.st,pos:s.pos,yaw:s.yaw,pitch:s.pitch,buy:s.buy};}),
+ state:function(){return{active:active,t:+tCur.toFixed(3),target:+tTarget.toFixed(3),
+  near:Math.round(tCur),caption:cap.textContent,
+  buyVisible:buyBtn.style.pointerEvents==='auto',
+  buyLabel:buyBtn.textContent,sheetOpen:sheetOpen()};},
+ setTarget:setTarget,
+ jump:function(t){tCur=tTarget=Math.max(0,Math.min(STOPS.length-1,t));dirty=true;applyPose();},
+ enter:enter,exit:exit};
 })();
 
 })();
