@@ -6064,7 +6064,8 @@ requestAnimationFrame(guideAnim);
 function guideAtStop(pose){
  /* stand 2.3m in front of visitor, facing them */
  var fx=-Math.sin(pose.yaw),fz=-Math.cos(pose.yaw);
- guide.position.set(pose.pos[0]+fx*2.3,0,pose.pos[2]+fz*2.3);
+ /* offset to visitor's left so she stands in frame beside the bar */
+ guide.position.set(pose.pos[0]+fx*2.7-fz*1.0,0,pose.pos[2]+fz*2.7+fx*1.0);
  guide.rotation.y=Math.atan2(-fx,-fz)+Math.PI;
  guide.visible=true;}
 
@@ -6663,7 +6664,7 @@ function fromPrice2(col){
    the existing shop boards (y .36/1.04/1.72/2.40 + top 3.08). */
 var slots=[];
 WDB.still.forEach(function(col,i){
- slots.push({col:col,x:45.95+i*.51,y:2.43,z:11.55,ry:Math.PI,h:.50,kind:'still'});});
+ slots.push({col:col,x:45.95+i*.51,y:2.43,z:11.55,ry:Math.PI,h:.44,kind:'still'});});
 var cols=WDB.cols.slice();
 var north=cols.splice(0,24);
 north.forEach(function(col,i){
@@ -6696,6 +6697,14 @@ function mergeVertexColor(obj){
  obj.traverse(function(m){
   if(!m.isMesh)return;
   var g=m.geometry.index?m.geometry.toNonIndexed():m.geometry.clone();
+  /* dequantize meshopt/quantized attributes before transforming:
+     applyMatrix4 on normalized int attributes truncates and
+     stretches bodies into poles (seen in proof screenshots) */
+  ['position','normal'].forEach(function(an){
+   var at=g.attributes[an];if(!at)return;
+   var fa=new Float32Array(at.count*3);
+   for(var vi=0;vi<at.count;vi++){fa[vi*3]=at.getX(vi);fa[vi*3+1]=at.getY(vi);fa[vi*3+2]=at.getZ(vi);}
+   g.setAttribute(an,new THREE.BufferAttribute(fa,3));});
   g.applyMatrix4(m.matrixWorld);
   var pos=g.attributes.position,nor=g.attributes.normal,n=pos.count;
   var col=new Float32Array(n*3),c=m.material.color||{r:1,g:1,b:1};
@@ -6722,7 +6731,7 @@ slots.forEach(function(s,i){
  /* name + from-price tag on the shelf edge */
  var tag=new THREE.Mesh(new THREE.PlaneGeometry(Math.min(.8,s.h*1.5),.15),
   new THREE.MeshBasicMaterial({map:labelTex(
-   s.col[0].replace(' — Still Plush','').toUpperCase()+' · $'+fromPrice2(s.col),
+   s.col[0].replace(' — Still Plush','').toUpperCase()+' - $'+fromPrice2(s.col),
    '#ffc400','#191713'),side:THREE.DoubleSide}));
  tag.position.set(0,-.02,.30);wrap.add(tag);
  /* fat-finger hit box rides the wrap, tap via existing pegHit path */
@@ -6755,7 +6764,7 @@ function loadHero(h){
    var mesh=mergeVertexColor(g.scene);
    var bb=new THREE.Box3().setFromObject(mesh),sz=new THREE.Vector3();
    bb.getSize(sz);
-   var sc=h.slot.h/Math.max(sz.y,.001);
+   var sc=h.slot.h/Math.max(sz.y,sz.x/1.2,.001); /* width cap: Donut/Cube */
    mesh.scale.setScalar(sc);
    bb=new THREE.Box3().setFromObject(mesh);
    var ctr=new THREE.Vector3();bb.getCenter(ctr);
@@ -6791,7 +6800,17 @@ extraAnim.push(function(t){
 });
 window.__heroShelves={heroes:heroes,group:group,killedPics:killedPics,
  count:function(){return heroes.filter(function(h){return h.loaded;}).length;},
- placed:heroes.length};
+ placed:heroes.length,
+ renderAt:function(x,y,z,yaw,pitch){cur.pos.set(x,y,z);goal.pos.set(x,y,z);
+  cur.yaw=yaw;goal.yaw=yaw;cur.pitch=pitch;goal.pitch=pitch;
+  camera.position.set(x,y,z);
+  camera.lookAt(x-Math.sin(yaw)*Math.cos(pitch),y+Math.sin(pitch),
+   z-Math.cos(yaw)*Math.cos(pitch));
+  group.visible=true;renderer.render(scene,camera);
+  return {calls:renderer.info.render.calls,triangles:renderer.info.render.triangles};},
+ projectHero:function(name){var h=null;heroes.forEach(function(x){if(x.slot.col[0]===name)h=x;});
+  var v=new THREE.Vector3();h.wrap.getWorldPosition(v);v.y+=.3;v.project(camera);
+  return {x:(v.x*.5+.5)*innerWidth,y:(-v.y*.5+.5)*innerHeight,name:name};}};
 })();
 /* ---------- contextual zone buttons (tap >=52px, phone one-thumb) ---------- */
 var zoneSets={
