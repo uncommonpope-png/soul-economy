@@ -1493,15 +1493,17 @@ var CHANNELS=[
    744s/642s/736s) ONLY — never Shorts, never the 30s gl renders.
    Other TVs keep all 24 channels. Lazy: no src until near theater. */
 var GL_CHANNELS=[
- {name:'Great Library Episode 1',type:'Great Library episode · 12:24',src:'media/great-library-ep1.mp4',bg:'#191713'},
- {name:'Great Library Episode 2',type:'Great Library episode · 10:42',src:'media/great-library-ep2.mp4',bg:'#191713'},
- {name:'Great Library Episode 3',type:'Great Library episode · 12:16',src:'media/great-library-ep3.mp4',bg:'#191713'}];
+ {name:'AI: The Collection of Souls — Episode 1',type:'Whole episode · 12:24',src:'https://pub-c84f6a962e4e4d92824ed536c69c521c.r2.dev/ai-thriller-episode-01-720p.mp4',poster:'https://substack-video.s3.amazonaws.com/video_upload/post/228475041/48a7428d-ed6a-4f9f-9489-90baccdc0d91/transcoded-00001.png',bg:'#191713'},
+ {name:'AI: The Collection of Souls — Episode 2',type:'Whole episode · 10:42',src:'https://pub-c84f6a962e4e4d92824ed536c69c521c.r2.dev/ai-thriller-episode-02-720p.mp4',poster:'https://substack-video.s3.amazonaws.com/video_upload/post/228475225/01f855a1-380f-40a2-b662-3e3b39e5d411/transcoded-00001.png',bg:'#24102c'},
+ {name:'AI: The Collection of Souls — Episode 3',type:'Whole episode · 12:16',src:'https://pub-c84f6a962e4e4d92824ed536c69c521c.r2.dev/ai-thriller-episode-03-720p.mp4',poster:'https://substack-video.s3.amazonaws.com/video_upload/post/228475688/d0047eaa-1e2d-4766-8ba0-3b9e45a1eb6a/transcoded-00001.png',bg:'#102c24'}];
+/* Seshat theater lane (Pope Dec 22): whole episodes stream from R2;
+   repo media/great-library-ep*.mp4 do not exist on main. */
 /* child card: media cards for ONE bound TV (theater: 3 real episodes) */
 var cc=document.getElementById('childCard'),ccGrid=document.getElementById('ccGrid');
 function openChildCard(tv){
  document.getElementById('ccTitle').textContent=tv.label+' — pick media';
  document.getElementById('ccSub').textContent=(tv.label.indexOf('THEATER')===0
-  ?'Great Library Episodes 1–3 only · plays on the theater screen'
+  ?'AI: The Collection of Souls Episodes 1–3 · whole episodes on the big screen'
   :'24 channels · Great Library + Shorts · plays on this TV only');
  ccGrid.innerHTML='';
  tv.channels.forEach(function(c,i){
@@ -3125,10 +3127,14 @@ thLight.position.set(26,3.1,8);scene.add(thLight);
 var thVideo=document.createElement('video');
 /* LAZY (Pope Dec 22): NO src at build — real episodes are ~65MB each,
    must not download at boot. Src set only on proximity/setChan. */
-thVideo.loop=false;thVideo.muted=true;
+thVideo.loop=false;thVideo.muted=true;thVideo.volume=.85;
 thVideo.playsInline=true;thVideo.setAttribute('playsinline','');
-thVideo.preload='none';
+thVideo.preload='none';thVideo.crossOrigin='anonymous';
+thVideo.poster=GL_CHANNELS[0].poster;
 var thTex=new THREE.VideoTexture(thVideo);thTex.colorSpace=THREE.SRGBColorSpace;
+/* Contain whole 9:16 episode on wide curved screen: no crop/stretch. */
+thTex.wrapS=THREE.ClampToEdgeWrapping;thTex.wrapT=THREE.ClampToEdgeWrapping;
+thTex.repeat.set(.2216,1);thTex.offset.set(.3892,0);
 var thFrame=wbox(scene,7.5,3.15,.14,DARKM,26,1.95,11.9);
 wbox(scene,7.6,.12,.18,GOLD,26,3.56,11.88);
 wbox(scene,7.6,.12,.18,GOLD,26,.34,11.88);
@@ -3136,18 +3142,19 @@ var thScreen=new THREE.Mesh(
  new THREE.CylinderGeometry(8,8,2.9,40,1,true,Math.PI-.46,.92),
  new THREE.MeshBasicMaterial({map:thTex,side:THREE.FrontSide}));
 thScreen.position.set(26,1.95,19.45);scene.add(thScreen);
-signPlane('★ GREAT LIBRARY ★',3.4,.42,'#191713','#ffc400',26,.62,11.78,Math.PI);
-signPlane('THEATER · GREAT LIBRARY',3.8,.46,'#3d1735','#ffc400',26,3.08,4.14,0);
-var theaterTV={video:thVideo,screen:thScreen,label:'THEATER · GREAT LIBRARY',
+signPlane('★ AI: THE COLLECTION OF SOULS ★',4.6,.42,'#191713','#ffc400',26,.62,11.78,Math.PI);
+signPlane('THEATER · EPISODES 1–3',3.8,.46,'#3d1735','#ffc400',26,3.08,4.14,0);
+var theaterTV={video:thVideo,screen:thScreen,label:'THEATER · AI: THE COLLECTION OF SOULS',
  channels:GL_CHANNELS.slice(),chan:0,
  setChan:function(i){theaterTV.chan=((i%GL_CHANNELS.length)+GL_CHANNELS.length)%GL_CHANNELS.length;
   theaterTV.__loaded=true;
+  thVideo.poster=GL_CHANNELS[theaterTV.chan].poster;
   thVideo.src=GL_CHANNELS[theaterTV.chan].src;thVideo.load();
   var pp=thVideo.play();if(pp&&pp.catch)pp.catch(function(){});},
  openCard:function(){openChildCard(theaterTV);}};
 screens.push(theaterTV);
-infoMesh(thFrame,'Great Library screen','Theater · tap the gold remote',
- 'The real Great Library episodes play huge on the north wall. Tap the gold remote pedestal for Episodes 1-3 and sound, tap a pink recliner to sit and watch, tap the screen to pause or play. East door, signed and open, goes to the Pink Bedroom; west door back to the Kitchen.');
+infoMesh(thFrame,'AI: The Collection of Souls','Theater · Episodes 1–3 · tap the gold remote',
+ 'The whole AI thriller episodes play on the big north-wall screen. Tap the gold remote pedestal, pick Episode 1, 2, or 3, then tap Sound. Tap a pink recliner to sit and watch; tap the screen for pause, seek, volume, and fullscreen. East door, signed and open, goes to the Pink Bedroom; west door back to the Kitchen.');
 thScreen.userData.info=thFrame.userData.info;infoHit.push(thScreen);
 /* rows of plush recliners FACING the north screen (backs to the south aisle) */
 for(var row=0;row<4;row++)for(var seatI=0;seatI<6;seatI++){
@@ -3191,14 +3198,15 @@ extraAnim.push(function(t){
  bar.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:96px;z-index:60;display:none;gap:8px;align-items:center;background:rgba(25,10,25,.92);border:2px solid #ffc400;border-radius:16px;padding:10px 12px;color:#fff;font:700 15px Archivo,Arial';
  bar.innerHTML='<button id="thPlay" style="font-size:20px;background:#ff2e7e;color:#fff;border:0;border-radius:10px;padding:6px 14px">⏸</button>'+
  '<input id="thSeek" type="range" min="0" max="100" value="0" style="width:130px">'+
- '<span>🔊</span><input id="thVol" type="range" min="0" max="100" value="0" style="width:70px">'+
+ '<span>🔊</span><input id="thVol" type="range" min="0" max="100" value="85" style="width:70px">'+
  '<button id="thFull" style="font-size:18px;background:#3d1735;color:#ffc400;border:1px solid #ffc400;border-radius:10px;padding:6px 10px">⛶</button>'+
  '<button id="thClose" style="font-size:16px;background:none;color:#fff;border:0">✕</button>';
  document.body.appendChild(bar);
  window.__showTheaterControls=function(){bar.style.display='flex';};
  bar.querySelector('#thClose').onclick=function(){bar.style.display='none';};
  bar.querySelector('#thPlay').onclick=function(){
-  if(thVideo.paused){thVideo.play();this.textContent='⏸';}
+  if(!theaterTV.__loaded){thVideo.muted=false;theaterTV.setChan(theaterTV.chan);this.textContent='⏸';}
+  else if(thVideo.paused){thVideo.muted=false;var pp=thVideo.play();if(pp&&pp.catch)pp.catch(function(){});this.textContent='⏸';}
   else{thVideo.pause();this.textContent='▶';}};
  bar.querySelector('#thSeek').oninput=function(){
   if(thVideo.duration)thVideo.currentTime=thVideo.duration*this.value/100;};
@@ -3234,7 +3242,8 @@ extraAnim.push(function(t){
  bar2.querySelector('#thPrev').onclick=function(){theaterTV.setChan(theaterTV.chan-1);upd();};
  bar2.querySelector('#thNext').onclick=function(){theaterTV.setChan(theaterTV.chan+1);upd();};
  bar2.querySelector('#thMute').onclick=function(){
-  thVideo.muted=!thVideo.muted;if(!thVideo.muted&&thVideo.volume===0)thVideo.volume=.8;
+  if(!theaterTV.__loaded){thVideo.muted=false;theaterTV.setChan(theaterTV.chan);upd();return;}
+  thVideo.muted=!thVideo.muted;if(!thVideo.muted&&thVideo.volume===0)thVideo.volume=.85;
   var pp=thVideo.play();if(pp&&pp.catch)pp.catch(function(){});upd();};
  setInterval(upd,1000);
 })();
@@ -7650,7 +7659,7 @@ function installCPLGalaxy(THREE, scene, opts = {}) {
    shoppable-screens lane opens for channel i (CH_COL aligned).
    No Stripe links touched. */
 (function(){
- var MAIN={'THEATER · GREAT LIBRARY':0,'LIBRARY · GREAT LIBRARY':1,
+ var MAIN={'THEATER · AI: THE COLLECTION OF SOULS':0,'LIBRARY · GREAT LIBRARY':1,
   'TV 1 · SOUL NOTE':2,'BEDROOM · SLEEP LIBRARY':1};
  var CH_COL=["Denim Patch","Ember Stripe","Pixel Heart","Nightwing Dawn",
   "thothsbag","Djinn","Cloud the Clown","Lavender Fang","Mint Doze",
