@@ -91,8 +91,6 @@ body.ui-hidden .hud,body.ui-hidden .note{opacity:0;pointer-events:none}
 </style></head><body class="ui-hidden">
 <header class="hero">
 <div id="scene" aria-label="Living Office Space — a room you can look around inside"></div>
-<div class="hud"><span class="k">POPE'S BRAIN · ONE PIECE AT A TIME</span><h1>Living<br>Office<br>Space</h1><p>THE COLLECTION AGENCY. The big TV behind the designer runs every product — real pictures, flowing. Her laptop is on the Soul Economy page. Tap the mouse for all products.</p></div>
-<aside class="note"><b>SOUL NOTE № 1 — FIRST PIECE INSIDE</b><h2>RWW Design platform</h2><p>Mike Somin's isometric platform infographic. Walk inside this one first. Make this piece perfect before adding the next.</p><p><a href="https://dribbble.com/Elephant_Elements" target="_blank" rel="noopener">Mike Somin on Dribbble ↗</a></p></aside>
 <div id="modelStatus">Loading real models + people…</div>
 <div class="drag">Joystick walks room to room through the labeled doors · Drag looks (up = real space) · Tap a remote = menu · Walls are solid</div><div class="err" id="err"></div>
 <div class="childcard" id="childCard" role="dialog" aria-label="Media picks">
@@ -7503,7 +7501,7 @@ function poseAt(t){
 /* ---- CSS: pin canvas, strip cards, minimal chrome ---- */
 var css=document.createElement('style');css.id='scrollTourCss';
 css.textContent=
-'html,body{height:100dvh;overflow:hidden;overscroll-behavior:none;background:#0a0518}'+'body.scroll-tour{overflow:hidden}'+'.hero{position:fixed!important;inset:0;height:100dvh!important;min-height:0!important;z-index:1}'+'#tourChoice,#tourBar,#tourStart,#tourResume,#tourList{display:none!important}'+
+'html,body{height:100dvh;overflow:hidden;overscroll-behavior:none;background:#0a0518}'+'body.scroll-tour{overflow:hidden}'+'.hero{position:fixed!important;inset:0;height:100dvh!important;min-height:0!important;z-index:1}'+'#tourChoice,#tourBar,#tourStart,#tourResume,#tourList,#perfToggle,#perfOverlay{display:none!important}'+
 'body.scroll-tour .hero{position:fixed;inset:0;height:100dvh;min-height:0;z-index:1}'+
 'body.scroll-tour>section,body.scroll-tour>main,body.scroll-tour .hud,'+
 'body.scroll-tour .note,body.scroll-tour .drag,body.scroll-tour #joy,'+
@@ -7520,9 +7518,9 @@ css.textContent=
 '#stMapBtn{left:12px;top:calc(12px + env(safe-area-inset-top,0px))}'+
 '#stExit{right:12px;top:calc(12px + env(safe-area-inset-top,0px))}'+
 '#stResume{left:12px;bottom:calc(68px + env(safe-area-inset-bottom,0px));display:none;background:#ff2e7e;border-color:#191713}'+
-'#stCap{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:124;max-width:94vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:rgba(16,5,24,.62);color:#fff;border-radius:999px;padding:8px 16px;font:800 14px Archivo,Arial;pointer-events:none;text-shadow:0 1px 2px #000}'+
+'#stCap{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(68px + env(safe-area-inset-bottom,0px));z-index:124;max-width:94vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:rgba(16,5,24,.62);color:#fff;border-radius:999px;padding:8px 16px;font:800 14px Archivo,Arial;pointer-events:none;text-shadow:0 1px 2px #000}'+
 '#stCap b{color:#ffc400}'+
-'#stBuy{position:fixed;right:12px;bottom:calc(62px + env(safe-area-inset-bottom,0px));z-index:125;min-height:48px;border:3px solid #191713;border-radius:999px;background:#ff2e7e;color:#fff;font:900 16px Archivo,Arial;padding:10px 18px;cursor:pointer;box-shadow:3px 3px 0 #191713;opacity:0;pointer-events:none;transition:opacity .25s}'+
+'#stBuy{position:fixed;right:12px;bottom:calc(118px + env(safe-area-inset-bottom,0px));z-index:125;min-height:48px;border:3px solid #191713;border-radius:999px;background:#ff2e7e;color:#fff;font:900 16px Archivo,Arial;padding:10px 18px;cursor:pointer;box-shadow:3px 3px 0 #191713;opacity:0;pointer-events:none;transition:opacity .25s}'+
 '#stMap{position:fixed;left:12px;top:calc(64px + env(safe-area-inset-top,0px));z-index:127;width:min(300px,86vw);max-height:72dvh;overflow:auto;display:none;background:rgba(16,5,24,.94);border:2px solid #ffc400;border-radius:18px;padding:10px}'+
 '#stMap button{display:block;width:100%;text-align:left;min-height:48px;margin:6px 0;border:2px solid rgba(255,196,0,.6);border-radius:12px;background:transparent;color:#fff;font:800 16px Archivo,Arial;padding:10px 12px;cursor:pointer}'+
 '#stMap button.on{background:#ff2e7e;border-color:#fff}'+
