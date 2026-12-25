@@ -1,0 +1,289 @@
+[
+ {
+  "src": "booboo-lod/B1-booboo-lod.glb",
+  "repacked": "repacked/booboo-lod/B1-booboo-lod.glb",
+  "src_bytes": 67692,
+  "bytes": 32280,
+  "sha256": "31bb2ffe42d88e9705900906dc10152fb8f5c7f2644dfa4d13a74120a5cc818b"
+ },
+ {
+  "src": "booboo-lod/B2-booboo-cafe-lod.glb",
+  "repacked": "repacked/booboo-lod/B2-booboo-cafe-lod.glb",
+  "src_bytes": 172152,
+  "bytes": 88936,
+  "sha256": "ffdeeacecce81e8cb7687e26bfabe93c8368a2bfff440e4b362a8f28411928bf"
+ },
+ {
+  "src": "booboo-lod/B3-booboo-cherry-lod.glb",
+  "repacked": "repacked/booboo-lod/B3-booboo-cherry-lod.glb",
+  "src_bytes": 161572,
+  "bytes": 85224,
+  "sha256": "27ff0a9c92bf75ec0c19019f21b8660a1133e96138c874a5892c23a8b3ffbf01"
+ },
+ {
+  "src": "booboo-lod/B4-booboo-noir-lod.glb",
+  "repacked": "repacked/booboo-lod/B4-booboo-noir-lod.glb",
+  "src_bytes": 165196,
+  "bytes": 82616,
+  "sha256": "ead2181295daaebc21c12892b5942c5c833b43c2080ce3edb6d43ee2cf239373"
+ },
+ {
+  "src": "booboo-lod/B5-booboo-nurse-lod.glb",
+  "repacked": "repacked/booboo-lod/B5-booboo-nurse-lod.glb",
+  "src_bytes": 182868,
+  "bytes": 94612,
+  "sha256": "2d8d4e385d00dbaa6b658c5655b9832ae63af0aaad20baadf824d31464443b62"
+ },
+ {
+  "src": "booboo-lod/B6-booboo-star-lod.glb",
+  "repacked": "repacked/booboo-lod/B6-booboo-star-lod.glb",
+  "src_bytes": 176720,
+  "bytes": 86828,
+  "sha256": "8a45ae36797aab1e2499b01991ab8a9e1e2f91a117a51bbe41dcd2398ecd055d"
+ },
+ {
+  "src": "material/H14-djinn-material.glb",
+  "repacked": "repacked/material/H14-djinn-material.glb",
+  "src_bytes": 166264,
+  "bytes": 40868,
+  "sha256": "fc93d0217acf852afcecc15a5ebc87a78ed5bf0247369ed52da4cb61185155da"
+ },
+ {
+  "src": "material/H15-donut-material.glb",
+  "repacked": "repacked/material/H15-donut-material.glb",
+  "src_bytes": 165712,
+  "bytes": 39276,
+  "sha256": "ffe58095284a6acaa58f1b33ded62847a0472fd2eff36157c95656e5ef3c6098"
+ },
+ {
+  "src": "material/H16-dream-eater-material.glb",
+  "repacked": "repacked/material/H16-dream-eater-material.glb",
+  "src_bytes": 176088,
+  "bytes": 46524,
+  "sha256": "5b6c3d6c3133bf463d0a9664033cf26be7b3dc05f7b5817d0d97a877a1877f78"
+ },
+ {
+  "src": "material/H17-dream-eater-charm-material.glb",
+  "repacked": "repacked/material/H17-dream-eater-charm-material.glb",
+  "src_bytes": 173944,
+  "bytes": 42064,
+  "sha256": "62074eddc42d3be833f7f8726fee35190d9f7c6f91fbafa2563da9c31c3898dc"
+ },
+ {
+  "src": "material/H2-bad-wolfie-material.glb",
+  "repacked": "repacked/material/H2-bad-wolfie-material.glb",
+  "src_bytes": 167576,
+  "bytes": 41524,
+  "sha256": "b0a8bbaba0a87eb743d1fd8614a61b076d0b77edac3a0e0f814792412a6a04d4"
+ },
+ {
+  "src": "material/H21-gothic-dress-material.glb",
+  "repacked": "repacked/material/H21-gothic-dress-material.glb",
+  "src_bytes": 179220,
+  "bytes": 42336,
+  "sha256": "6dbcf007de6056c045f326f33dca80cc1af63136d513fd45d50c3ab27972a9d2"
+ },
+ {
+  "src": "material/H24-hoodie-material.glb",
+  "repacked": "repacked/material/H24-hoodie-material.glb",
+  "src_bytes": 164384,
+  "bytes": 35736,
+  "sha256": "6d61cb433afbc0661fbd3b61fce45f711050a6fa49bda4d59fa508590baa9005"
+ },
+ {
+  "src": "material/H26-lavender-butterfly-material.glb",
+  "repacked": "repacked/material/H26-lavender-butterfly-material.glb",
+  "src_bytes": 165712,
+  "bytes": 37052,
+  "sha256": "3d54fa00fe93267209850c0c4c9ea1ff853b2334cecaa245198e44b06be0da3f"
+ },
+ {
+  "src": "material/H35-mint-doze-material.glb",
+  "repacked": "repacked/material/H35-mint-doze-material.glb",
+  "src_bytes": 163040,
+  "bytes": 38348,
+  "sha256": "ffa1e477a385e02290d657f79464ebe0bb1515a6629c98016287841d100c738b"
+ },
+ {
+  "src": "material/H36-mouse-material.glb",
+  "repacked": "repacked/material/H36-mouse-material.glb",
+  "src_bytes": 165480,
+  "bytes": 38716,
+  "sha256": "f3dccbc2bed30a3a9c40c19117273491d057169f8b152b90d986b8b6e6898017"
+ },
+ {
+  "src": "material/H4-bear-paw-purse-material.glb",
+  "repacked": "repacked/material/H4-bear-paw-purse-material.glb",
+  "src_bytes": 167808,
+  "bytes": 41952,
+  "sha256": "09f14dbd74bd9fd72f622413ec56deb9687b2bf36060923b2971dd067aced482"
+ },
+ {
+  "src": "material/H6-black-and-white-cow-material.glb",
+  "repacked": "repacked/material/H6-black-and-white-cow-material.glb",
+  "src_bytes": 168832,
+  "bytes": 43524,
+  "sha256": "642fce897aed8f0cc406393ceb028b1ed7c1b455e8ff22918eb888260638d33f"
+ },
+ {
+  "src": "material/L1-still-plush-dark-pink-tongue-material.glb",
+  "repacked": "repacked/material/L1-still-plush-dark-pink-tongue-material.glb",
+  "src_bytes": 179980,
+  "bytes": 45868,
+  "sha256": "8222ad2ff717ba1f6cd3afe2a42dcc1c293a6b156b976a9d65d028a87b0ecaed"
+ },
+ {
+  "src": "material/L10-still-plush-red-drip-material.glb",
+  "repacked": "repacked/material/L10-still-plush-red-drip-material.glb",
+  "src_bytes": 198400,
+  "bytes": 47660,
+  "sha256": "700d7b765d5af4f68230eaa7632e5a5109b9a634263219fcd280349f01f9dc01"
+ },
+ {
+  "src": "material/L2-still-plush-glitter-pink-material.glb",
+  "repacked": "repacked/material/L2-still-plush-glitter-pink-material.glb",
+  "src_bytes": 366964,
+  "bytes": 75328,
+  "sha256": "84846b876c9a7d7ffd799a9af1b505106c89f033e3c496b803027395e64ce206"
+ },
+ {
+  "src": "material/L3-still-plush-leopard-material.glb",
+  "repacked": "repacked/material/L3-still-plush-leopard-material.glb",
+  "src_bytes": 316844,
+  "bytes": 69804,
+  "sha256": "8ccf27366e2d6d7b59eadd2bf7750562a90008eb6c5d7bc659bd207a0dec2bd1"
+ },
+ {
+  "src": "material/L4-still-plush-magenta-drip-material.glb",
+  "repacked": "repacked/material/L4-still-plush-magenta-drip-material.glb",
+  "src_bytes": 198396,
+  "bytes": 47304,
+  "sha256": "ff5d17f44c415bbf77da67f4582cc0d1e0cd1af0dfeea6bbe47c07d617ba9745"
+ },
+ {
+  "src": "material/L5-still-plush-money-roll-pink-material.glb",
+  "repacked": "repacked/material/L5-still-plush-money-roll-pink-material.glb",
+  "src_bytes": 258788,
+  "bytes": 60588,
+  "sha256": "d8aea5289994a6f1ec7b06f834e132323b4a1c0073f328f78972d3d0b663c3d0"
+ },
+ {
+  "src": "material/L6-still-plush-purple-drip-material.glb",
+  "repacked": "repacked/material/L6-still-plush-purple-drip-material.glb",
+  "src_bytes": 198388,
+  "bytes": 47660,
+  "sha256": "0c17d670b2f5b896e4fecc300aa85a97d2ef4b7d0c3feded6a255e19f1775487"
+ },
+ {
+  "src": "material/L8-still-plush-rainbow-scale-cherry-material.glb",
+  "repacked": "repacked/material/L8-still-plush-rainbow-scale-cherry-material.glb",
+  "src_bytes": 312508,
+  "bytes": 81136,
+  "sha256": "61dcd3586c7ef11d6edd1e0913dff9a0be76873c03cbb8d9e3ba213ee83d1d03"
+ },
+ {
+  "src": "material/L9-still-plush-rainbow-tongue-material.glb",
+  "repacked": "repacked/material/L9-still-plush-rainbow-tongue-material.glb",
+  "src_bytes": 252992,
+  "bytes": 63436,
+  "sha256": "c58aec460dc2a90bf84bdd5360792d120366c5a6df197305718c2619867001d7"
+ },
+ {
+  "src": "npc-rig-a/B1-booboo-rigged.glb",
+  "repacked": "repacked/npc-rig-a/B1-booboo-rigged.glb",
+  "src_bytes": 484456,
+  "bytes": 104984,
+  "sha256": "29c65e555d6ce82c4d6bc7e172f9c4a2791132672dddccb84dae7f727e12b126"
+ },
+ {
+  "src": "npc-rig-a/C7-bunnygoth-black-rigged.glb",
+  "repacked": "repacked/npc-rig-a/C7-bunnygoth-black-rigged.glb",
+  "src_bytes": 475564,
+  "bytes": 113544,
+  "sha256": "e2a42499339cbe099e9b013b2c142a94c36ec21fce7fb3de1b3d919de7c2baa2"
+ },
+ {
+  "src": "npc-rig-a/C8-bunnygoth-blue-rigged.glb",
+  "repacked": "repacked/npc-rig-a/C8-bunnygoth-blue-rigged.glb",
+  "src_bytes": 474060,
+  "bytes": 112072,
+  "sha256": "bd0d276d3beded132a6a2f14a55696b4670cf933cfabca153818880172130395"
+ },
+ {
+  "src": "npc-rig-b/C10-bunnygoth-mint-rig-b.glb",
+  "repacked": "repacked/npc-rig-b/C10-bunnygoth-mint-rig-b.glb",
+  "src_bytes": 73468,
+  "bytes": 42600,
+  "sha256": "d2f618d7e46e3d9d55cfef428996310b89478eb16cef4514453825f2b1664287"
+ },
+ {
+  "src": "npc-rig-b/C9-bunnygoth-lavender-rig-b.glb",
+  "repacked": "repacked/npc-rig-b/C9-bunnygoth-lavender-rig-b.glb",
+  "src_bytes": 74800,
+  "bytes": 42908,
+  "sha256": "d3d278f893bee020979ed85762850b83e6bf88f86e7a892661fd5ec56973d530"
+ },
+ {
+  "src": "npc-rig-b/H15-donut-rig-b.glb",
+  "repacked": "repacked/npc-rig-b/H15-donut-rig-b.glb",
+  "src_bytes": 34984,
+  "bytes": 20108,
+  "sha256": "f401056ba935628385903dfc6357b5fd2d324eaf66d3e6e1a927a46d556ad6b2"
+ },
+ {
+  "src": "resculpt-a/H1-ahlil-chocolate-drizzle-resculpt-a.glb",
+  "repacked": "repacked/resculpt-a/H1-ahlil-chocolate-drizzle-resculpt-a.glb",
+  "src_bytes": 141444,
+  "bytes": 47104,
+  "sha256": "53c101f8842ada93fc8989a6277ac9e5f1845abef23e3d6fd95e901ec703cc17"
+ },
+ {
+  "src": "resculpt-a/H3-bat-wing-gradient-resculpt-a.glb",
+  "repacked": "repacked/resculpt-a/H3-bat-wing-gradient-resculpt-a.glb",
+  "src_bytes": 135604,
+  "bytes": 39144,
+  "sha256": "84db5550bd6d889a7dcfbb9faab78e1408372d9245273f168b797d8e2b6cd4e0"
+ },
+ {
+  "src": "resculpt-a/H5-bell-paws-resculpt-a.glb",
+  "repacked": "repacked/resculpt-a/H5-bell-paws-resculpt-a.glb",
+  "src_bytes": 140592,
+  "bytes": 45752,
+  "sha256": "505a9c3e4fb2d96ab6669b8f47597c3fa1cd6cee414f7f2a25db739a3af061a8"
+ },
+ {
+  "src": "resculpt-a/H8-cloud-the-clown-resculpt-a.glb",
+  "repacked": "repacked/resculpt-a/H8-cloud-the-clown-resculpt-a.glb",
+  "src_bytes": 148044,
+  "bytes": 46400,
+  "sha256": "b9aac1b64f334bb042c466f28d1943845a95c1cbafba46e89f6e0edfa36237af"
+ },
+ {
+  "src": "resculpt-b/H10-cube-resculpt.glb",
+  "repacked": "repacked/resculpt-b/H10-cube-resculpt.glb",
+  "src_bytes": 198260,
+  "bytes": 37104,
+  "sha256": "a4df630d5fc224e0c85809d61716df99e0e6211694c8040463ad346ac02875fa"
+ },
+ {
+  "src": "resculpt-b/H11-daki-kimono-resculpt.glb",
+  "repacked": "repacked/resculpt-b/H11-daki-kimono-resculpt.glb",
+  "src_bytes": 195392,
+  "bytes": 36860,
+  "sha256": "2ad27a4303ded8c302be295ec6c615946ed4899f4419666d56af7c73017c8863"
+ },
+ {
+  "src": "resculpt-b/H12-denim-patch-resculpt.glb",
+  "repacked": "repacked/resculpt-b/H12-denim-patch-resculpt.glb",
+  "src_bytes": 137348,
+  "bytes": 25840,
+  "sha256": "6d0026b4fcdc6d574ed26003de94174a1a995aaf083c54afb665a337a5f5fa34"
+ },
+ {
+  "src": "resculpt-b/H9-cream-puff-resculpt.glb",
+  "repacked": "repacked/resculpt-b/H9-cream-puff-resculpt.glb",
+  "src_bytes": 135292,
+  "bytes": 25884,
+  "sha256": "fe55906c1a6e00891789add88ff9fc941ebcd9aebeb2573072ed9824db7db6ae"
+ }
+]
