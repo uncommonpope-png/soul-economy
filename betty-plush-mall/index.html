@@ -2082,7 +2082,7 @@ function person(name,skin,top,bottom,hair,opts){opts=opts||{};var g=new THREE.Gr
   e.position.set(x,2.02,0);g.add(e);});}
  if(opts.betty){ /* Betty herself, never a regular man: pink dreadlocks,
    glasses, gold hoops, pink top, skirt, hourglass, long pink nails */
-  body.scale.set(1.18,1,0.92); /* bust/hips read, waist stays cinched */
+  body.scale.set(1.18,1,0.92);cap.scale.set(1,0.55,1);cap.position.y=1.92;
   var skirt=new THREE.Mesh(new THREE.CylinderGeometry(0.3,0.52,0.55,16,1,true),
    new THREE.MeshLambertMaterial({color:0x171014,side:THREE.DoubleSide}));
   skirt.position.y=0.82;g.add(skirt);
@@ -2090,18 +2090,24 @@ function person(name,skin,top,bottom,hair,opts){opts=opts||{};var g=new THREE.Gr
   belt.rotation.x=Math.PI/2;belt.position.y=1.08;g.add(belt);
   var mPink=new THREE.MeshLambertMaterial({color:0xff2e88}),
       mBlack=new THREE.MeshLambertMaterial({color:0x171014});
-  for(var di=0;di<12;di++){var da=di/12*Math.PI*2;
-   var dread=new THREE.Mesh(new THREE.CylinderGeometry(0.045,0.03,0.85,6),
+  for(var di=0;di<14;di++){var da=di/14*Math.PI*2;
+   if(Math.cos(da)>0.55)continue; /* face stays open, dreads frame it */
+   var dread=new THREE.Mesh(new THREE.CylinderGeometry(0.032,0.022,0.68,6),
     di%3===2?mBlack:mPink);
-   dread.position.set(Math.sin(da)*0.26,1.62,Math.cos(da)*0.26-0.03);
+   dread.position.set(Math.sin(da)*0.27,1.66,Math.cos(da)*0.27-0.04);
    dread.rotation.z=Math.sin(da)*0.28;dread.rotation.x=-Math.cos(da)*0.18;
    g.add(dread);}
   [-0.11,0.11].forEach(function(x){ /* glasses */
-   var lens=new THREE.Mesh(new THREE.TorusGeometry(0.095,0.016,8,20),mBlack);
+   var lens=new THREE.Mesh(new THREE.TorusGeometry(0.078,0.014,8,20),mBlack);
    lens.position.set(x,1.8,0.22);g.add(lens);
    var hoop=new THREE.Mesh(new THREE.TorusGeometry(0.085,0.018,8,20),MAT.gold);
    hoop.position.set(x*2.25,1.66,0.02);hoop.rotation.y=Math.PI/2;g.add(hoop);});
   box(0.1,0.025,0.025,mBlack,0,1.83,0.23,g); /* glasses bridge */
+  [-0.11,0.11].forEach(function(x){var eye=new THREE.Mesh(
+   new THREE.SphereGeometry(0.028,8,8),mBlack);
+   eye.position.set(x,1.8,0.235);g.add(eye);});
+  var lips=new THREE.Mesh(new THREE.TorusGeometry(0.055,0.02,8,16),mPink);
+  lips.position.set(0,1.64,0.23);lips.scale.set(1.3,0.7,1);g.add(lips);
   [armL,armR].forEach(function(arm){for(var ni=0;ni<3;ni++){
    var nail=new THREE.Mesh(new THREE.ConeGeometry(0.016,0.14,5),mPink);
    nail.position.set((ni-1)*0.045,-0.66,0.06);nail.rotation.x=Math.PI;
@@ -3265,6 +3271,63 @@ var glbStartAt=0;(function startGlb(){/* preload behind the 18+ door: Feature Co
   bpPbrTune(root); /* env/roughness school on every parsed model */
   root.updateMatrixWorld(true);
   return root;}
+
+ function bpMergeNpcParts(obj,slot){
+  if(obj.userData.bpMerged)return;obj.userData.bpMerged=true;
+  if(["c2","c3","c40"].indexOf(slot)<0)return;
+  var bones={hips:1,spine:1,chest:1,head:1,"upper_arm.L":1,"lower_arm.L":1,
+   "upper_arm.R":1,"lower_arm.R":1,"upper_leg.L":1,"lower_leg.L":1,"foot.L":1,
+   "upper_leg.R":1,"lower_leg.R":1,"foot.R":1,armL:1,armR:1,forearmL:1,
+   forearmR:1,thighL:1,shinL:1,thighR:1,shinR:1};
+  var bear=null;obj.traverse(function(n){
+   if(n.name==="bearA_root"||n.name==="bearB_root")bear=n;});
+  obj.updateMatrixWorld(true);
+  var groups={},order=[];
+  obj.traverse(function(mesh){
+   if(!mesh.isMesh||mesh.isSkinnedMesh||!mesh.geometry)return;
+   var anc=null,path=[],n=mesh.parent;
+   while(n&&n!==obj){path.push(n);n=n.parent;}
+   if(bear&&path.indexOf(bear)>-1)
+    anc=path[path.indexOf(bear)-1]||bear;
+   else{for(var i=0;i<path.length;i++)
+     if(bones[path[i].name]){anc=path[i];break;}}
+   if(!anc)anc=obj;
+   var mats=Array.isArray(mesh.material)?mesh.material:[mesh.material];
+   if(mats.length!==1)return;
+   var key=anc.uuid+"|"+mats[0].uuid;
+   if(!groups[key]){groups[key]={anc:anc,mat:mats[0],meshes:[]};order.push(key);}
+   groups[key].meshes.push(mesh);});
+  var merged=0,hidden=0;
+  order.forEach(function(key){var g=groups[key];
+   if(g.meshes.length<2)return;
+   var pos=[],nor=[],uv=[],col=[],idx=[],bad=false;
+   var inv=new THREE.Matrix4().copy(g.anc.matrixWorld).invert();
+   g.meshes.forEach(function(mesh){if(bad)return;
+    var geo=mesh.geometry,pa=geo.attributes.position;
+    if(!pa||!geo.attributes.normal){bad=true;return;}
+    var rel=new THREE.Matrix4().multiplyMatrices(inv,mesh.matrixWorld);
+    var nm=new THREE.Matrix3().getNormalMatrix(rel),v=new THREE.Vector3();
+    var base=pos.length/3,ca=geo.attributes.color,ua=geo.attributes.uv;
+    for(var i=0;i<pa.count;i++){
+     v.fromBufferAttribute(pa,i).applyMatrix4(rel);pos.push(v.x,v.y,v.z);
+     v.fromBufferAttribute(geo.attributes.normal,i).applyMatrix3(nm).normalize();
+     nor.push(v.x,v.y,v.z);
+     if(ua)uv.push(ua.getX(i),ua.getY(i));else uv.push(0,0);
+     if(ca)col.push(ca.getX(i),ca.getY(i),ca.getZ(i));else col.push(1,1,1);}
+    if(geo.index){for(var j=0;j<geo.index.count;j++)idx.push(base+geo.index.getX(j));}
+    else for(var k=0;k<pa.count;k++)idx.push(base+k);});
+   if(bad)return;
+   var geo2=new THREE.BufferGeometry();
+   geo2.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));
+   geo2.setAttribute("normal",new THREE.Float32BufferAttribute(nor,3));
+   geo2.setAttribute("uv",new THREE.Float32BufferAttribute(uv,2));
+   geo2.setAttribute("color",new THREE.Float32BufferAttribute(col,3));
+   geo2.setIndex(idx);geo2.computeBoundingBox();geo2.computeBoundingSphere();
+   var mm=new THREE.Mesh(geo2,g.mat);mm.frustumCulled=true;
+   g.anc.add(mm);merged++;
+   g.meshes.forEach(function(m){m.visible=false;hidden++;});});
+  window.__bpNpcMerge=window.__bpNpcMerge||{};
+  window.__bpNpcMerge[slot]={mergedDraws:merged,hiddenPrims:hidden};}
  function normalize(obj,targetH){
   obj.scale.setScalar(1);obj.position.set(0,0,0); /* re-show must not compound */
   var box=obj.userData&&obj.userData.authored?scanBounds(obj)
@@ -3369,7 +3432,8 @@ var glbStartAt=0;(function startGlb(){/* preload behind the 18+ door: Feature Co
    tris:(BP_GLB_META[slot]||[6000])[0],
    calls:(BP_GLB_META[slot]||[0,1])[1],
    dist:function(){return Math.hypot(player.x-n.x,player.z-n.z);},
-   show:function(obj){this.wrap=normalize(obj,this.h);n.g.add(this.wrap);
+   show:function(obj){bpMergeNpcParts(obj,slot);
+    this.wrap=normalize(obj,this.h);n.g.add(this.wrap);
     if(n.body)n.body.visible=false;n.glbResident=true;
     if(this.animated){
      if(!this.mixer||this.mixer.getRoot()!==obj){this.mixer=new THREE.AnimationMixer(obj);
@@ -3459,6 +3523,7 @@ var glbStartAt=0;(function startGlb(){/* preload behind the 18+ door: Feature Co
    if(performance.now()-parseWaitSince<600){setTimeout(pumpParse,120);return;}}
   parseWaitSince=0;parseBusy=true;
   var qi=parseQueue.findIndex(function(j){return j.__feature;});
+  if(qi<0)qi=parseQueue.findIndex(function(j){return j.__npc;});
   if(qi<0)qi=parseQueue.findIndex(function(j){return j.__shelf;});
   var job=parseQueue.splice(qi<0?0:qi,1)[0];
   var run=function(){try{job();}finally{parseBusy=false;
@@ -3479,7 +3544,7 @@ var glbStartAt=0;(function startGlb(){/* preload behind the 18+ door: Feature Co
  function classOf(e){
   if(e.kind==="shelf"&&e.inView)return 0;
   if(e.kind==="shelf"&&(e.nearD<=9||(e.feature&&e.nearD<=16)))return 1;
-  if(e.kind==="npc")return 2; /* always themselves, far or near */
+  if(e.kind==="npc")return 1; /* always themselves, far or near; load with near shelf */
   if(e.kind==="shelf"&&e.nearD<=16)return 3;
   return 5;}
  function tick(){
@@ -3582,7 +3647,7 @@ var glbStartAt=0;(function startGlb(){/* preload behind the 18+ door: Feature Co
         BP3.parseMs.count++;BP3.parseMs.total+=parseMs;
         BP3.parseMs.last=Math.round(parseMs*10)/10;
         BP3.parseMs.max=Math.max(BP3.parseMs.max,BP3.parseMs.last);
-        done(tpl);},fail);};job.__feature=!!(e.feature||e.inView);job.__shelf=e.kind==="shelf";queueParse(job,job.__feature);};
+        done(tpl);},fail);};job.__feature=!!(e.feature||e.inView);job.__npc=e.kind==="npc";job.__shelf=e.kind==="shelf";queueParse(job,job.__feature);};
       if(bakeApi&&!BP_BATCH2[e.slot]&&!BP_NPC_SLOTS[e.slot]&&slotBytes(e.slot)>BP3.comlink.thresholdBytes){
        var copy=buf.slice(0),bakeT0=performance.now();
        bakeApi.bake(Comlink.transfer(copy,[copy])).then(function(r){
