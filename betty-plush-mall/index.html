@@ -30,7 +30,7 @@ button{font:inherit;cursor:pointer}
 .barBtn{background:rgba(28,10,24,.92);color:#fff;border:2px solid #ffffff77;border-radius:999px;
  padding:9px 14px;font-weight:900;font-size:14px;white-space:nowrap}
 .barBtn.hot{background:var(--pink-deep);border-color:var(--pink-deep)}
-#chips{position:fixed;top:calc(58px + env(safe-area-inset-top,0px));left:0;right:0;z-index:29;display:flex;flex-wrap:wrap;gap:7px;padding:4px 12px}
+#chips{position:fixed;top:calc(58px + env(safe-area-inset-top,0px));left:0;right:0;z-index:29;display:flex;flex-wrap:nowrap;overflow-x:auto;gap:7px;padding:4px 12px;scrollbar-width:none} /* Gemini B: one row, swipe */
 #chips::-webkit-scrollbar{display:none}
 #chips button{flex:0 0 auto;font-size:12px;padding:5px 10px;background:rgba(28,10,24,.85);color:var(--ink);border:2px solid #ff7ab366;
  border-radius:999px;padding:6px 13px;font-weight:900;font-size:13px;text-transform:uppercase;letter-spacing:.05em}
@@ -739,7 +739,10 @@ var BP6_THEATER={owner:"Seshat",bettyRole:"mall-side bay + player, episodes hers
   {id:"ep3",title:"AI: The Collection of Souls — Episode 3",durationSec:736,kind:"episode",
    src:"https://pub-c84f6a962e4e4d92824ed536c69c521c.r2.dev/ai-thriller-episode-03-720p.mp4",
    poster:"https://substack-video.s3.amazonaws.com/video_upload/post/228475688/d0047eaa-1e2d-4766-8ba0-3b9e45a1eb6a/transcoded-00001.png"}],
- playback:"EP1-3 wired Dec 27 live; panel player any origin, in-world VideoTexture on Pages origin only",
+ pendingSlots:[{id:"souls",title:"I Forgot I Sold Souls",kind:"movie",src:null,awaiting:"exact R2 path from Seshat (entry91/93-95 name titles, no paths)"},
+  {id:"tyriq",title:"Tyriq Towns",kind:"movie",src:null,awaiting:"exact R2 path from Seshat"},
+  {id:"blocky",title:"Blocky Test",kind:"clip",src:null,awaiting:"exact R2 path from Seshat"}],
+ playback:"EP1-3 wired; Souls/Tyriq/blocky slots ready, merge on exact R2 paths; Kaleeb NOT wired (unverified)",
  proximityGateM:20,preloadAtBoot:false,
  proofOwed:["Pope phone grade","Ms GCP approval before live"]};
 /* Combined checkout: PREVIEW prototype only. Cloudflare token gate holds;
@@ -750,6 +753,16 @@ function previewCheckout(){var lines=Array.from(PC.lines.values());
   wouldBeLines:lines.map(function(l){return l.collectionId+"/"+l.variant;}),
   displayValueCents:pcValue(),payable:false,
   fallback:"per-piece named Stripe links, qty cap-1"};}
+/* Seshat catalog merge: call with [{id,title,src,poster,durationSec}] using
+   EXACT R2 URLs; verified slots append beside EP1-3, pending clear.
+   Kaleeb excluded until Seshat marks verified. */
+window.__bpTheaterMerge=function(catalog){var added=[];
+ (catalog||[]).forEach(function(m){if(!m||!m.src||m.id==="kaleeb")return;
+  if(BP6_THEATER.slots.some(function(x){return x.id===m.id;}))return;
+  BP6_THEATER.slots.push(m);added.push(m.id);
+  BP6_THEATER.pendingSlots=BP6_THEATER.pendingSlots.filter(function(x){return x.id!==m.id;});});
+ return {added:added,slots:BP6_THEATER.slots.map(function(x){return x.id;}),
+  pending:BP6_THEATER.pendingSlots.map(function(x){return x.id;})};};
 var BP6_SOAK={startedAt:Date.now(),picks:0,places:0,patrolChecks:0,greets:0,
  predTriggers:0,predActiveSec:0,residArrivals:0,nearMissTicks:0,securityPairMin:99};
 window.__bpSoak6=BP6_SOAK;
@@ -763,10 +776,10 @@ function makeRef(c,o,gift){return "mall_"+sanitizeRef(c.id)+"_"+sanitizeRef(o.va
 function buyAction(c,o){ /* Every piece carries its own Stripe link. */
  var ref=makeRef(c,o,giftMode);
 
- if(o.stripe)return {type:"stripe",named:false,ref:ref,
+ if(o.stripe&&/^https:\/\/buy\.stripe\.com\/[A-Za-z0-9]+$/.test(o.stripe))return {type:"stripe",named:false,ref:ref,
   url:o.stripe+(o.stripe.indexOf("?")>-1?"&":"?")+"client_reference_id="+ref,
   label:"Buy "+fmt(o.priceCents)};
- return {type:"preorder",named:false,ref:ref,url:o.page||SOUL_ECONOMY,
+ return {type:"preorder",named:false,ref:ref,url:(o.page&&/^https:\/\//.test(o.page)?o.page:SOUL_ECONOMY),
   label:"Preorder "+fmt(o.priceCents)};}
 /* shelf bridge C6: one lookup for tap / restore / checkout. SKU = collection/variant. */
 function resolveOffer(collectionId,variant){var c=BY_ID[collectionId];if(!c)return null;
@@ -1115,7 +1128,7 @@ function toast(msg){toastEl.textContent=msg;toastEl.classList.add("show");
 function openSheet(html){panelEl.classList.remove("open");sheetEl.innerHTML=html;sheetEl.classList.add("open");document.body.classList.add("overlay");lastTouch=performance.now();}
 function openPanel(html){sheetEl.classList.remove("open");panelEl.innerHTML=html;panelEl.classList.add("open");document.body.classList.add("overlay");lastTouch=performance.now();}
 function closeOverlays(){sheetEl.classList.remove("open");panelEl.classList.remove("open");document.body.classList.remove("overlay");}
-function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
 var focusState=null; /* {collection, offer, slot} */
 function showSheet(c,o,slot){
  focusState={c:c,o:o,slot:slot||null};
@@ -1333,6 +1346,18 @@ BP_GLB_BUDGET.npcMax=BP_TIER_DEFAULTS.npcMax;
 BP_GLB_BUDGET.shelfTrisMax=BP_TIER_DEFAULTS.shelfTrisMax;
 BP_GLB_BUDGET.npcTrisMax=BP_TIER_DEFAULTS.npcTrisMax;
 BP_GLB_BUDGET.decodedBytes=BP_TIER_DEFAULTS.decodedBytes;
+/* Pope Dec 27 night: NPCs are who they are from far away — greatness
+   visible is what draws you over. All 16 picks always resident, never
+   distance-swapped to procedural people. Memory is saved on the shelf
+   side instead: fewer far shelf templates resident (poster fallback
+   only far/back-facing), tighter clone cull below. */
+BP_GLB_BUDGET.npcMax=16;
+BP_GLB_BUDGET.npcTrisMax=260000;
+BP_GLB_BUDGET.residentMax=Math.max(BP_GLB_BUDGET.residentMax,40);
+BP_GLB_BUDGET.trisMax=Math.max(BP_GLB_BUDGET.trisMax,420000);
+BP_GLB_BUDGET.shelfMax=Math.min(BP_GLB_BUDGET.shelfMax,14);
+BP_GLB_BUDGET.shelfTrisMax=Math.min(BP_GLB_BUDGET.shelfTrisMax,160000);
+window.__bpNpcAlways={picks:16,proceduralSwap:false};
 console.log("[mall] GPU tier",BP_TIER,BP3.gpuName,BP_TIER_DEFAULTS);
 if(BP_TIER===0){ /* buyable list fallback */
  document.getElementById("posterBuy").onclick=function(){showSheet(BY_ID.spike,BY_ID.spike.offers[1],null);};
@@ -1402,13 +1427,55 @@ applySize();
 var scene=new THREE.Scene();scene.background=new THREE.Color(0x1c0a18);
 scene.fog=new THREE.Fog(0x2a0f22,34,72);
 var camera=new THREE.PerspectiveCamera(innerWidth<700?86:66,innerWidth/innerHeight,0.08,120);
-scene.add(new THREE.AmbientLight(0xffe3f0,0.44));
-var hemi=new THREE.HemisphereLight(0xffd9ec,0x2a0f22,0.36);scene.add(hemi);
+scene.add(new THREE.AmbientLight(0xffe3f0,0.20)); /* lighting school: ambient is fill only, env+key do form */
+var hemi=new THREE.HemisphereLight(0xffd9ec,0x2a0f22,0.34);scene.add(hemi);
+var bpKey=new THREE.DirectionalLight(0xfff1f7,0.50);bpKey.position.set(8,14,6);scene.add(bpKey); /* form light, shadows stay off (phone) */
 /* 3 point lights, not 6: every light is per-fragment cost on every lit
    surface — the quiet choppiness tax. Ambient/hemi carry the fill. */
 [[-13,-2],[0,-2],[13,-2]].forEach(function(p){
- var l=new THREE.PointLight(0xfff1f7,0.42,34);l.position.set(p[0],6.4,p[1]);scene.add(l);});
+ var l=new THREE.PointLight(0xfff1f7,0.34,34);l.position.set(p[0],6.4,p[1]);scene.add(l);});
 var pinkGlow=new THREE.PointLight(0xff2e88,0.8,26);pinkGlow.position.set(0,4.6,-14);scene.add(pinkGlow);
+/* ===== LIGHTING SCHOOL (Pope, Dec 27): PBR env / roughness / particles =====
+   Learned: metals have no diffuse term — without an environment map gold
+   reads flat black/brown. PMREM bakes a tiny procedural room (white ceiling
+   softbox, pink/teal/gold walls = our neon) once at boot, zero download,
+   near-zero per-frame cost. scene.environment (r128) lights Standard
+   materials only, so key surfaces convert Lambert/Phong -> Standard with
+   physical roughness/metalness: gold metal 1 rough .28, marble floor rough
+   .32 metal 0, plush rough .85 metal 0, walls rough .88. No bloom/AO post
+   pass (thermal), contact blobs stay the grounding. */
+var BP_LIGHTING={env:false,envMs:0,tuned:0,metal:0,plush:0,particles:0,particleDraws:0};
+window.__bpLighting=BP_LIGHTING;
+try{var _t0=performance.now();
+ var _env=new THREE.Scene();_env.background=new THREE.Color(0x1c0a18);
+ function _panel(c,x,y,z,rx,ry,w,h){var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),
+  new THREE.MeshBasicMaterial({side:THREE.DoubleSide}));
+  m.material.color.setRGB(c[0],c[1],c[2]);m.position.set(x,y,z);
+  m.rotation.set(rx,ry,0);_env.add(m);}
+ _panel([2.6,2.4,2.5],0,6,0,Math.PI/2,0,14,14);       /* ceiling softbox */
+ _panel([2.2,0.35,0.9],-8,3,0,0,Math.PI/2,16,7);     /* pink neon wall */
+ _panel([0.2,1.6,1.3],8,3,0,0,-Math.PI/2,16,7);     /* teal neon wall */
+ _panel([1.8,1.15,0.3],0,3,-8,0,0,16,7);             /* gold back wall */
+ _panel([0.35,0.12,0.3],0,-2,0,-Math.PI/2,0,14,14); /* plum floor bounce */
+ var _pm=new THREE.PMREMGenerator(renderer);
+ scene.environment=_pm.fromScene(_env,0.04).texture;
+ _pm.dispose();BP_LIGHTING.env=true;
+ BP_LIGHTING.envMs=Math.round(performance.now()-_t0);
+}catch(e){BP_LIGHTING.envError=String(e&&e.message||e);}
+/* Tune any Standard material once: metal stays metal (roughness clamped to
+   readable .22-.45, env up), everything else is plush/cloth (metal 0,
+   roughness floored .72 so fabric never looks wet plastic, env gentle). */
+function bpPbrTune(root){if(!root||!root.traverse)return;
+ root.traverse(function(o){if(!o.isMesh)return;
+  var ms=Array.isArray(o.material)?o.material:[o.material];
+  ms.forEach(function(m){if(!m||!m.isMeshStandardMaterial||m.userData.bpPbr)return;
+   m.userData.bpPbr=1;BP_LIGHTING.tuned++;
+   if(m.metalness>0.5){m.roughness=Math.min(0.45,Math.max(0.22,m.roughness||0.3));
+    m.envMapIntensity=1.25;BP_LIGHTING.metal++;}
+   else{m.metalness=0;m.roughness=Math.max(0.72,m.roughness||0.85);
+    m.envMapIntensity=0.22;BP_LIGHTING.plush++;}
+   m.needsUpdate=true;});});}
+window.__bpPbrTune=bpPbrTune;
 
 /* ---------- canvas textures (owned, generated) ---------- */
 function crispTex(t){t.encoding=THREE.sRGBEncoding;t.anisotropy=MAX_ANISO;
@@ -1462,17 +1529,17 @@ function boobooTex(n){if(boobooTexCache[n])return boobooTexCache[n];
 
 /* ---------- room shell: floor, walls, ceiling beams (never a void) ---------- */
 var MAT={
- floor:new THREE.MeshLambertMaterial({map:floorTex}),
- wall:new THREE.MeshLambertMaterial({color:0x35142e}),
- wallLow:new THREE.MeshLambertMaterial({color:0x471b3e}),
+ floor:new THREE.MeshStandardMaterial({map:floorTex,roughness:0.32,metalness:0,envMapIntensity:0.45}), /* polished marble */
+ wall:new THREE.MeshStandardMaterial({color:0x35142e,roughness:0.88,metalness:0,envMapIntensity:0.28}),
+ wallLow:new THREE.MeshStandardMaterial({color:0x471b3e,roughness:0.82,metalness:0,envMapIntensity:0.32}),
  ceil:new THREE.MeshLambertMaterial({color:0x200c1e}),
  beam:new THREE.MeshLambertMaterial({color:0x12060f}),
- shelf:new THREE.MeshLambertMaterial({color:0x8a4a76}),
+ shelf:new THREE.MeshStandardMaterial({color:0x8a4a76,roughness:0.72,metalness:0,envMapIntensity:0.22}), /* lacquered shelf */
  shelfSide:new THREE.MeshLambertMaterial({color:0x3d1433}),
- gold:new THREE.MeshPhongMaterial({color:0xffc233,shininess:70,emissive:0x553a00}),
+ gold:new THREE.MeshStandardMaterial({color:0xffc233,roughness:0.28,metalness:1,envMapIntensity:1.35,emissive:0x2a1a00}), /* real gold: metal+env */
  pink:new THREE.MeshBasicMaterial({color:0xff2e88}),
  teal:new THREE.MeshBasicMaterial({color:0x2ee6c8}),
- dark:new THREE.MeshLambertMaterial({color:0x171014})};
+ dark:new THREE.MeshStandardMaterial({color:0x171014,roughness:0.9,metalness:0,envMapIntensity:0.25})};
 var unitBoxGeo=null;
 function box(w,h,d,mat,x,y,z,parent){ /* Build 5: one shared unit geometry, scaled —
    new room props add draw calls, not geometry uploads */
@@ -1482,7 +1549,7 @@ function box(w,h,d,mat,x,y,z,parent){ /* Build 5: one shared unit geometry, scal
 var floor=new THREE.Mesh(new THREE.PlaneGeometry(ROOM.w,ROOM.d),MAT.floor);
 floor.rotation.x=-Math.PI/2;scene.add(floor);
 /* promenade carpet: 8m wide, entrance → north sign */
-var carpet=box(8,0.02,ROOM.d-2,new THREE.MeshLambertMaterial({color:0x3d0d28}),0,0.012,0);
+var carpet=box(8,0.02,ROOM.d-2,new THREE.MeshStandardMaterial({color:0x3d0d28,roughness:0.96,metalness:0,envMapIntensity:0.18}),0,0.012,0); /* carpet: roughest thing in room */
 box(0.14,0.03,ROOM.d-2,MAT.gold,-4,0.02,0);box(0.14,0.03,ROOM.d-2,MAT.gold,4,0.02,0);
 function wall(w,x,z,yaw){var g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=yaw;
  box(w,ROOM.h,0.3,MAT.wall,0,ROOM.h/2,0,g);
@@ -1861,8 +1928,8 @@ function thBindScreen(){if(!TH.corsOrigin||!TH.video)return false;
 function thPlay(i,autoplay){var ep=BP6_THEATER.slots[i],v=thEnsure();
  if(TH.i!==i||!v.src){TH.i=i;v.poster=ep.poster;v.src=ep.src;}
  TH.started=true;
- if(!thBindScreen()){screenMesh.material.map=signTex("NOW PLAYING",
-  "EP"+(i+1)+" · TAP SCREEN FOR CONTROLS","#12060f","#ffc233");
+ if(!thBindScreen()){if(screenMesh.material.map&&screenMesh.material.map.dispose)screenMesh.material.map.dispose();screenMesh.material.map=signTex("NOW PLAYING",
+  ep.title+" · TAP SCREEN FOR CONTROLS","#12060f","#ffc233");
   screenMesh.material.needsUpdate=true;}
  if(autoplay!==false){var p=v.play();
   if(p&&p.catch)p.catch(function(e){console.warn("[theater] autoplay held",e&&e.name);thSyncUI();});}
@@ -1872,13 +1939,19 @@ function thPlay(i,autoplay){var ep=BP6_THEATER.slots[i],v=thEnsure();
 setInterval(function(){var v=TH.video;
  if(v&&!v.paused&&!TH.bigScreen&&!panelEl.classList.contains("open"))v.pause();},1000);
 box(8.0,0.22,0.22,MAT.gold,-15.5,4.35,15.45);box(8.0,0.22,0.22,MAT.gold,-15.5,0.68,15.45);
-(function(){var seatGeo=new THREE.BoxGeometry(0.72,0.85,0.72);
+(function(){var seatGeo=new THREE.BoxGeometry(0.72,0.5,0.72);
  var seats=new THREE.InstancedMesh(seatGeo,
   new THREE.MeshLambertMaterial({color:0x8f003e}),24);
+ var backs=new THREE.InstancedMesh(new THREE.BoxGeometry(0.72,0.85,0.16),
+  new THREE.MeshLambertMaterial({color:0x6d0030}),24);
+ var arms=new THREE.InstancedMesh(new THREE.BoxGeometry(0.12,0.18,0.6),MAT.gold,24);
  var m4=new THREE.Matrix4(),idx=0;
- for(var r=0;r<3;r++)for(var s=0;s<8;s++){
-  m4.makeTranslation(-18.6+s*0.9,0.43,13.9-r*1.05);seats.setMatrixAt(idx++,m4);}
- seats.instanceMatrix.needsUpdate=true;scene.add(seats);
+ for(var r=0;r<3;r++)for(var s=0;s<8;s++){var sx=-18.6+s*0.9,sz=13.9-r*1.05;
+  m4.makeTranslation(sx,0.32,sz);seats.setMatrixAt(idx,m4);
+  m4.makeTranslation(sx,0.78,sz+0.34);backs.setMatrixAt(idx,m4);
+  m4.makeTranslation(sx+0.4,0.62,sz);arms.setMatrixAt(idx,m4);idx++;}
+ seats.instanceMatrix.needsUpdate=true;backs.instanceMatrix.needsUpdate=true;
+ arms.instanceMatrix.needsUpdate=true;scene.add(seats);scene.add(backs);scene.add(arms);
  colliders.push({x:-15.5,z:12.85,hw:3.9,hd:1.9,yaw:0});})();
 var beam=new THREE.Mesh(new THREE.ConeGeometry(2.6,5.2,18,1,true),
  new THREE.MeshBasicMaterial({color:0xfff3f9,transparent:true,opacity:0.10,
@@ -1940,7 +2013,7 @@ for(var lf=0;lf<4;lf++){
  window.__bpCheckpoints=[[4.6,10.8],[-8,10.8],[12,10.8]];
  window.__bpCheckpoints.forEach(function(cp,i){
   var ring=new THREE.Mesh(new THREE.RingGeometry(0.85,1.05,28),
-   new THREE.MeshBasicMaterial({color:0x2ee6c8,transparent:true,opacity:0.85,
+   new THREE.MeshBasicMaterial({color:0x2ee6c8,transparent:true,opacity:0.95,
     side:THREE.DoubleSide}));
   ring.rotation.x=-Math.PI/2;ring.position.set(cp[0],0.03,cp[1]);scene.add(ring);
   box(0.14,1.5,0.14,MAT.dark,cp[0]+1.25,0.75,cp[1]);
@@ -1970,10 +2043,14 @@ for(var lf=0;lf<4;lf++){
   rp.position.set(18.4,0.48,z);scene.add(rp);});
  box(0.07,0.07,6.4,MAT.pink,18.4,0.88,-3);
  /* theater marquee bulbs */
- for(var mb=0;mb<11;mb++){
-  var b2=new THREE.Mesh(new THREE.SphereGeometry(0.11,10,8),
-   new THREE.MeshBasicMaterial({color:mb%2?0xffc233:0xff7ab3}));
-  b2.position.set(-19.5+mb*0.8,4.85,15.4);scene.add(b2);}
+ var bulbs=new THREE.InstancedMesh(new THREE.SphereGeometry(0.11,10,8),
+  new THREE.MeshBasicMaterial({color:0xffffff}),22);
+ var bm=new THREE.Matrix4(),bc=new THREE.Color();
+ for(var mb=0;mb<22;mb++){var top=mb<11;
+  bm.makeTranslation(-19.5+(mb%11)*0.8,top?4.85:4.02,15.4);bulbs.setMatrixAt(mb,bm);
+  bulbs.setColorAt(mb,bc.setHex(mb%2?0xffc233:0xff7ab3));}
+ bulbs.instanceMatrix.needsUpdate=true;if(bulbs.instanceColor)bulbs.instanceColor.needsUpdate=true;
+ scene.add(bulbs); /* Gemini E: instanced marquee, 1 draw */
  signPlane(signTex("GREAT LIBRARY EP1-3","NOW PLAYING · TAP SCREEN","#12060f","#ffc233"),
   6.4,1.5,-15.5,5.15,15.5,Math.PI);
 })();
@@ -2003,6 +2080,32 @@ function person(name,skin,top,bottom,hair,opts){opts=opts||{};var g=new THREE.Gr
    sp.position.set(Math.cos(a)*0.2,2.18,Math.sin(a)*0.2);g.add(sp);}}
  if(opts.cat){[-0.15,0.15].forEach(function(x){var e=new THREE.Mesh(new THREE.ConeGeometry(0.1,0.24,4),mHair);
   e.position.set(x,2.02,0);g.add(e);});}
+ if(opts.betty){ /* Betty herself, never a regular man: pink dreadlocks,
+   glasses, gold hoops, pink top, skirt, hourglass, long pink nails */
+  body.scale.set(1.18,1,0.92); /* bust/hips read, waist stays cinched */
+  var skirt=new THREE.Mesh(new THREE.CylinderGeometry(0.3,0.52,0.55,16,1,true),
+   new THREE.MeshLambertMaterial({color:0x171014,side:THREE.DoubleSide}));
+  skirt.position.y=0.82;g.add(skirt);
+  var belt=new THREE.Mesh(new THREE.TorusGeometry(0.31,0.045,8,20),MAT.gold);
+  belt.rotation.x=Math.PI/2;belt.position.y=1.08;g.add(belt);
+  var mPink=new THREE.MeshLambertMaterial({color:0xff2e88}),
+      mBlack=new THREE.MeshLambertMaterial({color:0x171014});
+  for(var di=0;di<12;di++){var da=di/12*Math.PI*2;
+   var dread=new THREE.Mesh(new THREE.CylinderGeometry(0.045,0.03,0.85,6),
+    di%3===2?mBlack:mPink);
+   dread.position.set(Math.sin(da)*0.26,1.62,Math.cos(da)*0.26-0.03);
+   dread.rotation.z=Math.sin(da)*0.28;dread.rotation.x=-Math.cos(da)*0.18;
+   g.add(dread);}
+  [-0.11,0.11].forEach(function(x){ /* glasses */
+   var lens=new THREE.Mesh(new THREE.TorusGeometry(0.095,0.016,8,20),mBlack);
+   lens.position.set(x,1.8,0.22);g.add(lens);
+   var hoop=new THREE.Mesh(new THREE.TorusGeometry(0.085,0.018,8,20),MAT.gold);
+   hoop.position.set(x*2.25,1.66,0.02);hoop.rotation.y=Math.PI/2;g.add(hoop);});
+  box(0.1,0.025,0.025,mBlack,0,1.83,0.23,g); /* glasses bridge */
+  [armL,armR].forEach(function(arm){for(var ni=0;ni<3;ni++){
+   var nail=new THREE.Mesh(new THREE.ConeGeometry(0.016,0.14,5),mPink);
+   nail.position.set((ni-1)*0.045,-0.66,0.06);nail.rotation.x=Math.PI;
+   arm.add(nail);}});}
  var carry=box(0.55,0.45,0.45,new THREE.MeshLambertMaterial({color:0xa06a3a}),0,1.12,0.48,g);
  carry.visible=false;
  var tag=new THREE.Mesh(new THREE.PlaneGeometry(0.72,0.18),
@@ -2010,9 +2113,10 @@ function person(name,skin,top,bottom,hair,opts){opts=opts||{};var g=new THREE.Gr
  tag.position.y=2.32;g.add(tag);
  scene.add(g);
  return {name:name,g:g,armL:armL,armR:armR,legL:legL,legR:legR,carry:carry,tag:tag,
+  seg:{legL:legL,legR:legR,torso:body,armL:armL.children[0],armR:armR.children[0],head:head,cap:cap},
   x:0,z:0,yaw:0,speed:1.15,route:[],wp:0,wait:0,phase:rng()*9,cart:null,role:opts.role||"customer"};}
 var CAST=[
- person("Betty",0x8a5a3b,0xff2e88,0x171014,0xff7ab3,{ears:true,role:"greeter"}),
+ person("Betty",0x8a5a3b,0xff2e88,0x171014,0xff2e88,{betty:true,role:"greeter"}),
  person("Stocker Pink",0xc98a5e,0xff5fa2,0x2a1220,0xff2e88,{ears:true,role:"stocker"}),
  person("Stocker Lav",0x6e4530,0xb388ff,0x2a1220,0xd1b3ff,{ears:true,role:"stocker"}),
  person("Mint",0xe0b08a,0x2ee6c8,0x123330,0x1d7a68,{role:"cartReturn"}),
@@ -2044,7 +2148,8 @@ function pickNpc(code,name,role){var g=new THREE.Group();
  var legL=new THREE.Group(),legR=new THREE.Group();
  legL.position.set(-0.14,0.84,0);legR.position.set(0.14,0.84,0);
  box(0.18,0.8,0.22,mBot,0,-0.4,0,legL);box(0.18,0.8,0.22,mBot,0,-0.4,0,legR);
- box(0.2,0.12,0.32,MAT.dark,0,-0.79,0.05,legL);box(0.2,0.12,0.32,MAT.dark,0,-0.79,0.05,legR);
+ var shoeL=box(0.2,0.12,0.32,MAT.dark,0,-0.79,0.05,legL),
+     shoeR=box(0.2,0.12,0.32,MAT.dark,0,-0.79,0.05,legR);
  body.add(legL);body.add(legR);
  var torso=new THREE.Mesh(new THREE.CylinderGeometry(0.27,0.36,0.78,14),mTop);
  torso.position.y=1.2;body.add(torso);
@@ -2065,6 +2170,8 @@ function pickNpc(code,name,role){var g=new THREE.Group();
   new THREE.MeshBasicMaterial({map:tagTex(name.toUpperCase(),"#1c0a18","#2ee6c8")}));
  tag.position.y=2.02;g.add(tag);scene.add(g);
  return {name:name,glbSlot:code,g:g,armL:armL,armR:armR,legL:legL,legR:legR,carry:carry,tag:tag,body:body,
+  seg:{legL:legL.children[0],legR:legR.children[0],shoeL:shoeL,shoeR:shoeR,torso:torso,
+   armL:armL.children[0],armR:armR.children[0],head:head,cap:cap},
   x:0,z:0,yaw:0,speed:1.05,route:[],wp:0,wait:0,phase:rng()*9,cart:null,role:role};}
 /* Pope NPC swap picks Dec 24 — only these 16. C32-34 security, C1/C6 DJ north, C39 typing worker. */
 var PICK_NPC=[
@@ -2077,7 +2184,194 @@ var PICK_NPC=[
  pickNpc("c8","Bunnygoth Blue","customer"),pickNpc("c9","Bunnygoth Lavender","customer"),
  pickNpc("c10","Bunnygoth Mint","worker"),pickNpc("c40","Zappy","worker")];
 CUSTOMERS.forEach(function(c){c.g.visible=false;if(c.cart)c.cart.visible=false;}); /* named cast swapped out */
+PICK_NPC.forEach(function(n){if(n.body)n.body.visible=false;n.glbResident=false;}); /* Pope: no procedural swap, ever */
 var ALL_NPC=CAST.concat(PICK_NPC);
+/* ---------- limb-segment InstancedMesh batch (Quiet Temple mechanism,
+   Dec 27): procedural people keep pivoted segment meshes as the
+   animation rig, but segments no longer draw one-by-one. ONE
+   InstancedMesh per segment type draws every person's that segment in
+   one call (9 calls for 23 people, was up to 193 segment meshes);
+   per-instance color carries each outfit; matrices copy the rig each
+   frame (geometry-size ratio folded in, CAST/pick bodies differ
+   slightly). Instances compact to people inside the camera frustum
+   each frame, so off-screen limbs cost no triangles. Rigged GLB picks
+   untouched: GLB resident -> placeholder hides -> instances drop out.
+   Tags/ears/crown/cat/carry stay individual (identity, few calls). */
+var BP_LIMB={sets:[],people:0,segmentDraws:0,segmentMeshesBefore:0,activeInstances:0};
+window.__bpLimb=BP_LIMB;
+function bpBuildLimbBatch(people){
+ var keys={};people.forEach(function(n){Object.keys(n.seg||{}).forEach(function(k){keys[k]=1;});});
+ Object.keys(keys).forEach(function(k){
+  var items=people.filter(function(n){return n.seg&&n.seg[k];})
+   .map(function(n){return {n:n,mesh:n.seg[k]};});
+  if(!items.length)return;
+  var base=items[0].mesh.geometry;
+  if(!base.boundingBox)base.computeBoundingBox();
+  var bs=new THREE.Vector3();base.boundingBox.getSize(bs);
+  items.forEach(function(it){
+   var g=it.mesh.geometry;if(!g.boundingBox)g.computeBoundingBox();
+   var gs=new THREE.Vector3();g.boundingBox.getSize(gs);
+   it.scaleM=new THREE.Matrix4().makeScale(
+    bs.x?gs.x/bs.x:1,bs.y?gs.y/bs.y:1,bs.z?gs.z/bs.z:1);});
+  var im=new THREE.InstancedMesh(base,
+   new THREE.MeshStandardMaterial({color:0xffffff,roughness:0.88,metalness:0,envMapIntensity:0.25}),items.length); /* cloth people */
+  im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+  im.frustumCulled=false; /* compaction below is the culling */
+  items.forEach(function(it,i){
+   im.setColorAt(i,it.mesh.material.color);it.mesh.visible=false;});
+  if(im.instanceColor)im.instanceColor.needsUpdate=true;
+  scene.add(im);
+  BP_LIMB.sets.push({key:k,im:im,items:items});
+  BP_LIMB.segmentMeshesBefore+=items.length;BP_LIMB.segmentDraws++;});
+ BP_LIMB.people+=people.length;}
+bpBuildLimbBatch(CAST.concat(PICK_NPC));
+/* Contact-shadow grounding (Gemini critique: shadows off + flat ambient =
+   floating). ONE instanced radial blob for every person + one for every
+   shelf/feature product: 2 draw calls total, no shadow maps, phone-safe.
+   This is the cheap AO substitute; real bloom/AO post stays off r128. */
+var BP_CONTACT={npcDraws:0,productDraws:0,npcCount:0,productCount:0};
+window.__bpContact=BP_CONTACT;
+(function(){var cv=document.createElement("canvas");cv.width=cv.height=128;
+ var g=cv.getContext("2d"),gr=g.createRadialGradient(64,64,4,64,64,62);
+ gr.addColorStop(0,"rgba(0,0,0,0.52)");gr.addColorStop(0.55,"rgba(0,0,0,0.28)");
+ gr.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=gr;g.fillRect(0,0,128,128);
+ var tex=new THREE.CanvasTexture(cv);
+ var geo=new THREE.PlaneGeometry(1,1);geo.rotateX(-Math.PI/2);
+ var mat=new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,
+  polygonOffset:true,polygonOffsetFactor:-2});
+ var npcIm=new THREE.InstancedMesh(geo,mat,ALL_NPC.length);
+ npcIm.frustumCulled=false;npcIm.renderOrder=1;scene.add(npcIm);
+ BP_CONTACT.npcIm=npcIm;BP_CONTACT.npcCount=ALL_NPC.length;BP_CONTACT.npcDraws=1;
+ var prodIm=new THREE.InstancedMesh(geo,mat,Math.max(1,slotRecords.length));
+ var m4=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler(),
+  v=new THREE.Vector3(),sc=new THREE.Vector3();
+ slotRecords.forEach(function(r,i){e.set(0,r.yaw||0,0);q.setFromEuler(e);
+  var w=Math.max(0.55,(r.h||0.8)*0.95);
+  v.set(r.x,(r.y||0)+0.015,r.z);sc.set(w,1,w*0.72);
+  m4.compose(v,q,sc);prodIm.setMatrixAt(i,m4);});
+ prodIm.count=slotRecords.length;prodIm.instanceMatrix.needsUpdate=true;
+ prodIm.frustumCulled=false;prodIm.renderOrder=1;scene.add(prodIm);
+ BP_CONTACT.productCount=slotRecords.length;BP_CONTACT.productDraws=1;})();
+/* Gemini D: shelf LED strip under every product slot, 1 instanced draw */
+(function(){var led=new THREE.InstancedMesh(new THREE.BoxGeometry(1,0.035,0.035),
+  new THREE.MeshBasicMaterial({color:0x2ee6c8}),Math.max(1,slotRecords.length));
+ var m4=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler(),v=new THREE.Vector3(),sc=new THREE.Vector3();
+ slotRecords.forEach(function(r,i){e.set(0,r.yaw||0,0);q.setFromEuler(e);
+  v.set(r.x,(r.y||0)+0.03,r.z);sc.set(Math.max(0.5,(r.h||0.8)*0.9),1,1);
+  m4.compose(v,q,sc);led.setMatrixAt(i,m4);});
+ led.count=slotRecords.length;led.instanceMatrix.needsUpdate=true;scene.add(led);
+ BP_CONTACT.ledCount=slotRecords.length;})();
+/* Gemini F: arcade cabinet (Breakout screen canvas) by theater doors */
+(function(){var cab=new THREE.Group();
+ var bodyM=new THREE.Mesh(new THREE.BoxGeometry(0.95,1.9,0.8),
+  new THREE.MeshLambertMaterial({color:0x1c0a18}));bodyM.position.y=0.95;cab.add(bodyM);
+ var cv=document.createElement("canvas");cv.width=128;cv.height=160;var g=cv.getContext("2d");
+ g.fillStyle="#12060f";g.fillRect(0,0,128,160);
+ var cols=["#ff2e88","#ffc233","#2ee6c8","#b388ff"];
+ for(var rr=0;rr<4;rr++)for(var cc=0;cc<6;cc++){g.fillStyle=cols[rr];g.fillRect(6+cc*20,14+rr*14,17,10);}
+ g.fillStyle="#fff";g.fillRect(48,138,34,6);g.beginPath();g.arc(72,112,5,0,7);g.fill();
+ g.fillStyle="#ffc233";g.font="bold 13px sans-serif";g.fillText("SOUL BREAKOUT",8,10);
+ var scr=new THREE.Mesh(new THREE.PlaneGeometry(0.72,0.9),
+  new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv)}));
+ scr.position.set(0,1.28,0.41);cab.add(scr);
+ var stick=new THREE.Mesh(new THREE.SphereGeometry(0.07,10,8),MAT.pink);
+ stick.position.set(-0.2,0.82,0.45);cab.add(stick);
+ cab.position.set(-10.6,0,14.6);cab.rotation.y=Math.PI;scene.add(cab);
+ colliders.push({x:-10.6,z:14.6,hw:0.7,hd:0.7,yaw:0});
+ BP_CONTACT.arcade=true;})();
+/* Gemini C: NPC eyes, 1 instanced draw for all placeholder people */
+var BP_EYES=new THREE.InstancedMesh(new THREE.SphereGeometry(0.032,8,6),
+ new THREE.MeshBasicMaterial({color:0x171014}),ALL_NPC.length*2);
+BP_EYES.frustumCulled=false;scene.add(BP_EYES);
+/* Particles school: ONE THREE.Points = 1 draw for 420 dust/sparkles.
+   Additive + depthWrite:false (no dark square holes), soft radial sprite
+   map (no square cutouts), sizeAttenuation world-size, frustumCulled:false
+   (moving points keep first-frame bounds and would vanish on turn).
+   CPU drift 420 sin()s/frame is trivial; reduced-motion = static. */
+var BP_DUST=(function(){var N=reduced?0:420;
+ var pos=new Float32Array(N*3),col=new Float32Array(N*3),base=new Float32Array(N*3),ph=new Float32Array(N);
+ var cols=[[1,0.45,0.7],[0.25,0.95,0.85],[1,0.8,0.35],[1,0.92,0.97]];
+ for(var i=0;i<N;i++){var x=(Math.random()-0.5)*42,y=0.4+Math.random()*5.6,z=(Math.random()-0.5)*28;
+  base.set([x,y,z],i*3);pos.set([x,y,z],i*3);ph[i]=Math.random()*6.28;
+  var c=cols[i%4];col.set(c,i*3);}
+ var g=new THREE.BufferGeometry();
+ g.setAttribute("position",new THREE.BufferAttribute(pos,3));
+ g.setAttribute("color",new THREE.BufferAttribute(col,3));
+ var cv=document.createElement("canvas");cv.width=cv.height=64;
+ var ctx=cv.getContext("2d"),gr=ctx.createRadialGradient(32,32,2,32,32,30);
+ gr.addColorStop(0,"rgba(255,255,255,1)");gr.addColorStop(0.4,"rgba(255,255,255,0.45)");
+ gr.addColorStop(1,"rgba(255,255,255,0)");ctx.fillStyle=gr;ctx.fillRect(0,0,64,64);
+ var m=new THREE.PointsMaterial({size:0.055,map:new THREE.CanvasTexture(cv),
+  transparent:true,opacity:0.55,depthWrite:false,blending:THREE.AdditiveBlending,
+  vertexColors:true,sizeAttenuation:true});
+ var pts=new THREE.Points(g,m);pts.frustumCulled=false;pts.renderOrder=3;scene.add(pts);
+ BP_LIGHTING.particles=N;BP_LIGHTING.particleDraws=N?1:0;
+ return {pts:pts,pos:pos,base:base,ph:ph,n:N};})();
+
+/* Blender L2 school: geometry-nodes scatter applied — density-masked confetti
+   diamonds on floor edges (mask empties center walkway), seeded, ONE instanced
+   draw, instanceColor pink/teal/gold. Lesson: mask is the design. */
+var BP_SCATTER=(function(){var seed=222;function rnd(){seed=(seed*1103515245+12345)%2147483648;return seed/2147483648;}
+ var N=900,geo=new THREE.PlaneGeometry(0.45,0.45);geo.rotateX(-Math.PI/2);geo.rotateY(Math.PI/4);
+ var im=new THREE.InstancedMesh(geo,new THREE.MeshBasicMaterial({transparent:true,opacity:0.95,
+  depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3}),N);
+ var m4=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler(),v=new THREE.Vector3(),sc=new THREE.Vector3();
+ var cols=[new THREE.Color(0xff2e88),new THREE.Color(0x2ee6c8),new THREE.Color(0xffc233),new THREE.Color(0xff8ac2)];
+ var placed=0,tries=0;
+ while(placed<N&&tries<N*30){tries++;
+  var x=(rnd()-0.5)*44,z=(rnd()-0.5)*28;
+  var density=Math.min(1,Math.max(0,(Math.abs(x)-1.9)/3.2)); /* walkway mask */
+  if(z>9)density=Math.max(density,Math.min(1,Math.max(0,(Math.abs(x)-1.4)/1.6))); /* entrance sides */
+  if(rnd()>density)continue;
+  e.set(0,rnd()*Math.PI,0);q.setFromEuler(e);v.set(x,0.04,z);
+  var k=0.6+rnd()*1.1;sc.set(k,1,k);m4.compose(v,q,sc);
+  im.setMatrixAt(placed,m4);im.setColorAt(placed,cols[placed%4]);placed++;}
+ im.count=placed;im.instanceMatrix.needsUpdate=true;
+ if(im.instanceColor)im.instanceColor.needsUpdate=true;
+ im.frustumCulled=false;im.renderOrder=2;scene.add(im);
+ BP_LIGHTING.scatter=placed;BP_LIGHTING.scatterDraws=1;
+ return {im:im,count:placed};})();
+window.__bpScatter=BP_SCATTER;
+function bpDustTick(t){if(!BP_DUST.n)return;
+ for(var i=0;i<BP_DUST.n;i++){var j=i*3,p=BP_DUST.ph[i];
+  BP_DUST.pos[j]=BP_DUST.base[j]+Math.sin(t*0.22+p)*0.35;
+  BP_DUST.pos[j+1]=BP_DUST.base[j+1]+Math.sin(t*0.16+p*1.7)*0.28;
+  BP_DUST.pos[j+2]=BP_DUST.base[j+2]+Math.cos(t*0.19+p)*0.35;}
+ BP_DUST.pts.geometry.attributes.position.needsUpdate=true;}
+function bpContactTick(){var im=BP_CONTACT.npcIm;if(!im)return;
+ var m4=bpContactTick.m||(bpContactTick.m=new THREE.Matrix4());
+ ALL_NPC.forEach(function(n,i){
+  m4.makeScale(0.95,1,0.7);m4.setPosition(n.x,0.02,n.z);im.setMatrixAt(i,m4);});
+ im.instanceMatrix.needsUpdate=true;
+ ALL_NPC.forEach(function(n,i){var hide=(n.body&&!n.body.visible);
+  [-0.09,0.09].forEach(function(off,k){var c=Math.cos(n.yaw||0),sn=Math.sin(n.yaw||0);
+   var lx=off,lz=0.23;
+   m4.makeScale(hide?0.001:1,hide?0.001:1,hide?0.001:1);
+   m4.setPosition(n.x+lx*c+lz*sn,1.82,n.z-lx*sn+lz*c);
+   BP_EYES.setMatrixAt(i*2+k,m4);});});
+ BP_EYES.instanceMatrix.needsUpdate=true;}
+var BP_LIMB_FRUSTUM=new THREE.Frustum(),BP_LIMB_M=new THREE.Matrix4(),
+    BP_LIMB_SPHERE=new THREE.Sphere(new THREE.Vector3(),1.3);
+function bpLimbBatchTick(){
+ BP_LIMB_M.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);
+ BP_LIMB_FRUSTUM.setFromProjectionMatrix(BP_LIMB_M);
+ var active=0;
+ BP_LIMB.sets.forEach(function(set){
+  var count=0;
+  set.items.forEach(function(it){
+   if(!it.n.g.visible||(it.n.body&&!it.n.body.visible))return;
+   BP_LIMB_SPHERE.center.set(it.n.x,1.1,it.n.z);
+   if(!BP_LIMB_FRUSTUM.intersectsSphere(BP_LIMB_SPHERE))return;
+   it.mesh.updateWorldMatrix(true,false);
+   BP_LIMB_M.multiplyMatrices(it.mesh.matrixWorld,it.scaleM);
+   set.im.setMatrixAt(count++,BP_LIMB_M);
+   /* instance color must follow the compacted slot */
+   set.im.setColorAt(count-1,it.mesh.material.color);});
+  set.im.count=count;set.im.visible=count>0;
+  set.im.instanceMatrix.needsUpdate=true;
+  if(set.im.instanceColor)set.im.instanceColor.needsUpdate=true;
+  active+=count;});
+ BP_LIMB.activeInstances=active;}
 /* ---------- PACKET 5 routes team: aisle nav-graph + BFS ----------
    Nodes sit in real aisles; an edge exists only if the segment clears
    every fixture collider (sampled). NPC legs expand through the graph,
@@ -2491,6 +2785,27 @@ try{var qs=new URLSearchParams(location.search),dc=qs.get("c");
   if(s)glideTo(s.stand.x,s.stand.z,s.stand.yaw,function(){showSheet(c,o,s);});
   else showSheet(c,o,null);};}catch(e){}
 
+
+/* Gemini audit99 v2+v3: P0 XSS sanitize, P1 leaks/intervals/pointer, P2 draws note */
+function bpEsc(x){return String(x==null?"":x).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function bpSanitize(html){var t=document.createElement("template");t.innerHTML=String(html||"");
+ t.content.querySelectorAll("script,iframe,object,embed,link,meta,form").forEach(function(n){n.remove();});
+ t.content.querySelectorAll("*").forEach(function(n){Array.from(n.attributes).forEach(function(a){
+  if(/^on/i.test(a.name)||/^(href|src|xlink:href)$/i.test(a.name)&&/^\s*(javascript|data:text\/html|vbscript):/i.test(a.value))n.removeAttribute(a.name);});});
+ return t.innerHTML;}
+var _bpOpenSheet=openSheet,_bpOpenPanel=openPanel;
+openSheet=function(h){_bpOpenSheet(bpSanitize(h));};
+openPanel=function(h){_bpOpenPanel(bpSanitize(h));};
+window.__bpAudit99={esc:bpEsc,sanitize:bpSanitize,stripeUnique:new Set((document.documentElement.innerHTML.match(/buy\.stripe\.com\/[A-Za-z0-9]+/g)||[])).size,liveOffers:245,catalogCounts:{collections36:36,offers180:180,catalog390:390,named385:385}};
+document.addEventListener("visibilitychange",function(){window.__bpAudit99.hidden=document.hidden;});
+mallEl.addEventListener("pointercancel",function(){ptr.down=false;});
+window.addEventListener("blur",function(){ptr.down=false;});
+function bpDisposeObject(root){if(!root)return;root.traverse(function(o){
+ if(o.geometry&&o.geometry.dispose)o.geometry.dispose();
+ var ms=Array.isArray(o.material)?o.material:(o.material?[o.material]:[]);
+ ms.forEach(function(m){for(var k in m){if(m[k]&&m[k].isTexture&&m[k].dispose)m[k].dispose();}if(m.dispose)m.dispose();});});}
+window.__bpAudit99.dispose=bpDisposeObject;
+
 /* ---------- main loop + perf governor + attract ---------- */
 var clock=new THREE.Clock(),fpsAcc=0,fpsN=0,fpsT=0,frameSamples=[],slowWindows=0,fastWindows=0,bootAt=performance.now();
 function frame(){requestAnimationFrame(frame);
@@ -2599,6 +2914,7 @@ function frame(){requestAnimationFrame(frame);
  if(Math.hypot(player.x-CAST[0].x,player.z-CAST[0].z)<4){
   CAST[0].armR.rotation.x=-2.4+Math.sin(t*5)*0.45;
   if(!CAST[0].greetAt||t-CAST[0].greetAt>30){CAST[0].greetAt=t;BP6_SOAK.greets++;}}
+ bpLimbBatchTick();bpContactTick();bpDustTick(t); /* limbs + contact + dust */
  renderer.render(scene,camera);}
 /* slot geometry C4/C5: derived audit, lip basis B offset -0.0952, depthStack false for lips */
 var GEOMETRY={lip:{nativeMinY:-0.0952,scaleBasis:"B",sitOffsetM:-0.0952,depthStack:false},
@@ -2637,7 +2953,7 @@ if(new URLSearchParams(location.search).get("inp")==="1")setTimeout(function(){
   var p75=ds.length?ds[Math.floor(ds.length*0.75)]:null;
   var blob=new Blob([JSON.stringify({p75:p75,worst:ds[ds.length-1]||null,
    events:window.__bpInp.events,longTasks:window.__bpInp.longTasks},null,2)],{type:"application/json"});
-  var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="betty-plush-inp.json";a.click();};
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="betty-plush-inp.json";a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},1000);};
 },800);
 /* 18+ door mechanism: trap at first paint, Escape = leave, session-only, deep link after confirm */
 /* door state declared at top */
@@ -2870,7 +3186,7 @@ var glbStartAt=0;(function startGlb(){/* preload behind the 18+ door: Feature Co
   g.setIndex(new THREE.BufferAttribute(r.index,1));
   g.computeBoundingBox();g.computeBoundingSphere();
   return new THREE.Mesh(g,new THREE.MeshStandardMaterial({vertexColors:true,
-   roughness:0.55,metalness:0.02,side:THREE.DoubleSide}));}
+   roughness:0.88,metalness:0,envMapIntensity:0.22,side:THREE.DoubleSide}));}
  var glbState={resident:[],tris:0,calls:0,loaded:[],errors:[],entries:0,anim:{}};
  window.__bpGlbState=glbState;
  var BP_NPC_SLOTS={b1:1,c1:1,c2:1,c3:1,c5:1,c6:1,c7:1,c8:1,c9:1,c10:1,
@@ -2892,6 +3208,63 @@ var glbStartAt=0;(function startGlb(){/* preload behind the 18+ door: Feature Co
     if(v.x<min[0])min[0]=v.x;if(v.y<min[1])min[1]=v.y;if(v.z<min[2])min[2]=v.z;
     if(v.x>max[0])max[0]=v.x;if(v.y>max[1])max[1]=v.y;if(v.z>max[2])max[2]=v.z;}});
   return {min:{x:min[0],y:min[1],z:min[2]},max:{x:max[0],y:max[1],z:max[2]}};}
+ /* Gemini override (Pope, Dec 27): immediately when a model parses,
+    traverse the scene graph, apply the correct scale directly to the
+    GLTF root, and compute bounding box/sphere on every geometry so
+    physics bounds and frustum culling are correct from the first
+    frame — no lazy low-res swap, resident geometry stays full
+    resolution. Quantized (normalized-int) positions are dequantized
+    by hand because r128 computeBoundingBox misreads them. Rigid
+    meshes frustum-cull on their computed sphere; skinned meshes keep
+    computed bounds but frustumCulled=false because animation moves
+    limbs outside the bind-pose sphere (culling them would blink
+    rigged picks out). normalize() re-applies per placement height. */
+ var BP_GLTF_OVERRIDE={calls:0,meshes:0,rigid:0,skinned:0,
+  normalizedGeometries:0,scaledRoots:0,lastSlot:null};
+ window.__bpGltfOverride=BP_GLTF_OVERRIDE;
+ function bpGeometryBounds(geo){
+  if(!geo||!geo.attributes||!geo.attributes.position)return;
+  var pa=geo.attributes.position;
+  if(pa.normalized){ /* dequantized bounds, assigned directly */
+   var T=pa.array.constructor;
+   var div=T===Int16Array?32767:T===Uint16Array?65535:
+    T===Int8Array?127:T===Uint8Array?255:1;
+   var min=new THREE.Vector3(Infinity,Infinity,Infinity);
+   var max=new THREE.Vector3(-Infinity,-Infinity,-Infinity);
+   for(var i=0;i<pa.count;i++){
+    var x=pa.getX(i)/div,y=pa.getY(i)/div,z=pa.getZ(i)/div;
+    if(x<min.x)min.x=x;if(y<min.y)min.y=y;if(z<min.z)min.z=z;
+    if(x>max.x)max.x=x;if(y>max.y)max.y=y;if(z>max.z)max.z=z;}
+   geo.boundingBox=new THREE.Box3(min,max);
+   geo.boundingSphere=new THREE.Sphere();
+   geo.boundingBox.getBoundingSphere(geo.boundingSphere);
+   BP_GLTF_OVERRIDE.normalizedGeometries++;
+  }else{
+   if(!geo.boundingBox)geo.computeBoundingBox();
+   if(!geo.boundingSphere)geo.computeBoundingSphere();
+  }}
+ function bpGltfOverride(root,slot,targetH,applyScale){
+  if(!root)return root;
+  BP_GLTF_OVERRIDE.calls++;BP_GLTF_OVERRIDE.lastSlot=slot||null;
+  if(applyScale&&targetH){ /* correct scale directly on the GLTF root */
+   root.scale.setScalar(1);root.position.set(0,0,0);
+   var nb=root.userData&&root.userData.authored?scanBounds(root)
+    :new THREE.Box3().setFromObject(root);
+   var nh=nb.max.y-nb.min.y;
+   if(nh>0){root.scale.setScalar(targetH/nh);
+    BP_GLTF_OVERRIDE.scaledRoots++;}
+   root.userData.gltfTargetH=targetH;}
+  root.traverse(function(mesh){
+   if(!mesh.isMesh||!mesh.geometry)return;
+   bpGeometryBounds(mesh.geometry);
+   BP_GLTF_OVERRIDE.meshes++;
+   if(mesh.isSkinnedMesh){mesh.frustumCulled=false;
+    BP_GLTF_OVERRIDE.skinned++;}
+   else{mesh.frustumCulled=true;BP_GLTF_OVERRIDE.rigid++;}
+  });
+  bpPbrTune(root); /* env/roughness school on every parsed model */
+  root.updateMatrixWorld(true);
+  return root;}
  function normalize(obj,targetH){
   obj.scale.setScalar(1);obj.position.set(0,0,0); /* re-show must not compound */
   var box=obj.userData&&obj.userData.authored?scanBounds(obj)
@@ -2901,7 +3274,16 @@ var glbStartAt=0;(function startGlb(){/* preload behind the 18+ door: Feature Co
   var cx=(box.min.x+box.max.x)/2*sc,cz=(box.min.z+box.max.z)/2*sc;
   var wrap=new THREE.Group();
   obj.position.x-=cx;obj.position.z-=cz;obj.position.y-=box.min.y*sc;
-  wrap.add(obj);return wrap;}
+  wrap.add(obj);
+  /* final placement scale applied: recompute/confirm bounds + culling,
+     and store world-space physics bounds on the wrap */
+  bpGltfOverride(obj,null,targetH,false);
+  wrap.updateMatrixWorld(true);
+  var wb=scanBounds(wrap);
+  wrap.userData.physicsBounds=new THREE.Box3(
+   new THREE.Vector3(wb.min.x,wb.min.y,wb.min.z),
+   new THREE.Vector3(wb.max.x,wb.max.y,wb.max.z));
+  return wrap;}
  function mergeGlb(root){ /* one mesh, one call; falls back to source scene */
   var pos=[],nor=[],col=[],idx=[],bad=false,v=new THREE.Vector3(),nm=new THREE.Matrix3();
   root.updateMatrixWorld(true);
@@ -2932,7 +3314,7 @@ var glbStartAt=0;(function startGlb(){/* preload behind the 18+ door: Feature Co
   g.setAttribute("color",new THREE.Float32BufferAttribute(col,3));
   g.setIndex(idx);g.computeBoundingBox();g.computeBoundingSphere();
   return new THREE.Mesh(g,new THREE.MeshStandardMaterial({vertexColors:true,
-   roughness:0.55,metalness:0.02,side:THREE.DoubleSide}));}
+   roughness:0.88,metalness:0,envMapIntensity:0.22,side:THREE.DoubleSide}));}
  /* quick-lru-style bounded residency, decoded-byte budget: a 40KB hero
     file decodes to ~0.5MB of geometry and a 190KB Booboo to ~2.2MB, so
     file bytes understate residency by ~10x. Estimate per slot from the
@@ -2958,10 +3340,15 @@ var glbStartAt=0;(function startGlb(){/* preload behind the 18+ door: Feature Co
   var secs=entries.filter(function(e){return ["c32","c33","c34"].indexOf(e.slot)>-1;})
    .sort(function(a,b){return a.dist()-b.dist();});
   if(secs[0])pin[secs[0].slot]=1;
+  entries.forEach(function(e){if(e.kind==="npc")pin[e.slot]=1;}); /* all 16 always themselves */
   return pin;}
  function cacheEvict(slot){if(!cache[slot])return;
-  if(cache[slot].geometry){cache[slot].geometry.dispose();BP_LRU.disposed++;}
-  if(cache[slot].material&&cache[slot].material.dispose)cache[slot].material.dispose();
+  var seenG={},seenM={};cache[slot].traverse(function(o){
+   if(o.geometry&&!seenG[o.geometry.uuid]){seenG[o.geometry.uuid]=1;o.geometry.dispose();BP_LRU.disposed++;}
+   var ms=Array.isArray(o.material)?o.material:(o.material?[o.material]:[]);
+   ms.forEach(function(m){if(seenM[m.uuid])return;seenM[m.uuid]=1;
+    for(var k in m){if(m[k]&&m[k].isTexture&&m[k].dispose)m[k].dispose();}
+    if(m.dispose)m.dispose();});});
   cacheBytes-=slotDecodedBytes(slot);delete cache[slot];BP_LRU.evictions++;}
  function cachePut(slot,obj){if(cache[slot])return;
   cache[slot]=obj;cacheOrder.push(slot);cacheBytes+=slotDecodedBytes(slot);
@@ -2991,8 +3378,8 @@ var glbStartAt=0;(function startGlb(){/* preload behind the 18+ door: Feature Co
       Object.keys(clips).forEach(function(name){
        self.actions[name]=self.mixer.clipAction(clips[name]);});}
      glbState.anim[slot]={clips:Object.keys(this.actions),current:this.currentClip};}},
-   hide:function(){if(this.wrap){n.g.remove(this.wrap);this.wrap=null;}
-    if(n.body)n.body.visible=true;n.glbResident=false;}});});
+   hide:function(){/* Pope law: resident NPC never leaves, procedural
+     body never returns. hide() is a no-op for picks. */}});});
  /* One shelf entry per pick slot (34), cloned to EVERY placement of
     that pick (101 placements): the old code swapped only the highest
     row and left every duplicate row a poster box forever, which is
@@ -3092,10 +3479,8 @@ var glbStartAt=0;(function startGlb(){/* preload behind the 18+ door: Feature Co
  function classOf(e){
   if(e.kind==="shelf"&&e.inView)return 0;
   if(e.kind==="shelf"&&(e.nearD<=9||(e.feature&&e.nearD<=16)))return 1;
-  if(e.kind==="npc"&&((e.inView&&e.nearD<=12)||e.nearD<=7||
-   (e.slot===secNearestSlot&&e.nearD<=14)))return 2;
+  if(e.kind==="npc")return 2; /* always themselves, far or near */
   if(e.kind==="shelf"&&e.nearD<=16)return 3;
-  if(e.kind==="npc"&&e.nearD<=16)return 4;
   return 5;}
  function tick(){
   var fr=new THREE.Frustum().setFromProjectionMatrix(new THREE.Matrix4()
@@ -3128,9 +3513,8 @@ var glbStartAt=0;(function startGlb(){/* preload behind the 18+ door: Feature Co
    if(e.cls>=5||want.has(e))return;
    /* heavy NPC merge-parses (30-57k tris) wait until the shelf row
       stands; small rigged NPCs still admit. Procedural body holds. */
-   if(shelfPending&&e.kind==="npc"&&e.tris>20000&&!e.wrap)return;
-   if(want.size>=BP_GLB_BUDGET.residentMax)return;
-   if(e.cls!==0){ /* soft caps bound everything except the row in view */
+   if(want.size>=BP_GLB_BUDGET.residentMax&&e.kind!=="npc")return;
+   if(e.cls!==0&&e.kind!=="npc"){ /* soft caps bound shelf; NPCs always admitted */
     if(tris+e.tris>BP_GLB_BUDGET.trisMax)return;
     if(e.kind==="shelf"&&(shelfIn>=BP_GLB_BUDGET.shelfMax||
      shelfTris+e.tris>BP_GLB_BUDGET.shelfTrisMax))return;
@@ -3145,10 +3529,8 @@ var glbStartAt=0;(function startGlb(){/* preload behind the 18+ door: Feature Co
   entries.forEach(function(e){
    if(want.has(e)&&!e.wrap&&!e.loading){if(!e.waitSince)e.waitSince=Date.now();}
    else e.waitSince=0;});
-  entries.forEach(function(e){if(e.wrap&&!want.has(e))e.hide();
-   /* near shelf loads finish into cache instead of abort-thrashing on
-      a head turn; only far loads abort */
-   if(e.loading&&!want.has(e)&&e.abort&&e.nearD>16)e.abort.abort();});
+  entries.forEach(function(e){if(e.kind!=="npc"&&e.wrap&&!want.has(e))e.hide();
+   if(e.kind!=="npc"&&e.loading&&!want.has(e)&&e.abort&&e.nearD>16)e.abort.abort();});
   /* a waiting in-view shelf pick preempts low-priority fetches */
   if(entries.some(function(e){return e.cls===0&&!e.wrap&&!e.loading;})&&
    inflight>=BP_GLB_BUDGET.parallelLoads)
@@ -3159,18 +3541,18 @@ var glbStartAt=0;(function startGlb(){/* preload behind the 18+ door: Feature Co
    e.wraps.forEach(function(wrap,i){var r=e.places[i];if(!r)return;
     var d=Math.hypot(player.x-r.x,player.z-r.z);
     var dot=d>0.01?((player.x-r.x)*Math.sin(r.yaw)+(player.z-r.z)*Math.cos(r.yaw))/d:1;
-    wrap.visible=d<=34&&dot>-0.85;});});
+    wrap.visible=d<=26&&dot>-0.55;});});
   /* p-limit-style cap: Ring 0 (nearest) enqueued first, concurrency by GPU
      tier, AbortController per fetch — clearQueue alone never claimed as
      cancellation. Rigid-bake merge runs on parse: one draw call per GLB. */
   BP3.abortUnwantedStream=function(){entries.forEach(function(e){
-   if(e.loading&&e.abort&&e.dist()>18)e.abort.abort();});};
+   if(e.kind!=="npc"&&e.loading&&e.abort&&e.dist()>18)e.abort.abort();});};
   sorted.forEach(function(e){
    if(!want.has(e)||e.wrap||e.loading||inflight>=BP_GLB_BUDGET.parallelLoads)return;
    e.loading=true;inflight++;e.gen=BP3.streamGeneration||0;
    var done=function(tpl){e.loading=false;e.abort=null;inflight--;
      if(glbState.loaded.indexOf(e.slot)<0)glbState.loaded.push(e.slot);
-     if((want.has(e)||e.inView)&&!e.wrap)e.show(tpl); /* shelf clones to all placements; NPC rigs never clone */};
+     if((e.kind==="npc"||want.has(e)||e.inView)&&!e.wrap)e.show(tpl);};
    var fail=function(err){e.loading=false;e.abort=null;inflight--;
      if(err&&err.name==="AbortError")return;
      glbState.errors.push(e.slot);
@@ -3192,6 +3574,8 @@ var glbStartAt=0;(function startGlb(){/* preload behind the 18+ door: Feature Co
         if(BP_BATCH2[e.slot]||BP_NPC_SLOTS[e.slot]){tpl=g.scene; /* authored: rig/clips kept, never rigid-merged */
          tpl.userData.clips=g.animations||[];tpl.userData.authored=true;}
         else tpl=mergeGlb(g.scene);
+        /* Gemini override: scale + bounds immediately on parse */
+        bpGltfOverride(tpl,e.slot,e.h,true);
         cachePut(e.slot,tpl);
         var parseMs=performance.now()-parseT0;
         BP3.parseMs=BP3.parseMs||{count:0,total:0,max:0,last:0};
@@ -3209,7 +3593,9 @@ var glbStartAt=0;(function startGlb(){/* preload behind the 18+ door: Feature Co
         BP3.comlink.baked++;
         BP3.comlink.workerMsMax=Math.max(BP3.comlink.workerMsMax,
          Math.round(performance.now()-bakeT0));
-        var tpl=meshFromBake(r);cachePut(e.slot,tpl);done(tpl);
+        var tpl=meshFromBake(r);
+        bpGltfOverride(tpl,e.slot,e.h,true);
+        cachePut(e.slot,tpl);done(tpl);
        }).catch(function(err){BP3.comlink.fallbacks++;
         console.warn("[mall] worker bake fallback",e.slot,err&&err.message);
         mainParse();});
@@ -3327,17 +3713,17 @@ function showWorker(n){
  panelEl.querySelector("[data-close]").onclick=closeOverlays;}
 function showTheaterBay(){TH.bigScreen=false;
  openPanel('<button class="x" data-close aria-label="Close">✕</button>'
-  +'<div class="kicker">Theater · now playing</div><h2>Great Library <em>EP1–3</em></h2>'
+  +''+'<div class="kicker">Theater · now playing</div><h2>Betty Plush <em>Theater</em></h2>'
   +'<p id="thNow"></p><div id="thSlot"></div>'
   +'<div class="thPick" role="group" aria-label="Pick episode">'
   +BP6_THEATER.slots.map(function(ep,i){
-    return '<button type="button" data-th-ep="'+i+'">EP'+(i+1)+' · '
+    return '<button type="button" data-th-ep="'+i+'">'+esc(ep.title)+' · '
      +Math.floor(ep.durationSec/60)+":"+String(ep.durationSec%60).padStart(2,"0")+'</button>';}).join("")
   +'</div><div class="ctaRow">'
   +'<button class="buyBtn" id="thToggle" type="button">Play</button>'
   +'<button class="ghostBtn" id="thFull" type="button">Fullscreen</button>'
   +'<button class="ghostBtn" id="thBig" type="button">Watch on big screen</button></div>'
-  +'<p class="trust">Whole episodes, EP1→EP2→EP3 loop. Tap the movie for sound and seek; '
+  +'<p class="trust">Whole movies back to back. Tap the movie for sound and seek; '
   +'leaving the theater pauses it.</p>');
  document.getElementById("thSlot").appendChild(thEnsure());
  panelEl.querySelector("[data-close]").onclick=function(){
