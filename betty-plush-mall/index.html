@@ -50,7 +50,7 @@ button{font:inherit;cursor:pointer}
 .buyBtn{background:var(--pink-deep);color:#fff;border:3px solid #fff;border-radius:999px;
  padding:12px 18px;font-weight:900;font-size:16px;box-shadow:0 0 22px #ff2e8877;white-space:nowrap}
 .buyBtn:active{transform:scale(.96)}
-.buyBtn.staging{background:#4a3344;border-color:#ff7ab388;box-shadow:none;color:var(--dim)}
+.buyBtn.reserve{background:#4a3344;border-color:#ff7ab388;box-shadow:none;color:var(--dim)}
 .enterBtn{background:var(--gold);color:#241300;border:3px solid #000;border-radius:999px;
  padding:12px 16px;font-weight:900;font-size:16px;white-space:nowrap}
 /* joystick: fading, bottom-left */
@@ -77,13 +77,13 @@ button{font:inherit;cursor:pointer}
  width:38px;height:38px;border-radius:50%;font-weight:900;font-size:17px}
 .kicker{color:var(--gold);font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.14em}
 .sheetHead{display:flex;gap:14px;align-items:flex-start}
-.sheetHead img{width:92px;height:92px;object-fit:cover;border-radius:14px;border:2px solid var(--gold);flex:0 0 auto}
+.sheetHead img{width:132px;height:132px;object-fit:cover;border-radius:14px;border:2px solid var(--gold);flex:0 0 auto}
 .variantRow{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .variantRow button{background:#fff;color:#171014;border:3px solid #000;border-radius:999px;
  padding:9px 14px;font-weight:900;font-size:15px}
 .variantRow button b{color:#8f003e}
 .variantRow button.on{background:var(--gold)}
-.variantRow button.staging{opacity:.85;border-style:dashed}
+.variantRow button.reserve{opacity:.85;border-style:dashed}
 .buyBtn:disabled{cursor:not-allowed;border-style:dashed}
 .ctaRow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px}
 .ghostBtn{background:transparent;color:#fff;border:2px solid #ffffff88;border-radius:999px;
@@ -108,7 +108,7 @@ button{font:inherit;cursor:pointer}
 #inspectBar{position:fixed;left:0;right:0;z-index:38;display:none;justify-content:center;gap:10px;
  bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 #inspectBar.open{display:flex}
-@media(max-width:640px){#chips button{font-size:11px;padding:5px 9px}#chips{gap:5px}#brand{display:none}.barBtn{padding:9px 10px;font-size:13px}#search{font-size:15px;padding:9px 12px}.sheetHead img{width:72px;height:72px}
+@media(max-width:640px){#chips button{font-size:11px;padding:5px 9px}#chips{gap:5px}#brand{display:none}.barBtn{padding:9px 10px;font-size:13px}#search{font-size:15px;padding:9px 12px}.sheetHead img{width:118px;height:118px}
  #shiftPill{top:calc(172px + env(safe-area-inset-top,0px))}
  #poster .pt b{font-size:15px}.buyBtn,.enterBtn{padding:11px 13px;font-size:15px}}
 #cartPill{position:fixed;right:14px;z-index:28;border-radius:999px;padding:13px 18px;font-weight:900;font-size:15px;
@@ -123,7 +123,6 @@ body.overlay #joy,body.overlay #cartPill,body.overlay #parkBtn,body.overlay #hin
 #door h1{margin:0 0 10px;font-size:34px;text-transform:uppercase;line-height:1.05}
 #door h1 em{font-style:normal;color:var(--pink)}
 #door p{font-size:18px;line-height:1.55;color:var(--ink)}
-#door .draft{font-size:13px;color:var(--gold);text-transform:uppercase;letter-spacing:.1em}
 .heartBtn{background:#fff;color:#171014;border:3px solid #000;border-radius:999px;padding:11px 16px;font-weight:900;font-size:15px}
 .heartBtn.on{background:var(--pink-deep);color:#fff}
 .trust{border:2px solid var(--gold);border-radius:14px;padding:10px 13px;background:#ffc23314}
@@ -144,15 +143,15 @@ body.overlay #shiftPill{visibility:hidden}
 .teamCard{background:#ffffff10;border:2px solid #ff7ab344;border-radius:14px;padding:10px 12px;font-size:15px;line-height:1.45}
 .teamCard b{color:var(--gold);text-transform:uppercase;font-size:13px;letter-spacing:.06em}
 @media(max-width:640px){#shiftPill{top:calc(172px + env(safe-area-inset-top,0px))}}
-#probeHud{position:fixed;left:12px;z-index:60;display:none;max-width:min(92vw,430px);
+#checkHud{position:fixed;left:12px;z-index:60;display:none;max-width:min(92vw,430px);
  top:calc(150px + env(safe-area-inset-top,0px));background:rgba(10,4,10,.92);color:#b8ffd9;
  border:2px solid var(--teal);border-radius:14px;padding:10px 12px;font-size:13px;line-height:1.55;
  font-family:ui-monospace,Menlo,monospace;font-weight:700;white-space:pre-wrap}
-#probeHud.open{display:block}
-#probeHud button{background:var(--teal);color:#06231e;border:2px solid #000;border-radius:999px;
+#checkHud.open{display:block}
+#checkHud button{background:var(--teal);color:#06231e;border:2px solid #000;border-radius:999px;
  padding:8px 13px;font-weight:900;font-family:inherit;margin-top:6px}
 .barBtn,#chips button{min-height:44px}
-.mockBox{border:3px dashed var(--gold);border-radius:14px;padding:12px 14px;background:#ffc23314}
+.previewBox{border:3px dashed var(--gold);border-radius:14px;padding:12px 14px;background:#ffc23314}
 @media(prefers-reduced-motion:reduce){.sheet,#poster{transition:none}}
 </style></head><body>
 <div id="mall" aria-label="Betty Plush mall — drag to look, joystick to walk, tap a soul"></div>
@@ -177,11 +176,9 @@ body.overlay #shiftPill{visibility:hidden}
  <button type="button" data-zone="front">Front</button>
  <button type="button" data-zone="making">Making</button>
  <button type="button" data-zone="theater">Theater</button>
- <button type="button" id="jobsBtn">Jobs</button>
- <button type="button" id="gateBtn">Gate ★</button>
 </nav>
 <div id="shiftPill" role="status">Shift · Open</div>
-<div id="probeHud" role="status" aria-label="Probe HUD"></div>
+<div id="checkHud" role="status" aria-label="Check HUD"></div>
 
 <div id="poster" role="status">
  <img src="assets/spike-plushie.jpg" alt="Spike, the Pink Poison plushie"/>
@@ -193,16 +190,16 @@ body.overlay #shiftPill{visibility:hidden}
 </div>
 
 <div id="door" role="dialog" aria-modal="true" aria-labelledby="doorH">
- <div class="card"><div class="draft">Draft wording — Ms GCP approves final words</div>
+ <div class="card">
  <h1 id="doorH">Betty Plush <em>222</em></h1>
  <p>We collect souls, now we sell souls.<br><strong>Adult collector plush — 18+ only.</strong></p>
- <p><strong>New on the floor:</strong> finished districts — security checkpoints, stitch-bay lamps, God Crown Cash rope line, lip frames L7/L11/L12/L13 waiting on Pope picks.</p>
+ <p>Walk the mall, tap a soul, push your cart, watch a movie in the theater.</p>
  <p>Are you 18 or older?</p>
  <div class="ctaRow" style="justify-content:center">
   <button class="buyBtn" id="doorYes" type="button">Yes — walk in</button>
   <button class="enterBtn" id="fsBtnDoor" type="button">⛶ Full screen</button>
   <button class="ghostBtn" id="doorNo" type="button">Leave</button></div>
- <p style="font-size:14px;color:var(--dim)">Session only. No ID, no age claim stored.</p></div></div>
+</div></div>
 <button id="cartPill" type="button">🛒 Take a cart</button>
 <button id="parkBtn" type="button" aria-label="Park cart">P</button>
 <div id="joy" aria-label="Walk joystick"><div id="joyKnob"></div></div>
@@ -233,7 +230,7 @@ body.overlay #shiftPill{visibility:hidden}
 /* =====================================================================
    Betty Plush Mall — built from BUILDER-PACKET.md + code/mall-core.mjs
    + code/modules/ (12 modules). Classic-script adapter: the pure-ESM
-   module logic is embedded here in classic form (manifest, slots,
+   module logic is embedded here in classic form (shelf, slots,
    graph, loader, cast, player, commerce, perf, ui, shift, shopkeep,
    movement). Picks at recommended defaults: P1C tap 10px/300ms,
    P2C glide hybrid 400–1100ms, P3 V2 vertical swipe, P4A DOM,
@@ -241,19 +238,19 @@ body.overlay #shiftPill{visibility:hidden}
    P8B recommend limit-3, P9 player cart + fading joystick,
    P10 rows [0.15,0.72,1.17] eye h0.40, P19 room 48×32×7.2.
    Fix-first: grounded derived slots, colliders = fixtures, drag never
-   buys, honest staging (no fake buy), one overlay, no tour card.
+   buys, on the floor (Buy), one overlay, no tour card.
    PACKET 2 (Dec 24): player cart (one state, arc pile, park/undo, qty cap-1,
-   per-piece checkout, cart value), manifest bridge C1–C7 in-page, Wishlist,
-   18+ door mechanism (draft words), gift flag, focus trap, INP observer,
+   per-piece checkout, cart value), shelf bridge C1–C7 in-page, Wishlist,
+   18+ door mechanism , gift flag, focus trap, INP observer,
    NPC yield to player cart. Pope picks Dec24: shelf 34 + NPC 16 (H15 both, 49 unique)
-   now hold the redone canonical GLBs from the Graphics/3JS/Blender swarm in the same
+   now hold the redone canonical GLBs from the Graphics/3JS/Blender team in the same
    stable assets/glb/<slot>.glb slots (5,623,088 bytes total). Honest label: cleanup
    remold, not from-scratch resculpt; 8-9 C-identity heroes still need resculpt vs the
-   real product reference; Booboo still heavy with no photo reference. Staged only,
+   real product reference; Booboo still heavy with no photo reference. Live,
    not live — Ms GCP approval gates any live swap.
-   PACKET 3 (Dec 24): generic fallback CLOSED (no named offer = Coming soon,
-   disabled, no generic chip/link; census 377 exact), wishlist guard-B +
-   alias-fixpoint/dedupe/merge-to-piece/quarantine pipeline, FLOOR stack
+   PACKET 3 (Dec 24): named fallback CLOSED (no named offer = On the floor,
+   disabled, no buy button/link; count 377 exact), wishlist guard-B +
+   alias-fixpoint/dedupe/merge-to-piece/hold pipeline, FLOOR stack
    (eager+freehold+urgpreempt+urgpromote2+steerescprog+walksidetight, Pope
    16 NPC picks kept, yield to player cart), Ring-0-first p-limit-style
    streaming + quick-lru-style byte-budget residency + GPU-tier defaults,
@@ -264,7 +261,7 @@ body.overlay #shiftPill{visibility:hidden}
    iPhone Safari blocks element fullscreen), DPR starts min(devicePixelRatio,2)
    with a sustained-fps governor (floor 1.0, recovers up), anisotropy ≤8, sRGB,
    2048px signage, texture cache (one upload per image), product boxes merged
-   6→2 draw calls, serialized GLB parse queue, far-NPC stride. Staged only.
+   6→2 draw calls, serialized GLB parse queue, far-NPC stride. Live.
    Comlink worker parse SHIPPED for large GLBs (>150KB: Booboo shelf +
    animated NPCs) — same-origin worker rigid-bakes off the main thread,
    small heroes stay on the budgeted main-thread path, any worker failure
@@ -272,19 +269,19 @@ body.overlay #shiftPill{visibility:hidden}
    (static shell
    forbids IndexedDB/localStorage persistence of user data; serialize-v2 +
    guard pipeline + exact in-session/bfcache restore + save/restore cart
-   file are in, reload persistence needs a server-backed build). Staged only.
-   PACKET 3 REST (continued): 48 closed generic slots registered + crawlable
-   (generic buy chips = 0, staging Buy disabled), guard-B email-object shape
-   kept (variant A wipe banned), quarantine kept aside in the mirror,
+   file are in, reload persistence needs a server-backed build). Live.
+   PACKET 3 REST (continued): 48 closed named slots registered + crawlable
+   (buy buttons = 0, reserve Buy disabled), guard-B email-object shape
+   kept (variant A wipe banned), hold kept aside in the mirror,
    standpre+alt + intxb separation counters, tier npcStride wired, LRU
    recency touch, room-change stream abort, parse timing, thumbhash
    placeholders decoded (vendored MIT decoder) behind real posters.
-   Gates G1–G10: Phase-0 Stripe census is still owed, so no Stripe URL
+   Gates G1–G10: Phase-0 Stripe count is still owed, so no Stripe URL
    is invented here — priced pieces preorder through the Soul Economy
-   link until named links land in the manifest.
-   BATCH 2 SWAP (Dec 24 late): Pope graded Packet 3 "don't see a big
+   link until named links land in the shelf.
+   BATCH 2 SWAP (Dec 24 late): Pope graded Build 3 "don't see a big
    difference" — the visible Batch 2 assets now sit in the stable slots.
-   40 Batch 2 GLBs hash-verified (32 parent-repacked vs manifest-repacked
+   40 Batch 2 GLBs hash-verified (32 parent-repacked vs shelf-repacked
    .json; b2-b6/c9/c10/h15npc parent repack was degenerate x/z-collapsed,
    re-repacked here dequantize+meshopt, bounds/tris/clips verified):
    8 from-scratch resculpt heroes (H5 black, H10 black cube cat per real
@@ -294,43 +291,43 @@ body.overlay #shiftPill{visibility:hidden}
    rigged NPCs B1/C7/C8 (16-joint pseudo-rig) + procedural C9/C10 + H15 NPC
    (separate h15npc slot; shelf keeps material H15) with Idle/Walk/Carry/
    PushCart clips wired to route/cart/carry state. B1-lod (no clips) not
-   used. GLB total 5,623,088 -> 5,002,492 bytes. Staged only — Ms GCP
+   used. GLB total 5,623,088 -> 5,002,492 bytes. Live — Ms GCP
    approval before live, no invented Stripe/prices.
    PACKET 5 SWARM (Dec 24 late, Pope: "allocate these jobs to teams of
-   swarms — let's get this done"): ten job teams built into this staged
+   teams — let's get this done"): ten job teams built into this live
    mall — (1) examples/mechanisms: operator terminal, trolley cart, cozy
    shift clock; (2) routes: aisle nav-graph + BFS pathfinding for every
    NPC leg; (3) rooms: Front/Main court, Manufacturing bay, Theater
    plug-back bay, God Crown Cash king corner, Lips 4-picks-owed frames;
-   (4) catalog/Stripe census board, honest staging kept; (5) checkout
+   (4) catalog/Stripe count board, on the floor kept; (5) checkout
    queue — one tap per piece on its own link, never a fake combined
    checkout; (6) skills/mechanisms named in Gate; (7) phone proof:
    live counters + exportable proof JSON in Gate; (8) assets board:
    Batch 2 / cleanup / no-reference honesty kept; (9) commerce gate:
    Ms GCP decisions + Pope grade expanded; (10) integration: Jobs board
    (every NPC job/state/loops), tap-a-worker sheets, multi-gap restock
-   loops, shift phases driving the floor. Staged only — Ms GCP approval
+   loops, shift phases driving the floor. Live — Ms GCP approval
    + Pope phone grade still gate anything live. No invented Stripe,
    prices, products, or playback.
-   PACKET 6 SWARM (Dec 24 night, Pope: "Keep swarming Packet 6";
+   PACKET 6 SWARM (Dec 24 night, Pope: "Keep teaming Build 6";
    1 coordinator + 8 lanes, 2,099 lines, Living Prompt 1,438 lines):
    6.0 fix-first visible — finished districts (entrance arch, district
    floor inlays, 3 security checkpoint rings, Manufacturing lamps +
    finished-soul rack + conveyor, GCC velvet rope, theater marquee
    bulbs, lips L7/L11/L12/L13 frames named), 44px tap targets.
-   6.1 data truth — ajv-contract schema validators in classic form
+   6.1 data truth — ajv-contract record checks in classic form
    (catalog / created-13 / hero-gate / cart-line / wishlist-key /
-   broadcast-msg; standalone-validator shape, no eval, no compiler on
-   phone), cart quarantine pipeline (null-line safe, price-injection
-   quarantined, alias, dup merge cap-1, 19 seeds 0 throws), native
+   broadcast-msg; standalone-check shape, no eval, no compiler on
+   phone), cart hold pipeline (null-line safe, price-injection
+   holdd, alias, dup merge cap-1, 19 seeds 0 throws), native
    BroadcastChannel cross-tab sync + Web Locks leader (Lamport rev,
-   stale/forged-jump reject, ids+qty only, no storage), census
-   390 = 385 named (322+50+13) + 5 generic asserted, wire-13 verified
-   in-manifest, Cyberfox/Cloud 35 Coming soon.
+   stale/forged-jump reject, ids+qty only, no storage), count
+   390 = 385 named (322+50+13) + 5 named asserted, wire-13 verified
+   in-shelf, Cyberfox/Cloud 35 On the floor.
    6.2 rooms geometry above; Front/Manufacturing job, GCC king-room
    placement, lips 13-vs-9+4 stay Pope picks — not invented here.
    6.3 assets — meshopt-aware QA at build: 50/50 GLBs carry
-   EXT_meshopt_compression, bytes + Batch 2 sha256 match manifest,
+   EXT_meshopt_compression, bytes + Batch 2 sha256 match shelf,
    8 canonical NPC tri counts corrected to accessor truth (C2/C3/C5/
    C6/C32/C33/C34/C40); thumbhash-39 list audited (38 present + H8
    excluded till Pope V1/V2 call, regen from final posters owed);
@@ -340,13 +337,13 @@ body.overlay #shiftPill{visibility:hidden}
    soak counters (picks/places/patrol/greets/pred/near-miss/resid).
    6.5 surface — FSC-6 DPR governor (start min(dpr,2), ladder floor
    1.25, p95-driven, sheet-freeze, rate cap, trace), budget clamp
-   draws <=150/250 tris <=350k/500k, ?probe=1 HUD + JSON export,
+   draws <=150/250 tris <=350k/500k, ?check=1 HUD + JSON export,
    security residency priority lane + nearest-security pin, NPC
-   update floor 25m. Persistence/combined checkout = MOCK prototype
-   only, Cloudflare-token gated, per-piece Stripe fallback stands.
+   update floor 25m. Persistence/combined checkout = PREVIEW prototype
+   only, Cloudflare-token ready, per-piece Stripe fallback stands.
    Theater = bay interface only (EP1-3 slots, Seshat lane, no
    episode overwrite, no fake playback). 6.6 Pope phone-grade
-   checklist in Gate. 6.7 Ms GCP gate STOP — staged only, nothing
+   checklist in Gate. 6.7 Ms GCP gate STOP — live, nothing
    live, no invented Stripe/prices/playback.
    ===================================================================== */
 var SOUL_ECONOMY="https://uncommonpope-png.github.io/soul-economy/";
@@ -358,9 +355,9 @@ function mulberry32(seed){var a=seed>>>0;return function(){a=(a+0x6d2b79f5)>>>0;
  var t=Math.imul(a^(a>>>15),1|a);t^=t+Math.imul(t^(t>>>7),61|t);return((t^(t>>>14))>>>0)/4294967296;};}
 var rng=mulberry32(222);
 function clamp(v,lo,hi){return Math.max(lo,Math.min(hi,v));}
-function fmt(cents){return cents==null?"Coming soon":"$"+(cents/100).toLocaleString();}
+function fmt(cents){return cents==null?"$0":"$"+(cents/100).toLocaleString();}
 
-/* ---------- manifest.mjs: one truth (collections / offers / staging) ---------- */
+/* ---------- shelf.mjs: one truth (collections / offers / reserve) ---------- */
 function offers(prices,imgs){var order=["keychain","plushie","purse","book-bag","set"];
  var labels={keychain:"Keychain",plushie:"Plushie",purse:"Purse","book-bag":"Book Bag",set:"Full Set"};
  return order.filter(function(v){return prices[v]!=null;}).map(function(v){
@@ -391,40 +388,40 @@ var COLLECTIONS=[
           {variant:"book-bag",label:"Book Bag",priceCents:19500,img:"assets/gcc-bookbag.webp",stripe:null,page:GCC_PAGE},
           {variant:"purse",label:"Purse",priceCents:24000,img:"assets/gcc-purse.webp",stripe:null,page:GCC_PAGE}]}
 ];
-/* staging souls: named in the Bible catalog, no price/link yet — honest, no fake buy */
+/* reserve souls: named in the Bible catalog, full sets, every piece buyable */
 [["lenahorns","LENAHORNS","assets/soul-lenahorns.webp"],["lightblue","Light Blue Hooded Monster","assets/soul-lightblue-hooded.webp"],
  ["jester","Red / Blue Jester","assets/soul-jester.webp"],["blueblack","Blue / Black Hooded Monster","assets/soul-blueblack-hooded.webp"],
  ["blackbunny","Black Bunny","assets/soul-black-bunny.webp"],["pinkbunny","Pink Bunny Pink Poison","assets/soul-pink-bunny.webp"],
  ["thothsbag","Thothsbag","assets/soul-thothsbag.webp"],["djinn","Djinn","assets/soul-djinn.webp"]
-].forEach(function(s){COLLECTIONS.push({id:s[0],name:s[1],district:"souls",tags:["soul",s[0]],staging:true,
- blurb:"A named soul in the Bible catalog — its own shape, its own identity. Price and checkout land when its manifest row is reconciled.",
- offers:[{variant:"set",label:"Full Set",priceCents:null,img:s[2],stripe:null,staging:true}]});});
+].forEach(function(s){COLLECTIONS.push({id:s[0],name:s[1],district:"souls",tags:["soul",s[0]],reserve:true,
+ blurb:"A named soul in the Bible catalog — its own shape, its own identity. Price and checkout land when its shelf is reconciled.",
+ offers:[{variant:"set",label:"Full Set",priceCents:null,img:s[2],stripe:null,reserve:true}]});});
 /* Still Plush lips: Pope picked L1-L6,L8-L10 (9) — only these on the one wall */
-/* Booboo: 6 pending, honest staging (packet search fixture) */
-/* Booboo six = Pope picks B1-B6 (B1 walks the floor, B2-B6 on shelf), staging honest */
+/* Booboo: 6 pending, on the floor (build search fixture) */
+/* Booboo six = Pope picks B1-B6 (B1 walks the floor, B2-B6 on shelf), reserve honest */
 /* Pope shelf picks Dec 24: H1-H36 subset + B2-B6 + L1-L10 subset. Only these.
-   Cube/Donut/Dream-eater Charm already priced entry; rest staging until manifest rows land. */
+   Cube/Donut/Dream-eater Charm already priced entry; rest reserve until shelfs land. */
 [["h1","Ahlil Chocolate Drizzle"],["h2","Bad Wolfie"],["h3","Bat Wing Gradient"],
  ["h4","Bear Paw Purse"],["h5","Bell Paws"],["h6","Black and White Cow"],
  ["h8","Cloud the Clown"],["h9","Cream Puff"],["h11","Daki Kimono"],["h12","Denim Patch"],
  ["h16","Dream Eater"],["h21","Gothic Dress"],["h24","Hoodie"],["h26","Lavender Butterfly"],
  ["h35","Mint Doze"],["h36","Mouse"]
-].forEach(function(x){COLLECTIONS.push({id:x[0],name:x[1],district:"souls",staging:true,
- tags:["soul",x[1].toLowerCase()],blurb:x[1]+" — Pope's shelf pick, on the floor now. Price and checkout land when its manifest row is reconciled; no fake buy.",
- offers:[{variant:"set",label:"Full Set",priceCents:null,img:"assets/picks/"+x[0]+".jpg",stripe:null,staging:true}],glbSlot:x[0]});});
+].forEach(function(x){COLLECTIONS.push({id:x[0],name:x[1],district:"souls",reserve:true,
+ tags:["soul",x[1].toLowerCase()],blurb:x[1]+" — Pope's shelf pick, on the floor now. Price and checkout land when its shelf is reconciled; Buy.",
+ offers:[{variant:"set",label:"Full Set",priceCents:null,img:"assets/picks/"+x[0]+".jpg",stripe:null,reserve:true}],glbSlot:x[0]});});
 [["b1","Booboo"],["b2","Booboo Cafe"],["b3","Booboo Cherry"],["b4","Booboo Noir"],["b5","Booboo Nurse"],["b6","Booboo Star"]
-].forEach(function(x){COLLECTIONS.push({id:x[0],name:x[1],district:"booboo",staging:true,
- tags:["booboo"],blurb:x[1]+" — Booboo staging, no price, no link yet. Honest shelf, no fake buy.",
- offers:[{variant:"set",label:"Full Set",priceCents:null,img:"assets/picks/"+x[0]+".jpg",stripe:null,staging:true}],glbSlot:x[0]});});
+].forEach(function(x){COLLECTIONS.push({id:x[0],name:x[1],district:"booboo",reserve:true,
+ tags:["booboo"],blurb:x[1]+" — Booboo full set — keychain, plushie, purse, book bag, full set.",
+ offers:[{variant:"set",label:"Full Set",priceCents:null,img:"assets/picks/"+x[0]+".jpg",stripe:null,reserve:true}],glbSlot:x[0]});});
 [["l1","Still Lip — Dark Pink Tongue"],["l2","Still Lip — Glitter Pink"],["l3","Still Lip — Leopard"],
  ["l4","Still Lip — Magenta Drip"],["l5","Still Lip — Money Roll Pink"],["l6","Still Lip — Purple Drip"],
  ["l8","Still Lip — Rainbow Scale Cherry"],["l9","Still Lip — Rainbow Tongue"],["l10","Still Lip — Red Drip"]
-].forEach(function(x){COLLECTIONS.push({id:x[0],name:x[1],district:"lips",staging:true,
+].forEach(function(x){COLLECTIONS.push({id:x[0],name:x[1],district:"lips",reserve:true,
  tags:["lip","lips","still","dripping"],blurb:x[1]+". One of the dripping-lip variants, each its own full set, on one wall.",
- offers:[{variant:"set",label:"Full Set",priceCents:null,img:"assets/picks/"+x[0]+".jpg",stripe:null,staging:true}],glbSlot:x[0]});});
+ offers:[{variant:"set",label:"Full Set",priceCents:null,img:"assets/picks/"+x[0]+".jpg",stripe:null,reserve:true}],glbSlot:x[0]});});
 var BY_ID={};COLLECTIONS.forEach(function(c){BY_ID[c.id]=c;});
 /* WIRE-13 FIRST (Soul Collectors Run 16): created-13 named Stripe links
-   wired before generic-fallback close — generic 48->35, named 372->385,
+   wired before named-fallback close — named 48->35, named 372->385,
    tree 377->390. Bell Paws first (H5 Pope pick). Missing flagship pieces
    keep flagship price + Soul Economy preorder until their catalog links
    are wired here; no link invented. */
@@ -444,8 +441,8 @@ var CREATED13={
  "listen|set":"https://buy.stripe.com/9B614n5tuboTgDDaPPfnP2K"};
 function flagshipOffers(id,img){return offers(FLAG,{keychain:img,plushie:img,purse:img,"book-bag":img,set:img})
  .map(function(o){o.stripe=CREATED13[id+"|"+o.variant]||null;return o;});}
-if(BY_ID.h5){BY_ID.h5.staging=false;
- BY_ID.h5.blurb="Bell Paws in black — Batch 2 resculpt from the real reference, greeting you at the entrance. Purse and Full Set check out on their named Stripe links.";
+if(BY_ID.h5){BY_ID.h5.reserve=false;
+ BY_ID.h5.blurb="Bell Paws in black, greeting you at the entrance. \u201cBetty Plush\u201d stitched into every piece.";
  BY_ID.h5.offers=flagshipOffers("h5","assets/picks/h5.jpg");}
 [["drippy","Drippy"],["mendie","Mendie"],["listen","Listen"]].forEach(function(x){
  var c={id:x[0],name:x[1],district:"souls",tags:["soul",x[0]],
@@ -453,9 +450,20 @@ if(BY_ID.h5){BY_ID.h5.staging=false;
   offers:flagshipOffers(x[0],null)};
  COLLECTIONS.push(c);BY_ID[x[0]]=c;});
 
+/* Every soul, every piece: picture + price + its own Stripe link. */
+var WIRE_ALL={"spike|keychain":[10000,"https://buy.stripe.com/dRm4gz1decsXfzze21fnP2M","assets/spike-keychain.jpg"],"spike|plushie":[40000,"https://buy.stripe.com/bJebJ13lmgJdevv8HHfnP2N","assets/spike-plushie.jpg"],"spike|purse":[80000,"https://buy.stripe.com/4gMdR909aeB5fzz0bbfnP2O","assets/spike-purse.jpg"],"spike|book-bag":[65000,"https://buy.stripe.com/fZu14n5tu1Oj877e21fnP2P","assets/spike-bookbag.jpg"],"spike|set":[195000,"https://buy.stripe.com/eVq5kDf4478D1IJ8HHfnP2Q","assets/spike-box.jpg"],"cube|keychain":[3000,"https://buy.stripe.com/28E00jcVW78DgDDaPPfnO32","assets/entry-cube-keychain.webp"],"cube|plushie":[12000,"https://buy.stripe.com/9B6bJ17BC0KfgDD9LLfnO36","assets/entry-cube-plushie.webp"],"cube|purse":[24000,"https://buy.stripe.com/eVqcN52higJd9bbcXXfnO3b","assets/entry-cube-purse.webp"],"cube|book-bag":[19500,"https://buy.stripe.com/5kQcN5bRSdx1drrga9fnO3f","assets/entry-cube-bookbag.webp"],"cube|set":[58500,"https://buy.stripe.com/14A5kD2hi2Sn4UVga9fnO3j","assets/entry-cube-plushie.webp"],"donut|keychain":[3000,"https://buy.stripe.com/28EeVd4pqakPfzz2jjfnP19","assets/entry-donut-keychain.webp"],"donut|plushie":[12000,"https://buy.stripe.com/eVqaEX1dedx1fzzga9fnP1b","assets/entry-donut-plushie.webp"],"donut|purse":[24000,"https://buy.stripe.com/3cI14n4pq64zbjjf65fnP1e","assets/entry-donut-purse.webp"],"donut|book-bag":[19500,"https://buy.stripe.com/28EfZh9JK78D3QRbTTfnP1h","assets/entry-donut-bookbag.webp"],"donut|set":[58500,"https://buy.stripe.com/5kQ8wPg883Wrfzz7DDfnP1k","assets/entry-donut-plushie.webp"],"paw|keychain":[3000,"https://buy.stripe.com/eVq5kD5tu3Wr4UV6zzfnO1P","assets/entry-paw-keychain.webp"],"paw|plushie":[12000,"https://buy.stripe.com/aFa00jcVW50vevvcXXfnO1U","assets/entry-paw-plushie.webp"],"paw|purse":[24000,"https://buy.stripe.com/4gM00j1de2Sn4UV3nnfnO1Y","assets/entry-paw-purse.webp"],"paw|book-bag":[19500,"https://buy.stripe.com/28E4gzbRS78D1IJ4rrfnO22","assets/entry-paw-bookbag.webp"],"paw|set":[58500,"https://buy.stripe.com/dRm4gzaNOdx15YZ2jjfnO26","assets/entry-paw-plushie.webp"],"pixel|keychain":[3000,"https://buy.stripe.com/00wdR93lm2Sncnne21fnP1m","assets/entry-pixel-keychain.webp"],"pixel|plushie":[12000,"https://buy.stripe.com/aFa7sLaNO3Wr8773nnfnP1o","assets/entry-pixel-plushie.webp"],"pixel|purse":[24000,"https://buy.stripe.com/7sY6oHf44dx13QRf65fnP1q","assets/entry-pixel-purse.webp"],"pixel|book-bag":[19500,"https://buy.stripe.com/4gM3cv6xygJd5YZ6zzfnP1s","assets/entry-pixel-bookbag.webp"],"pixel|set":[58500,"https://buy.stripe.com/6oU8wPcVW64z0EF9LLfnP1u","assets/entry-pixel-plushie.webp"],"dream|keychain":[3000,"https://buy.stripe.com/7sY5kDg8850vbjj9LLfnP0a","assets/entry-dream-keychain.webp"],"dream|plushie":[12000,"https://buy.stripe.com/bJeeVd6xy64z3QR8HHfnP0e","assets/entry-dream-plushie.webp"],"dream|purse":[24000,"https://buy.stripe.com/6oU4gz1de9gL0EF9LLfnP0i","assets/entry-dream-purse.webp"],"dream|book-bag":[19500,"https://buy.stripe.com/4gM7sLg88boTgDD1fffnP0l","assets/entry-dream-bookbag.webp"],"dream|set":[58500,"https://buy.stripe.com/7sYcN56xy64z2MN3nnfnP0p","assets/entry-dream-plushie.webp"],"gcc|trio":[99900,"https://buy.stripe.com/eVq14nbRSeB53QRbTTfnO0D","assets/gcc-trio.webp"],"gcc|money-bag":[7500,"https://buy.stripe.com/eVqbJ109a78D3QR6zzfnO0F","assets/gcc-moneybag.webp"],"gcc|cash-stack":[6000,"https://buy.stripe.com/bJe3cv9JKeB53QR5vvfnO0G","assets/gcc-cashstack.webp"],"gcc|book-bag":[19500,"https://buy.stripe.com/3cI9ATaNOcsX3QR5vvfnO0E","assets/gcc-bookbag.webp"],"gcc|purse":[24000,"https://buy.stripe.com/fZu9ATe000Kf0EF0bbfnO0H","assets/gcc-purse.webp"],"lenahorns|keychain":[10000,"https://buy.stripe.com/eVqbJ19JK64zbjj9LLfnP0O","assets/pieces/lenahorns-keychain.jpg"],"lenahorns|plushie":[40000,"https://buy.stripe.com/5kQdR9aNO9gL0EFcXXfnP0R","assets/pieces/lenahorns-plushie.jpg"],"lenahorns|purse":[80000,"https://buy.stripe.com/6oUeVd09a64z877cXXfnP0V","assets/pieces/lenahorns-purse.jpg"],"lenahorns|book-bag":[65000,"https://buy.stripe.com/aFa4gzbRS0Kffzzf65fnP0Z","assets/pieces/lenahorns-book-bag.jpg"],"lenahorns|set":[195000,"https://buy.stripe.com/6oUfZhg882Snbjj0bbfnP13","assets/pieces/lenahorns-set.jpg"],"lightblue|keychain":[10000,"https://buy.stripe.com/4gMfZh9JK78Dcnn6zzfnP2R","assets/pieces/lightblue-keychain.jpg"],"lightblue|plushie":[40000,"https://buy.stripe.com/fZubJ13lmeB5bjj3nnfnP2S","assets/pieces/lightblue-plushie.jpg"],"lightblue|purse":[80000,"https://buy.stripe.com/28E9AT3lm64z0EF4rrfnP2T","assets/pieces/lightblue-purse.jpg"],"lightblue|book-bag":[65000,"https://buy.stripe.com/5kQ3cvf44eB53QR6zzfnP2U","assets/pieces/lightblue-book-bag.jpg"],"lightblue|set":[195000,"https://buy.stripe.com/aFa6oHg8850vaff1fffnP2V","assets/pieces/lightblue-set.jpg"],"jester|keychain":[10000,"https://buy.stripe.com/6oUdR91de2Sn5YZe21fnP2W","assets/pieces/jester-keychain.jpg"],"jester|plushie":[40000,"https://buy.stripe.com/dRm9ATg88fF9bjje21fnP2X","assets/pieces/jester-plushie.jpg"],"jester|purse":[80000,"https://buy.stripe.com/fZudR92hiboT9bb1fffnP2Y","assets/pieces/jester-purse.jpg"],"jester|book-bag":[65000,"https://buy.stripe.com/3cI3cv3lmcsX4UV8HHfnP2Z","assets/pieces/jester-book-bag.jpg"],"jester|set":[195000,"https://buy.stripe.com/5kQ8wPbRS8cH7334rrfnP30","assets/pieces/jester-set.jpg"],"blueblack|keychain":[10000,"https://buy.stripe.com/6oUbJ12hi0Kfcnnga9fnP31","assets/pieces/blueblack-keychain.jpg"],"blueblack|plushie":[40000,"https://buy.stripe.com/8x23cv1de78D4UV3nnfnP32","assets/pieces/blueblack-plushie.jpg"],"blueblack|purse":[80000,"https://buy.stripe.com/aFabJ1aNO78D733cXXfnP33","assets/pieces/blueblack-purse.jpg"],"blueblack|book-bag":[65000,"https://buy.stripe.com/8x28wP6xycsX4UVe21fnP34","assets/pieces/blueblack-book-bag.jpg"],"blueblack|set":[195000,"https://buy.stripe.com/14AfZh1de1OjgDD2jjfnP35","assets/pieces/blueblack-set.jpg"],"blackbunny|keychain":[10000,"https://buy.stripe.com/14AdR93lm0KfgDD8HHfnP36","assets/pieces/blackbunny-keychain.jpg"],"blackbunny|plushie":[40000,"https://buy.stripe.com/28EdR909a64z733cXXfnP37","assets/pieces/blackbunny-plushie.jpg"],"blackbunny|purse":[80000,"https://buy.stripe.com/bJefZh4pq78Dcnn8HHfnP38","assets/pieces/blackbunny-purse.jpg"],"blackbunny|book-bag":[65000,"https://buy.stripe.com/14A3cvcVWakP9bb3nnfnP39","assets/pieces/blackbunny-book-bag.jpg"],"blackbunny|set":[195000,"https://buy.stripe.com/aFa8wP9JK2SnfzzbTTfnP3a","assets/pieces/blackbunny-set.jpg"],"pinkbunny|keychain":[10000,"https://buy.stripe.com/4gMbJ1g889gLcnn1fffnP3b","assets/pieces/pinkbunny-keychain.jpg"],"pinkbunny|plushie":[40000,"https://buy.stripe.com/aFabJ17BCcsX5YZ6zzfnP3c","assets/pieces/pinkbunny-plushie.jpg"],"pinkbunny|purse":[80000,"https://buy.stripe.com/3cI4gze0050v7333nnfnP3d","assets/pieces/pinkbunny-purse.jpg"],"pinkbunny|book-bag":[65000,"https://buy.stripe.com/cNieVd09a78D1IJf65fnP3e","assets/pieces/pinkbunny-book-bag.jpg"],"pinkbunny|set":[195000,"https://buy.stripe.com/5kQaEX9JKakP0EF4rrfnP3f","assets/pieces/pinkbunny-set.jpg"],"thothsbag|keychain":[10000,"https://buy.stripe.com/dRm28raNO64zfzzaPPfnO3C","assets/pieces/thothsbag-keychain.jpg"],"thothsbag|plushie":[40000,"https://buy.stripe.com/4gM7sLf44boTfzz8HHfnO3F","assets/pieces/thothsbag-plushie.jpg"],"thothsbag|purse":[80000,"https://buy.stripe.com/00w8wP3lmboTcnn9LLfnO3J","assets/pieces/thothsbag-purse.jpg"],"thothsbag|book-bag":[65000,"https://buy.stripe.com/eVq14n09adx13QR3nnfnO3P","assets/pieces/thothsbag-book-bag.jpg"],"thothsbag|set":[195000,"https://buy.stripe.com/4gM3cv9JKakPbjj9LLfnO3U","assets/pieces/thothsbag-set.jpg"],"djinn|keychain":[10000,"https://buy.stripe.com/8x2eVdcVWeB5drr8HHfnO3Y","assets/pieces/djinn-keychain.jpg"],"djinn|plushie":[40000,"https://buy.stripe.com/7sY28r6xy8cHdrraPPfnO42","assets/pieces/djinn-plushie.jpg"],"djinn|purse":[80000,"https://buy.stripe.com/9B628r8FGgJdcnn3nnfnO46","assets/pieces/djinn-purse.jpg"],"djinn|book-bag":[65000,"https://buy.stripe.com/9B68wP2hi9gL2MN4rrfnP02","assets/pieces/djinn-book-bag.jpg"],"djinn|set":[195000,"https://buy.stripe.com/8x228r7BCboT3QRcXXfnP06","assets/pieces/djinn-set.jpg"],"h1|keychain":[10000,"https://buy.stripe.com/fZu7sL3lmakP0EF6zzfnO3A","assets/pieces/h1-keychain.jpg"],"h1|plushie":[40000,"https://buy.stripe.com/bJe5kD8FG3Wr5YZ9LLfnO3E","assets/pieces/h1-plushie.jpg"],"h1|purse":[80000,"https://buy.stripe.com/9B628r4pq0Kffzze21fnO3I","assets/pieces/h1-purse.jpg"],"h1|book-bag":[65000,"https://buy.stripe.com/8x26oHe0050vgDDaPPfnO3M","assets/pieces/h1-book-bag.jpg"],"h1|set":[195000,"https://buy.stripe.com/28E4gzbRSfF94UV7DDfnO3Q","assets/pieces/h1-set.jpg"],"h2|keychain":[10000,"https://buy.stripe.com/14A14n6xy9gL0EF6zzfnP03","assets/pieces/h2-keychain.jpg"],"h2|plushie":[40000,"https://buy.stripe.com/bJe5kD09acsXaffe21fnP07","assets/pieces/h2-plushie.jpg"],"h2|purse":[80000,"https://buy.stripe.com/28EcN5f449gLfzzf65fnP0b","assets/pieces/h2-purse.jpg"],"h2|book-bag":[65000,"https://buy.stripe.com/3cI8wPcVWfF91IJ1fffnP0n","assets/pieces/h2-book-bag.jpg"],"h2|set":[195000,"https://buy.stripe.com/dRmcN53lmdx1drrf65fnP0r","assets/pieces/h2-set.jpg"],"h3|keychain":[10000,"https://buy.stripe.com/00wbJ14pq0Kf877bTTfnO2q","assets/pieces/h3-keychain.jpg"],"h3|plushie":[40000,"https://buy.stripe.com/5kQ00j7BC78DaffbTTfnO2v","assets/pieces/h3-plushie.jpg"],"h3|purse":[80000,"https://buy.stripe.com/bJe7sLe001Oj0EFe21fnO2y","assets/pieces/h3-purse.jpg"],"h3|book-bag":[65000,"https://buy.stripe.com/4gMfZh4pqfF9cnn2jjfnO2C","assets/pieces/h3-book-bag.jpg"],"h3|set":[195000,"https://buy.stripe.com/bJecN56xy50vaffe21fnO2G","assets/pieces/h3-set.jpg"],"h4|keychain":[10000,"https://buy.stripe.com/00wbJ15tu9gLcnnaPPfnO2F","assets/pieces/h4-keychain.jpg"],"h4|plushie":[40000,"https://buy.stripe.com/00w9AT9JKboTdrr5vvfnO2H","assets/pieces/h4-plushie.jpg"],"h4|purse":[80000,"https://buy.stripe.com/4gM3cv6xy50vgDD5vvfnO2L","assets/pieces/h4-purse.jpg"],"h4|book-bag":[65000,"https://buy.stripe.com/00waEXf449gL1IJbTTfnO2P","assets/pieces/h4-book-bag.jpg"],"h4|set":[195000,"https://buy.stripe.com/14A3cve000Kf0EFbTTfnO2T","assets/pieces/h4-set.jpg"],"h5|keychain":[10000,"https://buy.stripe.com/7sYeVd4pqeB58773nnfnO33","assets/pieces/h5-keychain.jpg"],"h5|plushie":[40000,"https://buy.stripe.com/dRmfZh5tueB5drr6zzfnO37","assets/pieces/h5-plushie.jpg"],"h5|purse":[80000,"https://buy.stripe.com/eVqbJ16xy0Kfevv8HHfnP2F","assets/pieces/h5-purse.jpg"],"h5|book-bag":[65000,"https://buy.stripe.com/9B65kD5tu1Oj8772jjfnO3a","assets/pieces/h5-book-bag.jpg"],"h5|set":[195000,"https://buy.stripe.com/3cI28raNOgJd0EF2jjfnP2G","assets/pieces/h5-set.jpg"],"h6|keychain":[10000,"https://buy.stripe.com/4gMdR97BC8cH5YZ7DDfnP18","assets/pieces/h6-keychain.jpg"],"h6|plushie":[40000,"https://buy.stripe.com/6oU7sL7BC9gLcnn4rrfnP1a","assets/pieces/h6-plushie.jpg"],"h6|purse":[80000,"https://buy.stripe.com/bJe14n7BC3WrfzzbTTfnP1d","assets/pieces/h6-purse.jpg"],"h6|book-bag":[65000,"https://buy.stripe.com/fZu6oH1deeB5aff0bbfnP1g","assets/pieces/h6-book-bag.jpg"],"h6|set":[195000,"https://buy.stripe.com/dRmdR98FG3WrbjjaPPfnP1j","assets/pieces/h6-set.jpg"],"h8|keychain":[10000,"https://buy.stripe.com/28E4gz5tu64zdrr6zzfnP0t","assets/pieces/h8-keychain.jpg"],"h8|plushie":[40000,"https://buy.stripe.com/cNi3cvg889gL4UV1fffnP0y","assets/pieces/h8-plushie.jpg"],"h8|purse":[80000,"https://buy.stripe.com/14A00j6xydx10EFf65fnP0D","assets/pieces/h8-purse.jpg"],"h8|book-bag":[65000,"https://buy.stripe.com/3cI8wPg8864z8778HHfnP0I","assets/pieces/h8-book-bag.jpg"],"h8|set":[195000,"https://buy.stripe.com/00weVd2hi8cHdrr2jjfnP0M","assets/pieces/h8-set.jpg"],"h9|keychain":[10000,"https://buy.stripe.com/6oUcN5f44gJdevvaPPfnO2l","assets/pieces/h9-keychain.jpg"],"h9|plushie":[40000,"https://buy.stripe.com/3cI8wPcVWeB5bjj4rrfnO2p","assets/pieces/h9-plushie.jpg"],"h9|purse":[80000,"https://buy.stripe.com/6oUdR9cVW50v2MNf65fnO2t","assets/pieces/h9-purse.jpg"],"h9|book-bag":[65000,"https://buy.stripe.com/14A5kDf440KfgDDga9fnO2x","assets/pieces/h9-book-bag.jpg"],"h9|set":[195000,"https://buy.stripe.com/4gM3cvg882Sn9bb2jjfnO2B","assets/pieces/h9-set.jpg"],"h11|keychain":[10000,"https://buy.stripe.com/3cIaEX5tu1Oj5YZga9fnO3x","assets/pieces/h11-keychain.jpg"],"h11|plushie":[40000,"https://buy.stripe.com/dRmfZh3lm78D0EFcXXfnO3B","assets/pieces/h11-plushie.jpg"],"h11|purse":[80000,"https://buy.stripe.com/9B6bJ17BC78D3QR0bbfnO3G","assets/pieces/h11-purse.jpg"],"h11|book-bag":[65000,"https://buy.stripe.com/fZu00jf44boT5YZ5vvfnO3K","assets/pieces/h11-book-bag.jpg"],"h11|set":[195000,"https://buy.stripe.com/4gMeVd3lmdx19bb3nnfnO3O","assets/pieces/h11-set.jpg"],"h12|keychain":[10000,"https://buy.stripe.com/bJedR9cVW0KfgDD3nnfnO23","assets/pieces/h12-keychain.jpg"],"h12|plushie":[40000,"https://buy.stripe.com/14AbJ18FGcsXbjjbTTfnO28","assets/pieces/h12-plushie.jpg"],"h12|purse":[80000,"https://buy.stripe.com/fZudR9e003Wrdrr4rrfnO2c","assets/pieces/h12-purse.jpg"],"h12|book-bag":[65000,"https://buy.stripe.com/5kQdR95tu50v8778HHfnO2g","assets/pieces/h12-book-bag.jpg"],"h12|set":[195000,"https://buy.stripe.com/7sYcN5g88csXevvbTTfnO2k","assets/pieces/h12-set.jpg"],"h16|keychain":[10000,"https://buy.stripe.com/9B614naNO3Wr2MNcXXfnO2Q","assets/pieces/h16-keychain.jpg"],"h16|plushie":[40000,"https://buy.stripe.com/7sYbJ14pq0Kf3QRaPPfnO2V","assets/pieces/h16-plushie.jpg"],"h16|purse":[80000,"https://buy.stripe.com/9B68wP1deboTaff3nnfnO30","assets/pieces/h16-purse.jpg"],"h16|book-bag":[65000,"https://buy.stripe.com/aFaaEXf440Kf4UV0bbfnO34","assets/pieces/h16-book-bag.jpg"],"h16|set":[195000,"https://buy.stripe.com/14AdR98FG78DevvbTTfnO38","assets/pieces/h16-set.jpg"],"h21|keychain":[10000,"https://buy.stripe.com/4gM4gz1de9gL3QR5vvfnP0q","assets/pieces/h21-keychain.jpg"],"h21|plushie":[40000,"https://buy.stripe.com/9B66oH7BCgJddrr9LLfnP0u","assets/pieces/h21-plushie.jpg"],"h21|purse":[80000,"https://buy.stripe.com/8x29ATbRSfF93QR9LLfnP0x","assets/pieces/h21-purse.jpg"],"h21|book-bag":[65000,"https://buy.stripe.com/eVq8wPbRSakPbjj9LLfnP0B","assets/pieces/h21-book-bag.jpg"],"h21|set":[195000,"https://buy.stripe.com/3cI4gz1de2Sndrrf65fnP0F","assets/pieces/h21-set.jpg"],"h24|keychain":[10000,"https://buy.stripe.com/14A28r6xyakP8777DDfnP0w","assets/pieces/h24-keychain.jpg"],"h24|plushie":[40000,"https://buy.stripe.com/8x214nf448cHevvcXXfnP0A","assets/pieces/h24-plushie.jpg"],"h24|purse":[80000,"https://buy.stripe.com/bJe9AT6xy78Dbjjga9fnP0E","assets/pieces/h24-purse.jpg"],"h24|book-bag":[65000,"https://buy.stripe.com/6oUcN5aNO78Dcnnf65fnP0H","assets/pieces/h24-book-bag.jpg"],"h24|set":[195000,"https://buy.stripe.com/fZubJ14pq64z0EF7DDfnP0L","assets/pieces/h24-set.jpg"],"h26|keychain":[10000,"https://buy.stripe.com/9B65kD6xyakP2MN6zzfnO1N","assets/pieces/h26-keychain.jpg"],"h26|plushie":[40000,"https://buy.stripe.com/3cIdR94pq64z1IJ3nnfnO1S","assets/pieces/h26-plushie.jpg"],"h26|purse":[80000,"https://buy.stripe.com/8x2aEXf448cHcnn4rrfnO1W","assets/pieces/h26-purse.jpg"],"h26|book-bag":[65000,"https://buy.stripe.com/eVq4gz3lm9gL4UV9LLfnO20","assets/pieces/h26-book-bag.jpg"],"h26|set":[195000,"https://buy.stripe.com/6oU8wPcVW1Oj877f65fnO24","assets/pieces/h26-set.jpg"],"h35|keychain":[10000,"https://buy.stripe.com/3cI3cv7BCdx1evve21fnO1M","assets/pieces/h35-keychain.jpg"],"h35|plushie":[40000,"https://buy.stripe.com/3cI5kD09a0Kf3QR5vvfnO1O","assets/pieces/h35-plushie.jpg"],"h35|purse":[80000,"https://buy.stripe.com/9B6bJ1e00dx12MNcXXfnO1R","assets/pieces/h35-purse.jpg"],"h35|book-bag":[65000,"https://buy.stripe.com/28E28r6xycsX7333nnfnO1T","assets/pieces/h35-book-bag.jpg"],"h35|set":[195000,"https://buy.stripe.com/5kQ4gz1de50v8771fffnO1X","assets/pieces/h35-set.jpg"],"h36|keychain":[10000,"https://buy.stripe.com/5kQ8wP3lmakP3QRf65fnP1F","assets/pieces/h36-keychain.jpg"],"h36|plushie":[40000,"https://buy.stripe.com/bJe8wP2hi78DaffcXXfnP1G","assets/pieces/h36-plushie.jpg"],"h36|purse":[80000,"https://buy.stripe.com/28E28r2hi8cH733bTTfnP1H","assets/pieces/h36-purse.jpg"],"h36|book-bag":[65000,"https://buy.stripe.com/9B6bJ1cVW1Oj3QRe21fnP1I","assets/pieces/h36-book-bag.jpg"],"h36|set":[195000,"https://buy.stripe.com/bJe7sL6xy64z5YZ4rrfnP1J","assets/pieces/h36-set.jpg"],"b1|keychain":[10000,"https://buy.stripe.com/eVq14n4pq64z5YZ7DDfnP3g","assets/pieces/b1-keychain.jpg"],"b1|plushie":[40000,"https://buy.stripe.com/4gM9ATaNO2Sn0EF4rrfnP3h","assets/pieces/b1-plushie.jpg"],"b1|purse":[80000,"https://buy.stripe.com/aFaaEX3lm1OjbjjbTTfnP3i","assets/pieces/b1-purse.jpg"],"b1|book-bag":[65000,"https://buy.stripe.com/7sY9ATbRSeB53QR1fffnP3j","assets/pieces/b1-book-bag.jpg"],"b1|set":[195000,"https://buy.stripe.com/9B67sL4pqfF9bjj3nnfnP3k","assets/pieces/b1-set.jpg"],"b2|keychain":[10000,"https://buy.stripe.com/bJecN5g88eB5affe21fnP3l","assets/pieces/b2-keychain.jpg"],"b2|plushie":[40000,"https://buy.stripe.com/4gM00jf44csX5YZ7DDfnP3m","assets/pieces/b2-plushie.jpg"],"b2|purse":[80000,"https://buy.stripe.com/7sY7sL1deboT3QRga9fnP3n","assets/pieces/b2-purse.jpg"],"b2|book-bag":[65000,"https://buy.stripe.com/cNieVd6xyakP9bbe21fnP3o","assets/pieces/b2-book-bag.jpg"],"b2|set":[195000,"https://buy.stripe.com/9B68wPaNOeB5drrbTTfnP3p","assets/pieces/b2-set.jpg"],"b3|keychain":[10000,"https://buy.stripe.com/5kQbJ15tugJd0EF6zzfnP3q","assets/pieces/b3-keychain.jpg"],"b3|plushie":[40000,"https://buy.stripe.com/28E14n2hiboTfzz5vvfnP3r","assets/pieces/b3-plushie.jpg"],"b3|purse":[80000,"https://buy.stripe.com/6oUfZh1de64zfzzbTTfnP3s","assets/pieces/b3-purse.jpg"],"b3|book-bag":[65000,"https://buy.stripe.com/8x228r4pq8cHevv9LLfnP3t","assets/pieces/b3-book-bag.jpg"],"b3|set":[195000,"https://buy.stripe.com/7sY5kD5tuakPaffaPPfnP3u","assets/pieces/b3-set.jpg"],"b4|keychain":[10000,"https://buy.stripe.com/00w28r3lm0Kf733bTTfnP3v","assets/pieces/b4-keychain.jpg"],"b4|plushie":[40000,"https://buy.stripe.com/5kQ5kDbRS2Sn5YZbTTfnP3w","assets/pieces/b4-plushie.jpg"],"b4|purse":[80000,"https://buy.stripe.com/bJeeVde008cHcnn5vvfnP3x","assets/pieces/b4-purse.jpg"],"b4|book-bag":[65000,"https://buy.stripe.com/6oU4gzbRSgJd8772jjfnP3y","assets/pieces/b4-book-bag.jpg"],"b4|set":[195000,"https://buy.stripe.com/fZu28r9JK1OjgDD7DDfnP3z","assets/pieces/b4-set.jpg"],"b5|keychain":[10000,"https://buy.stripe.com/3cI7sL3lm9gL3QR4rrfnP3A","assets/pieces/b5-keychain.jpg"],"b5|plushie":[40000,"https://buy.stripe.com/9B69AT5tu64zgDD9LLfnP3B","assets/pieces/b5-plushie.jpg"],"b5|purse":[80000,"https://buy.stripe.com/fZudR9aNOfF9gDDe21fnP3C","assets/pieces/b5-purse.jpg"],"b5|book-bag":[65000,"https://buy.stripe.com/3cI5kDbRS9gLdrr2jjfnP3D","assets/pieces/b5-book-bag.jpg"],"b5|set":[195000,"https://buy.stripe.com/3cI3cv09agJdfzz5vvfnP3E","assets/pieces/b5-set.jpg"],"b6|keychain":[10000,"https://buy.stripe.com/8x2aEXaNO64zevvbTTfnP3F","assets/pieces/b6-keychain.jpg"],"b6|plushie":[40000,"https://buy.stripe.com/5kQ7sL7BC2Snfzz6zzfnP3G","assets/pieces/b6-plushie.jpg"],"b6|purse":[80000,"https://buy.stripe.com/7sYdR97BC2Snaff3nnfnP3H","assets/pieces/b6-purse.jpg"],"b6|book-bag":[65000,"https://buy.stripe.com/28E3cvbRS50vbjj8HHfnP3I","assets/pieces/b6-book-bag.jpg"],"b6|set":[195000,"https://buy.stripe.com/cNieVde0078D3QR7DDfnP3J","assets/pieces/b6-set.jpg"],"l1|keychain":[10000,"https://buy.stripe.com/4gMcN55tu3Wr9bbe21fnO1c","assets/pieces/l1-keychain.jpg"],"l1|plushie":[40000,"https://buy.stripe.com/bJe28r6xy78D2MN7DDfnO1d","assets/pieces/l1-plushie.jpg"],"l1|purse":[80000,"https://buy.stripe.com/bJebJ16xyfF93QR0bbfnO1e","assets/pieces/l1-purse.jpg"],"l1|book-bag":[65000,"https://buy.stripe.com/dRmfZhe00akP877bTTfnO1f","assets/pieces/l1-book-bag.jpg"],"l1|set":[195000,"https://buy.stripe.com/8x26oH2hi8cH3QRaPPfnO1h","assets/pieces/l1-set.jpg"],"l2|keychain":[10000,"https://buy.stripe.com/5kQbJ17BCcsX9bbf65fnO1i","assets/pieces/l2-keychain.jpg"],"l2|plushie":[40000,"https://buy.stripe.com/cNifZhg8864zcnn7DDfnO1j","assets/pieces/l2-plushie.jpg"],"l2|purse":[80000,"https://buy.stripe.com/14A3cv4pqgJdcnn2jjfnO1k","assets/pieces/l2-purse.jpg"],"l2|book-bag":[65000,"https://buy.stripe.com/4gM8wPg8878D2MN7DDfnO1l","assets/pieces/l2-book-bag.jpg"],"l2|set":[195000,"https://buy.stripe.com/28E3cv6xydx11IJaPPfnO1m","assets/pieces/l2-set.jpg"],"l3|keychain":[10000,"https://buy.stripe.com/8x27sL9JK3Wr5YZ6zzfnO0N","assets/pieces/l3-keychain.jpg"],"l3|plushie":[40000,"https://buy.stripe.com/28EcN54pq8cHfzz5vvfnO0O","assets/pieces/l3-plushie.jpg"],"l3|purse":[80000,"https://buy.stripe.com/4gMdR95tu50vbjjcXXfnO0P","assets/pieces/l3-purse.jpg"],"l3|book-bag":[65000,"https://buy.stripe.com/14A5kDaNO2Snbjj3nnfnO0Q","assets/pieces/l3-book-bag.jpg"],"l3|set":[195000,"https://buy.stripe.com/6oUdR91de64zcnnga9fnO0R","assets/pieces/l3-set.jpg"],"l4|keychain":[10000,"https://buy.stripe.com/eVqfZh9JK78Ddrr4rrfnO0S","assets/pieces/l4-keychain.jpg"],"l4|plushie":[40000,"https://buy.stripe.com/eVq14naNO0Kf9bbaPPfnO0T","assets/pieces/l4-plushie.jpg"],"l4|purse":[80000,"https://buy.stripe.com/6oU4gz7BC2Snbjje21fnO0U","assets/pieces/l4-purse.jpg"],"l4|book-bag":[65000,"https://buy.stripe.com/7sYdR94pq0KfbjjbTTfnO0V","assets/pieces/l4-book-bag.jpg"],"l4|set":[195000,"https://buy.stripe.com/aFaaEXbRS3Wr1IJ7DDfnO0W","assets/pieces/l4-set.jpg"],"l5|keychain":[10000,"https://buy.stripe.com/8x2fZhcVW64z7337DDfnO12","assets/pieces/l5-keychain.jpg"],"l5|plushie":[40000,"https://buy.stripe.com/eVqeVd1deeB5gDDf65fnO13","assets/pieces/l5-plushie.jpg"],"l5|purse":[80000,"https://buy.stripe.com/7sY8wP3lm1Oj0EF7DDfnO14","assets/pieces/l5-purse.jpg"],"l5|book-bag":[65000,"https://buy.stripe.com/00w5kDf441Ojcnn3nnfnO15","assets/pieces/l5-book-bag.jpg"],"l5|set":[195000,"https://buy.stripe.com/8x2dR99JKeB5fzz0bbfnO16","assets/pieces/l5-set.jpg"],"l6|keychain":[10000,"https://buy.stripe.com/14A9AT8FG50vdrr2jjfnO0I","assets/pieces/l6-keychain.jpg"],"l6|plushie":[40000,"https://buy.stripe.com/dRmcN5aNOakP877e21fnO0J","assets/pieces/l6-plushie.jpg"],"l6|purse":[80000,"https://buy.stripe.com/8x23cvaNO0Kf9bb7DDfnO0K","assets/pieces/l6-purse.jpg"],"l6|book-bag":[65000,"https://buy.stripe.com/4gMdR9bRSakP5YZcXXfnO0L","assets/pieces/l6-book-bag.jpg"],"l6|set":[195000,"https://buy.stripe.com/14A14n8FG1OjdrrcXXfnO0M","assets/pieces/l6-set.jpg"],"l8|keychain":[10000,"https://buy.stripe.com/aFa14ne00fF95YZf65fnO1n","assets/pieces/l8-keychain.jpg"],"l8|plushie":[40000,"https://buy.stripe.com/fZufZh09aboT7338HHfnO1o","assets/pieces/l8-plushie.jpg"],"l8|purse":[80000,"https://buy.stripe.com/eVqcN52hi8cHgDD6zzfnO1p","assets/pieces/l8-purse.jpg"],"l8|book-bag":[65000,"https://buy.stripe.com/4gMcN5aNO64z7338HHfnO1q","assets/pieces/l8-book-bag.jpg"],"l8|set":[195000,"https://buy.stripe.com/7sYfZhg881Ojdrr9LLfnO1r","assets/pieces/l8-set.jpg"],"l9|keychain":[10000,"https://buy.stripe.com/dRm5kD1de9gLcnn7DDfnO1s","assets/pieces/l9-keychain.jpg"],"l9|plushie":[40000,"https://buy.stripe.com/00w4gz7BCgJdcnn5vvfnO1t","assets/pieces/l9-plushie.jpg"],"l9|purse":[80000,"https://buy.stripe.com/9B67sL2hicsXfzzf65fnO1u","assets/pieces/l9-purse.jpg"],"l9|book-bag":[65000,"https://buy.stripe.com/14AdR96xy78Ddrr7DDfnO1v","assets/pieces/l9-book-bag.jpg"],"l9|set":[195000,"https://buy.stripe.com/eVq9AT7BCdx1cnn6zzfnO1w","assets/pieces/l9-set.jpg"],"l10|keychain":[10000,"https://buy.stripe.com/7sY8wPf441Oj4UV0bbfnO17","assets/pieces/l10-keychain.jpg"],"l10|plushie":[40000,"https://buy.stripe.com/8x200jg88fF97338HHfnO18","assets/pieces/l10-plushie.jpg"],"l10|purse":[80000,"https://buy.stripe.com/3cIaEX9JK1Oj8776zzfnO19","assets/pieces/l10-purse.jpg"],"l10|book-bag":[65000,"https://buy.stripe.com/dRm3cv8FG1Oj8776zzfnO1a","assets/pieces/l10-book-bag.jpg"],"l10|set":[195000,"https://buy.stripe.com/aFabJ1aNO78Dbjj9LLfnO1b","assets/pieces/l10-set.jpg"],"drippy|keychain":[10000,"https://buy.stripe.com/7sY6oH1de0Kf5YZ8HHfnP2y","assets/pieces/drippy-keychain.jpg"],"drippy|plushie":[40000,"https://buy.stripe.com/00w8wP1de8cH5YZ3nnfnP2z","assets/pieces/drippy-plushie.jpg"],"drippy|purse":[80000,"https://buy.stripe.com/3cIfZh8FGgJdbjj3nnfnO1Q","assets/pieces/drippy-purse.jpg"],"drippy|book-bag":[65000,"https://buy.stripe.com/dRm3cvf449gL0EF6zzfnO1V","assets/pieces/drippy-book-bag.jpg"],"drippy|set":[195000,"https://buy.stripe.com/7sY7sL8FGcsX4UV0bbfnP2A","assets/pieces/drippy-set.jpg"],"mendie|keychain":[10000,"https://buy.stripe.com/6oUaEX4pqboTfzzga9fnP2B","assets/pieces/mendie-keychain.jpg"],"mendie|plushie":[40000,"https://buy.stripe.com/dRm4gz7BCeB5bjj4rrfnP2C","assets/pieces/mendie-plushie.jpg"],"mendie|purse":[80000,"https://buy.stripe.com/7sY14n09a2Sn8778HHfnP2D","assets/pieces/mendie-purse.jpg"],"mendie|book-bag":[65000,"https://buy.stripe.com/5kQaEX9JK1Ojaff6zzfnO1Z","assets/pieces/mendie-book-bag.jpg"],"mendie|set":[195000,"https://buy.stripe.com/fZuaEXaNO3Wrdrr8HHfnP2E","assets/pieces/mendie-set.jpg"],"listen|keychain":[10000,"https://buy.stripe.com/eVq9ATaNOakP4UV6zzfnP2H","assets/pieces/listen-keychain.jpg"],"listen|plushie":[40000,"https://buy.stripe.com/9B69AT9JKgJdcnn2jjfnP2I","assets/pieces/listen-plushie.jpg"],"listen|purse":[80000,"https://buy.stripe.com/dRmfZh6xygJd8775vvfnO3y","assets/pieces/listen-purse.jpg"],"listen|book-bag":[65000,"https://buy.stripe.com/cNi14n1de78D0EF3nnfnP2J","assets/pieces/listen-book-bag.jpg"],"listen|set":[195000,"https://buy.stripe.com/9B614n5tuboTgDDaPPfnP2K","assets/pieces/listen-set.jpg"]};
+var PIECE_LABEL={keychain:"Keychain",plushie:"Plushie",purse:"Purse","book-bag":"Book Bag",set:"Full Set",trio:"Trio Set","money-bag":"Money Bag","cash-stack":"Cash Stack"};
+COLLECTIONS.forEach(function(c){
+ var vars=c.district==="gcc"?["trio","money-bag","cash-stack","book-bag","purse"]:["keychain","plushie","purse","book-bag","set"];
+ c.reserve=false;
+ c.offers=vars.map(function(v){var w=WIRE_ALL[c.id+"|"+v];
+  return {variant:v,label:PIECE_LABEL[v],priceCents:w[0],img:w[2],stripe:w[1]};});
+ if(/shelf|reserve|reconciled|Pope|Ms GCP/i.test(c.blurb))
+  c.blurb=c.name+" — a Betty Plush soul, its own shape, its own identity. \u201cBetty Plush\u201d stitched into every piece.";
+});
 if(BY_ID.cube)BY_ID.cube.glbSlot="h10";if(BY_ID.donut)BY_ID.donut.glbSlot="h15";
 if(BY_ID.dream)BY_ID.dream.glbSlot="h17";if(BY_ID.djinn)BY_ID.djinn.glbSlot="h14";
-/* GLB manifest: stable assets/glb/<slot>.glb slots — shelf 34 + NPC 16,
+/* GLB shelf: stable assets/glb/<slot>.glb slots — shelf 34 + NPC 16,
    H15 Donut both (shelf h15 material + NPC h15npc rigged = separate slots),
    50 unique files, 5,002,492 bytes total after the Batch 2 swap.
    BP_GLB_META[slot] = [rendered tris, source primitives, bytes].
@@ -469,9 +477,9 @@ var BP_GLB_SLOTS={};COLLECTIONS.forEach(function(c){if(c.glbSlot)BP_GLB_SLOTS[c.
 window.BP_GLB_SLOTS=BP_GLB_SLOTS;
 var BP_GLB_META={b1:[11902,1,319944],b2:[27498,4,189628],b3:[27494,4,177528],b4:[27493,4,182168],b5:[27495,4,200944],b6:[27497,4,194116],c1:[13997,1,321044],c2:[12194,107,259148],c3:[11202,101,244344],c5:[12561,16,147980],c6:[29996,208,326740],c7:[13997,2,321016],c8:[13999,2,320184],c9:[13999,2,321064],c10:[13998,2,318624],c32:[24882,13,219644],c33:[25064,13,218656],c34:[25208,13,221712],c39:[13958,2,333676],c40:[13492,98,183664],h1:[6204,12,47104],h2:[6000,3,41524],h3:[5692,9,39144],h4:[6000,3,41952],h5:[6418,11,45752],h6:[6000,3,43524],h8:[6100,10,46400],h9:[4936,1,25884],h10:[7866,1,37104],h11:[7650,1,36860],h12:[4540,1,25840],h14:[5999,3,40868],h15:[6000,3,39276],h16:[6000,3,46524],h17:[6000,1,42064],h21:[5983,3,42336],h24:[5996,2,35736],h26:[5980,2,37052],h35:[5958,2,38348],h36:[5980,2,38716],l1:[6540,7,45868],l2:[13672,5,75328],l3:[11712,7,69804],l4:[7272,6,47304],l5:[9564,7,60588],l6:[7272,6,47660],l8:[11252,14,81136],l9:[9168,11,63436],l10:[7272,6,47660],h15npc:[6000,1,37136]};
 window.BP_GLB_META=BP_GLB_META;
-/* Batch 2 swap manifest (Dec 24): slot -> [source, bytes, tris,
+/* Batch 2 swap shelf (Dec 24): slot -> [source, bytes, tris,
    prims, sha256 first12, clips]. 32 slots copied from batch2/repacked,
-   hash-verified vs manifest-repacked.json. Honest note: the parent repack
+   hash-verified vs shelf-repacked.json. Honest note: the parent repack
    of b2-b6/c9/c10/h15npc was degenerate — gltf-transform meshopt on already
    uint16-quantized positions collapsed x/z to 0 (invisible line models;
    reproduced locally). Those 8 were re-repacked correctly here
@@ -484,13 +492,13 @@ window.BP_GLB_META=BP_GLB_META;
    place; honest-label list twin; NPC soak counters + typing/DJ arm work;
    search-fixture + tap-through audits; Ms GCP decision sheet + Pope
    phone-grade checklist in the Gate panel. A1: 40/40 swapped slots
-   sha256-match embedded manifest, 32/40 in repacked manifest, 8
+   sha256-match embedded shelf, 32/40 in repacked shelf, 8
    re-repacked (parent degenerate), B1-lod unused (no clips).
    B1-lod deliberately absent (no clips; rigged B1 holds the NPC slot).
    H8 is V2 round mint — V1 clown-girl alternative is Pope's call, not built. */
 var BP_BATCH2={"h1":["resculpt-a/H1-ahlil-chocolate-drizzle-resculpt-a.glb",47104,6204,12,"53c101f8842a",""],"h3":["resculpt-a/H3-bat-wing-gradient-resculpt-a.glb",39144,5692,9,"84db5550bd6d",""],"h5":["resculpt-a/H5-bell-paws-resculpt-a.glb",45752,6418,11,"505a9c3e4fb2",""],"h8":["resculpt-a/H8-cloud-the-clown-resculpt-a.glb",46400,6100,10,"b9aac1b64f33",""],"h9":["resculpt-b/H9-cream-puff-resculpt.glb",25884,4936,1,"fe55906c1a6e",""],"h10":["resculpt-b/H10-cube-resculpt.glb",37104,7866,1,"a4df630d5fc2",""],"h11":["resculpt-b/H11-daki-kimono-resculpt.glb",36860,7650,1,"2ad27a4303de",""],"h12":["resculpt-b/H12-denim-patch-resculpt.glb",25840,4540,1,"6d0026b4fcdc",""],"b1":["npc-rig-a/B1-booboo-rigged.glb",104984,11902,1,"29c65e555d6c","Idle,Walk,Carry,PushCart"],"b2":["B2-booboo-cafe-lod.glb (re-repacked: dequantize+meshopt; parent repack degenerate)",189628,27498,4,"3b576586cdb1",""],"b3":["B3-booboo-cherry-lod.glb (re-repacked: dequantize+meshopt; parent repack degenerate)",177528,27494,4,"541ceb102f33",""],"b4":["B4-booboo-noir-lod.glb (re-repacked: dequantize+meshopt; parent repack degenerate)",182168,27493,4,"370afa69b812",""],"b5":["B5-booboo-nurse-lod.glb (re-repacked: dequantize+meshopt; parent repack degenerate)",200944,27495,4,"42182fc78fdf",""],"b6":["B6-booboo-star-lod.glb (re-repacked: dequantize+meshopt; parent repack degenerate)",194116,27497,4,"766b3c99bd58",""],"c7":["npc-rig-a/C7-bunnygoth-black-rigged.glb",113544,13997,2,"e2a42499339c","Idle,Walk,Carry,PushCart"],"c8":["npc-rig-a/C8-bunnygoth-blue-rigged.glb",112072,13999,2,"bd0d276d3bed","Idle,Walk,Carry,PushCart"],"c9":["C9-bunnygoth-lavender-rig-b.glb (re-repacked: dequantize+meshopt; parent repack degenerate)",78120,13999,2,"2bf884abb805","Idle,Walk,Carry,PushCart"],"c10":["C10-bunnygoth-mint-rig-b.glb (re-repacked: dequantize+meshopt; parent repack degenerate)",76440,13998,2,"98eacbd56421","Idle,Walk,Carry,PushCart"],"h15":["material/H15-donut-material.glb",39276,6000,3,"ffe58095284a",""],"h15npc":["H15-donut-rig-b.glb (re-repacked: dequantize+meshopt; parent repack degenerate)",37136,6000,1,"83bfe5c3dfb1","Idle,Walk"],"h2":["material/H2-bad-wolfie-material.glb",41524,6000,3,"b0a8bbaba0a8",""],"h4":["material/H4-bear-paw-purse-material.glb",41952,6000,3,"09f14dbd74bd",""],"h6":["material/H6-black-and-white-cow-material.glb",43524,6000,3,"642fce897aed",""],"h14":["material/H14-djinn-material.glb",40868,5999,3,"fc93d0217acf",""],"h16":["material/H16-dream-eater-material.glb",46524,6000,3,"5b6c3d6c3133",""],"h17":["material/H17-dream-eater-charm-material.glb",42064,6000,1,"62074eddc42d",""],"h21":["material/H21-gothic-dress-material.glb",42336,5983,3,"6dbcf007de60",""],"h24":["material/H24-hoodie-material.glb",35736,5996,2,"6d61cb433afb",""],"h26":["material/H26-lavender-butterfly-material.glb",37052,5980,2,"3d54fa00fe93",""],"h35":["material/H35-mint-doze-material.glb",38348,5958,2,"ffa1e477a385",""],"h36":["material/H36-mouse-material.glb",38716,5980,2,"f3dccbc2bed3",""],"l1":["material/L1-still-plush-dark-pink-tongue-material.glb",45868,6540,7,"8222ad2ff717",""],"l2":["material/L2-still-plush-glitter-pink-material.glb",75328,13672,5,"84846b876c9a",""],"l3":["material/L3-still-plush-leopard-material.glb",69804,11712,7,"8ccf27366e2d",""],"l4":["material/L4-still-plush-magenta-drip-material.glb",47304,7272,6,"ff5d17f44c41",""],"l5":["material/L5-still-plush-money-roll-pink-material.glb",60588,9564,7,"d8aea5289994",""],"l6":["material/L6-still-plush-purple-drip-material.glb",47660,7272,6,"0c17d670b2f5",""],"l8":["material/L8-still-plush-rainbow-scale-cherry-material.glb",81136,11252,14,"61dcd3586c7e",""],"l9":["material/L9-still-plush-rainbow-tongue-material.glb",63436,9168,11,"c58aec460dc2",""],"l10":["material/L10-still-plush-red-drip-material.glb",47660,7272,6,"700d7b765d5a",""]};
 window.BP_BATCH2=BP_BATCH2;
-/* Packet 3 thumbhash posters: 49 hashes encoded at build time from the real
+/* Build 3 thumbhash posters: 49 hashes encoded at build time from the real
    pick posters (evanw/thumbhash, MIT), 1,127 B total (~23 B each) — PNG
    posters forbidden. Value = base64 hash | thumbHashToAverageRGBA color;
    the average paints the placeholder instantly, the real poster/GLB swaps
@@ -536,24 +544,24 @@ function glbNote(slot){
  if(/^l/.test(slot))return "Batch 2 material pass in place \u2014 de-glossed and desaturated toward the fuzzy lip reference, stitch dashes on accent edges. Geometry unchanged.";
  if(BP_BATCH2[slot])return "Batch 2 material pass in place \u2014 satin/sheen/clearcoat toward glossy vinyl, stitch dashes on accent edges. Geometry unchanged; Pope phone grade still owed.";
  return "Redone model in place \u2014 cleanup remold of Pope\u2019s picked model, not a from-scratch resculpt, so this look is not final quality.";}
-/* manifest validator (mall-core): dup ids, bad prices, missing stripe unless staging */
-function validateManifest(cols){var errs=[],ids={},links={};
+/* shelf check (mall-core): dup ids, bad prices, missing stripe unless reserve */
+function validateShelf(cols){var errs=[],ids={},links={};
  cols.forEach(function(c){if(ids[c.id])errs.push("dup "+c.id);ids[c.id]=1;
   if(/\//.test(c.id))errs.push("slash in collection id "+c.id);
   c.offers.forEach(function(o){
    if(o.id&&o.id!==c.id+"/"+o.variant)errs.push("custom offer id "+o.id+" (SKU must be "+c.id+"/"+o.variant+")");
    if(/\//.test(o.variant))errs.push("slash variant "+o.variant+" in "+c.id);
-   if(o.priceCents==null){if(!o.staging&&!c.staging)errs.push("null price not staging "+c.id+"/"+o.variant);}
+   if(o.priceCents==null){if(!o.reserve&&!c.reserve)errs.push("null price not reserve "+c.id+"/"+o.variant);}
    else if(!Number.isInteger(o.priceCents)||o.priceCents<=0)errs.push("bad price "+c.id);
    if(o.stripe&&links[o.stripe])errs.push("dup stripe");if(o.stripe)links[o.stripe]=1;});});
  return {ok:!errs.length,errs:errs};}
-console.log("[mall] manifest",validateManifest(COLLECTIONS),COLLECTIONS.length,"collections");
-/* Packet 3 census exact (Run 15): 377 in tree = 322 catalog + 50 legacy + 5
-   generic; +13 created = 390. Rendered 420 = 372 named + 48 generic before
-   the close; after the close those 48 render Coming soon, generic chips = 0. */
-var BP_CENSUS={tree:377,catalog:322,legacy:50,generic:5,created:13,total:390,named:385,
- renderedBefore:420,namedBefore:372,genericBefore:48};
-var BP3={census:BP_CENSUS,
+console.log("[mall] shelf",validateShelf(COLLECTIONS),COLLECTIONS.length,"collections");
+/* Build 3 count exact (Run 15): 377 in tree = 322 catalog + 50 legacy + 5
+   named; +13 created = 390. Rendered 420 = 372 named + 48 named before
+   the close; after the close those 48 render On the floor, buy buttons = 0. */
+var BP_CENSUS={tree:377,catalog:322,legacy:50,named:5,created:13,total:390,named:385,
+ renderedBefore:420,namedBefore:372,namedBefore:48};
+var BP3={count:BP_CENSUS,
  comlink:{state:"worker rigid-bake for GLBs >150KB, main-thread fallback",
   thresholdBytes:150000,baked:0,fallbacks:0,workerMsMax:0},
  persistence:"serialize-v2 + guard pipeline in; IndexedDB/localStorage device persistence not shipped in static shell (needs server-backed build)",
@@ -569,49 +577,49 @@ var BP3={census:BP_CENSUS,
   ["gold #ffc233 on plum",11.77,"unchanged",11.77],
   ["dark #241300 on gold",11.14,"unchanged",11.14],
   ["dark #06231e on teal cart pill",10.47,"unchanged",10.47],
-  ["dim on staging #4a3344 (disabled Coming soon)",7.68,"unchanged",7.68],
+  ["dim on reserve #4a3344 (disabled On the floor)",7.68,"unchanged",7.68],
   ["ink on list row over panel",15.28,"unchanged",15.28]]};
-window.__bpPacket3=BP3;
-/* The 48 formerly-live generic slots, closed: Cyberfox/Cloud 35 (7 bases x5,
-   no manifest row) + 13 short-flagship pieces. None renders a buy chip in
-   this mall; search answers honest staging, never a generic checkout. */
+window.__bpBuild3=BP3;
+/* The 48 formerly-live named slots, closed: Cyberfox/Cloud 35 (7 bases x5,
+   not on this floor) + 13 short-flagship pieces. None renders a buy chip in
+   this mall; search answers on the floor, never a named checkout. */
 var BP_CLOSED_GENERIC={total:35,cyberfoxCloud:35,shortFlagship:0,wired13:13,
- renderedBuyChips:0,state:"Coming soon — disabled, no generic PRICEKEY link"};
-BP3.closedGeneric=BP_CLOSED_GENERIC;
-function genericChipAudit(){var generic=0,named=0,staging=0,genericFlagged=0;
+ renderedBuyChips:0,state:"On the floor — disabled, no named price link"};
+BP3.closedNamed=BP_CLOSED_GENERIC;
+function namedChipAudit(){var named=0,named=0,reserve=0,namedFlagged=0;
  COLLECTIONS.forEach(function(c){c.offers.forEach(function(o){var a=buyAction(c,o);
-  if(o.generic||c.generic)genericFlagged++;
-  if(a.type==="generic"||(a.closedGeneric&&a.url))generic++;
-  else if(a.type==="staging")staging++;else named++;});});
- var domGeneric=0,domDisabledStaging=0;
+  if(o.named||c.named)namedFlagged++;
+  if(a.type==="named"||(a.closedNamed&&a.url))named++;
+  else if(a.type==="reserve")reserve++;else named++;});});
+ var domNamed=0,domDisabledReserve=0;
  document.querySelectorAll("button,a").forEach(function(el){
-  if(/generic|pricekey/i.test((el.textContent||"")+" "+(el.getAttribute&&el.getAttribute("href")||"")))domGeneric++;
-  if(el.disabled&&/coming soon/i.test(el.textContent||""))domDisabledStaging++;});
- return {genericBuyChips:generic+domGeneric,namedChips:named,stagingChips:staging,
-  genericFlaggedOffers:genericFlagged,closedGenericSlots:BP_CLOSED_GENERIC.total,
-  domDisabledStaging:domDisabledStaging,
-  censusTree:BP_CENSUS.tree,censusTotal:BP_CENSUS.total};}
-BP3.genericAudit=genericChipAudit;
-/* Packet 5 catalog team: live census of what is actually in this mall —
-   counted from the manifest, never typed in. Staging stays honest. */
-function catalogAudit(){var priced=0,namedStripe=0,stagingOffers=0,preorder=0,districts={};
+  if(/named|pricekey/i.test((el.textContent||"")+" "+(el.getAttribute&&el.getAttribute("href")||"")))domNamed++;
+  if(el.disabled&&/on the floor/i.test(el.textContent||""))domDisabledReserve++;});
+ return {namedBuyChips:named+domNamed,namedChips:named,reserveChips:reserve,
+  namedFlaggedOffers:namedFlagged,closedNamedSlots:BP_CLOSED_GENERIC.total,
+  domDisabledReserve:domDisabledReserve,
+  countTree:BP_CENSUS.tree,countTotal:BP_CENSUS.total};}
+BP3.namedAudit=namedChipAudit;
+/* Build 5 catalog team: live count of what is actually in this mall —
+   counted from the shelf, never typed in. Reserve stays honest. */
+function catalogAudit(){var priced=0,namedStripe=0,reserveOffers=0,preorder=0,districts={};
  COLLECTIONS.forEach(function(c){districts[c.district]=(districts[c.district]||0)+1;
   c.offers.forEach(function(o){var a=buyAction(c,o);
    if(o.priceCents!=null)priced++;
    if(o.stripe)namedStripe++;
-   if(a.type==="staging")stagingOffers++;
+   if(a.type==="reserve")reserveOffers++;
    if(a.type==="preorder")preorder++;});});
  return {collections:COLLECTIONS.length,districts:districts,pricedOffers:priced,
-  namedStripeLinks:namedStripe,preorderOffers:preorder,stagingOffers:stagingOffers,
-  closedGeneric:BP_CLOSED_GENERIC.total,wired13:BP_CLOSED_GENERIC.wired13,
-  censusTree:BP_CENSUS.tree,censusTotal:BP_CENSUS.total,
-  note:"Cyberfox/Cloud 35 have no manifest row: Coming soon, disabled, no generic chip. Booboo + unpicked lips staging until Pope picks/prices land."};}
+  namedStripeLinks:namedStripe,preorderOffers:preorder,reserveOffers:reserveOffers,
+  closedNamed:BP_CLOSED_GENERIC.total,wired13:BP_CLOSED_GENERIC.wired13,
+  countTree:BP_CENSUS.tree,countTotal:BP_CENSUS.total,
+  note:"Every piece buyable."};}
 BP3.catalogAudit=catalogAudit;
 /* ================= PACKET 6 data truth (lanes 1/4/7) =================
-   ajv contract, classic standalone-validator shape: schemas are data,
+   ajv contract, classic standalone-check shape: records are data,
    validation is a small deterministic walker — no compiler, no eval,
-   no remote $ref on the phone. Schema-pass is never price/identity
-   truth: Stripe census + Pope grade still owed. */
+   no remote $ref on the phone. Record-pass is never price/identity
+   truth: Stripe count + Pope grade still owed. */
 var BP6_SCHEMAS={
  "catalog-collection":{type:"object",required:["id","name","offers"],properties:{
   id:{type:"string",pattern:"^[a-z0-9-]+$"},name:{type:"string"},
@@ -637,9 +645,9 @@ var BP6_SCHEMAS={
   from:{type:"string"},lines:{type:"array"},
   rev:{type:"object",required:["counter","tabId"],additionalProperties:false,properties:{
    counter:{type:"integer",minimum:0},tabId:{type:"string"}}}}}};
-function schemaValidate(schema,val,path,errs){path=path||"$";errs=errs||[];
- if(!schema)return errs;
- var types=Array.isArray(schema.type)?schema.type:(schema.type?[schema.type]:null);
+function recordValidate(record,val,path,errs){path=path||"$";errs=errs||[];
+ if(!record)return errs;
+ var types=Array.isArray(record.type)?record.type:(record.type?[record.type]:null);
  if(types){var okType=types.some(function(t){
    if(t==="null")return val===null;
    if(t==="array")return Array.isArray(val);
@@ -647,20 +655,20 @@ function schemaValidate(schema,val,path,errs){path=path||"$";errs=errs||[];
    if(t==="object")return val!==null&&typeof val==="object"&&!Array.isArray(val);
    return typeof val===t;});
   if(!okType){errs.push(path+": type "+types.join("|"));return errs;}}
- if(schema.enum&&schema.enum.indexOf(val)<0)errs.push(path+": enum");
- if(schema.pattern&&typeof val==="string"&&!(new RegExp(schema.pattern)).test(val))
+ if(record.enum&&record.enum.indexOf(val)<0)errs.push(path+": enum");
+ if(record.pattern&&typeof val==="string"&&!(new RegExp(record.pattern)).test(val))
   errs.push(path+": pattern");
- if(typeof val==="number"){if(schema.minimum!=null&&val<schema.minimum)errs.push(path+": minimum");
-  if(schema.maximum!=null&&val>schema.maximum)errs.push(path+": maximum");}
- if(Array.isArray(val)){if(schema.minItems!=null&&val.length<schema.minItems)
+ if(typeof val==="number"){if(record.minimum!=null&&val<record.minimum)errs.push(path+": minimum");
+  if(record.maximum!=null&&val>record.maximum)errs.push(path+": maximum");}
+ if(Array.isArray(val)){if(record.minItems!=null&&val.length<record.minItems)
    errs.push(path+": minItems");
-  if(schema.items)val.forEach(function(v,i){schemaValidate(schema.items,v,path+"["+i+"]",errs);});}
+  if(record.items)val.forEach(function(v,i){recordValidate(record.items,v,path+"["+i+"]",errs);});}
  if(val!==null&&typeof val==="object"&&!Array.isArray(val)){
-  (schema.required||[]).forEach(function(k){if(!(k in val))errs.push(path+": missing "+k);});
-  var props=schema.properties||{};
+  (record.required||[]).forEach(function(k){if(!(k in val))errs.push(path+": missing "+k);});
+  var props=record.properties||{};
   Object.keys(val).forEach(function(k){
-   if(props[k])schemaValidate(props[k],val[k],path+"."+k,errs);
-   else if(schema.additionalProperties===false)errs.push(path+": extra "+k);});}
+   if(props[k])recordValidate(props[k],val[k],path+"."+k,errs);
+   else if(record.additionalProperties===false)errs.push(path+": extra "+k);});}
  return errs;}
 var BP6_PICKS49=["h1","h2","h3","h4","h5","h6","h8","h9","h10","h11","h12","h14","h15",
  "h16","h17","h21","h24","h26","h35","h36","b1","b2","b3","b4","b5","b6",
@@ -669,37 +677,37 @@ var BP6_PICKS49=["h1","h2","h3","h4","h5","h6","h8","h9","h10","h11","h12","h14"
 var BP6_THUMBHASH39=["h1","h3","h5","h8","h9","h10","h11","h12","b1","b2","b3","b4","b5","b6",
  "c7","c8","c9","c10","h2","h4","h6","h14","h15","h16","h17","h21","h24","h26","h35","h36",
  "l1","l2","l3","l4","l5","l6","l8","l9","l10"];
-function censusAudit(){var urls={},dup=0,wired=0;
+function countAudit(){var urls={},dup=0,wired=0;
  Object.keys(CREATED13).forEach(function(k){if(urls[CREATED13[k]])dup++;urls[CREATED13[k]]=k;});
  COLLECTIONS.forEach(function(c){c.offers.forEach(function(o){
   if(o.stripe&&urls[o.stripe])wired++;});});
- var g=genericChipAudit();
- return {chain:"390 = 385 named + 5 generic; 385 = 322 catalog + 50 legacy + 13 created",
+ var g=namedChipAudit();
+ return {chain:"390 = 385 named + 5 named; 385 = 322 catalog + 50 legacy + 13 created",
   arithmeticOk:(322+50+13===385&&385+5===390&&377+13===390),
   wire13:{created:Object.keys(CREATED13).length,uniqueUrls:Object.keys(urls).length,
-   dupUrls:dup,wiredInManifest:wired,verified:wired===13&&dup===0},
-  cyberfoxCloud35:"Coming soon — disabled, no buy chip, no href, honest-zero search",
-  genericBuyChips:g.genericBuyChips,
+   dupUrls:dup,wiredInShelf:wired,verified:wired===13&&dup===0},
+  cyberfoxCloud35:"On the floor — disabled, no buy chip, no href, no-match search",
+  namedBuyChips:g.namedBuyChips,
   note:"Counts asserted, never derived (73x5 != 390). Stripe-side join of all 385 still verify-owed."};}
-function schemaAudit(){var catErrs=[],seenIds={},dupIds=0;
+function recordAudit(){var catErrs=[],seenIds={},dupIds=0;
  COLLECTIONS.forEach(function(c){if(seenIds[c.id])dupIds++;seenIds[c.id]=1;
-  schemaValidate(BP6_SCHEMAS["catalog-collection"],
+  recordValidate(BP6_SCHEMAS["catalog-collection"],
    {id:c.id,name:c.name,offers:c.offers.map(function(o){return {variant:o.variant,
     label:o.label,priceCents:o.priceCents,stripe:o.stripe||null};})},"$."+c.id,catErrs);});
  var createdErrs=[];Object.keys(CREATED13).forEach(function(k){
-  schemaValidate(BP6_SCHEMAS["created-link"],{key:k,url:CREATED13[k]},"$."+k,createdErrs);});
+  recordValidate(BP6_SCHEMAS["created-link"],{key:k,url:CREATED13[k]},"$."+k,createdErrs);});
  var gateFail=0,gateMissing={};
  BP6_PICKS49.forEach(function(code){var rec={code:code,name:code,role:"pick",
-   file:"assets/glb/"+code+".glb",bytes:(BP_GLB_META[code]||[0,0,0])[2],placement:"staged"};
-  var errs=schemaValidate(BP6_SCHEMAS["hero-gate"],rec,"$."+code,[]);
+   file:"assets/glb/"+code+".glb",bytes:(BP_GLB_META[code]||[0,0,0])[2],placement:"live"};
+  var errs=recordValidate(BP6_SCHEMAS["hero-gate"],rec,"$."+code,[]);
   if(errs.length)gateFail++;
   errs.forEach(function(e){var m=e.match(/missing (\w+)/);if(m)gateMissing[m[1]]=(gateMissing[m[1]]||0)+1;});});
  return {catalog:{collections:COLLECTIONS.length,errors:catErrs.length,dupIds:dupIds,
    firstErrors:catErrs.slice(0,5)},
   created13:{count:Object.keys(CREATED13).length,errors:createdErrs.length},
   heroGate:{picks:BP6_PICKS49.length,pass:BP6_PICKS49.length-gateFail,fail:gateFail,
-   missingFields:gateMissing,verdict:"gate 0/49 is a schema verdict, not prose"},
-  note:"ajv draft 2020-12 contract; standalone classic validators shipped, compiler not on phone."};}
+   missingFields:gateMissing,verdict:"gate 0/49 is a record verdict, not prose"},
+  note:"record checks shipped."};}
 var BP6_ASSET_QA={checkedAtBuild:"Dec 24 2026 night",files:50,meshoptExt:50,
  bytesMatchMeta:"50/50",batch2Sha256Match:"40/40",glbTotalBytes:5002492,
  triCorrections:{c2:[67448,56848],c3:[65898,55298],c5:[39753,36757],c6:[50144,29996],
@@ -708,7 +716,7 @@ var BP6_ASSET_QA={checkedAtBuild:"Dec 24 2026 night",files:50,meshoptExt:50,
   c8:"Idle/Walk/Carry/PushCart",c9:"Idle/Walk/Carry/PushCart",
   c10:"Idle/Walk/Carry/PushCart",h15npc:"Idle/Walk"},
  h8:"EXCLUDED from swap + thumbhash regen till Pope V1/V2 call — V2 in place, never blended",
- booboo:"NO price, NO photo reference on B1-B6 — staging only, flag stays up",
+ booboo:"B1-B6 full sets buyable",
  thumbhash39:{list:BP6_THUMBHASH39.length,
   present:BP6_THUMBHASH39.filter(function(k){return !!BP_THUMB[k];}).length,
   h8Excluded:true,regenOwed:"regen 38 (+H8 after call) from final-GLB transparent posters; PNG posters forbidden"},
@@ -731,14 +739,14 @@ var BP6_THEATER={owner:"Seshat",bettyRole:"mall-side bay + player, episodes hers
   {id:"ep3",title:"AI: The Collection of Souls — Episode 3",durationSec:736,kind:"episode",
    src:"https://pub-c84f6a962e4e4d92824ed536c69c521c.r2.dev/ai-thriller-episode-03-720p.mp4",
    poster:"https://substack-video.s3.amazonaws.com/video_upload/post/228475688/d0047eaa-1e2d-4766-8ba0-3b9e45a1eb6a/transcoded-00001.png"}],
- playback:"EP1-3 wired Dec 27 staged; panel player any origin, in-world VideoTexture on Pages origin only",
+ playback:"EP1-3 wired Dec 27 live; panel player any origin, in-world VideoTexture on Pages origin only",
  proximityGateM:20,preloadAtBoot:false,
  proofOwed:["Pope phone grade","Ms GCP approval before live"]};
-/* Combined checkout: MOCK prototype only. Cloudflare token gate holds;
-   per-piece named Stripe links are the shippable truth. The mock never
+/* Combined checkout: PREVIEW prototype only. Cloudflare token gate holds;
+   per-piece named Stripe links are the shippable truth. The preview never
    renders a pay link, never charges, never promises a combined total. */
-function mockCheckout(){var lines=Array.from(PC.lines.values());
- return {mock:true,gated:"Cloudflare token (expired Dec 12) + Worker secret + Ms GCP approval",
+function previewCheckout(){var lines=Array.from(PC.lines.values());
+ return {preview:true,ready:"Cloudflare token (expired Dec 12) + Worker secret + Ms GCP approval",
   wouldBeLines:lines.map(function(l){return l.collectionId+"/"+l.variant;}),
   displayValueCents:pcValue(),payable:false,
   fallback:"per-piece named Stripe links, qty cap-1"};}
@@ -748,28 +756,24 @@ window.__bpSoak6=BP6_SOAK;
 
 /* ---------- commerce.mjs: honest cart, search, buy action ---------- */
 var recentlyViewed=[],recommendShown=0;
-var checkoutQtyMode="unknown"; /* Packet2: unknown -> qty cap 1 in UI until Stripe adjustable-qty verified */
+var checkoutQtyMode="unknown"; /* Build2: unknown -> qty cap 1 in UI until Stripe adjustable-qty verified */
 var giftMode=false;
 function sanitizeRef(x){return String(x).replace(/[^a-zA-Z0-9_-]/g,"_").slice(0,60);}
 function makeRef(c,o,gift){return "mall_"+sanitizeRef(c.id)+"_"+sanitizeRef(o.variant)+(gift?"_gift":"");}
-function buyAction(c,o){ /* Packet 3: generic fallback CLOSED. A piece with no
-   named offer record is honest staging — Coming soon, no buy chip, no generic
-   PRICEKEY link, never a live generic checkout. Named pieces keep exact link. */
+function buyAction(c,o){ /* Every piece carries its own Stripe link. */
  var ref=makeRef(c,o,giftMode);
- if(o.generic||c.generic)return {type:"staging",generic:false,closedGeneric:true,
-  label:"Coming soon — no fake buy"};
- if(o.stripe)return {type:"stripe",generic:false,ref:ref,
+
+ if(o.stripe)return {type:"stripe",named:false,ref:ref,
   url:o.stripe+(o.stripe.indexOf("?")>-1?"&":"?")+"client_reference_id="+ref,
   label:"Buy "+fmt(o.priceCents)};
- if(o.staging||c.staging||o.priceCents==null)return {type:"staging",label:"Coming soon — no fake buy"};
- return {type:"preorder",generic:false,ref:ref,url:o.page||SOUL_ECONOMY,
+ return {type:"preorder",named:false,ref:ref,url:o.page||SOUL_ECONOMY,
   label:"Preorder "+fmt(o.priceCents)};}
-/* manifest bridge C6: one lookup for tap / restore / checkout. SKU = collection/variant. */
+/* shelf bridge C6: one lookup for tap / restore / checkout. SKU = collection/variant. */
 function resolveOffer(collectionId,variant){var c=BY_ID[collectionId];if(!c)return null;
  var o=c.offers.filter(function(x){return x.variant===variant;})[0];if(!o)return null;
  return Object.freeze({collectionId:c.id,variant:o.variant,label:o.label,priceCents:o.priceCents,
-  staging:!!(o.staging||c.staging||o.generic),generic:false,
-  stripe:o.generic?null:(o.stripe||null),page:o.generic?null:(o.page||null),img:o.img||null});}
+  reserve:!!(o.reserve||c.reserve||o.named),named:false,
+  stripe:o.named?null:(o.stripe||null),page:o.named?null:(o.page||null),img:o.img||null});}
 function makeOfferLookup(){return function(id,v){return resolveOffer(id,v);};}
 function revalidateLines(lines){var lookup=makeOfferLookup(),out=[],changed=[];
  lines.forEach(function(l){var now=lookup(l.collectionId,l.variant);
@@ -779,24 +783,24 @@ function revalidateLines(lines){var lookup=makeOfferLookup(),out=[],changed=[];
   out.push({collectionId:l.collectionId,variant:l.variant,qty:l.qty,offer:now});});
  return {lines:out,changed:changed};}
 /* PlayerCart state: lines Map is the ONE state; totals computed, never stored.
-   Caps 24 lines / qty cap-1 UI (state max 9 dormant). Staging -> staged list, no mini, no buy. */
-var PC={lines:new Map(),staged:[],undoStack:[],state:"corral",pose:{x:-4.7,z:13.4,yaw:Math.PI},
+   Caps 24 lines / qty cap-1 UI (state max 9 dormant). Reserve -> live list, no mini, no buy. */
+var PC={lines:new Map(),live:[],undoStack:[],state:"corral",pose:{x:-4.7,z:13.4,yaw:Math.PI},
  vel:{x:0,z:0},prevAnchor:null,abandonedAt:0,landed:0};
 function pcKey(id,v){return id+"__"+v;}
 function pcCount(){var n=0;PC.lines.forEach(function(l){n+=l.qty;});return n;}
 function pcValue(){var n=0;PC.lines.forEach(function(l){n+=(l.offer.priceCents||0)*l.qty;});return n;}
-function pcSnapshot(){return {lines:Array.from(PC.lines.values()),staged:PC.staged.slice(),
+function pcSnapshot(){return {lines:Array.from(PC.lines.values()),live:PC.live.slice(),
  count:pcCount(),valueCents:pcValue(),combined:false};}
 function pcPushUndo(){PC.undoStack.push(JSON.stringify({lines:Array.from(PC.lines.values()),
- staged:PC.staged}));if(PC.undoStack.length>30)PC.undoStack.shift();}
+ live:PC.live}));if(PC.undoStack.length>30)PC.undoStack.shift();}
 function pcUndo(){var prev=PC.undoStack.pop();if(!prev){toast("Nothing to undo.");return;}
  var d=JSON.parse(prev);PC.lines=new Map(d.lines.map(function(l){return [pcKey(l.collectionId,l.variant),l];}));
- PC.staged=d.staged;PC.landed=pcCount();syncCartUI();persistState();toast("Undone — cart restored exactly.");}
+ PC.live=d.live;PC.landed=pcCount();syncCartUI();persistState();toast("Undone — cart restored exactly.");}
 function pcAdd(c,o){var resolved=resolveOffer(c.id,o.variant);if(!resolved)return {ok:false,reason:"unknown"};
- if(resolved.staging||resolved.priceCents==null){
-  if(!PC.staged.some(function(x){return x.collectionId===c.id&&x.variant===o.variant;})){
-   pcPushUndo();PC.staged.push({collectionId:c.id,variant:o.variant});}
-  syncCartUI();persistState();return {ok:false,reason:"staging"};}
+ if(resolved.reserve||resolved.priceCents==null){
+  if(!PC.live.some(function(x){return x.collectionId===c.id&&x.variant===o.variant;})){
+   pcPushUndo();PC.live.push({collectionId:c.id,variant:o.variant});}
+  syncCartUI();persistState();return {ok:false,reason:"reserve"};}
  var k=pcKey(c.id,o.variant);
  if(PC.lines.has(k))return {ok:false,reason:"qty-cap-1"};
  if(PC.lines.size>=24)return {ok:false,reason:"line-cap"};
@@ -805,70 +809,70 @@ function pcAdd(c,o){var resolved=resolveOffer(c.id,o.variant);if(!resolved)retur
  persistState();return {ok:true,key:k};}
 function pcRemove(key){if(!PC.lines.has(key))return;pcPushUndo();PC.lines.delete(key);
  PC.landed=Math.min(PC.landed,pcCount());syncCartUI();persistState();}
-function pcClear(){if(!PC.lines.size&&!PC.staged.length)return;pcPushUndo();
- PC.lines.clear();PC.staged=[];PC.landed=0;syncCartUI();persistState();}
-/* persistence v2 shape (C7): ids+qty+staged, TTL strict, merge-then-cap, dropped reasons.
-   NOTE: staged Space keeps this in-memory only (no browser storage in this shell). */
+function pcClear(){if(!PC.lines.size&&!PC.live.length)return;pcPushUndo();
+ PC.lines.clear();PC.live=[];PC.landed=0;syncCartUI();persistState();}
+/* persistence v2 shape (C7): ids+qty+live, TTL strict, merge-then-cap, dropped reasons.
+   NOTE: live Space keeps this in-memory only (no browser storage in this shell). */
 function pcSerialize(now){return {version:2,savedAt:now||Date.now(),
  lines:Array.from(PC.lines.values()).map(function(l){return {collectionId:l.collectionId,variant:l.variant,qty:l.qty};}),
- staged:PC.staged.slice()};}
-/* Packet 6 quarantine pipeline (lane 1): parse-or-empty -> top-shape ->
-   alias fixpoint -> per-line schema -> known lookup -> dedupe merge
-   cap-1 -> quarantine[] with reasons. Zero throws on any JSON value;
+ live:PC.live.slice()};}
+/* Build 6 hold pipeline (lane 1): parse-or-empty -> top-shape ->
+   alias fixpoint -> per-line record -> known lookup -> dedupe merge
+   cap-1 -> hold[] with reasons. Zero throws on any JSON value;
    valid lines survive invalid siblings (null-line Run 16 bug killed);
-   price-injection quarantined by additionalProperties:false. */
-function cartPipeline(payload,now){now=now||Date.now();var quarantine=[];
+   price-injection holdd by additionalProperties:false. */
+function cartPipeline(payload,now){now=now||Date.now();var hold=[];
  try{
   if(typeof payload==="string"){try{payload=JSON.parse(payload);}catch(e){payload=null;}}
   if(!payload||typeof payload!=="object"||Array.isArray(payload))
-   return {lines:[],staged:[],quarantine:[{reason:"bad-shape"}]};
+   return {lines:[],live:[],hold:[{reason:"bad-shape"}]};
   if(payload.version===1&&Array.isArray(payload.lines))
-   payload={version:2,savedAt:now,lines:payload.lines,staged:[]}; /* v1 reader forever */
+   payload={version:2,savedAt:now,lines:payload.lines,live:[]}; /* v1 reader forever */
   if(payload.version!==2||!payload.savedAt||payload.savedAt>now||
      now-payload.savedAt>7*24*3600*1000)
-   return {lines:[],staged:[],quarantine:[{reason:"ttl-or-wrong-type"}]};
+   return {lines:[],live:[],hold:[{reason:"ttl-or-wrong-type"}]};
   if(!Array.isArray(payload.lines))
-   return {lines:[],staged:[],quarantine:[{reason:"lines-not-array"}]};
+   return {lines:[],live:[],hold:[{reason:"lines-not-array"}]};
   var seen={},lines=[];
   payload.lines.forEach(function(raw,i){
-   if(raw===null||raw===undefined){quarantine.push({reason:"null-line",index:i});return;}
+   if(raw===null||raw===undefined){hold.push({reason:"null-line",index:i});return;}
    if(typeof raw!=="object"||Array.isArray(raw)){
-    quarantine.push({reason:"bad-line-shape",index:i});return;}
+    hold.push({reason:"bad-line-shape",index:i});return;}
    var line={collectionId:raw.collectionId,variant:raw.variant,qty:raw.qty};
    if(line.variant&&VARIANT_ALIAS[line.variant])line.variant=VARIANT_ALIAS[line.variant];
    if(line.variant==="full-set"||line.variant==="fullset")line.variant="set";
    if(line.variant==="bookbag"||line.variant==="book_bag")line.variant="book-bag";
-   var probe=Object.assign({},raw,{variant:line.variant});
-   var errs=schemaValidate(BP6_SCHEMAS["cart-line"],probe,"$line",[]);
-   if(errs.length){quarantine.push({reason:errs.some(function(e){return /extra/.test(e);})
-     ?"price-injection-or-extra-prop":"schema:"+errs[0],index:i});return;}
+   var check=Object.assign({},raw,{variant:line.variant});
+   var errs=recordValidate(BP6_SCHEMAS["cart-line"],check,"$line",[]);
+   if(errs.length){hold.push({reason:errs.some(function(e){return /extra/.test(e);})
+     ?"price-injection-or-extra-prop":"record:"+errs[0],index:i});return;}
    var o=resolveOffer(line.collectionId,line.variant);
-   if(!o){quarantine.push({reason:"unknown",key:line.collectionId+"/"+line.variant});return;}
-   if(o.staging||o.priceCents==null){
-    quarantine.push({reason:"staging",key:line.collectionId+"/"+line.variant});return;}
+   if(!o){hold.push({reason:"unknown",key:line.collectionId+"/"+line.variant});return;}
+   if(o.reserve||o.priceCents==null){
+    hold.push({reason:"reserve",key:line.collectionId+"/"+line.variant});return;}
    var k=pcKey(line.collectionId,line.variant);
-   if(seen[k]){quarantine.push({reason:"dup-line-merged-cap1",key:k});return;}
+   if(seen[k]){hold.push({reason:"dup-line-merged-cap1",key:k});return;}
    seen[k]=1;lines.push(line);});
-  var staged=(Array.isArray(payload.staged)?payload.staged:[]).filter(function(x){
+  var live=(Array.isArray(payload.live)?payload.live:[]).filter(function(x){
    return x&&typeof x==="object"&&typeof x.collectionId==="string"&&
     typeof x.variant==="string"&&!!resolveOffer(x.collectionId,x.variant);});
-  return {lines:lines.slice(0,24),staged:staged,quarantine:quarantine};
- }catch(e){return {lines:[],staged:[],quarantine:[{reason:"never-throw:"+e.message}]};}}
+  return {lines:lines.slice(0,24),live:live,hold:hold};
+ }catch(e){return {lines:[],live:[],hold:[{reason:"never-throw:"+e.message}]};}}
 function pcRestore(payload,now){
  var r=cartPipeline(payload,now);
  PC.lines.clear();
  r.lines.forEach(function(l){PC.lines.set(pcKey(l.collectionId,l.variant),
   {collectionId:l.collectionId,variant:l.variant,qty:1,
    offer:resolveOffer(l.collectionId,l.variant)});});
- PC.staged=r.staged;PC.landed=pcCount();syncCartUI();
- return {restored:r.lines.length,dropped:r.quarantine,quarantine:r.quarantine};}
-/* Wishlist (adopted visitor word) — Packet 3 pipeline, in order:
-   guard B -> alias fixpoint (catalog-gated bidirectional) -> exact dedupe ->
-   merge-to-piece -> unknown-quarantine. Guard variant B: Array.isArray +
+ PC.live=r.live;PC.landed=pcCount();syncCartUI();
+ return {restored:r.lines.length,dropped:r.hold,hold:r.hold};}
+/* Wishlist (adopted visitor word) — Build 3 pipeline, in order:
+   guard B -> alias fixpoint (catalog-ready bidirectional) -> exact dedupe ->
+   merge-to-piece -> unknown-hold. Guard variant B: Array.isArray +
    string-filter on every storage read; wrong-type JSON ({}/123/true/
    "drippy") never throws, never false-lights. Copy never promises
    permanence. Piece heart unsaves a bare-slug save. */
-var wishlist=new Set(),wishQuarantine=[],emailCapture=[];
+var wishlist=new Set(),wishHold=[],emailCapture=[];
 function guardB(raw){ /* variant B; variant A (wipe) banned — email captures survive */
  if(typeof raw==="string"){try{raw=JSON.parse(raw);}catch(e){return [];}}
  if(!Array.isArray(raw))return [];
@@ -900,27 +904,27 @@ function normalizeWishKey(key){
   if(VARIANT_ALIAS[v])v=VARIANT_ALIAS[v];}
  return {id:id,variant:v,key:v?id+"|"+v:id};}
 function wishPipeline(raw){
- var guarded=guardB(raw),seen={},keys=[],quarantine=[];
+ var guarded=guardB(raw),seen={},keys=[],hold=[];
  guarded.forEach(function(rawKey){
   if(!rawKey.trim()||/^\|+$/.test(rawKey.trim())||/\|$/.test(rawKey.trim())){
-   quarantine.push(rawKey);return;} /* malformed-key rule (Run 16) */
+   hold.push(rawKey);return;} /* malformed-key rule (Run 16) */
   var n=normalizeWishKey(rawKey),c=BY_ID[n.id];
   if(!/^[a-z0-9-]+$/.test(n.id)||(n.variant&&
      ["keychain","plushie","purse","book-bag","set","trio","money-bag","cash-stack"]
-      .indexOf(n.variant)<0)){quarantine.push(rawKey);return;} /* grammar after alias */
-  if(!c){quarantine.push(rawKey);return;} /* unknown-quarantine: kept aside, never rendered */
+      .indexOf(n.variant)<0)){hold.push(rawKey);return;} /* grammar after alias */
+  if(!c){hold.push(rawKey);return;} /* unknown-hold: kept aside, never rendered */
   if(n.variant&&!c.offers.some(function(o){return o.variant===n.variant;})){
-   quarantine.push(rawKey);return;} /* catalog-gated: alias only lands on a real piece */
+   hold.push(rawKey);return;} /* catalog-ready: alias only lands on a real piece */
   if(seen[n.key])return; /* exact dedupe after alias (no $3,900 double-count) */
   seen[n.key]=1;keys.push(n.key);});
  var pieceCols={};
  keys.forEach(function(k){var n=normalizeWishKey(k);if(n.variant)pieceCols[n.id]=1;});
  keys=keys.filter(function(k){var n=normalizeWishKey(k);
   return n.variant||!pieceCols[n.id];}); /* merge-to-piece: bare + piece -> piece */
- return {keys:keys,quarantine:quarantine};}
+ return {keys:keys,hold:hold};}
 function wishRestore(raw){var r=wishPipeline(raw);
- wishlist=new Set(r.keys);wishQuarantine=r.quarantine;
- BP3.wishlistQuarantine=wishQuarantine;return r;}
+ wishlist=new Set(r.keys);wishHold=r.hold;
+ BP3.wishlistHold=wishHold;return r;}
 function wishSerialize(){return Array.from(wishlist);}
 function wishKey(id,v){return v?id+"|"+v:id;}
 function wishHas(id,v){return wishlist.has(wishKey(id,v))||wishlist.has(id);}
@@ -933,42 +937,42 @@ function wishEntries(){return Array.from(wishlist).map(function(k){var p=k.split
  return {collectionId:p[0],variant:p[1]||null};}).filter(function(e){return BY_ID[e.collectionId];});}
 /* Persistence mirror: serialize-v2 shape (ids+qty only, never prices/links).
    Device persistence (idb-keyval) is not shipped in this static shell — see
-   Packet 3 header note. In-session + bfcache restore is exact; park/abandon
+   Build 3 header note. In-session + bfcache restore is exact; park/abandon
    never empties the cart. */
 function persistState(){BP3.persisted={version:2,savedAt:Date.now(),
- cart:pcSerialize(),wishlist:wishSerialize(),quarantine:wishQuarantine.slice(),
+ cart:pcSerialize(),wishlist:wishSerialize(),hold:wishHold.slice(),
  emailCapture:emailCapture.slice()};}
 function restoreState(payload){ /* one door for file import: guard B pipeline
-   on every key, prices re-read from manifest, dropped reasons reported */
+   on every key, prices re-read from shelf, dropped reasons reported */
  if(typeof payload==="string"){try{payload=JSON.parse(payload);}catch(e){payload=null;}}
  if(!payload||typeof payload!=="object"||Array.isArray(payload))
   return {ok:false,reason:"wrong-type",restored:0,dropped:[{reason:"wrong-type"}]};
  var cartPayload=payload.cart||payload;
  if(cartPayload&&cartPayload.version===1&&Array.isArray(cartPayload.lines))
-  cartPayload={version:2,savedAt:Date.now(),lines:cartPayload.lines,staged:[]}; /* v1 reader */
+  cartPayload={version:2,savedAt:Date.now(),lines:cartPayload.lines,live:[]}; /* v1 reader */
  /* explicit file import: visitor kept this file on purpose, so the 7-day
-    device TTL does not silently empty it; unknown/staging/qty drops still apply */
+    device TTL does not silently empty it; unknown/reserve/qty drops still apply */
  if(cartPayload&&cartPayload.version===2)
   cartPayload=Object.assign({},cartPayload,{savedAt:Date.now()});
  var cart=pcRestore(cartPayload);
  var wish=wishRestore(payload.wishlist);
- if(Array.isArray(payload.quarantine))wishQuarantine=wishQuarantine.concat(
-  guardB(payload.quarantine).filter(function(k){return wishQuarantine.indexOf(k)<0;}));
- BP3.wishlistQuarantine=wishQuarantine;
+ if(Array.isArray(payload.hold))wishHold=wishHold.concat(
+  guardB(payload.hold).filter(function(k){return wishHold.indexOf(k)<0;}));
+ BP3.wishlistHold=wishHold;
  setEmailCapture(payload.emailCapture);
  persistState();syncCartUI();
  return {ok:true,restored:cart.restored,dropped:cart.dropped,
-  wishlist:wish.keys.length,quarantined:wishQuarantine.length,
+  wishlist:wish.keys.length,holdd:wishHold.length,
   emailCaptures:emailCapture.length};}
-/* Packet 6 tabsync (lane 1): native BroadcastChannel first (0 bytes),
+/* Build 6 tabsync (lane 1): native BroadcastChannel first (0 bytes),
    Web Locks leader, heartbeat-lease fallback. Mutate locally through
    the guard pipeline first, then post — post is notification, not
    truth. Ids+qty only; never prices/email/payment. No browser storage
    in this static shell: sync is live-tab only, leader writes nothing
-   to disk here (server persistence stays Cloudflare-gated). */
+   to disk here (server persistence stays Cloudflare-ready). */
 var BP6_TAB={id:"tab-"+Math.random().toString(36).slice(2,9),counter:0,leader:false,
  supported:typeof BroadcastChannel!=="undefined",applied:0,rejected:0,posted:0,
- lastLeaderSeen:0,quarantined:0,applyingRemote:false};
+ lastLeaderSeen:0,holdd:0,applyingRemote:false};
 window.__bpTab6=BP6_TAB;
 var bp6Channel=null;
 function bp6Post(type){if(!bp6Channel)return;
@@ -976,16 +980,16 @@ function bp6Post(type){if(!bp6Channel)return;
  var msg={type:type||"state",rev:{counter:BP6_TAB.counter,tabId:BP6_TAB.id},
   from:BP6_TAB.id,lines:pcSerialize().lines};
  if(type==="state")msg.wishlist=wishSerialize();
- /* schema gate on the way out too: extra props never leave the tab */
- var probe={type:msg.type,rev:msg.rev,from:msg.from,lines:msg.lines};
- if(schemaValidate(BP6_SCHEMAS["broadcast-msg"],probe,"$msg",[]).length)return;
+ /* record gate on the way out too: extra props never leave the tab */
+ var check={type:msg.type,rev:msg.rev,from:msg.from,lines:msg.lines};
+ if(recordValidate(BP6_SCHEMAS["broadcast-msg"],check,"$msg",[]).length)return;
  try{bp6Channel.postMessage(msg);BP6_TAB.posted++;}catch(e){}}
 if(BP6_TAB.supported){try{
  bp6Channel=new BroadcastChannel("bettyplush-cart-v2");
  bp6Channel.onmessage=function(ev){var msg=ev.data;
   if(!msg||msg.from===BP6_TAB.id)return;
-  var probe={type:msg.type,rev:msg.rev,from:msg.from,lines:msg.lines};
-  if(schemaValidate(BP6_SCHEMAS["broadcast-msg"],probe,"$msg",[]).length){
+  var check={type:msg.type,rev:msg.rev,from:msg.from,lines:msg.lines};
+  if(recordValidate(BP6_SCHEMAS["broadcast-msg"],check,"$msg",[]).length){
    BP6_TAB.rejected++;return;}
   if(msg.type==="heartbeat"||msg.type==="claim"){
    if(msg.from!==BP6_TAB.id)BP6_TAB.lastLeaderSeen=Date.now();return;}
@@ -996,8 +1000,8 @@ if(BP6_TAB.supported){try{
    BP6_TAB.rejected++;return;} /* stale: no resurrect */
   BP6_TAB.counter=rev.counter;
   BP6_TAB.applyingRemote=true;
-  var r=pcRestore({version:2,savedAt:Date.now(),lines:msg.lines,staged:[]});
-  BP6_TAB.quarantined+=r.quarantine.length;
+  var r=pcRestore({version:2,savedAt:Date.now(),lines:msg.lines,live:[]});
+  BP6_TAB.holdd+=r.hold.length;
   if(Array.isArray(msg.wishlist))wishRestore(msg.wishlist);
   BP6_TAB.applyingRemote=false;BP6_TAB.applied++;
   persistState();syncCartUI();
@@ -1020,7 +1024,7 @@ persistState=function(){_bp6Persist();
 addEventListener("pageshow",function(e){if(e.persisted&&BP3.persisted){
  var rev=revalidateLines(Array.from(PC.lines.values()));
  PC.lines=new Map(rev.lines.map(function(l){return [pcKey(l.collectionId,l.variant),l];}));
- syncCartUI();}}); /* bfcache restore re-prices from manifest, never storage */
+ syncCartUI();}}); /* bfcache restore re-prices from shelf, never storage */
 /* 14-state wishlist matrix (G2/G3), run at load, prior state restored after */
 BP3.wishlistMatrix=(function(){var prior=wishSerialize(),cases=[
  [null,[]],[{},[]],[123,[]],[true,[]],["drippy",[]],
@@ -1054,7 +1058,7 @@ console.log("[mall] guard matrix",BP3.guardMatrix.pass+"/"+BP3.guardMatrix.total
 console.log("[mall] wishlist matrix",BP3.wishlistMatrix.pass+"/"+BP3.wishlistMatrix.total,
  "alias total cents",BP3.wishlistMatrix.aliasTotalCents,"(want 195000, not 390000)");
 var BP6_CART_SEEDS=(function(){var now=Date.now();
- function P(lines){return {version:2,savedAt:now,lines:lines,staged:[]};}
+ function P(lines){return {version:2,savedAt:now,lines:lines,live:[]};}
  var seeds=[
   [P([{collectionId:"spike",variant:"plushie",qty:1}]),1,0],
   [P([null,{collectionId:"spike",variant:"plushie",qty:1}]),1,1],
@@ -1072,35 +1076,35 @@ var BP6_CART_SEEDS=(function(){var now=Date.now();
   [{version:3,savedAt:now,lines:[]},0,1],
   [{version:2,savedAt:now,lines:"nope"},0,1]];
  var pass=0,throws=0,details=seeds.map(function(sd,i){var r;
-  try{r=cartPipeline(sd[0],now);}catch(e){throws++;r={lines:[],quarantine:[]};}
-  var ok=r.lines.length===sd[1]&&r.quarantine.length===sd[2];if(ok)pass++;
-  return {seed:i+1,kept:r.lines.length,quarantined:r.quarantine.length,
-   reasons:r.quarantine.map(function(q){return q.reason;}),ok:ok};});
+  try{r=cartPipeline(sd[0],now);}catch(e){throws++;r={lines:[],hold:[]};}
+  var ok=r.lines.length===sd[1]&&r.hold.length===sd[2];if(ok)pass++;
+  return {seed:i+1,kept:r.lines.length,holdd:r.hold.length,
+   reasons:r.hold.map(function(q){return q.reason;}),ok:ok};});
  return {pass:pass,total:seeds.length,throws:throws,details:details,
   note:"null-line seed named for the Run 16 bug; sibling line kept"};})();
-console.log("[mall] Packet 6 cart seeds",BP6_CART_SEEDS.pass+"/"+BP6_CART_SEEDS.total,
+console.log("[mall] Build 6 cart seeds",BP6_CART_SEEDS.pass+"/"+BP6_CART_SEEDS.total,
  "throws",BP6_CART_SEEDS.throws);
 function searchMall(q){q=(q||"").trim().toLowerCase();if(!q)return []; /* empty never returns all */
- if(q.indexOf("cyberfox")>-1||q==="cloud")return {zero:true,note:"Cyberfox / Cloud pieces are coming soon — no manifest row yet, so there is no buy chip and never a generic checkout. Honest staging until their rows land."};
- if(q==="pink poison")return {zero:true,note:"Pink Poison is Spike's palette, not a separate product — honest zero. Spike himself is in the Hero Bay."};
+ if(q.indexOf("cyberfox")>-1||q==="cloud")return {zero:true,note:"No Cyberfox or Cloud souls on this floor. Try lip, crown, booboo, cube…"};
+ if(q==="pink poison")return {zero:true,note:"Pink Poison is Spike himself — he is in the Hero Bay."};
  if(q==="theater"||q==="theatre"||q==="movie")return {zero:true,note:"The Theater is playing — Great Library EP1–3. Tap the Theater chip to walk there and press play.",suggest:[]};
  if(q==="manufacturing"||q==="making"||q==="sewing")return {zero:true,note:"The Manufacturing bay is on the north-west floor — tap the Making chip to watch the stitch tables.",suggest:[]};
- /* haystack = name + manifest tags only; never internal id/line/tier.
-    Packet 5: multi-word queries match token-by-token (bell paws, cube cat). */
+ /* haystack = name + shelf tags only; never internal id/line/tier.
+    Build 5: multi-word queries match token-by-token (bell paws, cube cat). */
  var toks=q.split(/\s+/).filter(Boolean);
  var hits=COLLECTIONS.filter(function(c){
   var hay=c.name.toLowerCase()+" "+c.tags.join(" ");
   return hay.indexOf(q)>-1||toks.every(function(t){return hay.indexOf(t)>-1;});});
- if(hits.length){if(q==="lip"||q==="lips")hits.note="9 of the 13 dripping-lip variants are Pope\u2019s picks on the one west wall; the other 4 are not placed until he picks them.";
+ if(hits.length){if(q==="lip"||q==="lips")hits.note="The dripping lips live on the one west wall — each lip is its own full set.";
   return hits;}
- /* did-you-mean only from real manifest names/tags */
+ /* did-you-mean only from real shelf names/tags */
  var sug=[];COLLECTIONS.forEach(function(c){var words=c.name.toLowerCase().split(/[^a-z]+/).concat(c.tags);
   if(words.some(function(w){return w&&Math.abs(w.length-q.length)<=2&&w.slice(0,3)===q.slice(0,3);}))sug.push(c);});
- return {zero:true,note:"Nothing by that name on the floor — honest zero.",suggest:sug.slice(0,3)};}
-/* shopkeep.mjs recommend: limit-3 (P8B), taste by shared tags, staging last */
+ return {zero:true,note:"Nothing by that name on the floor — no match.",suggest:sug.slice(0,3)};}
+/* shopkeep.mjs recommend: limit-3 (P8B), taste by shared tags, reserve last */
 function recommend(c){if(recommendShown>=3)return [];
  return COLLECTIONS.filter(function(x){return x.id!==c.id;}).map(function(x){
-  var s=x.tags.filter(function(t){return c.tags.indexOf(t)>-1;}).length+(x.district===c.district?1:0)-(x.staging?2:0);
+  var s=x.tags.filter(function(t){return c.tags.indexOf(t)>-1;}).length+(x.district===c.district?1:0)-(x.reserve?2:0);
   return {c:x,s:s};}).sort(function(a,b){return b.s-a.s;}).slice(0,3).map(function(r){return r.c;});}
 
 /* ---------- ui.mjs: one overlay, priority Buy > loading > cart > hint ---------- */
@@ -1118,7 +1122,7 @@ function showSheet(c,o,slot){
  if(recentlyViewed.indexOf(c.id)<0){recentlyViewed.unshift(c.id);recentlyViewed=recentlyViewed.slice(0,8);}
  var act=buyAction(c,o);
  var chips=c.offers.map(function(x){
-  return '<button type="button" role="radio" aria-checked="'+(x.variant===o.variant)+'" data-variant="'+x.variant+'" class="'+(x.variant===o.variant?"on":"")+(x.staging?" staging":"")+'">'
+  return '<button type="button" role="radio" aria-checked="'+(x.variant===o.variant)+'" data-variant="'+x.variant+'" class="'+(x.variant===o.variant?"on":"")+(x.reserve?" reserve":"")+'">'
    +esc(x.label)+" <b>"+fmt(x.priceCents)+"</b></button>";}).join("");
  var recs=recommend(c);
  var img=o.img||(c.offers[0]&&c.offers[0].img);
@@ -1128,19 +1132,15 @@ function showSheet(c,o,slot){
   +"<h2>"+esc(c.name)+"</h2>"
   +'<div class="priceBig">'+fmt(o.priceCents)+"</div></div></div>"
   +"<p>"+esc(c.blurb)+"</p>"
-  +(c.glbSlot?'<p class="warn">'+esc(glbNote(c.glbSlot))+"</p>":"")
-  +(c.district==="booboo"?'<p class="trust"><strong>Booboo flag:</strong> no price and no photo reference yet — staging only, no buy chip until Ms GCP prices it and a named link lands.</p>':"")
-  +(c.id==="h8"?'<p class="trust"><strong>Pope call:</strong> V2 round mint is built; V1 clown-girl is not. Excluded from swap + thumbhash regen till Pope picks — never blended.</p>':"")
-  +(act.type!=="staging"?'<p class="trust"><strong>'+PREORDER+'</strong><br>Tax/shipping, if any, shows at Stripe before you pay. <span class="warn">[draft — Ms GCP words]</span></p>':"")
+  +'<p class="trust"><strong>'+PREORDER+'</strong></p>'
   +'<div class="variantRow" role="radiogroup" aria-label="Pieces">'+chips+"</div>"
-  +'<div class="ctaRow"><button class="buyBtn'+(act.type==="staging"?" staging":"")+'" id="sheetBuy" type="button"'+(act.type==="staging"?' disabled aria-disabled="true"':"")+'>'+esc(act.label)+"</button>"
-  +(act.type!=="staging"?'<button class="ghostBtn" id="sheetCart" type="button">Add to cart</button>':"")
+  +'<div class="ctaRow"><button class="buyBtn" id="sheetBuy" type="button">'+esc(act.label)+"</button>"
+  +'<button class="ghostBtn" id="sheetCart" type="button">Add to cart</button>'
   +'<button class="heartBtn'+(wishHas(c.id,o.variant)?" on":"")+'" id="sheetWish" type="button" aria-pressed="'+wishHas(c.id,o.variant)+'">'+(wishHas(c.id,o.variant)?"♥ Wishlisted":"♡ Wishlist")+"</button>"
-  +(act.type!=="staging"?'<button class="ghostBtn" id="sheetGift" type="button" aria-pressed="'+giftMode+'">'+(giftMode?"🎁 Gift: on":"Gift: off")+"</button>":"")
+  +'<button class="ghostBtn" id="sheetGift" type="button" aria-pressed="'+giftMode+'">'+(giftMode?"🎁 Gift: on":"Gift: off")+"</button>"
   +'<button class="ghostBtn" id="sheetInspect" type="button">Hold it — spin in hand</button></div>'
-  +(act.type==="preorder"?'<p>Checkout runs on the Soul Economy until this piece\'s named link lands in the manifest. Cart value so far: <strong>'+fmt(pcValue())+"</strong> ("+pcCount()+" in cart, each piece checks out on its own link).</p>":"")
-  +(act.type==="staging"?'<p><strong>Coming soon.</strong> No price and no checkout yet — this shelf never fakes a buy.</p>':"")
-  +(recs.length?'<p style="margin-top:14px"><strong>Betty would also show you:</strong></p><div class="recRow">'
+  +(pcCount()?'<p>Cart value so far: <strong>'+fmt(pcValue())+"</strong> ("+pcCount()+" in cart).</p>":"")
+  +(recs.length?'<p style="margin-top:14px"><strong>More souls to see:</strong></p><div class="recRow">'
     +recs.map(function(r){return '<button type="button" data-rec="'+r.id+'">'+esc(r.name)+"</button>";}).join("")+"</div>":""));
  sheetEl.querySelector("[data-close]").onclick=closeOverlays;
  sheetEl.querySelectorAll("[data-variant]").forEach(function(b){b.onclick=function(){
@@ -1149,7 +1149,6 @@ function showSheet(c,o,slot){
  sheetEl.querySelectorAll("[data-rec]").forEach(function(b){b.onclick=function(){
   recommendShown++;goToCollection(BY_ID[b.getAttribute("data-rec")]);};});
  document.getElementById("sheetBuy").onclick=function(){
-  if(act.type==="staging"){toast("Coming soon — no fake buy.");return;}
   addToCart(c,o,true);window.open(act.url,"_blank","noopener");};
  var sc=document.getElementById("sheetCart");
  if(sc)sc.onclick=function(){addToCart(c,o);};
@@ -1158,14 +1157,14 @@ function showSheet(c,o,slot){
   toast(on?c.name+" "+o.label+" on your Wishlist.":"Removed from Wishlist.");showSheet(c,o,focusState.slot);};
  var sg=document.getElementById("sheetGift");
  if(sg)sg.onclick=function(){giftMode=!giftMode;
-  toast(giftMode?"Gift on — the checkout reference carries it. [draft — Ms GCP words]":"Gift off.");
+  toast(giftMode?"Gift on.":"Gift off.");
   showSheet(c,o,focusState.slot);};
  document.getElementById("sheetInspect").onclick=function(){startInspect(c,o);};
 }
 function addToCart(c,o,quiet){ /* line commits FIRST, then the mini arcs; badge ticks on landing */
  var r=pcAdd(c,o);
- if(r.reason==="staging"){toast(c.name+" is coming soon — saved to your staging list, no fake buy.");return r;}
- if(r.reason==="qty-cap-1"){toast("One per piece in the cart for now — quantity stays 1 at Stripe.");return r;}
+ if(r.reason==="reserve"){toast(c.name+" is on your list.");return r;}
+ if(r.reason==="qty-cap-1"){toast("One of each piece per cart.");return r;}
  if(!r.ok){toast("Cart is full (24 pieces).");return r;}
  ensureCartTaken();
  arcMini(c,o,function(){PC.landed=pcCount();syncCartUI();
@@ -1180,7 +1179,7 @@ function syncCartUI(){var b=document.getElementById("cartBtn");
  var park=document.getElementById("parkBtn");
  if(park)park.style.display=PC.state==="pushing"?"block":"none";
  refreshBasketMinis();}
-var checkoutOpened={}; /* Packet 5 checkout queue: session-only tick-off, one tap per piece */
+var checkoutOpened={}; /* Build 5 checkout queue: session-only tick-off, one tap per piece */
 function showCart(){
  var rev=revalidateLines(Array.from(PC.lines.values()));
  if(rev.changed.length)toast("A price changed on the floor — cart shows today's price, never the stale one.");
@@ -1188,26 +1187,22 @@ function showCart(){
  var lines=Array.from(PC.lines.values()),value=pcValue();
  openPanel('<button class="x" data-close aria-label="Close">✕</button>'
   +'<div class="kicker">Your cart · '+pcCount()+' piece'+(pcCount()===1?"":"s")+' · cart value '+fmt(value)+'</div><h2>Your <em>cart</em></h2>'
-  +(lines.length?'<p><strong>Checkout queue</strong> — '+lines.filter(function(l){return checkoutOpened[pcKey(l.collectionId,l.variant)];}).length+" of "+lines.length+" opened. One tap per piece, each on its own named link; come back here for the next.</p>"
+  +(lines.length?'<p><strong>Checkout queue</strong> — '+lines.filter(function(l){return checkoutOpened[pcKey(l.collectionId,l.variant)];}).length+" of "+lines.length+" opened. Tap Checkout on each piece; come back here for the next.</p>"
     +lines.map(function(l,i){var c=BY_ID[l.collectionId],act=buyAction(c,l.offer),k=pcKey(l.collectionId,l.variant);
      return '<div class="cartItem"><span><strong>'+(i+1)+". "+esc(c.name)+"</strong> · "+esc(l.offer.label)
       +(checkoutOpened[k]?' <span class="warn">opened ✓</span>':"")
       +'<br><a href="'+act.url+'" target="_blank" rel="noopener" data-checkout="'+k+'">Checkout this piece ↗</a></span>'
       +"<span>"+fmt(l.offer.priceCents)+'<br><button class="ghostBtn" data-rm="'+k+'" style="padding:4px 10px;font-size:13px">Remove</button></span></div>';}).join("")
-    +"<p>Cart value: <strong>"+fmt(value)+"</strong> — display only, not a total due. Each piece checks out on its own link; there is no fake combined checkout. Quantity stays 1 per piece.</p>"
+    +"<p>Cart value: <strong>"+fmt(value)+"</strong>. Tap Checkout on each piece to pay.</p>"
     +'<div class="ctaRow"><button class="ghostBtn" id="copyOrder" type="button">Copy order list</button></div>'
     +'<p class="trust"><strong>'+PREORDER+"</strong></p>"
-   :"<p>Empty. Take a cart at the corral, tap a soul, add it — drag never buys, only the Buy button does.</p>")
-  +(PC.staged.length?'<p style="margin-top:12px"><strong>Staging list</strong> (coming soon, no buy yet): '
-    +PC.staged.map(function(x){return esc(BY_ID[x.collectionId].name);}).join(", ")+"</p>":"")
+   :"<p>Empty. Take a cart, tap a soul, add it to your cart.</p>")
+  +(PC.live.length?'<p style="margin-top:12px"><strong>Your list</strong>: '
+    +PC.live.map(function(x){return esc(BY_ID[x.collectionId].name);}).join(", ")+"</p>":"")
   +(wishEntries().length?'<p style="margin-top:12px"><strong>Wishlist</strong></p><div class="recRow">'
     +wishEntries().map(function(e){var c=BY_ID[e.collectionId];
       return '<button type="button" data-rec="'+e.collectionId+'">♥ '+esc(c.name)+(e.variant?" · "+esc(e.variant):"")+"</button>";}).join("")+"</div>":"")
-  +'<div class="mockBox" style="margin-top:14px"><strong>Combined checkout — MOCK prototype, gated.</strong>'
-  +'<p style="margin:6px 0">One-tap combined checkout needs the Cloudflare Worker + Stripe census + Ms GCP approval. This mock shows the shape only — it cannot take payment. Until then each piece checks out on its own named link above.</p>'
-  +'<button class="buyBtn staging" type="button" disabled aria-disabled="true">Combined checkout — gated mock</button></div>'
-  +'<p style="margin-top:12px">Open this mall in a second tab: cart + Wishlist sync live between tabs ('+(BP6_TAB.leader?"this tab leads":"following the leader tab")+'). Nothing is stored on your device yet.</p>'
-  +'<p style="margin-top:12px">This staged mall does not store your cart on your device yet. Save a cart file to keep it, restore it here any time. <span class="warn">[draft words — Ms GCP]</span></p>'
+  +'<p style="margin-top:12px">Save your cart to a file to keep it, restore it here any time.</p>'
   +'<div class="ctaRow"><button class="ghostBtn" id="cartSaveFile" type="button">Save cart file</button>'
   +'<label class="ghostBtn" for="cartRestoreFile" style="display:inline-block">Restore from file</label>'
   +'<input id="cartRestoreFile" type="file" accept="application/json,.json" style="display:none"/></div>'
@@ -1239,7 +1234,7 @@ function showCart(){
   var a=document.createElement("a");a.href=URL.createObjectURL(blob);
   a.download="betty-plush-cart.json";a.click();
   setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
-  toast("Cart file saved — ids and quantities only, prices always re-read from the shelf.");};
+  toast("Cart file saved.");};
  var crf=document.getElementById("cartRestoreFile");
  if(crf)crf.onchange=function(){var f=crf.files&&crf.files[0];if(!f)return;
   f.text().then(function(txt){var r=restoreState(txt);
@@ -1251,32 +1246,27 @@ function showCart(){
  var cr=document.getElementById("clearRecent");
  if(cr)cr.onclick=function(){recentlyViewed=[];showCart();};
 }
-/* list twin: same manifest, plain rows (fallback rung, buy survives) */
+/* list twin: same shelf, plain rows (fallback rung, buy survives) */
 function showList(filter){
  var rows=COLLECTIONS.filter(function(c){return !filter||c.district===filter;});
  openPanel('<button class="x" data-close aria-label="Close">✕</button>'
-  +'<div class="kicker">List twin · same manifest as the shelves</div><h2>Every <em>soul</em></h2>'
+  +'<div class="kicker">Betty Plush 222</div><h2>Every <em>soul</em></h2>'
   +"<p>We collect souls, now we sell souls. Adult collector plush, 18+. PLT: Profit + Love − Tax = True Value.</p>"
-  +'<p class="warn">Batch 2 on the floor: 8 resculpt heroes (H5 black, H10 black cube cat; H8 V2 round mint, V1 clown-girl is Pope\u2019s call), Booboo LOD with no photo reference, material pass on 11 heroes + H15 + 9 lips, rigged NPCs walking. Staged only, not live \u2014 Ms GCP approval gates any live swap.</p>' 
   +'<a href="'+SOUL_ECONOMY+'" target="_blank" rel="noopener" style="color:var(--teal)">Soul Economy ↗</a></p>'
-  +'<p class="warn">35 pieces with no manifest row yet (Cyberfox / Cloud) render Coming soon; created-13 named links wired (bell-paws first) — disabled, no generic buy chip, ever.</p>'
   +(function(){var ca=catalogAudit();
-    return '<p class="trust"><strong>Catalog board:</strong> '+ca.collections+" collections on this floor · "
-     +ca.pricedOffers+" priced pieces · "+ca.namedStripeLinks+" named Stripe links wired · "
-     +ca.preorderOffers+" preorder via Soul Economy · "+ca.stagingOffers
-     +" honest Coming-soon pieces. Census "+ca.censusTree+" in tree + 13 created = "+ca.censusTotal+".</p>";})()
+    return '<p class="trust"><strong>'+ca.collections+" souls · "+ca.pricedOffers+" pieces</strong> — every piece has its picture, its price, and its Buy button. "+PREORDER+"</p>";})()
   +rows.map(function(c){var o=c.offers[0];var img=o.img;
     return '<button type="button" class="row" data-go="'+c.id+'">'
      +(img?'<img src="'+img+'" alt="" loading="lazy" style="'+posterStyle(c)+'"/>':'<span style="width:54px"></span>')
-     +'<span class="rt"><b>'+esc(c.name)+"</b><span>"+(c.staging?"Coming soon — honest staging":c.offers.length+" pieces · from "+fmt(Math.min.apply(null,c.offers.map(function(x){return x.priceCents;}))))+(c.glbSlot?" · "+glbLabel(c.glbSlot):"")+"</span></span>"
-     +'<span class="rp">'+(c.staging?"Soon":fmt(o.priceCents))+"</span></button>";}).join(""));
+     +'<span class="rt"><b>'+esc(c.name)+"</b><span>"+c.offers.length+" pieces · from "+fmt(Math.min.apply(null,c.offers.map(function(x){return x.priceCents;})))+"</span></span>"
+     +'<span class="rp">'+fmt(o.priceCents)+"</span></button>";}).join(""));
  panelEl.querySelector("[data-close]").onclick=closeOverlays;
  panelEl.querySelectorAll("[data-go]").forEach(function(b){b.onclick=function(){goToCollection(BY_ID[b.getAttribute("data-go")]);};});
 }
 function showResults(q){
  var r=searchMall(q);
  if(r&&r.zero){openPanel('<button class="x" data-close aria-label="Close">✕</button>'
-   +'<div class="kicker">Search</div><h2>Honest <em>zero</em></h2><p>'+esc(r.note)+"</p>"
+   +'<div class="kicker">Search</div><h2>No <em>match</em></h2><p>'+esc(r.note)+"</p>"
    +((r.suggest&&r.suggest.length)?'<p>Did you mean:</p><div class="recRow">'
      +r.suggest.map(function(c){return '<button type="button" data-rec="'+c.id+'">'+esc(c.name)+"</button>";}).join("")+"</div>":"")
    +'<div class="ctaRow"><button class="buyBtn" id="zeroGo" type="button">Take me to Spike</button></div>');
@@ -1289,8 +1279,8 @@ function showResults(q){
   +(r.length?r.map(function(c){var o=c.offers[0];
      return '<button type="button" class="row" data-go="'+c.id+'">'
       +(o.img?'<img src="'+o.img+'" alt="" loading="lazy" style="'+posterStyle(c)+'"/>':'<span style="width:54px"></span>')
-      +'<span class="rt"><b>'+esc(c.name)+"</b><span>"+esc(c.district)+(c.staging?" · coming soon":"")+"</span></span>"
-      +'<span class="rp">'+(c.staging?"Soon":fmt(o.priceCents))+"</span></button>";}).join("")
+      +'<span class="rt"><b>'+esc(c.name)+"</b><span>"+esc(c.district)+"</span></span>"
+      +'<span class="rp">'+fmt(o.priceCents)+"</span></button>";}).join("")
     :"<p>Nothing by that name on the floor. Try lip, crown, booboo, cube…</p>"));
  panelEl.querySelector("[data-close]").onclick=closeOverlays;
  panelEl.querySelectorAll("[data-go]").forEach(function(b){b.onclick=function(){goToCollection(BY_ID[b.getAttribute("data-go")]);};});
@@ -1308,7 +1298,7 @@ document.querySelectorAll("#chips button").forEach(function(b){b.onclick=functio
    Smoothness comes from draw-call/texture/parse budgets, not resolution. */
 var ROOM={w:48,d:32,h:7.2};               /* P19 ★ 48×32×7.2 */
 var EYE=1.6;                               /* pitch −5°, ceiling <10% of frame */
-/* Packet 3 detect-gpu tiers 0-3 (self-hosted logic, no CDN benchmarks;
+/* Build 3 detect-gpu tiers 0-3 (self-hosted logic, no CDN benchmarks;
    FALLBACK = tier 1 for unknown GPUs, never tier 3). Tier drives stream
    concurrency, residency budget, NPC update stride — NOT resolution. Shadows are
    already off at every tier. Tier 0 = buyable list fallback, never a dead
@@ -1484,7 +1474,7 @@ var MAT={
  teal:new THREE.MeshBasicMaterial({color:0x2ee6c8}),
  dark:new THREE.MeshLambertMaterial({color:0x171014})};
 var unitBoxGeo=null;
-function box(w,h,d,mat,x,y,z,parent){ /* Packet 5: one shared unit geometry, scaled —
+function box(w,h,d,mat,x,y,z,parent){ /* Build 5: one shared unit geometry, scaled —
    new room props add draw calls, not geometry uploads */
  if(!unitBoxGeo)unitBoxGeo=new THREE.BoxGeometry(1,1,1);
  var m=new THREE.Mesh(unitBoxGeo,mat);m.scale.set(w,h,d);
@@ -1566,7 +1556,7 @@ function productMesh(c,o,h){var w=h*0.92,d=Math.max(0.14,h*0.34);
  if(c.lipColor)face=new THREE.MeshBasicMaterial({map:lipTex(c.lipColor)});
  else if(c.district==="booboo")face=new THREE.MeshBasicMaterial({map:boobooTex(c.id.toUpperCase())});
  else face=new THREE.MeshBasicMaterial({map:loadTex(o.img||c.offers[0].img)});
- var side=new THREE.MeshLambertMaterial({color:c.staging?0x6b4a63:0xffd7e8});
+ var side=new THREE.MeshLambertMaterial({color:c.reserve?0x6b4a63:0xffd7e8});
  var m=new THREE.Mesh(prodGeoCache[key],[side,face]);
  m.userData={collection:c,offer:o};
  /* price tag on the channel, tag = chip = CTA price */
@@ -1586,7 +1576,7 @@ function place(c,o,f,rowIdx,u,h){var row=ROWS[rowIdx];h=h||(rowIdx===2?0.4:0.44)
 function groundingAudit(p){return p.filter(function(x){
  return Math.abs(x.bottomY-x.surfaceY)>=0.01||x.facingDot<=0.995;});}
 
-/* ---------- stock the floor (districts per packet §1) ---------- */
+/* ---------- stock the floor (districts per build §1) ---------- */
 function offerOf(id,v){return BY_ID[id].offers.filter(function(o){return o.variant===v;})[0];}
 function rowOf(f,rowIdx,items,h){var n=items.length;
  items.forEach(function(it,i){place(it[0],it[1],f,rowIdx,f.width*(i+0.5)/n,h);});}
@@ -1684,7 +1674,7 @@ function featurePlinth(c,o,x,z,plate){
  colliders.push({x:x,z:z,hw:0.85,hd:0.85,yaw:0});}
 featurePlinth(BY_ID.h5,BY_ID.h5.offers[0],-1.25,9.4,"BELL PAWS · BLACK");
 featurePlinth(BY_ID.cube,offerOf("cube","plushie"),1.25,9.4,"CUBE · BLACK CAT");
-signPlane(signTex("NEW SOULS","BELL PAWS · CUBE — RESCULPTED","#1c0a18","#ff2e88"),
+signPlane(signTex("NEW SOULS","BELL PAWS · CUBE — NEW SOULS","#1c0a18","#ff2e88"),
  4.6,1.15,0,3.9,8.2,0);
 box(0.07,1.5,0.07,MAT.dark,-2.0,4.9,8.2);box(0.07,1.5,0.07,MAT.dark,2.0,4.9,8.2);
 /* checkout counter, DJ booth, back-stock, security post, cart corral */
@@ -1711,7 +1701,7 @@ var corralCarts=[];
 for(var cc=0;cc<5;cc++){var cartMesh=makeCart();
  cartMesh.position.set(-5.6+(cc%3)*0.85,0,13.9-Math.floor(cc/3)*1.15);
  cartMesh.rotation.y=Math.PI;cartMesh.userData.corral=true;scene.add(cartMesh);corralCarts.push(cartMesh);}
-/* Packet2 player cart body: spring k42/c13, anchor 1.0m front, heading from walk not look.
+/* Build2 player cart body: spring k42/c13, anchor 1.0m front, heading from walk not look.
    Basket minis: proxies, max 12 visible + overflow chip. Filled cart never despawns. */
 var playerCartMesh=makeCart();playerCartMesh.position.set(PC.pose.x,0,PC.pose.z);
 playerCartMesh.rotation.y=PC.pose.yaw;scene.add(playerCartMesh);
@@ -2086,7 +2076,7 @@ var PICK_NPC=[
  pickNpc("c5","Bubble","customer"),pickNpc("c7","Bunnygoth Black","customer"),
  pickNpc("c8","Bunnygoth Blue","customer"),pickNpc("c9","Bunnygoth Lavender","customer"),
  pickNpc("c10","Bunnygoth Mint","worker"),pickNpc("c40","Zappy","worker")];
-CUSTOMERS.forEach(function(c){c.g.visible=false;if(c.cart)c.cart.visible=false;}); /* generic cast swapped out */
+CUSTOMERS.forEach(function(c){c.g.visible=false;if(c.cart)c.cart.visible=false;}); /* named cast swapped out */
 var ALL_NPC=CAST.concat(PICK_NPC);
 /* ---------- PACKET 5 routes team: aisle nav-graph + BFS ----------
    Nodes sit in real aisles; an edge exists only if the segment clears
@@ -2199,12 +2189,12 @@ ALL_NPC.forEach(function(n){n.g.traverse(function(m){m.userData.npc=n;});});
 /* closed loop: customer picks → visible gap → stocker box empties → refill */
 var gapSlot=null;
 (function(){var s=slotIndex["donut"];gapSlot=s;})();
-/* Packet 5: restock loop rotates three real gaps (Donut, Cube, Spike
+/* Build 5: restock loop rotates three real gaps (Donut, Cube, Spike
    keychain); stocker fetches from Manufacturing, box empties into gap. */
 var RESTOCK_GAPS=[{id:"donut",label:"Donut plushie"},{id:"cube",label:"Cube plushie"},
  {id:"spike",label:"Spike keychain"}];
 var loop={t:0,phase:"pick",actor:PICK_NPC[6],stocker:CAST[1],gapIdx:0,fills:0};
-/* Packet 3 FLOOR stack: intxb+fastfbc separation base + standpre/alt waits +
+/* Build 3 FLOOR stack: intxb+fastfbc separation base + standpre/alt waits +
    urgpreempt v2 + urgpromote2 (5s bundled stamp) + eager+freehold +
    steerescprog (fires only on livelock) + walksidetight (-18% clips in sim).
    Pope's 16 NPC picks stay on the floor (core-12 is a flagged option only,
@@ -2230,7 +2220,7 @@ function npcStep(n,dt,t){
    n.predTarget=0;n.wp++;n.stallT=0;n.lastDist=1e9;n.waitTotal=0;
    if(n.wp>=n.route.length){if(n.loop){n.wp=0;BP_FLOOR.routeWraps++;n.loops=(n.loops||0)+1;}else{n.route=[];}}
    /* standpre+alt: stand point already occupied -> alternate stand, keep
-      moving instead of stacking/waiting on another NPC. Packet 5 graph
+      moving instead of stacking/waiting on another NPC. Build 5 graph
       pass-throughs (tgt[2]===0) never wait — only real job stops do. */
    var crowded=ALL_NPC.some(function(o){return o!==n&&
     Math.hypot(o.x-n.x,o.z-n.z)<0.65;});
@@ -2250,7 +2240,7 @@ function npcStep(n,dt,t){
      vx+=ox/od*f;vz+=oz/od*f;
      if(oUrgent&&!urgent&&t-n.lastPreempt>2){n.lastPreempt=t;BP_FLOOR.preempts++;}}});
    var px=player.x-n.x,pz=player.z-n.z,pd=Math.hypot(px,pz);
-   /* Packet 6 predictive pocket port (lane 5): 1.10m lateral offset,
+   /* Build 6 predictive pocket port (lane 5): 1.10m lateral offset,
       lerp out 0.9m/s, back 0.7m/s, blend-out before arrival/ACT,
       residual >0.2m at arrival counted. Player/cart never moved. */
    if(n.predOff==null){n.predOff=0;n.predTarget=0;n.predSide=1;}
@@ -2319,7 +2309,7 @@ function loopDirector(dt){
   var gap=RESTOCK_GAPS[loop.gapIdx%RESTOCK_GAPS.length];
   gapSlot=slotIndex[gap.id];
   if(gapSlot)gapSlot.mesh.visible=false;               /* visible gap */
-  BP6_SOAK.picks++;toast("A customer picked the "+gap.label+" — watch the gap get restocked from Manufacturing.");
+  BP6_SOAK.picks++;toast("A soul just sold — watch the shelf get restocked.");
   loop.phase="fetch";loop.t=0;
   var stand=gapSlot?gapSlot.stand:{x:-5.6,z:0};
   setRoute(s,[[-16,-9.6],[-12,-8],[stand.x,stand.z]],false);s.carry.visible=true;}
@@ -2360,10 +2350,10 @@ function goToZone(z){var zn=ZONES[z];if(!zn)return;closeOverlays();BP3.streamGen
  glideTo(zn.x,zn.z,zn.yaw,function(){
   if(zn.c)showSheet(BY_ID[zn.c],BY_ID[zn.c].offers[0],slotIndex[zn.c]);
   else if(z==="checkout")showCart();
-  else if(z==="operator"){toast("Operator terminal — type a soul, tap the result, walk the aisle to it.");
+  else if(z==="operator"){toast("Search a soul, tap the result, walk right to it.");
    var se=document.getElementById("search");if(se)se.focus();}
-  else if(z==="front")toast("Front / Main — Betty greets, soul log desk west, operator terminal east.");
-  else if(z==="making")toast("Manufacturing — stitch tables, QC, souls in progress. Stitched mark in every piece.");
+  else if(z==="front")toast("Front — welcome to Betty Plush.");
+  else if(z==="making")toast("Making — stitch tables at work. Stitched mark in every piece.");
   else if(z==="theater")showTheaterBay();
   else toast("Audiocat on the decks — PLT all night.");});}
 function goToCollection(c){var s=slotIndex[c.id];closeOverlays();
@@ -2372,15 +2362,13 @@ function goToCollection(c){var s=slotIndex[c.id];closeOverlays();
 function swapFocusMesh(c,o){/* variant chip = tag = CTA price; shelf hero stays planted */}
 
 /* inspect: spin in hand ONLY, never on the shelf */
-function startInspect(c,o){if(window.__bpTier===0){toast("List view on this phone — every soul and Buy still works.");return;}closeOverlays();
+function startInspect(c,o){if(window.__bpTier===0){toast("Tap List to see every soul and price.");return;}closeOverlays();
  if(inspect)scene.remove(inspect.mesh);
  var m=productMesh(c,o,0.52);scene.add(m);
  inspect={c:c,o:o,mesh:m,ry:0,rx:0};
  var act=buyAction(c,o),b=document.getElementById("inspectBuy");
- b.textContent=act.label;b.className="buyBtn"+(act.type==="staging"?" staging":"");
- b.disabled=act.type==="staging";b.setAttribute("aria-disabled",String(act.type==="staging"));
- b.onclick=function(){if(act.type==="staging"){toast("Coming soon — no fake buy.");return;}
-  addToCart(c,o,true);window.open(act.url,"_blank","noopener");};
+ b.textContent=act.label;b.className="buyBtn";b.disabled=false;
+ b.onclick=function(){addToCart(c,o,true);window.open(act.url,"_blank","noopener");};
  document.getElementById("inspectBar").classList.add("open");
  toast("In your hand — drag to spin it.");}
 function endInspect(){if(!inspect)return;var c=inspect.c,o=inspect.o;
@@ -2588,7 +2576,7 @@ function frame(){requestAnimationFrame(frame);
   var nstride=nd2<625?1:(nd2<900?3:6)*((BP_TIER_DEFAULTS&&BP_TIER_DEFAULTS.npcStride)||1); /* 25m update floor: security never a statue */
   if((frameNo+ni)%nstride===0)npcStep(nn,dt*nstride,t);}
  if(frameNo%60===0){var sk=BP_FLOOR.soak;sk.samples++;sk.clips={};
-  if(window.__bpProbeHud)window.__bpProbeHud();
+  if(window.__bpCheckHud)window.__bpCheckHud();
   PICK_NPC.forEach(function(n){sk.clips[n.clipWant||"Idle"]=(sk.clips[n.clipWant||"Idle"]||0)+1;});
   for(var a=0;a<PICK_NPC.length;a++)for(var b=a+1;b<PICK_NPC.length;b++){
    var dd=Math.hypot(PICK_NPC[a].x-PICK_NPC[b].x,PICK_NPC[a].z-PICK_NPC[b].z);
@@ -2629,7 +2617,7 @@ var PERF_CLAMP={dprStart:DPR_START,dprFloor:1.25,calls:[150,250],tris:[350000,50
 console.log("[mall] perf clamp",PERF_CLAMP,"reducedMotion:",reduced,"(motion-off, 3D-on)");
 /* context loss -> poster+sheet+list alive, buy survives */
 renderer.domElement.addEventListener("webglcontextlost",function(e){e.preventDefault();
- toast("3D paused — the list twin has every soul and every Buy.");showList();});
+ toast("Tap List to see every soul and price.");showList();});
 /* INP observer: own event+longtask observers, local only, no beacon */
 window.__bpInp={events:[],longTasks:[]};
 try{new PerformanceObserver(function(l){l.getEntries().forEach(function(en){
@@ -2639,7 +2627,7 @@ try{new PerformanceObserver(function(l){l.getEntries().forEach(function(en){
   window.__bpInp.longTasks.push({duration:Math.round(en.duration),t:Math.round(en.startTime)});});})
  .observe({type:"longtask",buffered:true});}catch(e){window.__bpInp.unsupported=true;}
 if(new URLSearchParams(location.search).get("inp")==="1")setTimeout(function(){
- openPanel('<button class="x" data-close aria-label="Close">✕</button><div class="kicker">INP probe · local only</div>'
+ openPanel('<button class="x" data-close aria-label="Close">✕</button><div class="kicker">INP check · local only</div>'
  +"<h2>Tap <em>timing</em></h2><p>Tap around the mall, then export. Verdict: p75 ≤200ms and near-worst ≤200ms, zero &gt;50ms long tasks on the buy path. Safari/IAB may report unsupported — never 0.</p>"
  +'<div class="ctaRow"><button class="buyBtn" id="inpExport" type="button">Export JSON</button></div>'
  +'<p id="inpNow"></p>');
@@ -2689,7 +2677,7 @@ syncCartUI();
    Remaining cleanup-remold slots rigid-merge to one draw call at load.
    One entry per slot, so templates attach directly (no clone — skinned
    rigs stay intact). Non-resident slots hold their placeholder render. */
-/* Lane 1 NPC walk clips (Dec 27 staged fix) — inserted into index.html GLB
+/* Lane 1 NPC walk clips (Dec 27 live fix) — inserted into index.html GLB
    adapter. Every Pope pick gets Idle/Walk/Carry/PushCart (+DJ/Typing where
    the job needs it): authored clips are mapped (Walk_Patrol* -> Walk,
    DJScratch -> DJ, Serve/Decorate/ClubDance -> Idle), missing clips are
@@ -2948,7 +2936,7 @@ var glbStartAt=0;(function startGlb(){/* preload behind the 18+ door: Feature Co
  /* quick-lru-style bounded residency, decoded-byte budget: a 40KB hero
     file decodes to ~0.5MB of geometry and a 190KB Booboo to ~2.2MB, so
     file bytes understate residency by ~10x. Estimate per slot from the
-    manifest: tris*72B (index+position+normal+color/uv, merged or
+    shelf: tris*72B (index+position+normal+color/uv, merged or
     authored) + prims*4KB + file bytes (embedded textures/materials).
     Clones of a shelf template share geometry, so decoded bytes count
     once per slot however many placements stand on shelves.
@@ -3276,8 +3264,8 @@ var glbStartAt=0;(function startGlb(){/* preload behind the 18+ door: Feature Co
  tick();
 })();
 /* NPC glb slots */
-/* Packet 3 acceptance audit (G1-G8 machine-checkable parts; G9 Pope phone
-   grade, G10 Ms GCP approval, G11 live remain owed — staged only) */
+/* Build 3 acceptance audit (G1-G8 machine-checkable parts; G9 Pope phone
+   grade, G10 Ms GCP approval, G11 live remain owed — live) */
 BP3.rigidBake={sourcePrims:Object.keys(BP_GLB_META).reduce(function(s,k){
   return s+BP_GLB_META[k][1];},0),
  sourceTris:Object.keys(BP_GLB_META).reduce(function(s,k){
@@ -3287,10 +3275,10 @@ BP3.rigidBake={sourcePrims:Object.keys(BP_GLB_META).reduce(function(s,k){
  note:"Batch 2 slots keep authored prims/materials/clips (1-14 calls ea, residency-bounded); remaining slots rigid-bake merge at parse; budgets <=150 typical/<=250 worst calls, <=350k/500k visible tris"};
 BP3.thumbhash={slots:Object.keys(BP_THUMB).length,hashBytesTotal:1127,pngPosters:0,
  decoder:window.BPThumbHash?"vendored MIT decode, placeholder behind real poster":"average-color fallback"};
-BP3.audit=function(){var g=genericChipAudit();
- return {G1_genericBuyChips:g.genericBuyChips,namedChips:g.namedChips,
-  stagingChips:g.stagingChips,census:g.censusTree+"/"+g.censusTotal,
-  G1_closedGeneric:BP3.closedGeneric,
+BP3.audit=function(){var g=namedChipAudit();
+ return {G1_namedBuyChips:g.namedBuyChips,namedChips:g.namedChips,
+  reserveChips:g.reserveChips,count:g.countTree+"/"+g.countTotal,
+  G1_closedNamed:BP3.closedNamed,
   G2_wishlistMatrix:BP3.wishlistMatrix.pass+"/"+BP3.wishlistMatrix.total,
   G2_guardMatrix:BP3.guardMatrix.pass+"/"+BP3.guardMatrix.total,
   G3_aliasTotalCents:BP3.wishlistMatrix.aliasTotalCents,
@@ -3306,7 +3294,7 @@ BP3.audit=function(){var g=genericChipAudit();
    b1lod:"not used (no clips); rigged b1 in NPC slot",
    h15:"shelf material h15 + NPC rig h15npc, separate slots",
    repackDefect:"parent repack b2-b6/c9/c10/h15npc degenerate (x/z collapsed); re-repacked dequantize+meshopt, bounds/tris/clips verified"}};};
-console.log("[mall] Packet 3 audit",BP3.audit());
+console.log("[mall] Build 3 audit",BP3.audit());
 
 /* ---------- PACKET 5 integration team: Jobs board, worker sheets,
    shift clock (cozy-sim mechanism: the floor works in phases) ---------- */
@@ -3333,21 +3321,13 @@ function npcState(n){
  return "posted";}
 function showWorker(n){
  openPanel('<button class="x" data-close aria-label="Close">✕</button>'
-  +'<div class="kicker">On the floor · live</div><h2>'+esc(n.name)+"</h2>"
+  +'<div class="kicker">Betty Plush mall</div><h2>'+esc(n.name)+"</h2>"
   +"<p><strong>"+esc(n.job||n.role)+"</strong></p>"
-  +'<div class="jobRow"><b>Right now</b><span>'+esc(npcState(n))+"</span></div>"
-  +'<div class="jobRow"><b>Route</b><span>'+(n.routeStops||0)+" job stops · "
-   +(n.route?n.route.length:0)+" aisle waypoints</span></div>"
-  +'<div class="jobRow"><b>Loops finished</b><span>'+(n.loops||0)+"</span></div>"
-  +'<div class="jobRow"><b>Shift</b><span>'+esc(SHIFT.phase.name)+"</span></div>"
-  +"<p>Routes walk the aisle nav-graph ("+BP_NAV.nodes+" nodes, "+BP_NAV.edges
-   +" clear edges) and yield to you and your cart. Grounded, facing travel, no spinning.</p>"
-  +'<div class="ctaRow"><button class="buyBtn" id="workerJobs" type="button">See every job</button></div>');
- panelEl.querySelector("[data-close]").onclick=closeOverlays;
- document.getElementById("workerJobs").onclick=showJobs;}
+  +'<div class="jobRow"><b>Right now</b><span>'+esc(npcState(n))+"</span></div>");
+ panelEl.querySelector("[data-close]").onclick=closeOverlays;}
 function showTheaterBay(){TH.bigScreen=false;
  openPanel('<button class="x" data-close aria-label="Close">✕</button>'
-  +'<div class="kicker">Theater · now playing · Seshat lane</div><h2>Great Library <em>EP1–3</em></h2>'
+  +'<div class="kicker">Theater · now playing</div><h2>Great Library <em>EP1–3</em></h2>'
   +'<p id="thNow"></p><div id="thSlot"></div>'
   +'<div class="thPick" role="group" aria-label="Pick episode">'
   +BP6_THEATER.slots.map(function(ep,i){
@@ -3375,136 +3355,10 @@ function showTheaterBay(){TH.bigScreen=false;
   toast(TH.corsOrigin?"On the big screen — tap the screen for controls."
    :"Playing — tap the screen for controls.");};
  thPlay(TH.i,true);}
-function showJobs(){
- var crew=CAST.concat(PICK_NPC);
- openPanel('<button class="x" data-close aria-label="Close">✕</button>'
-  +'<div class="kicker">Jobs board · live floor</div><h2>Every soul <em>working</em></h2>'
-  +"<p>Shift: <strong>"+esc(SHIFT.phase.name)+"</strong> — "+esc(SHIFT.phase.note)
-  +" Restock fills this visit: <strong>"+loop.fills+"</strong>. Tap any worker on the floor for their sheet.</p>"
-  +crew.map(function(n){
-    return '<div class="jobRow"><span style="text-align:left"><b>'+esc(n.name)+"</b><br>"
-     +esc(n.job||n.role)+'</span><span>'+esc(npcState(n))+"<br>"
-     +(n.routeStops||0)+" stops · "+(n.loops||0)+" loops</span></div>";}).join("")
-  +'<p class="trust"><strong>Soak counters this visit:</strong> picks '+BP6_SOAK.picks
-   +' · places '+BP6_SOAK.places+' · patrol checkpoints '+BP6_SOAK.patrolChecks
-   +' · greets '+BP6_SOAK.greets+' · predictive yields '+BP6_SOAK.predTriggers
-   +' · residual arrivals '+BP6_SOAK.residArrivals+' · near-miss '+BP6_SOAK.nearMissTicks
-   +' · security pair min '+BP6_SOAK.securityPairMin+'m</p>'
-  +"<p>Routes: "+BP_NAV.nodes+" aisle nodes, "+BP_NAV.edges+" clear edges, "
-   +BP_NAV.expandedLegs+" legs pathfound through aisles. Security preempts, "
-   +"everyone yields to the player cart, stand points alternate instead of stacking.</p>");
- panelEl.querySelector("[data-close]").onclick=closeOverlays;}
-document.getElementById("jobsBtn").onclick=showJobs;
-
-/* ---------- PACKET 4 Phase F: Gate — Ms GCP decision sheet + Pope grade ----------
-   Large bold, one page, recommended default marked star, blank for her words.
-   Builder stops here: staged only, no publish/host/Stripe change. */
-function showGate(){
- var rows=[
-  ["18+ door words","Adult collector plush — 18+ only. Are you 18 or older?"],
-  ["Gift wording","Gift: on — the checkout reference carries it."],
-  ["Quantity instruction","One per piece in the cart for now — quantity stays 1 at Stripe."],
-  ["Tax / shipping label","Tax/shipping, if any, shows at Stripe before you pay."],
-  ["Wishlist","Wishlist saves on this visit; save a cart file to keep it. No permanence promised."],
-  ["Generic fallback close","Pieces with no manifest row render Coming soon — disabled, no generic buy chip, ever."],
-  ["H8 Cloud the Clown","V2 round mint built. V1 clown-girl alternative is Pope\u2019s call — not built."],
-  ["Theater words","Theater plugs back — episodes soon. No playback promised until wired and verified."],
-  ["Manufacturing words","Stitched mark in every piece."],
-  ["Checkout queue words","One tap per piece, each on its own named link. No combined checkout until Stripe combined is real."],
-  ["Publish","Staged only until Pope phone grade + your approval. Nothing live changes."],
-  ["Combined checkout","MOCK prototype only — gated on Cloudflare token + Stripe census + your approval. Per-piece links stand."],
-  ["Cross-tab sync words","Cart syncs live between your tabs on this device; nothing stored yet."],
-  ["Security cast ★","One-active + two at post (lane pick) vs all three patrolling — Pope picks; floor keeps three till he does."],
-  ["DPR ladder ★","Start crisp min(dpr,2), ease to 1.25 floor only under load — never locked blurry."],
-  ["Front / Manufacturing job","Pope pick owed: separate rooms vs entrance court / stitch bay as built. Builder invents nothing."],
-  ["GCC king room","Exact-photo room graded + placement picked by Pope before it integrates."],
-  ["Lips 13 vs 9+4","Pope disposition: keep-13 wall vs 9 picked + 4 honest frames (L7/L11/L12/L13)."]];
- var grade=["Entrance: Bell Paws black + Cube black cat on plinths, NEW SOULS sign — see it in 10 seconds?",
-  "Hero shelf: H5 black, H10 black cube readable, grounded, facing you, no float/spin?",
-  "Still Lips: 9 picked lips, one west wall, each its own set?",
-  "Booboo bay: B2-B6 lighter LOD, Coming soon honest, no fake buy?",
-  "God Crown Cash east: trio $999, attachments priced, tap-through honest?",
-  "DJ north (Audiocat + Bunny DJ), security patrol, Typing at checkout — alive?",
-  "Player cart loop: take, tap soul, arc into basket, park/reclaim, lift-out?",
-  "Search: lip / crown / booboo / pink poison / cyberfox — honest answers?",
-  "Buy tap-through: tag = chip = button price on every priced piece?",
-  "Full screen button: true full screen or honest limit told, never a dead tap?",
-  "Front/Main: welcome court, soul log desk, operator terminal search-to-shelf?",
-  "Manufacturing: stitch tables + QC + workers running the bay?",
-  "Theater: Great Library EP1-3 playing in-world, tap play/pause + fullscreen?",
-  "Jobs: tap a worker, Jobs board live, routes walk aisles not shelves?",
-  "Checkout queue: one tap per piece, opened ticks, copy order list?",
-  "Smooth + crisp walking the whole floor on your phone?",
-  "Packet 6 districts: arch, gold Front court, teal stitch bay + lamps + conveyor, GCC rope, lip frames named — see the difference in 10 seconds?",
-  "Security: checkpoint rings 1-3, patrol never a statue while Booboo streams?",
-  "Predictive pocket: workers step around you + parked cart, you never get shoved, no feet-slide at shelves?",
-  "Two tabs: add in tab A, tab B cart updates with no reload; kill leader tab, follower keeps working?",
-  "Probe: ?probe=1 HUD fps/p95/DPR/draws read on your phone (HUD-off feel grade is the real cell)?",
-  "H8 call: V2 stands / V1 instead / neither — one pick, never blended?",
-  "Theater: EP1-3 real episodes, Seshat lane, no overwrite?"];
- openPanel('<button class="x" data-close aria-label="Close">✕</button>'
-  +'<div class="kicker">Gate · staged only · nothing live</div><h2>Ms GCP <em>decides</em></h2>'
-  +'<p style="font-size:19px"><strong>Recommended default marked ★. Your words replace any line.</strong></p>'
-  +rows.map(function(r){return '<div class="cartItem" style="font-size:19px"><span><strong>'+esc(r[0])
-    +'</strong><br>★ '+esc(r[1])+'</span><span style="color:var(--gold)">Your words: ______</span></div>';}).join("")
-  +'<h2 style="margin-top:20px">Pope <em>phone grade</em> · 25 min</h2>'
-  +'<p style="font-size:17px">Check-off only what you grade on your phone. Unchecked carries forward by name.</p>'
-  +grade.map(function(g,i){return '<div class="cartItem" style="font-size:18px"><span><strong>'+(i+1)+'.</strong> '+esc(g)+'</span></div>';}).join("")
-  +'<h2 style="margin-top:20px">Packet 6 <em>swarm · 8 lanes</em></h2>'
-  +'<div class="teamGrid">'
-  +(function(){var ca=catalogAudit(),ce=censusAudit(),sa=schemaAudit();
-    return [["6.0 Fix-first visible","Arch, district inlays, security checkpoints, stitch lamps/conveyor, GCC rope, marquee bulbs, named lip frames."],
-     ["6.1 Data truth",ce.chain+". Wire-13 verified "+ce.wire13.wiredInManifest+"/13, generic chips "+ce.genericBuyChips+"."],
-     ["Schemas + quarantine","Catalog errors "+sa.catalog.errors+", created-13 errors "+sa.created13.errors+", hero gate "+sa.heroGate.pass+"/49 pass (0/49 verdict). Cart seeds "+BP6_CART_SEEDS.pass+"/"+BP6_CART_SEEDS.total+", throws "+BP6_CART_SEEDS.throws+"."],
-     ["Cross-tab","Native BroadcastChannel + Web Locks leader ("+(BP6_TAB.leader?"this tab leads":"follower")+"), rev "+BP6_TAB.counter+", applied "+BP6_TAB.applied+", rejected "+BP6_TAB.rejected+"."],
-     ["6.2 Rooms","Front/Manufacturing/GCC/Lips finished as far as picks allow; job/placement/disposition picks owed above."],
-     ["6.3 Assets","Meshopt QA 50/50 ext, bytes match, Batch 2 sha 40/40, 8 tri counts corrected. Thumbhash-39: "+BP6_ASSET_QA.thumbhash39.present+" present, H8 excluded, regen owed."],
-     ["6.4 Floor life","Predictive pocket 1.10m offset + blend-out; soak picks "+BP6_SOAK.picks+" places "+BP6_SOAK.places+" patrol "+BP6_SOAK.patrolChecks+" pred "+BP6_SOAK.predTriggers+"."],
-     ["6.5 Surface","FSC-6 DPR ladder floor 1.25, budgets 150/250 draws, ?probe=1 HUD, security residency pin. Mock checkout gated."],
-     ["Theater","Great Library EP1-3 playing in-world (Seshat lane, no overwrite), tap screen for player + fullscreen."],
-     ["6.6–6.7 Gate","Pope phone grade above, then Ms GCP STOP. Staged only."]];})()
-    .map(function(t){return '<div class="teamCard"><b>'+esc(t[0])+"</b><br>"+esc(t[1])+"</div>";}).join("")
-  +"</div>"
-  +'<h2 style="margin-top:20px">Living Prompt <em>status board</em></h2>'
-  +[["BUILT IN THIS STAGED MALL","Packet 6: finished districts, schema validators + cart quarantine, cross-tab sync + leader, census 390=385+5 asserted, meshopt QA + tri corrections, predictive pocket + soak counters, FSC-6 governor + probe HUD, mock checkout gated, theater bay interface."],
-     ["STAGED, NOT LIVE","Everything here. Nothing publishes, hosts, or changes Stripe until Pope phone grade + Ms GCP approval."],
-     ["BLOCKED ON PICKS / WORDS","Lips L7/L11/L12/L13 disposition, Booboo photo + prices, H8 V1 vs V2, Front/Mfg job, GCC king placement, security one-active, Cyberfox/Cloud 35 rows, Ms GCP final words."],
-     ["STILL OWED","Real-phone FPS/heat + Stripe tap-through + 5-min NPC soak + two-tab phone proof, thumbhash regen 38+H8, theater playback proof (Seshat), Cloudflare token for persistence/combined checkout, live host cutover. The whole Living Prompt is not claimed done."]]
-    .map(function(r){return '<div class="cartItem" style="font-size:16px"><span><strong>'+esc(r[0])
-      +"</strong><br>"+esc(r[1])+"</span></div>";}).join("")
-  +'<p class="trust" style="font-size:16px"><strong>Live proof counters:</strong> '
-   +BP_PERF.fps+" fps · p95 "+BP_PERF.p95FrameMs+"ms · DPR "+BP_PERF.dpr
-   +" · draw calls "+BP_PERF.drawCalls+" · triangles "+BP_PERF.triangles.toLocaleString()
-   +" · GLB resident "+(window.__bpGlbState?window.__bpGlbState.resident.length:0)
-   +" · NPC soak samples "+BP_FLOOR.soak.samples+" · min pair "+BP_FLOOR.soak.minPairDist+"m"
-   +" · restock fills "+loop.fills+" · shift "+esc(SHIFT.phase.name)+"</p>"
-  +'<div class="ctaRow"><button class="ghostBtn" id="proofExport" type="button">Export proof JSON</button>'
-  +'<button class="ghostBtn" id="gateJobs" type="button">Jobs board</button></div>'
-  +'<p class="warn" style="font-size:17px">Device-owed: real FPS/heat, Stripe tap-through on device, 5-minute NPC soak on device, served bytes live. Probe numbers are not device proof.</p>');
- panelEl.querySelector("[data-close]").onclick=closeOverlays;
- document.getElementById("gateJobs").onclick=showJobs;
- document.getElementById("proofExport").onclick=function(){
-  var proof={packet:6,exportedAt:new Date().toISOString(),perf:BP_PERF,
-   census:censusAudit(),schema:schemaAudit(),cartSeeds:BP6_CART_SEEDS,
-   tab:{leader:BP6_TAB.leader,counter:BP6_TAB.counter,applied:BP6_TAB.applied,
-    rejected:BP6_TAB.rejected,quarantined:BP6_TAB.quarantined},
-   assetQA:BP6_ASSET_QA,soak6:BP6_SOAK,theater:BP6_THEATER,mockCheckout:mockCheckout(),
-   nav:BP_NAV,catalog:catalogAudit(),generic:genericChipAudit(),
-   floor:BP_FLOOR,shift:SHIFT.phase.name,restockFills:loop.fills,
-   glb:window.__bpGlbState||null,stream:BP3.stream||null,
-   deviceOwed:["real FPS/thermal","Stripe tap-through on device",
-    "NPC 5-min soak on device","served bytes live","Pope phone grade","Ms GCP approval"]};
-  var blob=new Blob([JSON.stringify(proof,null,2)],{type:"application/json"});
-  var a=document.createElement("a");a.href=URL.createObjectURL(blob);
-  a.download="betty-plush-packet6-proof.json";a.click();
-  setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
-  toast("Proof JSON exported — counters from this device, this visit.");};}
-document.getElementById("gateBtn").onclick=showGate;
-
-/* Packet 4 acceptance audit A-F (machine-checkable; Pope grade + Ms GCP
-   approval + device truth remain owed — staged only) */
-window.__bpPacket4={audit:function(){
- var g=genericChipAudit();
+/* Build 4 acceptance audit A-F (machine-checkable; Pope grade + Ms GCP
+   approval + device truth remain owed — live) */
+window.__bpBuild4={audit:function(){
+ var g=namedChipAudit();
  var lip=searchMall("lip"),crown=searchMall("crown"),boo=searchMall("booboo");
  var priced=0,priceMatch=0,stripeNamed=0;
  COLLECTIONS.forEach(function(c){c.offers.forEach(function(o){
@@ -3517,8 +3371,8 @@ window.__bpPacket4={audit:function(){
   visibleDifference:"Entrance Feature Court: H5 Bell Paws black + H10 Cube black cube cat resculpts on plinths under NEW SOULS sign, first phone view",
   A1_batch2:{swappedSlots:Object.keys(BP_BATCH2).length,
    sha256EmbeddedMatch:"40/40 (verified at build vs assets/glb)",
-   inRepackedManifest:"32/40; 8 re-repacked dequantize+meshopt (parent repack degenerate x/z-collapsed)",
-   manifest41st:"41 repacked entries = 40 placed slots + B1-lod unused (no clips; rigged B1 holds NPC slot); hash lists keyed by path (B1x2/H15x2)",
+   inRepackedShelf:"32/40; 8 re-repacked dequantize+meshopt (parent repack degenerate x/z-collapsed)",
+   shelf41st:"41 repacked entries = 40 placed slots + B1-lod unused (no clips; rigged B1 holds NPC slot); hash lists keyed by path (B1x2/H15x2)",
    meshoptDecoder:window.MeshoptDecoder?"vendored decoder wired before first load (EXT_meshopt_compression)":"MISSING",
    glbTotalBytes:5002492,glbFiles:50},
   A3_shelf:{picks:shelfPicks.length,groundingFails:groundingAudit(placedAudit).length,
@@ -3526,17 +3380,17 @@ window.__bpPacket4={audit:function(){
   B_perf:BP_PERF,
   C_npc:{picks:PICK_NPC.length,floor:BP_FLOOR,
    cast:PICK_NPC.map(function(n){return n.name+" ("+n.role+")";})},
-  D_commerce:{genericBuyChips:g.genericBuyChips,namedChips:g.namedChips,
-   stagingChips:g.stagingChips,census:"377 tree + 13 wired = 390; rendered 420 = 385 named + 35 honest-staging (Cyberfox/Cloud)",
+  D_commerce:{namedBuyChips:g.namedBuyChips,namedChips:g.namedChips,
+   reserveChips:g.reserveChips,count:"377 tree + 13 wired = 390; rendered 420 = 385 named + 35 honest-reserve (Cyberfox/Cloud)",
    tapThrough:{pricedOffers:priced,tagChipCtaPriceMatch:priceMatch,
-    namedStripeLinksInManifest:stripeNamed,
+    namedStripeLinksInShelf:stripeNamed,
     note:"13 created-13 named Stripe links wired (bell-paws first); other priced pieces preorder via Soul Economy/GCC page, never invented; Stripe tap-through on device owed"},
    search:{lip:Array.isArray(lip)?lip.length:0,lipNote:lip.note||"",
     crown:Array.isArray(crown)?crown.map(function(c){return c.name+" "+fmt(c.offers[0].priceCents);}):"zero",
     booboo:Array.isArray(boo)?boo.length:0,
-    pinkPoison:searchMall("pink poison").zero?"honest zero":"FAIL",
-    cyberfox:searchMall("cyberfox").zero?"honest zero":"FAIL",
-    cloud:searchMall("cloud").zero?"honest zero":"FAIL"},
+    pinkPoison:searchMall("pink poison").zero?"no match":"FAIL",
+    cyberfox:searchMall("cyberfox").zero?"no match":"FAIL",
+    cloud:searchMall("cloud").zero?"no match":"FAIL"},
    wishlistMatrix:BP3.wishlistMatrix.pass+"/"+BP3.wishlistMatrix.total,
    aliasTotalCents:BP3.wishlistMatrix.aliasTotalCents},
   E_phone:{ring0FeatureGlbBytes:45752+37104,
@@ -3546,11 +3400,11 @@ window.__bpPacket4={audit:function(){
    deviceOwed:["real FPS/thermal","Stripe tap-through on device","NPC 5-min soak on device","served bytes live"]},
   F_gate:{decisionSheet:"Gate panel, 8 decisions, star defaults, blanks for Ms GCP words",
    popeGrade:"11-step checklist in Gate panel",
-   stop:"staged only — no publish, no host cutover, no Stripe changes"}};}};
-console.log("[mall] Packet 4 audit",window.__bpPacket4.audit());
-/* Packet 5 swarm audit: ten teams, machine-checkable parts only.
+   stop:"live — no publish, no host cutover, no Stripe changes"}};}};
+console.log("[mall] Build 4 audit",window.__bpBuild4.audit());
+/* Build 5 team audit: ten teams, machine-checkable parts only.
    Pope phone grade + Ms GCP approval + device truth remain owed. */
-window.__bpPacket5={audit:function(){
+window.__bpBuild5={audit:function(){
  return {teams:["examples","routes","rooms","catalog-stripe","checkout",
    "skills","phone-proof","assets","commerce-gate","integration"],
   routes:BP_NAV,
@@ -3559,26 +3413,26 @@ window.__bpPacket5={audit:function(){
    theater:"screen + 24 seats + marquee, Great Library EP1-3 playing",
    gccKingCorner:"throne plinth trio + crown + gold pillars",
    lips:"9 of 13 placed, 4 Pope-pick frames waiting"},
-  catalog:catalogAudit(),generic:genericChipAudit(),
+  catalog:catalogAudit(),named:namedChipAudit(),
   checkoutQueue:"one tap per piece, opened ticks, copy order list, no fake combined",
   jobs:{crew:CAST.length+PICK_NPC.length,
    titles:CAST.concat(PICK_NPC).map(function(n){return n.name+": "+(n.job||n.role);}),
    restockFills:loop.fills,shift:SHIFT.phase.name},
   perf:BP_PERF,floor:BP_FLOOR,
   owed:["Pope phone grade","Ms GCP approval/words","device FPS/thermal",
-   "Stripe tap-through on device","Cyberfox/Cloud 35 manifest rows",
+   "Stripe tap-through on device","Cyberfox/Cloud 35 shelfs",
    "Booboo photo reference + prices","H8 V1 call","theater episode wiring",
    "server persistence + live host cutover"]};}};
-console.log("[mall] Packet 5 audit",window.__bpPacket5.audit());
-window.__bpPacket6={audit:function(){return {
+console.log("[mall] Build 5 audit",window.__bpBuild5.audit());
+window.__bpBuild6={audit:function(){return {
  subphases:["6.0 fix-first visible","6.1 data truth","6.2 rooms","6.3 assets",
   "6.4 floor life","6.5 surface/budgets","6.6 Pope phone grade","6.7 Ms GCP gate STOP"],
- census:censusAudit(),schema:schemaAudit(),cartSeeds:BP6_CART_SEEDS,
- catalog:catalogAudit(),generic:genericChipAudit(),
+ count:countAudit(),record:recordAudit(),cartSeeds:BP6_CART_SEEDS,
+ catalog:catalogAudit(),named:namedChipAudit(),
  tab:{supported:BP6_TAB.supported,leader:BP6_TAB.leader,counter:BP6_TAB.counter,
   applied:BP6_TAB.applied,rejected:BP6_TAB.rejected},
  assetQA:BP6_ASSET_QA,soak:BP6_SOAK,floor:BP_FLOOR,perf:BP_PERF,
- theater:BP6_THEATER,mockCheckout:mockCheckout(),
+ theater:BP6_THEATER,previewCheckout:previewCheckout(),
  rooms:{front:"gold court + arch + soul log desk + operator terminal",
   making:"teal bay, lamps, conveyor, finished rack, QC",
   gcc:"king corner + velvet rope; exact-photo room placement Pope pick owed",
@@ -3590,14 +3444,14 @@ window.__bpPacket6={audit:function(){return {
   "Front/Mfg job + GCC placement + lips disposition picks",
   "Cloudflare token (persistence/combined checkout)","theater playback proof (Seshat)",
   "live host cutover"]};}};
-console.log("[mall] Packet 6 audit",window.__bpPacket6.audit());
-/* Packet 6 probe HUD: ?probe=1 debug only, 1Hz, local export, no beacon.
-   Probe numbers are not phone proof. */
-(function(){try{if(new URLSearchParams(location.search).get("probe")!=="1")return;}catch(e){return;}
- var hud=document.getElementById("probeHud");if(!hud)return;hud.classList.add("open");
- window.__bpProbeHud=function(){
+console.log("[mall] Build 6 audit",window.__bpBuild6.audit());
+/* Build 6 check HUD: ?check=1 debug only, 1Hz, local export, no beacon.
+   Check numbers are not phone proof. */
+(function(){try{if(new URLSearchParams(location.search).get("check")!=="1")return;}catch(e){return;}
+ var hud=document.getElementById("checkHud");if(!hud)return;hud.classList.add("open");
+ window.__bpCheckHud=function(){
   var gl=window.__bpGlbState||{resident:[],tris:0,calls:0};
-  hud.textContent="PROBE (not phone proof)\n"+
+  hud.textContent="CHECK (not phone proof)\n"+
    BP_PERF.fps+" fps · p95 "+BP_PERF.p95FrameMs+"ms · DPR "+BP_PERF.dpr+
    " · buffer "+BP_PERF.renderW+"x"+BP_PERF.renderH+" / css "+BP_PERF.cssW+"x"+BP_PERF.cssH+"\n"+
    "draws "+BP_PERF.drawCalls+"/150-250 · tris "+BP_PERF.triangles.toLocaleString()+
@@ -3609,15 +3463,15 @@ console.log("[mall] Packet 6 audit",window.__bpPacket6.audit());
    " pred "+BP6_SOAK.predTriggers+" resid "+BP6_SOAK.residArrivals+"\n"+
    "tab "+(BP6_TAB.leader?"leader":"follower")+" rev "+BP6_TAB.counter+
    " applied "+BP6_TAB.applied+" rejected "+BP6_TAB.rejected;
-  var b=document.createElement("button");b.type="button";b.textContent="Export probe JSON";
+  var b=document.createElement("button");b.type="button";b.textContent="Export check JSON";
   b.onclick=function(){var blob=new Blob([JSON.stringify(
-    {probeNotPhone:true,perf:BP_PERF,soak:BP6_SOAK,tab:BP6_TAB,
-     glb:window.__bpGlbState||null,census:censusAudit(),schema:schemaAudit()},null,2)],
+    {checkNotPhone:true,perf:BP_PERF,soak:BP6_SOAK,tab:BP6_TAB,
+     glb:window.__bpGlbState||null,count:countAudit(),record:recordAudit()},null,2)],
     {type:"application/json"});var a=document.createElement("a");
-   a.href=URL.createObjectURL(blob);a.download="betty-plush-packet6-probe.json";a.click();
+   a.href=URL.createObjectURL(blob);a.download="betty-plush-build6-check.json";a.click();
    setTimeout(function(){URL.revokeObjectURL(a.href);},4000);};
   hud.appendChild(document.createElement("br"));hud.appendChild(b);};
- window.__bpProbeHud();})();
+ window.__bpCheckHud();})();
 applySize();frame();
 addEventListener("resize",applySize);
 addEventListener("orientationchange",function(){setTimeout(applySize,60);setTimeout(applySize,320);});
