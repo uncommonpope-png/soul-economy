@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>God Crown Cash Room</title>
+<style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#05030b;font-family:Arial}
+canvas{display:block;touch-action:none}
+#title{position:fixed;top:14px;left:14px;z-index:5;color:#ffd76a;font-weight:bold;font-size:15px;letter-spacing:3px;text-shadow:0 0 12px #ff20c8}
+#hint{position:fixed;top:40px;left:14px;z-index:5;color:#bffcff;font-size:12px}
+#controls{position:fixed;bottom:14px;left:14px;max-width:52vw;z-index:6;background:#080a18dd;color:#fff;padding:10px 12px;border:1px solid #14eaff;border-radius:12px;font-size:12px}
+#controls button{background:#1a0b2e;color:#ffd76a;border:1px solid #ffd76a;border-radius:8px;padding:6px 10px;font-weight:bold}
+#toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);z-index:7;background:#080a18ee;color:#ffd76a;border:1px solid #ff20c8;border-radius:12px;padding:10px 16px;font-weight:bold;display:none;text-align:center}
+#joy{position:fixed;right:22px;bottom:26px;width:118px;height:118px;border-radius:50%;border:2px solid #14eaff;background:#14eaff22;z-index:6;touch-action:none}
+#stick{position:absolute;left:34px;top:34px;width:50px;height:50px;border-radius:50%;background:#ff20c8aa;border:2px solid #ffd76a}
+</style></head><body>
+<div id="title">GOD CROWN CASH · SOUL ECONOMY</div>
+<div id="hint">Drag to look · WASD / joystick to walk · tap the glowing panels</div>
+<div id="toast"></div>
+<div id="controls">ROUGHNESS <input id="roughness" type="range" min="0.05" max="1" step="0.05" value="0.2">
+<button id="pause">Pause</button> <button id="view">Orbit view</button></div>
+<div id="joy"><div id="stick"></div></div>
+<script src="three.min.js"></script>
+<script>
+// Pope's exact ChatGPT code as the base, walkable + spec enrichments.
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x05030b);
+scene.fog=new THREE.FogExp2(0x080514,0.012);
+const camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,0.1,1000);
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));
+renderer.shadowMap.enabled=true;document.body.appendChild(renderer.domElement);
+const gold=new THREE.MeshStandardMaterial({color:0xe8b93e,metalness:0.85,roughness:0.2,emissive:0x442a00,emissiveIntensity:.35});
+const black=new THREE.MeshStandardMaterial({color:0x14101f,metalness:0.5,roughness:0.3});
+const marble=new THREE.MeshStandardMaterial({color:0x0b0b14,metalness:0.7,roughness:0.15});
+const pink=new THREE.MeshStandardMaterial({color:0xff20c8,emissive:0xff20c8,emissiveIntensity:2,metalness:0.3,roughness:0.2});
+const cyan=new THREE.MeshStandardMaterial({color:0x14eaff,emissive:0x14eaff,emissiveIntensity:2,metalness:0.3,roughness:0.2});
+scene.add(new THREE.HemisphereLight(0xcfd8ff,0x2a0a33,1.15));
+const light=new THREE.DirectionalLight(0xffd88a,1.6);light.position.set(5,10,7);scene.add(light);
+const pinkLight=new THREE.PointLight(0xff20c8,2.2,26);pinkLight.position.set(-5,5,0);scene.add(pinkLight);
+const blueLight=new THREE.PointLight(0x14eaff,2.2,26);blueLight.position.set(5,5,-3);scene.add(blueLight);
+const crownLight=new THREE.PointLight(0xffd76a,1.8,18);crownLight.position.set(0,6.5,-1);scene.add(crownLight);
+function box(w,h,d,mat,x,y,z){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;scene.add(o);return o;}
+// ROOM (exact)
+box(18,.3,16,marble,0,-.2,0);box(18,9,.2,black,0,4.3,-8);box(.2,9,16,black,-9,4.3,0);box(.2,9,16,black,9,4.3,0);box(18,.2,16,black,0,8.8,0);
+box(18,.12,.12,gold,0,8.55,-7.85);box(18,.12,.12,gold,0,.15,-7.85);
+function ring(r,mat,y){const m=new THREE.Mesh(new THREE.TorusGeometry(r,.04,12,100),mat);m.rotation.x=Math.PI/2;m.position.y=y;scene.add(m);}
+ring(7.5,pink,.02);ring(6.2,cyan,.03);ring(3.2,gold,.04);
+// CITY WINDOWS (back wall skyline)
+(function(){const c=document.createElement('canvas');c.width=1024;c.height=320;const x=c.getContext('2d');
+const g=x.createLinearGradient(0,0,0,320);g.addColorStop(0,'#0a0620');g.addColorStop(1,'#1c0b38');x.fillStyle=g;x.fillRect(0,0,1024,320);
+x.fillStyle='#fff';for(let i=0;i<140;i++)x.fillRect(Math.random()*1024,Math.random()*130,2,2);
+x.fillStyle='#ffd76a';x.beginPath();x.arc(880,58,26,0,7);x.fill();
+for(let bx=0;bx<1024;){const bw=38+Math.random()*60,bh=110+Math.random()*190;x.fillStyle='#07040f';x.fillRect(bx,320-bh,bw,bh);
+for(let wy=320-bh+10;wy<306;wy+=15)for(let wx=bx+6;wx<bx+bw-8;wx+=13){if(Math.random()>.45){x.fillStyle=['#ffd76a','#14eaff','#ff20c8'][Math.floor(Math.random()*3)];x.fillRect(wx,wy,6,8);}}
+bx+=bw+4;}
+const t=new THREE.CanvasTexture(c);const win=new THREE.Mesh(new THREE.PlaneGeometry(16,5),new THREE.MeshBasicMaterial({map:t}));
+win.position.set(0,5.1,-7.88);scene.add(win);
+for(let i=-2;i<=2;i++)box(.14,5,.1,gold,i*3.2,5.1,-7.82);})();
+// 2-2-2 INSCRIPTION
+(function(){const c=document.createElement('canvas');c.width=1024;c.height=128;const x=c.getContext('2d');
+x.fillStyle='#080a18';x.fillRect(0,0,1024,128);x.fillStyle='#ffd76a';x.font='bold 58px Arial';x.textAlign='center';
+x.shadowColor='#ff20c8';x.shadowBlur=22;x.fillText('Twice Is Always Nice — 2-2-2',512,84);
+const p=new THREE.Mesh(new THREE.PlaneGeometry(9,1.12),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c)}));
+p.position.set(0,2.1,-7.86);scene.add(p);})();
+// THRONE / COMMAND DESK (exact) + GCC
+box(4.5,1.1,1.5,black,0,1,1);box(4.6,.12,1.6,gold,0,1.6,1);box(1.2,2,.25,gold,0,2.5,2);box(1,1.7,.15,black,0,2.6,2.2);
+(function(){const c=document.createElement('canvas');c.width=512;c.height=128;const x=c.getContext('2d');
+x.fillStyle='#0a0616';x.fillRect(0,0,512,128);x.fillStyle='#ffd76a';x.font='bold 84px Arial';x.textAlign='center';
+x.shadowColor='#ffd76a';x.shadowBlur=18;x.fillText('G C C',256,94);
+const p=new THREE.Mesh(new THREE.PlaneGeometry(2.6,.65),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c)}));
+p.position.set(0,1.02,0.24);scene.add(p);})();
+// FLOATING GOLD CROWN (exact + pink hearts)
+const crown=new THREE.Group();scene.add(crown);crown.position.set(0,5.5,-1);
+const band=new THREE.Mesh(new THREE.TorusGeometry(1.25,.14,16,64),gold);band.rotation.x=Math.PI/2;crown.add(band);
+const base=new THREE.Mesh(new THREE.CylinderGeometry(1.1,1.25,.2,48),gold);base.position.y=-.1;crown.add(base);
+function heart(s){const sh=new THREE.Shape();sh.moveTo(0,.3*s);sh.bezierCurveTo(0,.55*s,-.5*s,.55*s,-.5*s,.25*s);
+sh.bezierCurveTo(-.5*s,0,0,-.15*s,0,-.45*s);sh.bezierCurveTo(0,-.15*s,.5*s,0,.5*s,.25*s);sh.bezierCurveTo(.5*s,.55*s,0,.55*s,0,.3*s);
+return new THREE.ExtrudeGeometry(sh,{depth:.14*s,bevelEnabled:false});}
+for(let i=0;i<8;i++){const a=i*Math.PI/4;
+const spike=new THREE.Mesh(new THREE.ConeGeometry(.22,.95,5),gold);spike.position.set(Math.cos(a)*1.05,.45,Math.sin(a)*1.05);crown.add(spike);
+const gem=i%2?new THREE.Mesh(heart(.55),pink):new THREE.Mesh(new THREE.SphereGeometry(.16,16,16),cyan);
+gem.position.set(Math.cos(a)*1.05,.95,Math.sin(a)*1.05);gem.lookAt(Math.cos(a)*3,.95,Math.sin(a)*3);crown.add(gem);}
+const centerGem=new THREE.Mesh(heart(1.1),pink);centerGem.position.y=.35;crown.add(centerGem);
+// SOUL ECONOMY GLOBE (exact + particles)
+const globe=new THREE.Group();scene.add(globe);globe.position.set(-4,4,-3);
+globe.add(new THREE.Mesh(new THREE.SphereGeometry(1.05,40,40),
+new THREE.MeshStandardMaterial({color:0x125c91,metalness:.4,roughness:.2,emissive:0x0877bb,emissiveIntensity:.9})));
+const orbit=new THREE.Mesh(new THREE.TorusGeometry(1.5,.035,12,80),cyan);orbit.rotation.x=1;globe.add(orbit);
+const orbit2=new THREE.Mesh(new THREE.TorusGeometry(1.3,.035,12,80),pink);orbit2.rotation.y=1;globe.add(orbit2);
+(function(){const n=260,pos=new Float32Array(n*3);for(let i=0;i<n;i++){const a=Math.random()*6.28,r=1.5+Math.random()*.9;
+pos[i*3]=Math.cos(a)*r;pos[i*3+1]=(Math.random()-.5)*2.4;pos[i*3+2]=Math.sin(a)*r;}
+const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+globe.add(new THREE.Points(geo,new THREE.PointsMaterial({color:0x14eaff,size:.05})));})();
+// HOLOGRAM PANELS (exact five)
+function panel(x,y,z,title,sub,material){const grp=new THREE.Group();grp.position.set(x,y,z);scene.add(grp);
+grp.add(new THREE.Mesh(new THREE.BoxGeometry(2.7,1.5,.08),black));
+const edge=new THREE.Mesh(new THREE.BoxGeometry(2.5,.04,.05),material);edge.position.y=.65;grp.add(edge);
+const c=document.createElement('canvas');c.width=512;c.height=256;const ctx=c.getContext('2d');
+ctx.fillStyle='#080a18';ctx.fillRect(0,0,512,256);ctx.fillStyle='#ffd76a';ctx.font='bold 35px Arial';ctx.fillText(title,25,95);
+ctx.fillStyle='#14eaff';ctx.font='23px Arial';ctx.fillText(sub,25,150);
+const scr=new THREE.Mesh(new THREE.PlaneGeometry(2.5,1.25),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c)}));
+scr.position.z=.06;grp.add(scr);return grp;}
+const panels=[panel(-4.8,2.2,-2,'SOUL ECONOMY','HUMANITY · VALUE',cyan),
+panel(4.8,3.6,-2,'GOD CROWN CASH','POWER · LAND · COST',pink),
+panel(0,3.5,-5,'PROFIT LOVE TAX','THE LIVING EQUATION',gold),
+panel(-6,5.8,-5,'LIVING LIBRARY','BOOKS · IDEAS',cyan),
+panel(6,5.8,-5,'EMPATHY ESTATES','SOULS TO HOMES',pink)];
+// 8 CLICKABLE PANELS (right wall)
+const clickables=[];const names=['Books & Writing','Businesses & Income','Empathy Estates',"Gamer's Love Nest",'Blessed Eats','Giftington','Family & Legacy','Faithforge'];
+names.forEach((n,i)=>{const col=i%2,row=Math.floor(i/2);
+const c=document.createElement('canvas');c.width=384;c.height=160;const x=c.getContext('2d');
+x.fillStyle='#0a1230';x.fillRect(0,0,384,160);x.strokeStyle=i%2?'#ff20c8':'#14eaff';x.lineWidth=8;x.strokeRect(6,6,372,148);
+x.fillStyle='#ffd76a';x.font='bold 34px Arial';x.textAlign='center';
+const words=n.split(' ');x.fillText(words.slice(0,2).join(' '),192,72);x.fillText(words.slice(2).join(' '),192,118);
+const m=new THREE.Mesh(new THREE.PlaneGeometry(1.9,.8),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,opacity:.94}));
+m.position.set(8.82,5.6-row*1.25,-3.4+col*2.6);m.rotation.y=-Math.PI/2;m.userData.name=n;scene.add(m);clickables.push(m);});
+// SOFAS + crown pillows
+function sofa(x,z,ry){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;scene.add(g);
+const leather=new THREE.MeshStandardMaterial({color:0x17121f,metalness:.3,roughness:.55});
+function b(w,h,d,mat,px,py,pz){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);o.position.set(px,py,pz);g.add(o);}
+b(3,.55,1.1,leather,0,.45,0);b(3,1,.28,leather,0,1,.45);b(.35,.85,1.1,leather,-1.5,.75,0);b(.35,.85,1.1,leather,1.5,.75,0);
+b(.55,.55,.18,gold,-.8,.85,.25);b(.55,.55,.18,pink,.8,.85,.25);}
+sofa(-6.2,3.5,Math.PI/2);sofa(6.2,3.5,-Math.PI/2);
+// BOOKSHELVES (left wall)
+(function(){for(let s=0;s<2;s++){const z=-.5+s*3.4;box(.5,4.4,3,black,-8.6,2.2,z);
+for(let shelf=0;shelf<4;shelf++){box(.56,.08,2.9,gold,-8.6,.6+shelf*1.05,z);
+for(let i=0;i<11;i++){const cols=[0xff20c8,0x14eaff,0xffd76a,0x7b2ff7,0xffffff];
+box(.34,.72,.17,new THREE.MeshStandardMaterial({color:cols[(i+shelf+s)%5],emissive:cols[(i+shelf+s)%5],emissiveIntensity:.25}),-8.55,1.0+shelf*1.05,z-1.25+i*.25);}}}})();
+// HOURGLASS + crystals + plants
+const hg=new THREE.Group();hg.position.set(4.6,0,3.8);scene.add(hg);
+const glass=new THREE.MeshStandardMaterial({color:0x9beaff,transparent:true,opacity:.35,metalness:.1,roughness:.1});
+const hgTop=new THREE.Mesh(new THREE.ConeGeometry(.55,1,24),glass);hgTop.rotation.x=Math.PI;hgTop.position.y=1.85;hg.add(hgTop);
+const bot=new THREE.Mesh(new THREE.ConeGeometry(.55,1,24),glass);bot.position.y=.85;hg.add(bot);
+const sand=new THREE.Mesh(new THREE.ConeGeometry(.4,.5,24),gold);sand.position.y=.55;hg.add(sand);
+[2.45,.25].forEach(y=>{const d=new THREE.Mesh(new THREE.CylinderGeometry(.7,.7,.12,24),gold);d.position.y=y;hg.add(d);});
+const crystals=[];
+[[-6.5,-5.5,pink],[6.5,-5.5,cyan],[-7,6,cyan],[7,6,pink]].forEach(([x,z,m],i)=>{
+const cr=new THREE.Mesh(new THREE.OctahedronGeometry(.45),m);cr.position.set(x,3.4,z);scene.add(cr);crystals.push(cr);
+const pot=new THREE.Mesh(new THREE.CylinderGeometry(.42,.32,.6,16),gold);pot.position.set(x,.3,z);scene.add(pot);
+for(let i2=0;i2<6;i2++){const leaf=new THREE.Mesh(new THREE.ConeGeometry(.09,1.1,6),
+new THREE.MeshStandardMaterial({color:i%2?0x14eaff:0xff20c8,emissive:i%2?0x14eaff:0xff20c8,emissiveIntensity:.5}));
+leaf.position.set(x+Math.cos(i2)*.18,1.05,z+Math.sin(i2)*.18);leaf.rotation.z=Math.cos(i2)*.5;leaf.rotation.x=Math.sin(i2)*.5;scene.add(leaf);}});
+// CONTROLS: walk first-person + orbit toggle
+let mode='walk',yaw=.43,pitch=.14;const pos=new THREE.Vector3(3.4,1.7,6.4);
+let orbitA=0,orbitR=17;
+const keys={};addEventListener('keydown',e=>keys[e.key.toLowerCase()]=true);
+addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+let drag=null,moved=0;
+renderer.domElement.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};moved=0;});
+addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;moved+=Math.abs(dx)+Math.abs(dy);
+yaw-=dx*.0045;pitch=Math.max(-1.2,Math.min(1.2,pitch-dy*.0045));drag={x:e.clientX,y:e.clientY};});
+addEventListener('pointerup',e=>{if(drag&&moved<8)tap(e);drag=null;});
+const joy={x:0,y:0};const joyEl=document.getElementById('joy'),stick=document.getElementById('stick');let joyId=null;
+joyEl.addEventListener('pointerdown',e=>{joyId=e.pointerId;joyEl.setPointerCapture(joyId);joyMove(e);});
+joyEl.addEventListener('pointermove',e=>{if(e.pointerId===joyId)joyMove(e);});
+['pointerup','pointercancel'].forEach(ev=>joyEl.addEventListener(ev,()=>{joyId=null;joy.x=joy.y=0;stick.style.left='34px';stick.style.top='34px';}));
+function joyMove(e){const r=joyEl.getBoundingClientRect();let dx=e.clientX-(r.left+59),dy=e.clientY-(r.top+59);
+const len=Math.hypot(dx,dy);if(len>42){dx*=42/len;dy*=42/len;}joy.x=dx/42;joy.y=dy/42;
+stick.style.left=(34+dx)+'px';stick.style.top=(34+dy)+'px';}
+const ray=new THREE.Raycaster();
+function tap(e){const v=new THREE.Vector2((e.clientX/innerWidth)*2-1,-(e.clientY/innerHeight)*2+1);
+ray.setFromCamera(v,camera);const hit=ray.intersectObjects(clickables)[0];
+if(hit){const t=document.getElementById('toast');t.textContent=hit.object.userData.name;t.style.display='block';
+setTimeout(()=>t.style.display='none',2200);}}
+document.getElementById('roughness').addEventListener('input',e=>{gold.roughness=Number(e.target.value);black.roughness=Number(e.target.value);});
+let active=true;document.getElementById('pause').onclick=()=>active=!active;
+document.getElementById('view').onclick=e=>{mode=mode==='walk'?'orbit':'walk';e.target.textContent=mode==='walk'?'Orbit view':'Walk view';};
+const clock=new THREE.Clock();let frames=0;window.__gcc={frames:0,mode:()=>mode,pos:()=>pos.toArray()};
+function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
+if(active){crown.rotation.y=t*.35;crown.position.y=5.5+Math.sin(t*1.3)*.2;globe.rotation.y=t*.2;
+panels.forEach((p,i)=>{p.rotation.y=Math.sin(t*.3+i)*.05;});
+crystals.forEach((c,i)=>{c.rotation.y=t*(.6+i*.15);c.position.y=3.4+Math.sin(t*1.4+i)*.18;});
+hg.rotation.y=t*.25;}
+if(mode==='walk'){const sp=4.2*dt;let f=0,s=0;
+if(keys['w']||keys['arrowup'])f+=1;if(keys['s']||keys['arrowdown'])f-=1;
+if(keys['a']||keys['arrowleft'])s-=1;if(keys['d']||keys['arrowright'])s+=1;
+f+=-joy.y;s+=joy.x;
+pos.x+=(-Math.sin(yaw)*f+Math.cos(yaw)*s)*sp;
+pos.z+=(-Math.cos(yaw)*f-Math.sin(yaw)*s)*sp;
+pos.x=Math.max(-8.2,Math.min(8.2,pos.x));pos.z=Math.max(-7.2,Math.min(7.2,pos.z));
+// desk collision
+if(Math.abs(pos.x)<2.7&&pos.z>-.1&&pos.z<2.6)pos.z=pos.z<1.25?-.1:2.6;
+camera.position.copy(pos);
+camera.lookAt(pos.x-Math.sin(yaw)*Math.cos(pitch),pos.y+Math.sin(pitch),pos.z-Math.cos(yaw)*Math.cos(pitch));
+}else{orbitA+=dt*.12;camera.position.set(Math.sin(orbitA)*orbitR,8,Math.cos(orbitA)*orbitR);camera.lookAt(0,3,0);}
+renderer.render(scene,camera);window.__gcc.frames++;}
+animate();
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
+</script></body></html>
