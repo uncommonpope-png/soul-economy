@@ -115,7 +115,10 @@
     box-shadow: 0 0 34px rgba(255,32,200,.45);
   }
   #buyCard.show { display: block; }
-  #buyCard img { width: 100%; height: 210px; object-fit: cover; display: block; border: 1px solid rgba(255,215,106,.5); }
+  /* Contain, never cover: the whole plushie shows, letterboxed on plum */
+  #buyCard img { width: 100%; height: 252px; object-fit: contain; object-position: center;
+    display: block; padding: 8px; background: radial-gradient(circle at 50% 42%, #2a1145, #160826 75%);
+    border: 1px solid rgba(255,215,106,.5); }
   #buyCard h2 { margin: 12px 0 2px; font-size: 23px; line-height: 1.15; color: #ffd76a; }
   #buyCard .price { margin: 0; font-size: 26px; font-weight: 700; color: #ff7ad9; }
   #buyCard .ship { margin: 6px 0 12px; font-size: 13.5px; line-height: 1.45; color: #e8e4ff; }
@@ -148,7 +151,7 @@
     #enterPrompt { bottom: calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 218px); }
     #buyCard { left: 14px; right: 14px; width: auto; top: auto; transform: none;
       bottom: calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 218px); }
-    #buyCard img { height: 128px; }
+    #buyCard img { height: 176px; }
     #buyCard h2 { font-size: 20px; }
     #buyCard .price { font-size: 23px; }
   }
@@ -169,7 +172,7 @@
 </div>
 
 <p class="hint"><b>Drag</b> to look &nbsp;·&nbsp; <b>W A S D</b> / arrows to walk<br>
-<b>Tap a product</b> on the walls — or floating in the cosmos — to buy it.<br>
+<b>Next</b> tours the walls &nbsp;·&nbsp; <b>Tap a product picture</b> — or one floating in the cosmos — to buy it.<br>
 The arched doorway behind you leads to the <b>God Crown Cash Room</b>.</p>
 
 <div id="tourBar">
@@ -667,28 +670,39 @@ function createThroneRoom(THREE, scene, { position = [0,0,0], images = [], king 
   document.getElementById("buyClose").addEventListener("click", closeBuyCard);
 
   function panelTexture(p) {
-    var c = document.createElement("canvas"); c.width = 512; c.height = 640;
+    // Canvas matches the 3 x 3.75 wall plane exactly (0.8 aspect), and the
+    // picture is CONTAIN-fit inside a padded mat: the full plushie always
+    // shows, nothing cropped at the frame edges, whatever the photo's shape.
+    var c = document.createElement("canvas"); c.width = 640; c.height = 800;
     var g = c.getContext("2d");
-    g.fillStyle = "#160826"; g.fillRect(0, 0, 512, 640);
+    var bg = g.createRadialGradient(320, 330, 60, 320, 330, 560);
+    bg.addColorStop(0, "#2a1145"); bg.addColorStop(1, "#12061f");
+    g.fillStyle = bg; g.fillRect(0, 0, 640, 800);
     var tex = new THREE.CanvasTexture(c);
     tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
     var img = new Image();
     img.onload = function () {
-      var s = Math.min(512 / img.width, 492 / img.height);
+      var pad = 34, bandTop = 616;                 // mat padding + name/price band
+      var boxW = 640 - pad * 2, boxH = bandTop - pad - 14;
+      var s = Math.min(boxW / img.width, boxH / img.height);   // contain fit
       var w = img.width * s, h = img.height * s;
-      g.drawImage(img, (512 - w) / 2, (492 - h) / 2, w, h);
-      g.fillStyle = "#0a0618"; g.fillRect(0, 492, 512, 148);
-      g.fillStyle = "#ff20c8"; g.fillRect(0, 492, 512, 5);
+      var x = (640 - w) / 2, y = pad + (boxH - h) / 2;
+      g.fillStyle = "#0a0618"; g.fillRect(x - 6, y - 6, w + 12, h + 12);
+      g.drawImage(img, x, y, w, h);
+      g.strokeStyle = "rgba(255,215,106,.85)"; g.lineWidth = 3;
+      g.strokeRect(x - 6, y - 6, w + 12, h + 12);
+      g.fillStyle = "#0a0618"; g.fillRect(0, bandTop, 640, 800 - bandTop);
+      g.fillStyle = "#ff20c8"; g.fillRect(0, bandTop, 640, 6);
       g.textAlign = "center";
-      var size = 40;
+      var size = 46;
       g.font = "700 " + size + "px Georgia, serif";
-      while (g.measureText(p.name).width > 472 && size > 22) {
+      while (g.measureText(p.name).width > 590 && size > 26) {
         size -= 2; g.font = "700 " + size + "px Georgia, serif";
       }
       g.fillStyle = "#ffd76a";
-      g.fillText(p.name, 256, 492 + 58);
-      g.font = "700 44px Georgia, serif"; g.fillStyle = "#ff7ad9";
-      g.fillText("$" + p.price.toLocaleString("en-US"), 256, 492 + 118);
+      g.fillText(p.name, 320, bandTop + 72);
+      g.font = "700 54px Georgia, serif"; g.fillStyle = "#ff7ad9";
+      g.fillText("$" + p.price.toLocaleString("en-US"), 320, bandTop + 146);
       tex.needsUpdate = true;
     };
     img.src = p.img;
@@ -789,7 +803,9 @@ function createThroneRoom(THREE, scene, { position = [0,0,0], images = [], king 
     };
     tourLabel.textContent = (tourIndex + 1) + " / " + WALL_PRODUCTS.length + " · " +
       p.name.replace(/ Plushie$/, "").split(" — ")[0];
-    openBuyCard(p);
+    // Prev/Next is camera only: no buy card over the tour. The card opens
+    // only when the product picture (or a floating GLB) itself is tapped.
+    closeBuyCard();
   }
   document.getElementById("tourNext").addEventListener("click", function () { goTour(tourIndex + 1); });
   document.getElementById("tourPrev").addEventListener("click", function () { goTour(tourIndex - 1); });
