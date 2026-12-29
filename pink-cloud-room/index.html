@@ -148,8 +148,7 @@ const M=[
 ['Tyriq Towns','Ms GCP tells the story • 17:16',['#72bdf0','#f6c1e4'],'https://pub-c84f6a962e4e4d92824ed536c69c521c.r2.dev/tyriq-towns-full-1920x1080.mp4'],
 ['AI Thriller Ep. 1','The Collection of Souls',['#3b2a70','#e86fb4'],'https://pub-c84f6a962e4e4d92824ed536c69c521c.r2.dev/ai-thriller-episode-01-720p.mp4'],
 ['AI Thriller Ep. 2','The Collection of Souls',['#5b3a8e','#72bdf0'],'https://pub-c84f6a962e4e4d92824ed536c69c521c.r2.dev/ai-thriller-episode-02-720p.mp4'],
-['AI Thriller Ep. 3','The Collection of Souls',['#8e3a6e','#ffc7e6'],'https://pub-c84f6a962e4e4d92824ed536c69c521c.r2.dev/ai-thriller-episode-03-720p.mp4'],
-['Betty Plush Blocky Town','30-second test',['#ffa6d5','#aee0ff'],'https://pub-c84f6a962e4e4d92824ed536c69c521c.r2.dev/betty-plush-blocky-town-test-30s.mp4']];
+['AI Thriller Ep. 3','The Collection of Souls',['#8e3a6e','#ffc7e6'],'https://pub-c84f6a962e4e4d92824ed536c69c521c.r2.dev/ai-thriller-episode-03-720p.mp4']];
 const scr=paint(512,288,()=>{});let film=0,ft=0,playing=true;
 function frame(){const g=scr.c,m=M[film];grad(g,512,288,m[2]);g.fillStyle='#ffffff55';g.beginPath();g.arc(256,144,52,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.moveTo(238,112);g.lineTo(238,176);g.lineTo(292,144);g.fill();for(let i=0;i<5;i++)puff(g,(i*130+ft*14)%640-60,268,34,'#ffffffcc');
  g.fillStyle='#fff';g.shadowColor='#6b3f70';g.shadowBlur=6;g.font='bold 26px system-ui';g.fillText(m[0],16,34);g.shadowBlur=0;scr.needsUpdate=true}
@@ -236,7 +235,7 @@ resize();loop();
 // Seeded views/likes/comments are in-world dressing at user's direction.
 // Real comments: set COMMENTS_API to deployed Worker URL; until then local-only, labeled in UI.
 (function(){
-const COMMENTS_API=''; // e.g. https://pink-theater-comments.<acct>.workers.dev
+const COMMENTS_API='https://pink-theater-comments.uncommonpope.workers.dev'; // e.g. https://pink-theater-comments.<acct>.workers.dev
 const PRE='https://uncommonpope-png.github.io/soul-economy/betty-plush.html#bettyPreorder';
 const INFO=[
 {id:'souls',views:2847319,likes:96412,date:'Dec 23, 2026',runtime:'31:50',
@@ -287,14 +286,7 @@ const INFO=[
  comments:[
   ['@bettyplush222','Pinned: episode 3. Who has been signing for the souls? 👁️',1418,'3 days ago',1],
   ['@upstream','this is the episode. THIS is the one. the upstream reveal had me staring at the wall',876,'2 days ago'],
-  ['@collectionagency','Soul Collection Agency is not a metaphor in this show and that is terrifying',601,'1 day ago']]},
-{id:'blocky',views:428156,likes:15983,date:'Dec 27, 2026',runtime:'0:30 test',
- desc:"30-second Betty Plush blocky town test — Poe, Ms GCP and Booboo in blocky game-avatar style. Test clip, more if y'all want it.\n\nPreorder your soul: "+PRE,
- chapters:[[0,'Blocky town test']],
- comments:[
-  ['@bettyplush222','Pinned: 30-second test. More blocky town or nah? Tell us 👇',743,'1 day ago',1],
-  ['@blockypoe','blocky Poe with the mask is instantly iconic, make the series',428,'20 hours ago'],
-  ['@boobooblock','tiny Booboo in blocky town needs her own house with a pink roof',296,'11 hours ago']]}
+  ['@collectionagency','Soul Collection Agency is not a metaphor in this show and that is terrifying',601,'1 day ago']]}
 ];
 const fmt=n=>n>=1e6?(n/1e6).toFixed(1).replace(/\.0$/,'')+'M':n>=1e3?(n/1e3).toFixed(1).replace(/\.0$/,'')+'K':''+n;
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -408,15 +400,14 @@ window.__pinkWatch={render,INFO,sheet,btn};
 // Ambient chat + watching count are seeded in-world audience dressing (user direction).
 // Real chat input: local-only until COMMENTS_API Worker deployed (same API as comments).
 (function(){
-const CHAT_API=''; // set to comments Worker URL when deployed
+const CHAT_API='https://pink-theater-comments.uncommonpope.workers.dev'; // set to comments Worker URL when deployed
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const NAMES=['@ninjadogwatch','@pinkhoodiepoe','@SoulReceipts','@MarquitaWatches','@tealpantsfan','@broccoliceiling','@tellmytale','@greatlibrary','@ghostdogtruther','@MsGCPstan','@AlbanyAveKid','@shelfspace','@blockypoe','@ratletters','@fullscreenfrank','@boobooblock','@upstream','@oldladywitness'];
+const NAMES=['@ninjadogwatch','@pinkhoodiepoe','@SoulReceipts','@MarquitaWatches','@tealpantsfan','@broccoliceiling','@tellmytale','@greatlibrary','@ghostdogtruther','@MsGCPstan','@AlbanyAveKid','@shelfspace','@ratletters','@fullscreenfrank','@upstream','@oldladywitness'];
 const LINES={
  souls:['Booboo ate the RECEIPT 😭😭','small claims court vs Hell is crazy work','Poe coughing on beat again','the mask never moves and somehow he\'s still the most expressive one here','receipt with CEREAL. evidence never stood a chance','Booboo co-host era >>>','who else paused to read the shelf plushies'],
  kaleeb:['KALEEB IN THE BACK AGAIN 🐶💨','did yall see that backflip?? nobody in the scene reacted','Ms GCP so calm while a ghost dog does parkour','fullscreen edge to edge looks SO good on the big screen','counting hidden Kaleebs, I\'m at 23','Poe going ham, Kaleeb going ninja, Ms GCP unbothered. perfect trio','that deli shot!! the whole block is in here','he\'s behind the couch. HE\'S BEHIND THE COUCH'],
  tyriq:['BROCCOLI CEILING 🥦😭','Ms GCP telling this like she was THERE','tell my tale to save my tail!!','the old lady witness plot twist gets me every time','Poe reactions are carrying me','10 pounds in the ceiling is insane','water sip pause = elite storytelling'],
- thriller:['who is really in the warehouse though','every soul gets a shelf…','the camera only tells truth off-camera, I\'m stressed','saeculum cycle = 220 years, do the math','Profit Love Tax hierarchy is genius','nobody owns the book. NOBODY.'],
- blocky:['blocky Poe is iconic already','tiny Booboo needs a pink house in blocky town','30 seconds was NOT enough','make the series!!']};
+ thriller:['who is really in the warehouse though','every soul gets a shelf…','the camera only tells truth off-camera, I\'m stressed','saeculum cycle = 220 years, do the math','Profit Love Tax hierarchy is genius','nobody owns the book. NOBODY.']};
 const GENERIC=['this pink couch theater is the best seat in the house 🐰','popcorn ready, soul ready','Betty Plush 222 never misses','watching with everybody feels like a real theater','preorder link in the description yall 👆','the galaxy ceiling while we watch?? luxury','somebody pass the pink popcorn'];
 const css=document.createElement('style');css.textContent=`
 #chatBtn{background:#2b1a4d;color:#ffd9ef;border-color:#ff8fc7}
@@ -456,7 +447,6 @@ function movieKey(){
  if(src.includes('kaleeb'))return'kaleeb';
  if(src.includes('tyriq'))return'tyriq';
  if(src.includes('thriller'))return'thriller';
- if(src.includes('blocky'))return'blocky';
  return'souls';
 }
 let timer=null,lastLine='';
