@@ -3372,6 +3372,15 @@ import('./modules/mechanisms-phone.js').then(m=>{
  window.__integrator.wired.push('mechanisms-phone')})
  .catch(e=>{window.__integrator.failed.push('mechanisms-phone: '+e.message);console.warn('mechanisms-phone',e)});
 
+// ===== GUN STORE SOUL & STEEL INTO PHONE (Pope Dec 30 surgeon switch:
+// Everything Building guns into foundation; exact gun-store.js byte-copy
+// in modules/gun-store-exact.js, 11 hero guns buy/equip/ammo in phone
+// app, GLBs lazy on demand). CPL untouched, screen clean.
+import('./modules/gun-store-phone.js').then(m=>{
+ window.__gunStoreApp=m.installGunStorePhone();
+ window.__integrator.wired.push('gun-store-phone')})
+ .catch(e=>{window.__integrator.failed.push('gun-store-phone: '+e.message);console.warn('gun-store-phone',e)});
+
 // integrator ticker: sky v3/v4 + laneD update(time,dt,camera.position) + pink update/sync
 __wire('integrator-ticker',()=>{
  let last=performance.now();

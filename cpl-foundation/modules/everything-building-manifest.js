@@ -29,7 +29,7 @@ export const EVERYTHING_IN_CPL = [
   // --- lazy catalog (in EB, load on demand, never bulk-push) ---
   { item:'84 typed rigs separate (heroes/civilians/skeletons/animals)', eb:'rigs-typed', home:'faction cities + phone roster', status:'lazy', path:'rigs-way-more/typed-catalog.json (357MB repos)' },
   { item:'Every GLB ever made 2,538 singly labeled', eb:'glb-board', home:'phone Everything app', status:'lazy', path:'EB catalog; load picked GLB only' },
-  { item:'11 hero guns + gun store SOUL & STEEL + finishes', eb:'guns', home:'Market Row gun store', status:'lazy', path:'guns/gun-store.js + 65 GLBs (141MB)' },
+  { item:'11 hero guns + gun store SOUL & STEEL exact running in phone (buy/equip/ammo; GLBs lazy)', eb:'guns', home:'phone Gun Store app', status:'wired', path:'modules/gun-store-phone.js + modules/gun-store-exact.js' },
   { item:'Wave-2 heavy AA12/Barrett/Minigun/RPG + SMGs Uzi/P90/MP7/Thompson', eb:'guns-wave2', home:'gun store', status:'lazy', path:'guns-wave2/ catalog.json' },
   { item:'Clothes redo 4 outfits sculpted, 5 refs/piece, fit main-8', eb:'clothes', home:'Market Row wardrobe', status:'lazy', path:'market/clothes-redo/ (286MB market)' },
   { item:'Jewelry hero 8 pieces, 5 refs each, worn main-8', eb:'jewelry', home:'Market Row jewelry', status:'lazy', path:'market/clothes-redo/jewelry-hero/' },
@@ -43,7 +43,7 @@ export const EVERYTHING_IN_CPL = [
   { item:'222 Facets gang 6 facets/colorways, banners at Soul Arena (bodies lazy GLB)', eb:'gang', home:'Soul Arena', status:'wired', path:'modules/facets222-home.js + modules/gang-222.js (exact gang.js)' },
   { item:'Eye brains 24 exact running (loop/kill-chain loot+heat+bark/faction economy, phone Eye app live audit)', eb:'eye', home:'foundation loop + phone Eye app', status:'wired', path:'modules/eye-brains.js + modules/eye/ 24 exact' },
   { item:'Mechanisms 6 exact running (shooting/save/bapple/crosshair in phone; movement+perf loaded, no double-drive)', eb:'mechanisms', home:'phone Mechanisms app', status:'wired', path:'modules/mechanisms-phone.js + modules/mechanisms/ 6 exact' },
-  { item:'Sky v5 domes / v6 horizon / v7 clouds / v8 aurora / v9 meteors / v10 comet / v11 moonlets+shepherd ridges (Pope grade owed, unwired)', eb:'sky', home:'CPL sky additive, positions moved 0', status:'lazy', path:'sky-planets/sky-planets-v5..v11.js + REPORT.md' },
+  { item:'Sky v5 domes / v6 horizon / v7 clouds / v8 aurora / v9 meteors / v10 comet / v11 moonlets+shepherd ridges / v12 night-side city lights+terminator (Pope grade owed, unwired)', eb:'sky', home:'CPL sky additive, positions moved 0', status:'lazy', path:'sky-planets/sky-planets-v5..v12.js + REPORT.md' },
   { item:'CPL module map want/don\'t-want 204 modules', eb:'cpl-map', home:'phone surgeon map', status:'lazy', path:'cpl-foundation/surgeon/CPL-MODULE-MAP.md' },
   { item:'Gloria Tier B space/study/email (NOT sent, Ms GCP gate)', eb:'gloria', home:'phone only, never game world', status:'lazy', path:'campaign/gloria-tier-b/' },
   // --- rejected, do not wire ---
