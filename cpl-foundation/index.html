@@ -3354,6 +3354,15 @@ import('./modules/soul-notes-phone.js').then(m=>{
  window.__integrator.wired.push('soul-notes-phone')})
  .catch(e=>{window.__integrator.failed.push('soul-notes-phone: '+e.message);console.warn('soul-notes-phone',e)});
 
+// ===== EYE BRAINS INTO FOUNDATION (Pope Dec 30 surgeon switch: Everything
+// Building Eye brains into foundation; all 24 exact in modules/eye/, loop
+// running with kill chain loot/heat/bark, phone Eye app live audit).
+// CPL untouched, screen clean, pauses in blueprint void city.
+import('./modules/eye-brains.js').then(m=>{
+ window.__eyeApp=m.installEyeBrains();
+ window.__integrator.wired.push('eye-brains')})
+ .catch(e=>{window.__integrator.failed.push('eye-brains: '+e.message);console.warn('eye-brains',e)});
+
 // integrator ticker: sky v3/v4 + laneD update(time,dt,camera.position) + pink update/sync
 __wire('integrator-ticker',()=>{
  let last=performance.now();

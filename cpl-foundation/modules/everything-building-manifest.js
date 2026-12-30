@@ -41,7 +41,7 @@ export const EVERYTHING_IN_CPL = [
   { item:'Character explode 1,894 pieces, mix-match creator', eb:'creator', home:'phone Soul Studio', status:'lazy', path:'character-creator/creator.js (693MB pieces)' },
   { item:'Avatar 8 of 10 (Pope: does not like them)', eb:'avatar', home:'phone avatar picker', status:'lazy', path:'rival-gang-acid-tax/pick-ten/' },
   { item:'222 Facets gang 6 facets/colorways, banners at Soul Arena (bodies lazy GLB)', eb:'gang', home:'Soul Arena', status:'wired', path:'modules/facets222-home.js + modules/gang-222.js (exact gang.js)' },
-  { item:'Eye brains 19 (loop/fire/aim/faction/recruit/loot/bark/dialogue/voice...)', eb:'eye', home:'CPL loop adapter', status:'lazy', path:'eye-watch/modules/' },
+  { item:'Eye brains 24 exact running (loop/kill-chain loot+heat+bark/faction economy, phone Eye app live audit)', eb:'eye', home:'foundation loop + phone Eye app', status:'wired', path:'modules/eye-brains.js + modules/eye/ 24 exact' },
   { item:'Mechanisms shooting/movement/phone-bapple/perf/save', eb:'mechanisms', home:'CPL + phone', status:'lazy', path:'prototype/mechanisms/' },
   { item:'Sky v5 domes / v6 horizon / v7 clouds / v8 aurora / v9 meteors / v10 comet / v11 moonlets+shepherd ridges (Pope grade owed, unwired)', eb:'sky', home:'CPL sky additive, positions moved 0', status:'lazy', path:'sky-planets/sky-planets-v5..v11.js + REPORT.md' },
   { item:'CPL module map want/don\'t-want 204 modules', eb:'cpl-map', home:'phone surgeon map', status:'lazy', path:'cpl-foundation/surgeon/CPL-MODULE-MAP.md' },
