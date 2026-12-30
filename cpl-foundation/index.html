@@ -18,9 +18,454 @@ const plots=[];const padGeo=new THREE.CylinderGeometry(9,9,.25,48);const ringGeo
 for(let i=0;i<21;i++){const a=i/21*Math.PI*2,r=i?70:0,x=Math.cos(a)*r,z=Math.sin(a)*r;
  const pad=new THREE.Mesh(padGeo,new THREE.MeshStandardMaterial({color:i?0x0a1030:0x20103a,roughness:.7,metalness:.3,emissive:i?0x061040:0x300a50,emissiveIntensity:.6}));pad.position.set(x,.12,z);scene.add(pad);
  const ring=new THREE.Mesh(ringGeo,new THREE.MeshBasicMaterial({color:i?0x00ffcc:0xff3df0}));ring.rotation.x=Math.PI/2;ring.position.set(x,.3,z);scene.add(ring);plots.push({i,x,z,r:9});}
-// planetary sky quality: stars + planets (CPL sky pull, procedural, no assets)
-const starGeo=new THREE.BufferGeometry(),sp=[];for(let i=0;i<3000;i++){const a=Math.random()*6.28,e=Math.random()*1.4,R=900;sp.push(Math.cos(a)*Math.cos(e)*R,Math.sin(e)*R,Math.sin(a)*Math.cos(e)*R)}starGeo.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));scene.add(new THREE.Points(starGeo,new THREE.PointsMaterial({color:0xcceeff,size:1.6,sizeAttenuation:false})));
-[[0xff88cc,-300,180,-500,40],[0x66ccff,380,240,-420,55],[0xffcc66,80,320,-650,30]].forEach(([c,x,y,z,r])=>{const p=new THREE.Mesh(new THREE.SphereGeometry(r,32,24),new THREE.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:.35}));p.position.set(x,y,z);scene.add(p)});
+// ENTIRE CPL SKY exact from buyasoul-cpl index.html: stars/dust/dome/horizon/galaxies/nebulae/planets + sky layer
+        // ========== STARS ==========
+        const starCount = 5000;
+        const starGeo = new THREE.BufferGeometry();
+        const starPos = new Float32Array(starCount * 3);
+        const starCols = new Float32Array(starCount * 3);
+        const starPhases = new Float32Array(starCount);
+        const starSpeeds = new Float32Array(starCount);
+        for (let i = 0; i < starCount; i++) {
+            starPos[i*3] = (Math.random() - 0.5) * 500;
+            starPos[i*3+1] = (Math.random() - 0.5) * 250;
+            starPos[i*3+2] = (Math.random() - 0.5) * 200 - 50;
+            const c = new THREE.Color().setHSL(0.55 + Math.random() * 0.25, 0.6, 0.3 + Math.random() * 0.7);
+            starCols[i*3] = c.r; starCols[i*3+1] = c.g; starCols[i*3+2] = c.b;
+            starPhases[i] = Math.random() * Math.PI * 2;
+            starSpeeds[i] = 0.5 + Math.random() * 2.5;
+        }
+        starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+        starGeo.setAttribute('color', new THREE.BufferAttribute(starCols, 3));
+        starGeo.setAttribute('phase', new THREE.BufferAttribute(starPhases, 1));
+        starGeo.setAttribute('speed', new THREE.BufferAttribute(starSpeeds, 1));
+        const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ size: 0.4, vertexColors: true, transparent: true, opacity: 1.0, blending: THREE.AdditiveBlending }));
+        scene.add(stars);
+
+        // ========== FLOATING DUST PARTICLES (atmosphere) ==========
+        const dustCount = 800;
+        const floatingDustGeo = new THREE.BufferGeometry();
+        const floatingDustPos = new Float32Array(dustCount * 3);
+        const floatingDustCols = new Float32Array(dustCount * 3);
+        const floatingDustSeed = new Float32Array(dustCount);
+        for (let i = 0; i < dustCount; i++) {
+            floatingDustPos[i*3] = (Math.random() - 0.5) * 120;
+            floatingDustPos[i*3+1] = Math.random() * 30 + 0.5;
+            floatingDustPos[i*3+2] = (Math.random() - 0.5) * 120;
+            const hue = 0.5 + Math.random() * 0.15;
+            const c = new THREE.Color().setHSL(hue, 0.5, 0.4 + Math.random() * 0.3);
+            floatingDustCols[i*3] = c.r; floatingDustCols[i*3+1] = c.g; floatingDustCols[i*3+2] = c.b;
+            floatingDustSeed[i] = Math.random() * 6.28318;
+        }
+        floatingDustGeo.setAttribute('position', new THREE.BufferAttribute(floatingDustPos, 3));
+        floatingDustGeo.setAttribute('aColor', new THREE.BufferAttribute(floatingDustCols, 3));
+        floatingDustGeo.setAttribute('aSeed', new THREE.BufferAttribute(floatingDustSeed, 1));
+        const floatDustUniforms = { uTime: { value: 0 }, uSize: { value: 0.5 } };
+        const floatingDust = new THREE.Points(floatingDustGeo, new THREE.ShaderMaterial({
+            uniforms: floatDustUniforms,
+            transparent: true, blending: THREE.AdditiveBlending, depthWrite: false,
+            vertexShader: `
+                uniform float uTime; uniform float uSize;
+                attribute vec3 aColor; attribute float aSeed;
+                varying vec3 vColor;
+                void main() {
+                    vColor = aColor;
+                    vec3 p = position;
+                    p.y += sin(uTime * 0.3 + aSeed) * 0.007;
+                    p.x += sin(uTime * 0.2 + aSeed * 1.7) * 0.01;
+                    vec4 mv = modelViewMatrix * vec4(p, 1.0);
+                    gl_PointSize = uSize * (300.0 / -mv.z);
+                    gl_Position = projectionMatrix * mv;
+                }`,
+            fragmentShader: `
+                varying vec3 vColor;
+                void main() {
+                    vec2 c = gl_PointCoord - 0.5;
+                    float d = length(c);
+                    if (d > 0.5) discard;
+                    float a = smoothstep(0.5, 0.0, d);
+                    gl_FragColor = vec4(vColor, a * 0.35);
+                }`
+        }));
+        scene.add(floatingDust);
+
+        // ========== COLORED ACCENT LIGHTS ==========
+        // Pyramid glow (cyan)
+        const pyramidLight = new THREE.PointLight(0x66ffff, 3, 40, 2);
+        pyramidLight.position.set(0, 6, 0);
+        // ========== UNIVERSE SKY DOME (actual visible sky image, generated locally) ==========
+        function createUniverseSkyTexture() {
+            const canvas = document.createElement('canvas');
+            canvas.width = 2048; canvas.height = 1024;
+            const ctx = canvas.getContext('2d');
+            const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+            grad.addColorStop(0, '#050014');
+            grad.addColorStop(0.38, '#100330');
+            grad.addColorStop(0.68, '#020716');
+            grad.addColorStop(1, '#000006');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.globalCompositeOperation = 'lighter';
+            const clouds = [
+                { x: 420, y: 330, r: 360, a: '80,170,255', b: '160,80,255' },
+                { x: 1120, y: 450, r: 520, a: '255,95,210', b: '80,120,255' },
+                { x: 1680, y: 300, r: 410, a: '255,200,100', b: '160,70,255' }
+            ];
+            clouds.forEach(c => {
+                const rg = ctx.createRadialGradient(c.x, c.y, 0, c.x, c.y, c.r);
+                rg.addColorStop(0, `rgba(${c.a},0.28)`);
+                rg.addColorStop(0.45, `rgba(${c.b},0.12)`);
+                rg.addColorStop(1, 'rgba(0,0,0,0)');
+                ctx.fillStyle = rg;
+                ctx.fillRect(c.x - c.r, c.y - c.r, c.r * 2, c.r * 2);
+            });
+
+            for (let i = 0; i < 2600; i++) {
+                const x = Math.random() * canvas.width;
+                const y = Math.random() * canvas.height;
+                const s = Math.random() > 0.965 ? 2.2 : 1;
+                const a = 0.25 + Math.random() * 0.75;
+                ctx.fillStyle = `rgba(220,240,255,${a})`;
+                ctx.fillRect(x, y, s, s);
+            }
+            ctx.globalCompositeOperation = 'source-over';
+            const tex = new THREE.CanvasTexture(canvas);
+            tex.anisotropy = 4;
+            return tex;
+        }
+        const universeSkyDome = new THREE.Mesh(
+            new THREE.SphereGeometry(470, 64, 32),
+            new THREE.MeshBasicMaterial({ map: createUniverseSkyTexture(), side: THREE.BackSide, depthWrite: false, fog: false })
+        );
+        universeSkyDome.name = 'Universe Sky Dome';
+        scene.add(universeSkyDome);
+        const horizonBodies = [];
+        function addHorizonPlanet(label, x, y, z, radius, color, auraColor, withRing) {
+            const mesh = new THREE.Mesh(new THREE.SphereGeometry(radius, 48, 32), new THREE.MeshBasicMaterial({ color, fog: false }));
+            mesh.name = label;
+            mesh.position.set(x, y, z);
+            scene.add(mesh);
+            const aura = new THREE.Mesh(new THREE.SphereGeometry(radius * 1.55, 32, 24), new THREE.MeshBasicMaterial({ color: auraColor, transparent: true, opacity: 0.16, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
+            mesh.add(aura);
+            let ring = null;
+            if (withRing) {
+                ring = new THREE.Mesh(new THREE.TorusGeometry(radius * 1.65, Math.max(0.18, radius * 0.035), 18, 128), new THREE.MeshBasicMaterial({ color: auraColor, transparent: true, opacity: 0.48, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
+                ring.position.copy(mesh.position);
+                ring.rotation.x = Math.PI / 2.35;
+                ring.rotation.z = 0.28;
+                scene.add(ring);
+            }
+            horizonBodies.push({ mesh, ring, spin: 0.00045 + Math.random() * 0.00025 });
+        }
+        addHorizonPlanet('Left Horizon Crown Planet', -92, 48, -155, 32, 0x3355ff, 0x88ccff, true);
+        addHorizonPlanet('Right Distant Rose Moon', 92, 58, -210, 18, 0xff77cc, 0xffccff, false);
+        
+        // ========== 3D SPIRAL GALAXIES ==========
+        function createSpiralGalaxy(posX, posY, posZ, hue1, hue2, count, size, opacity) {
+            const positions = new Float32Array(count * 3);
+            const colors = new Float32Array(count * 3);
+            for (let i = 0; i < count; i++) {
+                const isCore = i < count * 0.25;
+                let r, a, thick;
+                if (isCore) { r = Math.random() * 0.6; a = Math.random() * Math.PI * 2; thick = (Math.random() - 0.5) * 0.12; }
+                else {
+                    const armIdx = Math.floor(Math.random() * 3);
+                    const t = Math.pow(Math.random(), 0.5) * 4.5 + 0.2;
+                    r = 0.6 + t * 0.65;
+                    a = (armIdx / 3) * Math.PI * 2 + t * 1.2 + (Math.random() - 0.5) * 0.3;
+                    thick = (Math.random() - 0.5) * 0.18 * Math.min(1, r / 2);
+                }
+                positions[i*3] = Math.cos(a) * r;
+                positions[i*3+1] = thick;
+                positions[i*3+2] = Math.sin(a) * r;
+                const hue = hue1 + (r / 4.5) * (hue2 - hue1);
+                const c = new THREE.Color().setHSL(hue, 0.8, isCore ? 0.5 + Math.random() * 0.3 : 0.3 + Math.random() * 0.3);
+                colors[i*3] = c.r; colors[i*3+1] = c.g; colors[i*3+2] = c.b;
+            }
+            const geo = new THREE.BufferGeometry();
+            geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+            const mat = new THREE.PointsMaterial({ size, vertexColors: true, transparent: true, opacity, blending: THREE.AdditiveBlending, sizeAttenuation: true, depthWrite: false });
+            const pts = new THREE.Points(geo, mat);
+            pts.position.set(posX, posY, posZ);
+            pts.rotation.x = (Math.random() - 0.5) * 0.20;
+            pts.rotation.y = Math.random() * Math.PI * 2;
+            return pts;
+        }
+        const galaxies = [
+            createSpiralGalaxy(-14, 5, -18, 0.62, 0.75, 8000, 0.5, 0.9),
+            createSpiralGalaxy(16, 2, -20, 0.78, 0.88, 7000, 0.45, 0.85),
+            createSpiralGalaxy(-12, -3, -22, 0.55, 0.65, 6000, 0.4, 0.8),
+            createSpiralGalaxy(14, 6, -24, 0.72, 0.82, 7000, 0.5, 0.85),
+            createSpiralGalaxy(0, -2, -26, 0.58, 0.70, 8000, 0.55, 0.9),
+            createSpiralGalaxy(-20, 1, -10, 0.65, 0.80, 5000, 0.35, 0.7),
+        ];
+        galaxies.forEach(g => scene.add(g));
+        // ========== NEBULA BACKGROUND ==========
+        function createNebulaTexture(palette) {
+            const canvas = document.createElement('canvas');
+            canvas.width = 512; canvas.height = 512;
+            const ctx = canvas.getContext('2d');
+            const cx = 256, cy = 256;
+            ctx.globalCompositeOperation = 'lighter';
+            const outerGrad = ctx.createRadialGradient(cx, cy, 512*0.2, cx, cy, 512);
+            outerGrad.addColorStop(0, `rgba(${palette.outer},0.35)`);
+            outerGrad.addColorStop(0.6, `rgba(${palette.outer},0.12)`);
+            outerGrad.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = outerGrad;
+            ctx.fillRect(0, 0, 512, 512);
+            const coreGrad = ctx.createRadialGradient(cx, cy, 0, cx, cy, 512*0.35);
+            coreGrad.addColorStop(0, `rgba(${palette.core},0.75)`);
+            coreGrad.addColorStop(0.55, `rgba(${palette.core},0.18)`);
+            coreGrad.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = coreGrad;
+            ctx.fillRect(0, 0, 512, 512);
+            ctx.globalCompositeOperation = 'source-over';
+            return new THREE.CanvasTexture(canvas);
+        }
+        const nebulaPalettes = [
+            { core: '100,130,210', outer: '100,30,100' },
+            { core: '200,100,180', outer: '80,40,120' },
+            { core: '255,140,70',  outer: '140,50,30' },
+        ];
+        const nebulae = [];
+        nebulaPalettes.forEach((p, i) => {
+            const tex = createNebulaTexture(p);
+            const mat = new THREE.SpriteMaterial({
+                map: tex, transparent: true,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false, opacity: 0.2
+            });
+            const sprite = new THREE.Sprite(mat);
+            const angle = (i / 3) * Math.PI * 2;
+            const dist = 55 + Math.random() * 25;
+            sprite.position.set(
+                Math.cos(angle) * dist,
+                (Math.random() - 0.5) * 15,
+                Math.sin(angle) * dist
+            );
+            sprite.scale.set(70, 70, 1);
+            scene.add(sprite);
+            nebulae.push({ sprite, rotSpeed: 0.0003 + Math.random() * 0.0003 });
+        });
+        
+        // ========== PLANETS ==========
+        const planets = [];
+        const rings = [];
+        const planetData = [
+            { r: 0.9, c: 0x88ddff, x: -6, y: 2.0, z: -10, e: 0x2266aa },
+            { r: 0.7, c: 0xff9966, x: 7, y: -0.8, z: -11, e: 0x884422, ring: true, ringC: 0xffcc88 },
+            { r: 1.2, c: 0x77bbff, x: 5, y: 3.2, z: -14, e: 0x224488 },
+            { r: 0.5, c: 0xffaa77, x: -5, y: -1.5, z: -13, e: 0x663322 },
+            { r: 0.6, c: 0xcc88ff, x: -3, y: 1.5, z: -16, e: 0x6622aa, ring: true, ringC: 0xdd99ff },
+            { r: 1.0, c: 0x66ddbb, x: 8, y: 1.0, z: -16, e: 0x227766 },
+            { r: 0.4, c: 0xff6688, x: -7, y: 3.5, z: -12, e: 0x882244 },
+            { r: 0.8, c: 0xaaaaee, x: 3, y: -1.2, z: -17, e: 0x444488 },
+            { r: 0.55, c: 0x88ffaa, x: -4, y: 4.0, z: -18, e: 0x228844 },
+            { r: 1.3, c: 0xdd9977, x: 6, y: 2.8, z: -20, e: 0x885533, ring: true, ringC: 0xccaa77 },
+            { r: 0.35, c: 0x66ccff, x: -8, y: 0.5, z: -15, e: 0x224488 },
+            { r: 0.7, c: 0xee88aa, x: -6, y: 4.5, z: -19, e: 0x773355 },
+        ];
+        planetData.forEach(d => {
+            const mat = new THREE.MeshStandardMaterial({ color: d.c, emissive: d.e, emissiveIntensity: 0.8, roughness: 0.3, metalness: 0.2 });
+            const mesh = new THREE.Mesh(new THREE.SphereGeometry(d.r, 48, 48), mat);
+            mesh.position.set(d.x, d.y, d.z); mesh.castShadow = true; scene.add(mesh);
+            planets.push(mesh);
+            const auraMat = new THREE.MeshBasicMaterial({ color: d.c, transparent: true, opacity: 0.25, blending: THREE.AdditiveBlending });
+            const aura = new THREE.Mesh(new THREE.SphereGeometry(d.r * 2.2, 24, 24), auraMat);
+            mesh.add(aura);
+            if (d.ring) {
+                const ringMat = new THREE.MeshStandardMaterial({ color: d.ringC, emissive: d.e, emissiveIntensity: 0.6, side: THREE.DoubleSide, transparent: true, opacity: 0.9 });
+                const ring = new THREE.Mesh(new THREE.TorusGeometry(d.r * 1.5, 0.12, 24, 100), ringMat);
+                ring.rotation.x = Math.PI / 2.2; ring.position.copy(mesh.position);
+                scene.add(ring); rings.push(ring);
+            }
+        });
+        
+        // ========== SKY LAYER — clouds, worlds, galaxies, sky-cities above the plates ==========
+        // Populates the dome above the city plates, radiating from the central library.
+        const skyLayer = new THREE.Group();
+        skyLayer.name = 'Surface Sky Layer';
+        scene.add(skyLayer);
+
+        // --- SKY CLOUDS: drifting cloud clusters in a dome over the city ---
+        const skyCloudMat = new THREE.MeshStandardMaterial({
+            color: 0xdfe6ff, emissive: 0x3a4a7a, emissiveIntensity: 0.12,
+            transparent: true, opacity: 0.4, depthWrite: false
+        });
+        const skyClouds = [];
+        for (let i = 0; i < 18; i++) {
+            const cg = new THREE.Group();
+            const lobes = 4 + Math.floor(Math.random() * 4);
+            for (let j = 0; j < lobes; j++) {
+                const lobe = new THREE.Mesh(new THREE.SphereGeometry(2 + j * 0.18, 10, 10), skyCloudMat);
+                lobe.position.set((Math.random() - 0.5) * 3.5, (Math.random() - 0.5) * 0.6, (Math.random() - 0.5) * 2.5);
+                lobe.scale.y = 0.32;
+                cg.add(lobe);
+            }
+            const ang = Math.random() * Math.PI * 2;
+            const rad = 22 + Math.random() * 55;
+            const y = 18 + Math.random() * 34;
+            cg.position.set(Math.cos(ang) * rad, y, -3 + Math.sin(ang) * rad);
+            cg.scale.setScalar(0.8 + Math.random() * 1.4);
+            skyLayer.add(cg);
+            skyClouds.push({ obj: cg, baseY: y, phase: Math.random() * Math.PI * 2, drift: 0.2 + Math.random() * 0.5 });
+        }
+
+        // --- SKY WORLDS: large floating planets / ringed worlds around the central library ---
+        const skyWorlds = [];
+        const skyWorldData = [
+            { r: 3.2, c: 0x6fb7ff, e: 0x1a4a8a, x: 26, y: 30, z: 18, ring: true, ringC: 0xbfe0ff },
+            { r: 2.4, c: 0xff9966, e: 0x6a2a10, x: -30, y: 24, z: 8, ring: false },
+            { r: 4.0, c: 0x9b7bff, e: 0x3a1f7a, x: 12, y: 44, z: -28, ring: true, ringC: 0xe0c0ff },
+            { r: 1.8, c: 0x66ddbb, e: 0x124f44, x: -18, y: 38, z: -22, ring: false },
+            { r: 2.8, c: 0xff6688, e: 0x7a1a30, x: 34, y: 40, z: -10, ring: true, ringC: 0xffc0d0 },
+            { r: 2.0, c: 0xffd27a, e: 0x7a5410, x: -36, y: 46, z: -6, ring: false },
+            { r: 3.0, c: 0x7ad0ff, e: 0x1a5a7a, x: 4, y: 52, z: 30, ring: true, ringC: 0xc0f0ff },
+            { r: 2.2, c: 0xc8a0ff, e: 0x4a2a7a, x: -8, y: 34, z: 34, ring: false },
+        ];
+        for (const d of skyWorldData) {
+            const wm = new THREE.MeshStandardMaterial({ color: d.c, emissive: d.e, emissiveIntensity: 0.7, roughness: 0.35, metalness: 0.25 });
+            const wmesh = new THREE.Mesh(new THREE.SphereGeometry(d.r, 48, 48), wm);
+            wmesh.position.set(d.x, d.y, d.z);
+            const aura = new THREE.Mesh(new THREE.SphereGeometry(d.r * 1.4, 24, 24),
+                new THREE.MeshBasicMaterial({ color: d.c, transparent: true, opacity: 0.18, blending: THREE.AdditiveBlending, depthWrite: false }));
+            wmesh.add(aura);
+            skyLayer.add(wmesh);
+            let ring = null;
+            if (d.ring) {
+                ring = new THREE.Mesh(new THREE.TorusGeometry(d.r * 1.7, d.r * 0.12, 16, 100),
+                    new THREE.MeshStandardMaterial({ color: d.ringC, emissive: d.e, emissiveIntensity: 0.6, side: THREE.DoubleSide, transparent: true, opacity: 0.9 }));
+                ring.rotation.x = Math.PI / 2.3;
+                ring.position.copy(wmesh.position);
+                skyLayer.add(ring);
+            }
+            const rad = Math.sqrt(d.x * d.x + d.z * d.z);
+            const baseAng = Math.atan2(d.z, d.x);
+            skyWorlds.push({ mesh: wmesh, ring, baseAng, rad, y: d.y, spin: 0.002 + Math.random() * 0.004, orbit: 0.02 + Math.random() * 0.05, phase: Math.random() * 6.28 });
+        }
+
+        // --- SKY GALAXIES: spiral galaxies embedded up in the sky dome (reuses createSpiralGalaxy) ---
+        const skyGalaxies = [
+            createSpiralGalaxy(20, 34, -6, 0.60, 0.78, 9000, 0.7, 0.9),
+            createSpiralGalaxy(-24, 42, 12, 0.80, 0.92, 8000, 0.65, 0.85),
+            createSpiralGalaxy(8, 50, 28, 0.55, 0.70, 9000, 0.75, 0.9),
+            createSpiralGalaxy(-14, 30, -30, 0.68, 0.85, 7000, 0.6, 0.8),
+            createSpiralGalaxy(36, 46, 18, 0.74, 0.88, 8000, 0.7, 0.85),
+        ];
+        skyGalaxies.forEach(g => { g.scale.setScalar(2.2); skyLayer.add(g); });
+
+        // --- SKY CITIES: small floating realms (glowing discs + pillars) above the plates ---
+        const skyCities = [];
+        const skyCityColors = [0x66ccff, 0xff77cc, 0xffcc66, 0x99ffcc];
+        for (let i = 0; i < 4; i++) {
+            const cg = new THREE.Group();
+            const col = skyCityColors[i % skyCityColors.length];
+            const disc = new THREE.Mesh(new THREE.CylinderGeometry(6, 6.4, 0.5, 40),
+                new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 0.25, roughness: 0.6 }));
+            cg.add(disc);
+            for (let j = 0; j < 8; j++) {
+                const a = (j / 8) * Math.PI * 2;
+                const pil = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.16, 3 + Math.random() * 2, 8),
+                    new THREE.MeshStandardMaterial({ color: 0xdfe6ff, emissive: 0x222838, emissiveIntensity: 0.2 }));
+                pil.position.set(Math.cos(a) * 4.6, 1.8, Math.sin(a) * 4.6);
+                cg.add(pil);
+            }
+            const cl = new THREE.PointLight(col, 2, 30, 2);
+            cl.position.y = 4;
+            cg.add(cl);
+            const ang = (i / 4) * Math.PI * 2 + 0.4;
+            const rad = 30 + Math.random() * 20;
+            const y = 26 + Math.random() * 16;
+            cg.position.set(Math.cos(ang) * rad, y, -3 + Math.sin(ang) * rad);
+            skyLayer.add(cg);
+            skyCities.push({ obj: cg, baseY: y, phase: Math.random() * Math.PI * 2, spin: 0.05 + Math.random() * 0.08 });
+        }
+
+        // --- SKY BACKDROP: cheap depth layer, not GLBs. Makes the first frame feel inhabited. ---
+        const skyBackdrop = new THREE.Group();
+        skyBackdrop.name = 'Procedural Sky Backdrop';
+        skyLayer.add(skyBackdrop);
+        const skyNebulae = [];
+        const skyAnchors = [];
+        const skyConstellations = [];
+        function buildSkyBackdrop() {
+            const starCount = 2600;
+            const starGeo = new THREE.BufferGeometry();
+            const starPos = new Float32Array(starCount * 3);
+            const starCol = new Float32Array(starCount * 3);
+            const palette = [new THREE.Color(0x9fd0ff), new THREE.Color(0xffdca8), new THREE.Color(0xd2b3ff), new THREE.Color(0x9effc4)];
+            for (let i = 0; i < starCount; i++) {
+                const a = Math.random() * Math.PI * 2;
+                const h = Math.random() * Math.PI * 0.68 + 0.18;
+                const r = 180 + Math.random() * 360;
+                starPos[i * 3] = Math.cos(a) * Math.sin(h) * r;
+                starPos[i * 3 + 1] = 34 + Math.cos(h) * r * 0.45 + Math.random() * 90;
+                starPos[i * 3 + 2] = -110 + Math.sin(a) * Math.sin(h) * r;
+                const c = palette[i % palette.length].clone().multiplyScalar(0.55 + Math.random() * 0.7);
+                starCol[i * 3] = c.r; starCol[i * 3 + 1] = c.g; starCol[i * 3 + 2] = c.b;
+            }
+            starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+            starGeo.setAttribute('color', new THREE.BufferAttribute(starCol, 3));
+            const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ size: 0.55, vertexColors: true, transparent: true, opacity: 0.82, depthWrite: false, fog: false }));
+            stars.name = 'cheap parallax starfield';
+            skyBackdrop.add(stars);
+            skyAnchors.push({ obj: stars, spin: 0.000025, bob: 0, baseY: 0, phase: 0 });
+
+            const nebulaDefs = [
+                { x: -120, y: 98, z: -260, s: 150, core: '120,80,255', outer: '20,180,255', opacity: 0.28 },
+                { x: 132, y: 112, z: -285, s: 170, core: '255,90,170', outer: '255,190,80', opacity: 0.22 },
+                { x: 12, y: 152, z: -330, s: 210, core: '80,255,190', outer: '70,80,255', opacity: 0.20 }
+            ];
+            nebulaDefs.forEach((n, i) => {
+                const sprite = new THREE.Sprite(new THREE.SpriteMaterial({
+                    map: createNebulaTexture({ core: n.core, outer: n.outer }),
+                    transparent: true, opacity: n.opacity, blending: THREE.AdditiveBlending, depthWrite: false, fog: false
+                }));
+                sprite.position.set(n.x, n.y, n.z);
+                sprite.scale.set(n.s, n.s, 1);
+                skyBackdrop.add(sprite);
+                skyNebulae.push({ obj: sprite, phase: i * 1.7, spin: 0.0009 + i * 0.0002, baseY: n.y, bob: 4 + i * 1.5 });
+            });
+
+            const anchorDefs = [
+                { pos: [-155, 86, -250], r: 24, c: 0x315cff, e: 0x0b1b58, ring: 44, rc: 0x9fd0ff },
+                { pos: [172, 72, -240], r: 17, c: 0xff7a4a, e: 0x551805, ring: 0, rc: 0 },
+                { pos: [0, 118, -360], r: 31, c: 0x7b4dff, e: 0x210a5a, ring: 64, rc: 0xffb3ff }
+            ];
+            anchorDefs.forEach((d, i) => {
+                const m = new THREE.MeshStandardMaterial({ color: d.c, emissive: d.e, emissiveIntensity: 0.9, roughness: 0.5, metalness: 0.08 });
+                const p = new THREE.Mesh(new THREE.SphereGeometry(d.r, 48, 32), m);
+                p.position.set(d.pos[0], d.pos[1], d.pos[2]);
+                skyBackdrop.add(p);
+                skyAnchors.push({ obj: p, spin: 0.00055 + i * 0.0002, bob: 2 + i, baseY: d.pos[1], phase: i * 2.1 });
+                if (d.ring) {
+                    const ring = new THREE.Mesh(new THREE.TorusGeometry(d.ring, 0.72, 16, 160), new THREE.MeshBasicMaterial({ color: d.rc, transparent: true, opacity: 0.42, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
+                    ring.position.copy(p.position);
+                    ring.rotation.set(Math.PI / 2.5, 0.18, 0.35);
+                    skyBackdrop.add(ring);
+                    skyAnchors.push({ obj: ring, spin: 0.00075 + i * 0.00018, bob: 2 + i, baseY: d.pos[1], phase: i * 2.1, follow: p });
+                }
+            });
+
+            for (let i = 0; i < 8; i++) {
+                const pts = [];
+                const baseX = -170 + i * 48;
+                const baseY = 62 + (i % 3) * 24;
+                const baseZ = -185 - (i % 2) * 50;
+                for (let j = 0; j < 5; j++) pts.push(new THREE.Vector3(baseX + j * (8 + Math.random() * 7), baseY + (Math.random() - 0.5) * 26, baseZ + (Math.random() - 0.5) * 34));
+                const geo = new THREE.BufferGeometry().setFromPoints(pts);
+                const line = new THREE.Line(geo, new THREE.LineBasicMaterial({ color: i % 2 ? 0xffdca8 : 0x9fd0ff, transparent: true, opacity: 0.28, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
+                skyBackdrop.add(line);
+                skyConstellations.push({ obj: line, phase: i * 0.5, baseY: 0 });
+            }
+        }
+        buildSkyBackdrop();
+        window.__skyLayer = skyLayer;
+
+        // Register the vertical dimension stack only after both authored roots and player
+        // transfer state exist. Legacy heaven groups stay exactly where they were.
 // WALKABLE: CPL WASD/shift/space/drag-look/scroll-zoom, player = simple capsule marker (character stripped)
 const player=new THREE.Mesh(new THREE.CapsuleGeometry(.35,1,6,12),new THREE.MeshStandardMaterial({color:0xff77cc,emissive:0x661144}));player.position.set(0,.9,14);scene.add(player);
 let yaw=0,pitch=.35,camDist=14,vy=0,grounded=true,mode='walk';const keys={};
@@ -47,7 +492,8 @@ addEventListener('pointerup',e=>{if(e.pointerId===lookId)lookId=null});
 const jumpBtn=document.createElement('button');jumpBtn.textContent='JUMP';jumpBtn.style.cssText='position:fixed;right:24px;bottom:36px;width:84px;height:84px;border-radius:50%;background:#00ffcc;color:#000;font:900 16px system-ui;border:0;z-index:20;touch-action:none';
 jumpBtn.addEventListener('pointerdown',e=>{e.preventDefault();if(grounded){vy=7;grounded=false}});document.body.appendChild(jumpBtn);
 const clock=new THREE.Clock();
-function tick(){requestAnimationFrame(tick);const dt=Math.min(clock.getDelta(),.05);
+function tick(){requestAnimationFrame(tick);const dt=Math.min(clock.getDelta(),.05);const time=clock.elapsedTime;universeSkyDome.rotation.y+=0.00005;for(const h of horizonBodies){h.mesh.rotation.y+=h.spin;if(h.ring)h.ring.rotation.z+=h.spin*0.8}stars.rotation.y+=0.0003;stars.rotation.x+=0.0002;floatingDust.rotation.y+=0.0008;floatDustUniforms.uTime.value=time;planets.forEach((p,i)=>{p.rotation.x+=0.003+i*0.0005;p.rotation.y+=0.004+i*0.0003});rings.forEach(r=>r.rotation.z+=0.008);galaxies.forEach((g,i)=>{g.rotation.y+=0.00015*(1+i*0.2)*(i%2===0?1:-1);g.rotation.x+=0.00005*(i%2===0?1:-1)});nebulae.forEach(n=>n.sprite.material.rotation+=n.rotSpeed);for(const c of skyClouds){c.obj.position.y=c.baseY+Math.sin(time*0.3+c.phase)*(1+c.drift);c.obj.rotation.y+=0.0008*c.drift}for(const w of skyWorlds){w.mesh.rotation.y+=w.spin;w.mesh.rotation.x+=w.spin*0.5;const a=w.baseAng+time*w.orbit*0.016;w.mesh.position.x=Math.cos(a)*w.rad;w.mesh.position.z=Math.sin(a)*w.rad;w.mesh.position.y=w.y+Math.sin(time*0.4+w.phase)*1.2;if(w.ring){w.ring.position.copy(w.mesh.position);w.ring.rotation.z+=0.004}}for(const g of skyGalaxies){g.rotation.y+=0.0004;g.rotation.x+=0.0001}for(const c of skyCities){c.obj.position.y=c.baseY+Math.sin(time*0.25+c.phase)*1.5;c.obj.rotation.y+=c.spin*0.016}skyBackdrop.rotation.y+=0.00005;for(const n of skyNebulae){n.obj.position.y=n.baseY+Math.sin(time*0.12+n.phase)*n.bob;n.obj.material.rotation+=n.spin}for(const a of skyAnchors){if(a.follow)a.obj.position.copy(a.follow.position);a.obj.position.y=a.baseY+Math.sin(time*0.16+a.phase)*a.bob;a.obj.rotation.y+=a.spin;a.obj.rotation.z+=a.spin*0.35}for(const c of skyConstellations)c.obj.material.opacity=0.2+Math.sin(time*0.35+c.phase)*0.08;
+
  if(mode==='walk'){controls.enabled=false;const joyMag=Math.min(1,Math.hypot(joy.x,joy.y));const sp=((keys.ShiftLeft||keys.ShiftRight)||joyMag>.92)?14:6;const f=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw)),r=new THREE.Vector3(-f.z,0,f.x);const mv=new THREE.Vector3();
   if(keys.KeyW)mv.add(f);if(keys.KeyS)mv.sub(f);if(keys.KeyD)mv.add(r);if(keys.KeyA)mv.sub(r);if(joyMag>.08){mv.addScaledVector(f,-joy.y);mv.addScaledVector(r,joy.x)}
   if(mv.length()){mv.normalize().multiplyScalar(sp*(joyMag>.08?Math.max(.35,joyMag):1)*dt);player.position.add(mv);player.rotation.y=Math.atan2(mv.x,mv.z)}
