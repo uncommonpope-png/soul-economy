@@ -63,6 +63,8 @@ const cityGroup=new THREE.Group();cityGroup.name='Surface Stratum Root';scene.ad
         makeDistrict(-78, 72, 'Garden Dome', [0.2, 1.0, 0.45], 'dome');
         makeDistrict(78, 72, 'Pink Matrix Quarter', [1.0, 0.08, 0.7], 'crystal');
 window.__cityGroup=cityGroup;
+// SURGEON colliders[] from placed pieces (map movement 9328-9356 KEEP-SWIPED: AABB push-out loop over colliders[] instead of buildings[]; exact CPL math hw=w/2+0.7 in tick). Fed only by pieces actually placed: 8 district gateway pillars (makeDistrict exact: cx+/-5, cz-6, 0.4x5x0.4) + god-mode placed blocks (6x5x6, pushed in gPlace). Empty plots/roads/plazas stay walkable (foundation). Library floats (42,14,-9) so no ground collider; pyramid r8 NOT grafted (would wall spawn).
+const colliders=[];for(const[cx,cz]of[[-78,-72],[78,-72],[-78,72],[78,72]])for(const sx of[-1,1])colliders.push({x:cx+sx*5,z:cz-6,w:.4,d:.4,kind:'gateway-pillar'});window.__colliders=colliders;
 // SURGEON EMPTY PLOTS exact CPL plot math, buildings swiped (map 5a/5b): inner grid index 6695-6705 (gs=11, sp=7, center 5x5 skipped for library; random 10% skip + jitter + makeBuilding dropped so every foundation plot Pope can build on is present and stable) + outer rings 6740-6760 ringDefs r95/28, r125/34, r158/40 (random skip/jitter + makeCheapBuilding dropped, |x|,|z|<38 guard kept). Flat instanced plates only: no building mesh, no light, no collider yet (empty = walkable until Pope places).
 const emptyPlots=(()=>{const inner=[],outer=[];
  const gs=11,sp=7,off=(gs-1)*sp/2,cityCenter=Math.floor(gs/2);
@@ -1132,6 +1134,7 @@ function tick(){requestAnimationFrame(tick);if(window.__bp&&window.__bp.active){
   if(mv.length()){const analog=(keys.KeyW||keys.KeyS||keys.KeyA||keys.KeyD)?1:Math.max(.35,joyMag);mv.normalize().multiplyScalar(sp*analog*dt);player.position.add(mv);player.rotation.y=Math.atan2(mv.x,mv.z)}
   if(keys.Space&&grounded){vy=9;grounded=false}vy-=22*dt;player.position.y+=vy*dt;if(player.position.y<=.9){player.position.y=.9;vy=0;grounded=true}
   player.position.x=THREE.MathUtils.clamp(player.position.x,-290,290);player.position.z=THREE.MathUtils.clamp(player.position.z,-290,290);
+  if(player.position.y<5.9)for(const b of colliders){const hw=(b.w||4)/2+0.7,hd=(b.d||4)/2+0.7;const dx=player.position.x-b.x,dz=player.position.z-b.z;if(Math.abs(dx)<hw&&Math.abs(dz)<hd){const px=hw-Math.abs(dx),pz=hd-Math.abs(dz);if(px<pz)player.position.x+=dx>=0?px:-px;else player.position.z+=dz>=0?pz:-pz}} /* exact CPL footprint push-out 9328-9356; y<5.9 guard = pillar/block top 5, god-fly over stays free */
   const eye=player.position.clone().add(new THREE.Vector3(0,1.6,0));const look=new THREE.Vector3(Math.sin(yawCpl)*Math.cos(-pitch),Math.sin(-pitch),Math.cos(yawCpl)*Math.cos(-pitch));const camPos=eye.clone().addScaledVector(look,-camDist);const minAbove=camDist>20?(camDist-20)*0.5:0;camPos.y=Math.max(camPos.y,eye.y+minAbove,1.5);camera.position.lerp(camPos,1-Math.pow(0.0001,dt));camera.lookAt(eye);
  }else{controls.enabled=true;controls.target.copy(player.position);controls.update()}
  renderer.render(scene,camera)}tick();
@@ -2689,7 +2692,7 @@ godHud.querySelector('#gUp').onclick=()=>{player.position.y+=4;gInfo()};
 godHud.querySelector('#gDown').onclick=()=>{player.position.y=Math.max(.9,player.position.y-4);gInfo()};
 godHud.querySelector('#gChar').onclick=e=>{walkAs=(walkAs+2)%9-1;e.target.textContent='🚶 Walk as: '+charNames[walkAs+1];
  (window.__walkers||[]).forEach((w,i)=>{w.asPlayer=(i===walkAs)});player.visible=walkAs<0;gInfo()};
-godHud.querySelector('#gPlace').onclick=()=>{const b=new THREE.Mesh(new THREE.BoxGeometry(6,5,6),new THREE.MeshStandardMaterial({color:[0xff77cc,0x00ffcc,0xffd700,0x88aaff][placed.length%4],emissive:0x221133}));const fx=-Math.sin(yaw),fz=-Math.cos(yaw);b.position.set(player.position.x+fx*10,2.5,player.position.z+fz*10);scene.add(b);placed.push({x:b.position.x,z:b.position.z});localStorage.setItem('god-placed',JSON.stringify(placed));gInfo()};
+godHud.querySelector('#gPlace').onclick=()=>{const b=new THREE.Mesh(new THREE.BoxGeometry(6,5,6),new THREE.MeshStandardMaterial({color:[0xff77cc,0x00ffcc,0xffd700,0x88aaff][placed.length%4],emissive:0x221133}));const fx=-Math.sin(yaw),fz=-Math.cos(yaw);b.position.set(player.position.x+fx*10,2.5,player.position.z+fz*10);scene.add(b);placed.push({x:b.position.x,z:b.position.z});colliders.push({x:b.position.x,z:b.position.z,w:6,d:6,kind:'god-placed'});localStorage.setItem('god-placed',JSON.stringify(placed));gInfo()};
 godHud.querySelector('#gMark').onclick=()=>{const pin=new THREE.Mesh(new THREE.ConeGeometry(.8,3,12),new THREE.MeshBasicMaterial({color:0xffd700}));pin.rotation.x=Math.PI;pin.position.set(player.position.x,player.position.y+3,player.position.z);scene.add(pin);const note='Betty: Pope marker at ('+player.position.x.toFixed(1)+','+player.position.y.toFixed(1)+','+player.position.z.toFixed(1)+') as '+charNames[walkAs+1];navigator.clipboard&&navigator.clipboard.writeText(note);godHud.querySelector('#gInfo').textContent=note+' — copied, paste to Betty';localStorage.setItem('pope-marker',note)};
 // fly physics hook: patch tick movement via interval (additive)
 setInterval(()=>{if(fly){if(keys.Space)player.position.y+=.35;if(keys.ShiftLeft)player.position.y=Math.max(.9,player.position.y-.35)}
@@ -3004,6 +3007,8 @@ import('three/addons/loaders/GLTFLoader.js').then(({GLTFLoader})=>import('./modu
 import('./modules/mechanics-street.js').then(m=>m.initMechanicsStreet({THREE,scene,camera,player})).catch(e=>console.warn('mechanics-street',e));
 // rifles.js (1 import line, pistols rejected, assets/rifles GLBs ship with push)
 import('./modules/rifles.js').then(m=>m.initRifles({THREE,scene,camera,player})).catch(e=>console.warn('rifles',e));
+// archer-bow.js (bow for Archer, stands Pink Cloud + Void City, key 5)
+import('./modules/archer-bow.js').then(m=>m.initArcherBow({THREE,scene,camera,player})).catch(e=>console.warn('archer-bow',e));
 // blueprint-all.js lazy portal to void city New City (313,0,179); inline mechanics stub removed above
 __wire('blueprint-portal',()=>{
  const beacon=new THREE.Mesh(new THREE.CylinderGeometry(2.2,2.2,26,24,1,true),new THREE.MeshBasicMaterial({color:0x00ffcc,transparent:true,opacity:.35,side:THREE.DoubleSide,depthWrite:false}));
