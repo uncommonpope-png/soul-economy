@@ -19080,7 +19080,7 @@ if (typeof module !== 'undefined' && module.exports) {
 }
 
 
-// ===== module: clearview (548 lines) =====
+// ===== module: clearview (550 lines) =====
 // modules/clearview.js — CLEAR VIEW + IN-GAME PHONE (Pope phone grade v2)
 // Law: screen clear. ALL popups/messages/controls live in the in-game phone
 // pull-out (📱 right edge, badge = unread). Only thumb essentials stay out:
@@ -19354,11 +19354,13 @@ function initClearView(G) {
   // ---- invisible finger-walk: drag anywhere left side, no joystick shown ----
   var zone = document.createElement('div');
   zone.id = 'pce-movezone';
-  zone.setAttribute('aria-label', 'Drag to walk');
+  zone.setAttribute('aria-label', 'Drag to walk, push far or double-tap hold to run');
+  var lastTap=0,runLock=false;
   document.body.appendChild(zone);
   var drag = null;
   zone.addEventListener('pointerdown', function (e) {
     if (!G.started || open || drag) return; // one walk finger; FIRE finger is separate
+    var nowT=Date.now(); runLock=(nowT-lastTap<380); lastTap=nowT;
     drag = { id: e.pointerId, x: e.clientX, y: e.clientY };
     try { zone.setPointerCapture(e.pointerId); } catch (err) {}
     e.preventDefault(); e.stopPropagation();
@@ -19370,12 +19372,12 @@ function initClearView(G) {
     if (mag > 1) { dx /= mag; dy /= mag; }
     if (mag < 0.12) { dx = 0; dy = 0; }
     G.input.mx = dx; G.input.mz = -dy;
-    G.input.sprint = mag > 1.6;
+    G.input.sprint = runLock || mag > 1.02; // push past rim = RUN (was 1.6=88px, unreachable)
     e.preventDefault(); e.stopPropagation();
   });
   function endDrag(e) {
     if (!drag || (e && e.pointerId !== drag.id)) return;
-    drag = null; G.input.mx = 0; G.input.mz = 0; G.input.sprint = false;
+    drag = null; runLock=false; G.input.mx = 0; G.input.mz = 0; G.input.sprint = false;
   }
   zone.addEventListener('pointerup', endDrag);
   zone.addEventListener('pointercancel', endDrag);
@@ -19631,6 +19633,109 @@ function initClearView(G) {
 }
 
 
+// ===== module: feel (100 lines) =====
+// feel.js — Pope grade Dec30 00:17: "pretty good, don't know if killing,
+// need run" + talking/screaming people + auto-aim. Screen law kept:
+// only hit/kill feedback + subtitle bar paint; everything else phone.
+function initFeel(G){
+ if(G.__feelInit)return; G.__feelInit=true;
+ var css=document.createElement('style');css.textContent=[
+ '#pce-kill{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%) scale(1);z-index:10002;pointer-events:none;color:#fff;font:900 30px system-ui;text-shadow:0 0 12px #ff2e88,0 2px 0 #000;display:none;text-align:center}',
+ '#pce-dmgnum{position:fixed;left:54%;top:44%;z-index:10002;pointer-events:none;color:#ffd23f;font:900 24px system-ui;text-shadow:0 2px 0 #000;display:none}',
+ '#pce-sub{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);max-width:88vw;z-index:10002;pointer-events:none;background:rgba(10,4,16,.72);color:#fff;border-left:4px solid #ff2e88;border-radius:10px;padding:7px 12px;font:800 15px system-ui;display:none;text-align:center}',
+ '#pce-stam{position:fixed;left:50%;bottom:calc(52px + env(safe-area-inset-bottom));transform:translateX(-50%);width:110px;height:5px;border-radius:3px;background:rgba(255,255,255,.25);z-index:10001;pointer-events:none;display:none}',
+ '#pce-stam i{display:block;height:100%;border-radius:3px;background:#2ee6c8}'].join('');
+ document.head.appendChild(css);
+ function div(id){var d=document.createElement('div');d.id=id;document.body.appendChild(d);return d;}
+ var killEl=div('pce-kill'),dmgEl=div('pce-dmgnum'),subEl=div('pce-sub'),stamEl=div('pce-stam');
+ stamEl.innerHTML='<i></i>';var stamBar=stamEl.firstChild;
+ var F=G.feel={stamina:100,sprinting:false,kills:0,hits:0,lastBark:'',target:null};
+ var prevHp=new WeakMap(),prevAlive=new WeakMap(),barkCd=new WeakMap(),flashT=new WeakMap();
+ var subUntil=0,killUntil=0,dmgUntil=0,talkT=2,voiceBusy=false;
+ var LINES={
+  rival:{greet:["Yo, this our block now!","Pink Cloud? Receipts run this!","You lost, baby?"],taunt:["That all you got?!","Come get taxed!","Your plushies ours now!","Run it up then!"],pain:["AH! I'm hit!","You shot me, fool!","Medic! Medic!"],flee:["I'm out! I'm out!","Fall back! Fall back!"],die:["Tell Mother Static... I tried...","Receipts... forever..."],warn:["Gun out! Gun out!","He's strapped, watch out!"]},
+  police:{greet:["Keep it peaceful."],taunt:["Drop the weapon!","Hands where I see them!"],pain:["Officer down! Officer down!"],flee:["Requesting backup!"],die:["Tell dispatch..."],warn:["Shots fired! Shots fired!"]},
+  soldier:{greet:["We got you, boss.","Pink Cloud forever!","Say the word."],taunt:["For Pink Cloud!","Push 'em back!"],pain:["I'm hit, cover me!"],flee:["Falling back to home!"],die:["For the block..."],warn:["Contact! Contact!"]},
+  papa:{greet:["Profit is proof, baby. Love is who you protect.","Tax comes for everybody. Pay it standing up.","Make the money first. War second."]},
+  shop:{greet:["Fresh plushies, fresh souls!","Buy something pretty, dangerous."]}};
+ function pick(a){return a[Math.floor(Math.random()*a.length)];}
+ function nameOf(e){return e.name||(e.faction==='receipts'?'Receipt':e.faction==='teal'?'Teal':e.kind==='police'?'Officer':e.kind==='soldier'?'Pink Cloud':'Rival');}
+ function speak(text,who,kind){
+  var now=performance.now();if(now<subUntil-400)return; // don't stomp fresh line
+  subEl.textContent=who+': “'+text+'”';subEl.style.display='block';subUntil=now+2600;F.lastBark=text;
+  if(G.phone&&G.phone.message)try{G.phone.message('💬 '+who+': '+text);}catch(e){}
+  // ElevenLabs lines occasionally, speech-synth fallback varied per gangster
+  try{
+   if(!voiceBusy&&Math.random()<0.22){var f=kind==='papa'?'papa_plt.mp3':kind==='soldier'?'soldier_bark.mp3':'character_bark.mp3';
+    var a=new Audio('sounds/'+f);a.volume=0.55;voiceBusy=true;a.onended=a.onerror=function(){voiceBusy=false;};a.play().catch(function(){voiceBusy=false;});return;}
+   if(window.speechSynthesis&&!voiceBusy){var u=new SpeechSynthesisUtterance(text);
+    u.rate=0.92+Math.random()*0.35;u.pitch=kind==='police'?0.7:0.55+Math.random()*0.9;u.volume=0.75;
+    voiceBusy=true;u.onend=u.onerror=function(){voiceBusy=false;};speechSynthesis.speak(u);}
+  }catch(e){voiceBusy=false;}
+ }
+ G.bark=function(e,cat){if(!e)return;var kind=e.kind==='police'?'police':(e.kind==='soldier'||e.faction==='pink')?'soldier':'rival';
+  var now=performance.now();if((barkCd.get(e)||0)>now&&cat!=='die')return;barkCd.set(e,now+3500);
+  speak(pick((LINES[kind]||LINES.rival)[cat]||LINES.rival.taunt),nameOf(e),kind);};
+ function flash(e){if(!e.group)return;e.group.traverse(function(o){if(o.isMesh&&o.material&&o.material.emissive){o.material=o.material.clone();o.material.emissive.setHex(0xff2244);o.material.emissiveIntensity=0.9;}});
+  flashT.set(e,performance.now()+140);}
+ function unflash(e){if(!e.group)return;e.group.traverse(function(o){if(o.isMesh&&o.material&&o.material.emissive)o.material.emissiveIntensity=0;});}
+ G.tickers.push(function(dt){
+  if(!G.started)return;var now=performance.now(),pos=G.playerPos();
+  // --- RUN: stamina, real speed, FOV kick, lean/bob blend ---
+  var moving=Math.hypot(G.input.mx||0,G.input.mz||0)>0.25;
+  var want=!!G.input.sprint&&moving&&!G.player.aiming;
+  F.sprinting=want&&F.stamina>1;
+  F.stamina=Math.max(0,Math.min(100,F.stamina+(F.sprinting?-16*dt:13*dt)));
+  if(F.stamina<=1)G.input.sprint=false;
+  G.player.speed=F.sprinting?5.9:5.2; // core x1.55 sprint => ~9.1 m/s run
+  stamEl.style.display=(F.stamina<99)?'block':'none';stamBar.style.width=F.stamina+'%';
+  stamBar.style.background=F.stamina<25?'#ff3344':'#2ee6c8';
+  if(G.camera&&G.camera.fov){var tf=F.sprinting?70:(G.player.aiming?54:62);
+   if(Math.abs(G.camera.fov-tf)>0.1){G.camera.fov+=(tf-G.camera.fov)*Math.min(1,dt*6);G.camera.updateProjectionMatrix();}}
+  if(G.player.group){G.player.group.rotation.x=F.sprinting?0.10:0;
+   if(moving)G.player.group.position.y=Math.abs(Math.sin(now*0.011*(F.sprinting?1.5:1)))*(F.sprinting?0.07:0.035);}
+  // --- SOFT AUTO-AIM: sticky chest lock while firing/aiming ---
+  var best=null,bestScore=0.55;
+  (G.enemies||[]).forEach(function(e){if(!e.alive||!e.group)return;
+   var dx=e.group.position.x-pos.x,dz=e.group.position.z-pos.z,d=Math.hypot(dx,dz);
+   if(d<2||d>55)return;var wantYaw=Math.atan2(-dx,-dz),dd=wantYaw-G.player.yaw;
+   while(dd>Math.PI)dd-=Math.PI*2;while(dd<-Math.PI)dd+=Math.PI*2;
+   var score=Math.abs(dd)+(e===F.target?-0.12:0);
+   if(score<bestScore){bestScore=score;best={e:e,d:d,dd:dd};}});
+  F.target=best?best.e:null;
+  if(best&&(G.firing||G.player.aiming)){G.player.yaw+=best.dd*Math.min(1,dt*16);
+   G.player.pitch+=((Math.atan2(0.15,best.d))-G.player.pitch)*Math.min(1,dt*8);}
+  // --- HIT / KILL CONFIRM: poll hp, damage numbers, flash, loot note ---
+  (G.enemies||[]).concat(G.soldiers||[]).forEach(function(e){
+   if(!e.group)return;var hp=e.hp,ph=prevHp.get(e),pa=prevAlive.get(e);
+   if(ph!==undefined&&hp<ph&&e.alive){var dmg=Math.round(ph-hp);F.hits++;
+    dmgEl.textContent='-'+dmg+'  '+(Math.max(0,Math.round(hp)))+' HP';dmgEl.style.display='block';dmgUntil=now+650;
+    G.hitmarkerT=now;flash(e);if(G.playHit)try{G.playHit(1);}catch(err){}
+    if(e.kind!=='soldier')G.bark(e,hp<(e.maxHp||100)*0.3?'flee':'pain');}
+   if(pa===true&&!e.alive){F.kills++;killEl.innerHTML='💀 KILL CONFIRMED<br><span style="font-size:16px">'+nameOf(e)+' down · loot dropped · kills '+(G.state.kills||F.kills)+'</span>';
+    killEl.style.display='block';killUntil=now+1600;G.hitmarkerT=now;
+    if(G.playCash)try{G.playCash(1);}catch(err){}
+    if(G.phone&&G.phone.message)try{G.phone.message('💀 Kill confirmed: '+nameOf(e));}catch(err){}
+    G.bark(e,'die');
+    // loot glow burst at corpse
+    if(G.spawnParticles)try{G.spawnParticles(e.group.position.clone().setY(0.6),0xffd23f,18,2.4,0.8,0.09,2);}catch(err){}}
+   if(flashT.get(e)&&now>flashT.get(e)){unflash(e);flashT.delete(e);}
+   prevHp.set(e,hp);prevAlive.set(e,!!e.alive);});
+  if(now>killUntil)killEl.style.display='none';
+  if(now>dmgUntil)dmgEl.style.display='none';
+  if(now>subUntil)subEl.style.display='none';
+  // --- PEOPLE TALKING: proximity greetings/taunts/warnings ---
+  talkT-=dt;
+  if(talkT<=0){talkT=2.6+Math.random()*2.5;
+   var near=(G.enemies||[]).concat(G.soldiers||[]).filter(function(e){return e.alive&&e.group&&
+     Math.hypot(e.group.position.x-pos.x,e.group.position.z-pos.z)<17;});
+   if(near.length){var e=pick(near);
+    G.bark(e,G.firing?'warn':(e.kind==='soldier'?'greet':Math.random()<0.5?'taunt':'greet'));}
+   else if(pos.z>20&&Math.random()<0.5)speak(pick(LINES.papa.greet),'Papa AGM','papa');}
+ });
+}
+
+
 // ===== module: perf (783 lines) =====
 /* perf.js — Pink Cloud Empire: THE ONE performance system.
  * Plain JS, no imports. Defines initPerf(G). Call LAST (after every other
@@ -19722,9 +19827,9 @@ function initPerf(G) {
    * fx: particle count scale. pps/tps: spawn budgets/sec.
    * smallBudget: max visible small props+sprites (farthest hidden). */
   var LEVELS = [
-    { name: 'High',        prP: 1.25, prD: 1.75, shadow: 512,  shadowD: 1024, every: 2, box: 24, view: 70, small: 50, sprite: 55, detail: 42, npcDetail: 48, fx: 1.00, pps: 1200, tps: 80, smallBudget: 200 },
-    { name: 'Balanced',    prP: 1.10, prD: 1.50, shadow: 512,  shadowD: 1024, every: 2, box: 24, view: 60, small: 40, sprite: 46, detail: 34, npcDetail: 40, fx: 0.75, pps: 900,  tps: 64, smallBudget: 140 },
-    { name: 'Performance', prP: 1.00, prD: 1.25, shadow: 0,    shadowD: 512,  every: 2, box: 22, view: 52, small: 34, sprite: 38, detail: 28, npcDetail: 32, fx: 0.50, pps: 600,  tps: 48, smallBudget: 110 },
+    { name: 'High',        prP: 1.25, prD: 1.75, shadow: 512,  shadowD: 1024, every: 2, box: 24, view: 88, small: 64, sprite: 70, detail: 56, npcDetail: 62, fx: 1.00, pps: 1200, tps: 80, smallBudget: 200 },
+    { name: 'Balanced',    prP: 1.10, prD: 1.50, shadow: 512,  shadowD: 1024, every: 2, box: 24, view: 78, small: 56, sprite: 62, detail: 48, npcDetail: 54, fx: 0.75, pps: 900,  tps: 64, smallBudget: 140 },
+    { name: 'Performance', prP: 1.00, prD: 1.25, shadow: 0,    shadowD: 512,  every: 2, box: 22, view: 68, small: 48, sprite: 54, detail: 40, npcDetail: 46, fx: 0.50, pps: 600,  tps: 48, smallBudget: 110 },
     { name: 'Low',         prP: 0.85, prD: 1.00, shadow: 0,    shadowD: 0,    every: 0, box: 20, view: 44, small: 27, sprite: 30, detail: 22, npcDetail: 26, fx: 0.35, pps: 400,  tps: 34, smallBudget: 85 },
     { name: 'Potato',      prP: 0.75, prD: 0.85, shadow: 0,    shadowD: 0,    every: 0, box: 18, view: 36, small: 22, sprite: 25, detail: 17, npcDetail: 20, fx: 0.25, pps: 260,  tps: 22, smallBudget: 65 }
   ];
@@ -20042,8 +20147,8 @@ function initPerf(G) {
       if (scene && scene.fog && origFog) {
         if (aerial) { scene.fog.near = origFog.near; scene.fog.far = origFog.far; }
         else {
-          scene.fog.far = Math.min(origFog.far, view + 28);
-          scene.fog.near = Math.min(origFog.near, view * 0.62);
+          scene.fog.far = Math.min(origFog.far, view + 46);
+          scene.fog.near = Math.min(origFog.near, view * 0.78);
         }
       }
     } catch (e) { /* fog is cosmetic here */ }
@@ -20073,7 +20178,7 @@ function initPerf(G) {
         var dist = Math.sqrt(dx * dx + dz * dz) - u.r;
         var limit = u.kind === 'sprite' ? spriteD : (u.kind === 'small' ? smallD : view);
         if (!u.hidden && dist > limit) { o.visible = false; u.hidden = true; u.budgetHidden = false; }
-        else if (u.hidden && dist < limit - 6) { o.visible = true; u.hidden = false; }
+        else if (u.hidden && dist < limit - 14) { o.visible = true; u.hidden = false; }
         if (u.hidden) hidden++;
         else if (u.kind !== 'normal') visibleSmall.push({ u: u, dist: dist });
       }
@@ -20110,7 +20215,7 @@ function initPerf(G) {
       var ddx = du.x - c.x, ddz = du.z - c.z;
       var ddist = Math.sqrt(ddx * ddx + ddz * ddz) - du.r;
       if (!du.hidden && ddist > detailDist) { du.o.visible = false; du.hidden = true; }
-      else if (du.hidden && ddist < detailDist - 5) { du.o.visible = true; du.hidden = false; }
+      else if (du.hidden && ddist < detailDist - 12) { du.o.visible = true; du.hidden = false; }
       if (du.hidden) detailHidden++;
     }
     perf.detailHidden = detailHidden;
@@ -20130,9 +20235,9 @@ function initPerf(G) {
         var ex = e.group.position.x - pp.x, ez = e.group.position.z - pp.z;
         var d2 = ex * ex + ez * ez;
         var g = e.group, id = g.uuid;
-        if (d2 > (view + 15) * (view + 15)) {
+        if (d2 > (view + 34) * (view + 34)) {
           if (g.visible && id && !npcHiddenGroups[id]) { g.visible = false; npcHiddenGroups[id] = g; }
-        } else if (d2 < (view + 5) * (view + 5)) {
+        } else if (d2 < (view + 14) * (view + 14)) {
           if (id && npcHiddenGroups[id]) { g.visible = true; delete npcHiddenGroups[id]; }
         }
         if (id && npcHiddenGroups[id]) npcHidden++;
@@ -20441,6 +20546,7 @@ try{initControls(G)}catch(e){console.error('controls',e)}
 try{initHud2(G)}catch(e){console.error('hud2',e)}
 try{initCreatorMode(G)}catch(e){console.error('creator-mode',e)}
 try{initClearView(G)}catch(e){console.error('clearview',e)}
+try{initFeel(G)}catch(e){console.error('feel',e)}
 try{initPerf(G)}catch(e){console.error('perf',e)}
 if(!G.fireGun)G.fireGun=()=>{};
 if(!G.reloadGun)G.reloadGun=()=>{};
