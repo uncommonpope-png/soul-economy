@@ -3408,6 +3408,15 @@ import('./modules/guns-wave2-phone.js').then(m=>{
  window.__integrator.wired.push('guns-wave2-phone')})
  .catch(e=>{window.__integrator.failed.push('guns-wave2-phone: '+e.message);console.warn('guns-wave2-phone',e)});
 
+// ===== 84 TYPED RIGS ROSTER INTO PHONE (Pope Dec 30 surgeon switch:
+// Everything Building rigs into foundation; exact typed-catalog roster
+// in phone app pack filters + weapon/socket/verified clips, all CC0,
+// GLB bodies lazy). CPL untouched, screen clean.
+import('./modules/rigs-roster-phone.js').then(m=>{
+ window.__rigsApp=m.installRigsRosterPhone();
+ window.__integrator.wired.push('rigs-roster-phone')})
+ .catch(e=>{window.__integrator.failed.push('rigs-roster-phone: '+e.message);console.warn('rigs-roster-phone',e)});
+
 // integrator ticker: sky v3/v4 + laneD update(time,dt,camera.position) + pink update/sync
 __wire('integrator-ticker',()=>{
  let last=performance.now();

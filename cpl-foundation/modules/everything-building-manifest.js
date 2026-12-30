@@ -28,7 +28,7 @@ export const EVERYTHING_IN_CPL = [
   { item:'Surgeon grafts: void pads, bloom/IBL, orbit, colliders, roads-Pink seam, plots', eb:'surgeon', home:'CPL foundation', status:'wired', path:'index.html (pushed dbb0255f, Pages flip pending)' },
   { item:'Voice barks papa/soldier/character + gun sounds', eb:'soundboard', home:'blueprint audio', status:'wired', path:'cpl-foundation/sounds/ 20 mp3 beside index' },
   // --- lazy catalog (in EB, load on demand, never bulk-push) ---
-  { item:'84 typed rigs separate (heroes/civilians/skeletons/animals)', eb:'rigs-typed', home:'faction cities + phone roster', status:'lazy', path:'rigs-way-more/typed-catalog.json (357MB repos)' },
+  { item:'84 typed rigs WIRED roster in phone (5 packs, weapon/socket/verified clips, all CC0; GLB bodies lazy)', eb:'rigs-typed', home:'phone Rigs 84 app + faction cities', status:'wired', path:'modules/rigs-roster-phone.js + modules/rigs-roster-data.json' },
   { item:'Every GLB ever made 2,538 singly labeled', eb:'glb-board', home:'phone Everything app', status:'lazy', path:'EB catalog; load picked GLB only' },
   { item:'11 hero guns + gun store SOUL & STEEL exact running in phone (buy/equip/ammo; GLBs lazy)', eb:'guns', home:'phone Gun Store app', status:'wired', path:'modules/gun-store-phone.js + modules/gun-store-exact.js' },
   { item:'Wave-2 heavy AA12/Barrett/Minigun/RPG + SMGs Uzi/P90/MP7/Thompson WIRED in phone (exact catalog buy/equip/ammo, pistols excluded, GLBs lazy)', eb:'guns-wave2', home:'phone Wave-2 Guns app', status:'wired', path:'modules/guns-wave2-phone.js + modules/guns-wave2-data.json' },
