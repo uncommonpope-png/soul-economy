@@ -34,7 +34,7 @@ export const EVERYTHING_IN_CPL = [
   { item:'Clothes redo 4 outfits sculpted, 5 refs/piece, fit main-8', eb:'clothes', home:'Market Row wardrobe', status:'lazy', path:'market/clothes-redo/ (286MB market)' },
   { item:'Jewelry hero 8 pieces, 5 refs each, worn main-8', eb:'jewelry', home:'Market Row jewelry', status:'lazy', path:'market/clothes-redo/jewelry-hero/' },
   { item:'Market buildings/shelves/robbery, clothes 44, jewelry 31, stores', eb:'market', home:'Market Row', status:'lazy', path:'market/buildings-shelves, clothes, jewelry' },
-  { item:'Cars 35 CC0 + drive/traffic/garage', eb:'cars', home:'CPL streets', status:'lazy', path:'cars/drive-system.js traffic.js garage.js' },
+  { item:'Cars exact drive+garage running, fleet 5 on CPL roads clear of Pink, garage buy in phone (traffic exact loaded, spawns after CPL-road adapter; 35 CC0 GLBs lazy)', eb:'cars', home:'CPL streets + phone Cars app', status:'wired', path:'modules/cars-foundation.js + modules/cars/ 3 exact' },
   { item:'Story 24 missions in phone + Mission 1 playable (exact first-mission.js)', eb:'story', home:'phone Missions app', status:'wired', path:'modules/story-missions-phone.js + modules/story-first-mission.js' },
   { item:'Soul Notes 203 exact in phone (136 core + 67 market; Gemini 6 to merge)', eb:'soul-notes', home:'phone Soul Notes app', status:'wired', path:'modules/soul-notes-phone.js + modules/soul-notes-data.json' },
   { item:'Soundboard 20 real pads (voices/guns/world, siren loop, stop-all)', eb:'soundboard', home:'phone Soundboard app', status:'wired', path:'modules/soundboard-phone.js + sounds/ 20 mp3' },

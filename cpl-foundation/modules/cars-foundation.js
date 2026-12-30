@@ -1,0 +1,142 @@
+// modules/cars-foundation.js — Surgeon tick 2026-12-30 (foundation only,
+// CPL untouched): Everything Building cars into CPL foundation. Exact
+// cars/drive-system.js + cars/garage.js + cars/traffic.js ship byte-for-byte
+// in modules/cars/ (cmp-verified, own test suites pass). This adapter builds
+// the G contract from the foundation (THREE/scene/camera/player mesh),
+// spawns the street fleet on exact CPL roads (spacing 14) clear of the Pink
+// footprint x[-30,30] z[-37,19], runs the exact tickers (paused inside the
+// blueprint void city), and puts fleet + garage in the exact blueprint phone.
+// Traffic exact module is loaded but NOT spawned here: its road contract is
+// the blueprint 20m spine (x[-10,10], z[-72,28]) which would drive through
+// Pink houses in the foundation — it waits for its CPL-road adapter piece,
+// labeled honestly in the phone app. 35 CC0 GLB cars stay lazy.
+export function installCarsFoundation(THREE, scene, camera, player) {
+  const geoCache = new Map(), matCache = new Map();
+  const mat = (color, o = {}) => {
+    const k = color + '|' + (o.rough ?? .6) + '|' + (o.metal ?? 0) + '|' + (o.emissive ?? 0);
+    if (!matCache.has(k)) matCache.set(k, new THREE.MeshStandardMaterial({
+      color, roughness: o.rough ?? .6, metalness: o.metal ?? 0,
+      emissive: o.emissive ?? 0x000000 }));
+    return matCache.get(k);
+  };
+  const G = {
+    THREE, scene, camera,
+    state: { cash: 2000, respect: 0 },
+    player: { group: player, yaw: 0 },
+    tickers: [], colliders: [], toasts: [], input: { mx: 0, mz: 0, sprint: false },
+    worldBounds: { minX: -290, maxX: 290, minZ: -290, maxZ: 290 },
+    started: true,
+  };
+  G.playerPos = () => player.position;
+  G.toast = m => { G.toasts.push(m); if (window.__toast) window.__toast(m); };
+  G.addCash = n => { G.state.cash = Math.max(0, Math.round(G.state.cash + n)); };
+  G.box = (parent, x, y, z, w, h, d, color, o = {}) => {
+    const k = 'b' + w + ',' + h + ',' + d;
+    if (!geoCache.has(k)) geoCache.set(k, new THREE.BoxGeometry(w, h, d));
+    const m = new THREE.Mesh(geoCache.get(k), mat(color, o));
+    m.position.set(x, y, z); if (o.shadow) m.castShadow = true;
+    parent.add(m); return m;
+  };
+  G.cyl = (parent, x, y, z, rt, rb, h, color, o = {}) => {
+    const k = 'c' + rt + ',' + rb + ',' + h + ',' + (o.seg || 12);
+    if (!geoCache.has(k)) geoCache.set(k, new THREE.CylinderGeometry(rt, rb, h, o.seg || 12));
+    const m = new THREE.Mesh(geoCache.get(k), mat(color, o));
+    m.position.set(x, y, z);
+    if (o.rz) m.rotation.z = o.rz; if (o.rx) m.rotation.x = o.rx;
+    parent.add(m); return m;
+  };
+
+  let drive = null, garage = null, page = null, msg = 'Loading exact cars…';
+  const api = { G, get drive() { return drive; }, get garage() { return garage; },
+    audit: () => drive ? { cars: drive.cars.length,
+      fleet: drive.serialize(), driving: drive.driving(),
+      garageCars: garage ? garage.catalog.length : 0,
+      owned: garage ? garage.ownedCars().length : 0, cash: G.state.cash }
+      : { loaded: false } };
+  window.__cars = api;
+
+  // fleet on exact CPL roads, clear of Pink footprint (seam law)
+  const FLEET = [
+    { kind: 'coupe',  x: 14,  z: 28,  yaw: -Math.PI / 2, color: 0xff2e88 },
+    { kind: 'sedan',  x: -14, z: 28,  yaw: Math.PI / 2 },
+    { kind: 'pickup', x: 42,  z: 14,  yaw: 0, color: 0x2ee6c8 },
+    { kind: 'cop',    x: 42,  z: -28, yaw: Math.PI },
+    { kind: 'suv',    x: -42, z: 0,   yaw: 0, color: 0xffd23f },
+  ];
+
+  function render() {
+    if (!page) return;
+    if (!drive) { page.innerHTML = '<div class="pce-ph-sec">🚗 CARS</div>' +
+      '<div style="font:700 14px system-ui;color:#ffd7ea">' + msg + '</div>'; return; }
+    const p = player.position;
+    page.innerHTML =
+    '<div class="pce-ph-sec">🚗 CARS — EXACT DRIVE + GARAGE</div>' +
+    '<div style="font:700 14px system-ui;color:#ffd7ea;margin:6px 0">💵 game cash $' + G.state.cash +
+    ' · walk to a car, tap DRIVE pill or press E · WASD drive, E get out</div>' +
+    drive.cars.map(c => '<div style="font:900 14px system-ui;color:#fff;margin:6px 0">' +
+      c.label + ' · ' + Math.round(Math.hypot(c.x - p.x, c.z - p.z)) + 'm away · health ' +
+      Math.round(c.health) + '</div>').join('') +
+    '<div class="pce-ph-sec" style="margin-top:12px">🏁 GARAGE — BUY</div>' +
+    garage.catalog.map(m => '<button data-buy="' + m.id + '" style="display:block;width:100%;' +
+      'min-height:52px;margin:6px 0;border-radius:12px;border:2px solid #ff2e9a;' +
+      'background:rgba(255,46,154,.14);color:#fff;font:900 14px system-ui;cursor:pointer;' +
+      'text-align:left;padding:8px 12px">' + m.label + ' · $' + m.price +
+      '<br><span style="font:700 12px system-ui;color:#ffd7ea">speed ' + m.speed +
+      ' · handling ' + m.handling + ' · armor ' + m.armor + '</span></button>').join('') +
+    '<div style="font:700 13px system-ui;color:#ffd7ea;margin-top:10px">Owned: ' +
+    (garage.ownedCars().map(c => c.modelId).join(', ') || 'none yet') +
+    ' · traffic exact module loaded, spawns after its CPL-road adapter (its lanes are the blueprint spine, would cross Pink houses here) · 35 CC0 GLB cars lazy</div>' +
+    '<div style="font:900 14px system-ui;color:#ffd23f;margin-top:10px">' + msg + '</div>';
+    page.querySelectorAll('[data-buy]').forEach(b => b.onclick = () => {
+      const car = garage.buy(b.dataset.buy);
+      msg = car ? ('Bought ' + car.modelId + ' — cash $' + G.state.cash)
+                : ('Cannot buy — cash $' + G.state.cash);
+      render();
+    });
+  }
+
+  const load = src => new Promise((res, rej) => {
+    const s = document.createElement('script');
+    s.src = new URL(src, import.meta.url).href;
+    s.onload = res; s.onerror = () => rej(new Error(src + ' failed'));
+    document.head.appendChild(s);
+  });
+  (async () => {
+    try {
+      await load('./cars/drive-system.js');
+      await load('./cars/garage.js');
+      await load('./cars/traffic.js'); // exact, not spawned (see header)
+      drive = window.initDriveSystem(G);
+      garage = window.initGarage(G, { door: { x: 42, z: 28, r: 5 } });
+      FLEET.forEach(spec => drive.spawnCar(spec));
+      msg = 'Fleet on CPL roads. Coupe is 14m east on the z=28 road.';
+      // exact tickers, paused in blueprint void city; colliders refreshed
+      // from foundation placed pieces each frame (hw/hd exact CPL math)
+      let last = performance.now();
+      (function loop(now) {
+        requestAnimationFrame(loop);
+        const dt = Math.min((now - last) / 1000, .05); last = now;
+        if (window.__bp && window.__bp.active) return;
+        G.colliders = (window.__colliders || []).map(b =>
+          ({ x: b.x, z: b.z, hw: (b.w || 4) / 2, hd: (b.d || 4) / 2 }));
+        for (const t of G.tickers) { try { t(dt); } catch (e) { console.warn('cars tick', e); } }
+      })(performance.now());
+    } catch (e) { msg = 'Cars failed: ' + e.message; }
+    render();
+  })();
+
+  let tries = 0;
+  const attach = () => {
+    const phone = document.getElementById('pce-phone');
+    if (!phone) { if (++tries < 40) setTimeout(attach, 500); return; }
+    if (phone.querySelector('[data-app="cars"]')) return;
+    const btn = document.createElement('button'); btn.className = 'pce-app'; btn.dataset.app = 'cars';
+    btn.innerHTML = '<i style="background:linear-gradient(145deg,#2ee6c8,#ff2e9a)">🚗</i>Cars';
+    phone.querySelector('#pce-ph-apps').appendChild(btn);
+    page = document.createElement('div'); page.className = 'pce-ph-page'; page.dataset.page = 'cars';
+    phone.querySelector('#pce-ph-appview').appendChild(page);
+    render();
+  };
+  attach();
+  return api;
+}
