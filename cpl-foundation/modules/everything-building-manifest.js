@@ -39,7 +39,7 @@ export const EVERYTHING_IN_CPL = [
   { item:'Story 24 missions in phone + Mission 1 playable (exact first-mission.js)', eb:'story', home:'phone Missions app', status:'wired', path:'modules/story-missions-phone.js + modules/story-first-mission.js' },
   { item:'Soul Notes 203 exact in phone (136 core + 67 market; Gemini 6 to merge)', eb:'soul-notes', home:'phone Soul Notes app', status:'wired', path:'modules/soul-notes-phone.js + modules/soul-notes-data.json' },
   { item:'Soundboard 20 real pads (voices/guns/world, siren loop, stop-all)', eb:'soundboard', home:'phone Soundboard app', status:'wired', path:'modules/soundboard-phone.js + sounds/ 20 mp3' },
-  { item:'Character explode 1,894 pieces, mix-match creator', eb:'creator', home:'phone Soul Studio', status:'lazy', path:'character-creator/creator.js (693MB pieces)' },
+  { item:'Soul Studio WIRED in phone: exact creator.js recipes on 1,894 exploded pieces, main 8, 7 slots, randomize/share code (piece bodies lazy)', eb:'creator', home:'phone Soul Studio app', status:'wired', path:'modules/soul-studio-phone.js + modules/creator-exact.js + modules/soul-studio-data.json' },
   { item:'Avatar 8 of 10 (Pope: does not like them)', eb:'avatar', home:'phone avatar picker', status:'lazy', path:'rival-gang-acid-tax/pick-ten/' },
   { item:'222 Facets gang 6 facets/colorways, banners at Soul Arena (bodies lazy GLB)', eb:'gang', home:'Soul Arena', status:'wired', path:'modules/facets222-home.js + modules/gang-222.js (exact gang.js)' },
   { item:'Eye brains 24 exact running (loop/kill-chain loot+heat+bark/faction economy, phone Eye app live audit)', eb:'eye', home:'foundation loop + phone Eye app', status:'wired', path:'modules/eye-brains.js + modules/eye/ 24 exact' },

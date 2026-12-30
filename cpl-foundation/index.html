@@ -3426,6 +3426,15 @@ import('./modules/glb-board-phone.js').then(m=>{
  window.__integrator.wired.push('glb-board-phone')})
  .catch(e=>{window.__integrator.failed.push('glb-board-phone: '+e.message);console.warn('glb-board-phone',e)});
 
+// ===== SOUL STUDIO CHARACTER CREATOR INTO PHONE (Pope Dec 30 surgeon
+// switch: Everything Building explode/mix-match creator into foundation;
+// exact creator.js runs recipes on 1,894 real pieces, main 8, 7 slots,
+// piece bodies lazy). CPL untouched, screen clean.
+import('./modules/soul-studio-phone.js').then(m=>{
+ window.__soulStudioApp=m.installSoulStudioPhone();
+ window.__integrator.wired.push('soul-studio-phone')})
+ .catch(e=>{window.__integrator.failed.push('soul-studio-phone: '+e.message);console.warn('soul-studio-phone',e)});
+
 // integrator ticker: sky v3/v4 + laneD update(time,dt,camera.position) + pink update/sync
 __wire('integrator-ticker',()=>{
  let last=performance.now();
