@@ -21,11 +21,11 @@ export const EVERYTHING_IN_CPL = [
   { item:'Sky/planets v3+v4 pulse/texture', eb:'sky', home:'CPL sky, positions moved 0', status:'wired', path:'inline sky-planets v3/v4' },
   { item:'Live marker/presence streaming to Betty', eb:'creator', home:'phone chip', status:'wired', path:'POPE LIVE LINK + pink-cloud-city worker' },
   // --- merge push (built this session / child-card lane) ---
-  { item:'Clean screen: mousepad+FIRE only, all else exact blueprint phone + Teleport towns/cities', eb:'phone', home:'screen + phone', status:'merge', path:'modules/clean-screen-phone.js (404 live = child cards)' },
-  { item:'Each faction/gang own void city/color/outfit (Pink/Receipts/Teal/Police/222 Facets)', eb:'factions', home:'Soul Home/Arena Core/New City/Neon Citadel/Soul Arena', status:'merge', path:'modules/faction-void-cities.js' },
-  { item:'Archers + magicians good GLBs animated (Mage/Archer/Skeleton Mage/Skeleton Archer)', eb:'rigs-typed', home:'faction void cities', status:'merge', path:'modules/archers-magicians.js + assets/heroes/ (16MB)' },
-  { item:'Surgeon grafts: void pads, bloom/IBL, orbit, colliders, roads-Pink seam, plots', eb:'surgeon', home:'CPL foundation', status:'merge', path:'index.html local 225,594 vs live 213,578' },
-  { item:'Voice barks papa/soldier/character + gun sounds', eb:'soundboard', home:'blueprint audio', status:'merge', path:'fix feel.js base or copy sounds/ into cpl-foundation/' },
+  { item:'Clean screen: mousepad+FIRE only, all else exact blueprint phone + Teleport towns/cities', eb:'phone', home:'screen + phone', status:'wired', path:'modules/clean-screen-phone.js' },
+  { item:'Each faction/gang own void city/color/outfit (Pink/Receipts/Teal/Police/222 Facets)', eb:'factions', home:'Soul Home/Arena Core/New City/Neon Citadel/Soul Arena', status:'wired', path:'modules/faction-void-cities.js' },
+  { item:'Archers + magicians good GLBs animated (Mage/Archer/Skeleton Mage/Skeleton Archer)', eb:'rigs-typed', home:'faction void cities', status:'wired', path:'modules/archers-magicians.js + assets/heroes/' },
+  { item:'Surgeon grafts: void pads, bloom/IBL, orbit, colliders, roads-Pink seam, plots', eb:'surgeon', home:'CPL foundation', status:'wired', path:'index.html (pushed dbb0255f, Pages flip pending)' },
+  { item:'Voice barks papa/soldier/character + gun sounds', eb:'soundboard', home:'blueprint audio', status:'wired', path:'cpl-foundation/sounds/ 20 mp3 beside index' },
   // --- lazy catalog (in EB, load on demand, never bulk-push) ---
   { item:'84 typed rigs separate (heroes/civilians/skeletons/animals)', eb:'rigs-typed', home:'faction cities + phone roster', status:'lazy', path:'rigs-way-more/typed-catalog.json (357MB repos)' },
   { item:'Every GLB ever made 2,538 singly labeled', eb:'glb-board', home:'phone Everything app', status:'lazy', path:'EB catalog; load picked GLB only' },

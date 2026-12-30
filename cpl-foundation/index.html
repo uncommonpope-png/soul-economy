@@ -3312,6 +3312,16 @@ Promise.all([import('three/addons/loaders/GLTFLoader.js'),
   window.__integrator.wired.push('archers-magicians')})
  .catch(e=>{window.__integrator.failed.push('archers-magicians: '+e.message);console.warn('archers-magicians',e)});
 
+// ===== EVERYTHING BUILDING MANIFEST (Pope Dec 30 surgeon switch: all
+// Everything Building content into CPL foundation; manifest = phone-list
+// data, lazy items load on demand, rejected never wired). Sound piece:
+// sounds/*.mp3 now ship beside index so blueprint barks/gun samples
+// (relative 'sounds/...') resolve in foundation too.
+import('./modules/everything-building-manifest.js').then(m=>{
+ window.__everything=m.installEverythingManifest(THREE,scene,{});
+ window.__integrator.wired.push('everything-building-manifest')})
+ .catch(e=>{window.__integrator.failed.push('everything-building-manifest: '+e.message);console.warn('everything-building-manifest',e)});
+
 // integrator ticker: sky v3/v4 + laneD update(time,dt,camera.position) + pink update/sync
 __wire('integrator-ticker',()=>{
  let last=performance.now();
