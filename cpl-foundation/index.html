@@ -3443,6 +3443,14 @@ import('./modules/clothes-wardrobe-phone.js').then(m=>{
  window.__integrator.wired.push('clothes-wardrobe-phone')})
  .catch(e=>{window.__integrator.failed.push('clothes-wardrobe-phone: '+e.message);console.warn('clothes-wardrobe-phone',e)});
 
+// ===== JEWELRY HERO ICE BOX INTO PHONE (Pope Dec 30 surgeon switch:
+// Everything Building 8 sculpted jewelry pieces into foundation; real
+// report/reference data, 5 refs/piece shown, worn main-8, GLB lazy).
+import('./modules/jewelry-icebox-phone.js').then(m=>{
+ window.__iceboxApp=m.installJewelryIceboxPhone();
+ window.__integrator.wired.push('jewelry-icebox-phone')})
+ .catch(e=>{window.__integrator.failed.push('jewelry-icebox-phone: '+e.message);console.warn('jewelry-icebox-phone',e)});
+
 // integrator ticker: sky v3/v4 + laneD update(time,dt,camera.position) + pink update/sync
 __wire('integrator-ticker',()=>{
  let last=performance.now();

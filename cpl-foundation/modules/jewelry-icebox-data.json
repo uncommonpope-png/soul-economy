@@ -1,0 +1,131 @@
+{
+ "pieces": [
+  {
+   "slug": "01-cuban-chain-222",
+   "title": "Cuban Chain 222",
+   "refImages": 5,
+   "refNotes": [
+    "old gold Cuban: link size/arc, but links were spiky boxes - fix to interlocked ovals  ",
+    "old iced 222 plate: pink-on-silver numerals, plate proportions  ",
+    "REAL interlocked oval wallet-chain rings, alternating orientation, silver highlight  ",
+    "gang teal-pigtail: fine necklace sitting at throat, pendant scale vs chest  ",
+    "God Crown Cash palette via old gold crown: gold + pink 222 + teal/magenta gems  "
+   ],
+   "wornBy": "split-doll"
+  },
+  {
+   "slug": "02-bunny-pendant",
+   "title": "Bunny Pendant",
+   "refImages": 5,
+   "refNotes": [
+    "old bunny pendant: round head, tall ears, pink star gem, rose chain  ",
+    "hood-bunny character: ear length/taper, head-to-ear proportion  ",
+    "hood bunny in 8-sheet: silhouette from front-side  ",
+    "gang red-waves: small pendant scale + earring dangle proportion  ",
+    "split doll: pink bow/heart accents, cute-but-grown palette  "
+   ],
+   "wornBy": "hood-bunny"
+  },
+  {
+   "slug": "03-heart-pendant",
+   "title": "Heart Pendant",
+   "refImages": 5,
+   "refNotes": [
+    "old pink heart: twin lobes, sharp point, faceted front  ",
+    "split doll heart eye-patch: heart lobe/point ratio  ",
+    "gang pink-braids: necklace drop length on chest  ",
+    "graffiti girl pink heart on pocket + GIRL pendant: pink enamel tone  ",
+    "GCC pink/gold contrast for bail + rim (old crown)  "
+   ],
+   "wornBy": "afro-puffs"
+  },
+  {
+   "slug": "04-hoops-222-drops",
+   "title": "Hoops + 222 Drops",
+   "refImages": 5,
+   "refNotes": [
+    "blonde bob: LARGE silver hoops, thin round wire, ear placement  ",
+    "old hoops/drop tags: 222 tag size under hoop  ",
+    "gang teal-pigtail hoop earrings at jaw length  ",
+    "gang green-bob dangle earring + glasses frame tone  ",
+    "graffiti girl stud/hoop at ear vs hair volume  "
+   ],
+   "wornBy": "blonde-bob"
+  },
+  {
+   "slug": "05-cuban-bracelet",
+   "title": "Cuban Bracelet",
+   "refImages": 5,
+   "refNotes": [
+    "old gold bracelet: link count, but floating rectangles - fix interlock  ",
+    "old iced tennis: stone sparkle points on links  ",
+    "tentacle wallet chain: true interlocked ring threading  ",
+    "gang afro-puffs wrist/hand scale for bracelet diameter  ",
+    "GCC shop gold/pink/teal product palette  "
+   ],
+   "wornBy": "graffiti-girl"
+  },
+  {
+   "slug": "06-rings",
+   "title": "Rings \u2014 Signet + Solitaire",
+   "refImages": 5,
+   "refNotes": [
+    "old 222 signet: chunky band, raised pink numerals  ",
+    "old solitaire: big faceted stone over round band  ",
+    "split doll gold key ring: polished gold ring highlight  ",
+    "gang red-waves hand/nails: ring scale on finger  ",
+    "graffiti hands at hips: finger width vs band  "
+   ],
+   "wornBy": "(not worn in 8 shots \u2014 hands too small)"
+  },
+  {
+   "slug": "07-grillz",
+   "title": "Grillz \u2014 Gold + Iced",
+   "refImages": 5,
+   "refNotes": [
+    "old gold+iced grillz: arc width, but flat slab - fix tooth separations  ",
+    "screaming buns: REAL tooth row separations, upper/lower arcs, gum line  ",
+    "gang red-waves gold grill smile  ",
+    "gang afro-puffs grill + face tattoos  ",
+    "tentacle grin: tooth points + pink mouth contrast  "
+   ],
+   "wornBy": "tentacle-eye + screaming-buns"
+  },
+  {
+   "slug": "08-crown-222",
+   "title": "Crown 222",
+   "refImages": 5,
+   "refNotes": [
+    "old gold crown: 5 points, gem tips, pink 222 on band  ",
+    "pink liberty crown spikes: faceted tapered points, fan spread  ",
+    "God Crown Cash shop: gold/pink/teal crown product palette  ",
+    "liberty in 8-sheet: crown-to-head proportion  ",
+    "gang red-waves pink/black palette + grill  "
+   ],
+   "wornBy": "pink-liberty"
+  }
+ ],
+ "glbBytes": 10086576,
+ "polys": 269953,
+ "objects": 293,
+ "brushStrokes": 54,
+ "points": [
+  "Cuban links flattened ovals 1.35x/0.62, interlocked alternating twist, tangent-aligned, catenary hang",
+  "222 numerals raised extruded enamel, 24 faceted iced stones diamond/pink/teal",
+  "Bunny voxel-sculpted cheeks/chin/muzzle, tall tapered ears pink inner",
+  "Heart one joined voxel form, creased cleft, pinched point",
+  "Hoops thin round wire large diameter rose inner, 222 drops on 3 mini-links",
+  "Bracelet closed interlocked Cuban circle, clasp + 222, stones alternate links",
+  "Signet chunky band pink 222; solitaire 4 prongs faceted table + pavilion",
+  "Grillz 8 separated tapered tooth caps/arch, iced 3 rows/tooth pink 222 front",
+  "Crown 9 faceted points taller front, pink/teal gem tips, GCC palette",
+  "Gold/rose/silver metallic PBR distinct roughness; gems faceted flat-shaded"
+ ],
+ "wrongFixes": [
+  "Links edge-on/gappy -> YXZ tangent, 17->23 Cuban, 25->31 fine links",
+  "Bracelet side links edge-on, clasp hidden -> tangent a+pi/2",
+  "Silver near-black/blown -> roughness .16->.28, diamond emission .35->.08",
+  "Bunny cheeks sideways, star invisible, hoops thick -> cheeks in, star pink, wire .034->.027",
+  "Grillz rim knobs, crown 222 sunk -> rim flattened/behind, 222 forward/up"
+ ]
+}
