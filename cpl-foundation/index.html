@@ -3513,6 +3513,15 @@ import('./modules/cpl-map-phone.js').then(m=>{
  window.__integrator.wired.push('cpl-map-phone')})
  .catch(e=>{window.__integrator.failed.push('cpl-map-phone: '+e.message);console.warn('cpl-map-phone',e)});
 
+// ===== LARRY JUNE RADIO INTO FOUNDATION PHONE (Pope Dec 30 surgeon switch:
+// blueprint radio piece — 8 exact verified tracks, official Spotify embed
+// unaltered, prototype/non-commercial labeled, Pope grade owed).
+// CPL untouched, screen clean.
+import('./modules/radio-phone.js').then(m=>{
+ window.__radioApp=m.installRadioPhone();
+ window.__integrator.wired.push('radio-phone')})
+ .catch(e=>{window.__integrator.failed.push('radio-phone: '+e.message);console.warn('radio-phone',e)});
+
 // integrator ticker: sky v3/v4 + laneD update(time,dt,camera.position) + pink update/sync
 __wire('integrator-ticker',()=>{
  let last=performance.now();

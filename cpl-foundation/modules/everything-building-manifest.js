@@ -49,6 +49,7 @@ export const EVERYTHING_IN_CPL = [
   { item:'Eye brains 24 exact running (loop/kill-chain loot+heat+bark/faction economy, phone Eye app live audit)', eb:'eye', home:'foundation loop + phone Eye app', status:'wired', path:'modules/eye-brains.js + modules/eye/ 24 exact' },
   { item:'Mechanisms 6 exact running (shooting/save/bapple/crosshair in phone; movement+perf loaded, no double-drive)', eb:'mechanisms', home:'phone Mechanisms app', status:'wired', path:'modules/mechanisms-phone.js + modules/mechanisms/ 6 exact' },
   { item:'CPL map WIRED in phone: 110 scanned verdict pieces (manifest 204 claim not reproduced; 40 KEEP/13 KEEP-SWIPED/51 STRIP/6 Pope-call), want/don\'t-want filters + tap records Pope pick, CPL locked untouched', eb:'cpl-map', home:'phone CPL Map app', status:'wired', path:'modules/cpl-map-phone.js + modules/cpl-map-data.json' },
+  { item:'Larry June radio WIRED in phone: 8 exact verified tracks (Six Hustles, Carry On + 6), official Spotify embed unaltered, prototype/non-commercial labeled, sync+master license owed for commercial', eb:'radio', home:'phone Radio app', status:'wired', path:'modules/radio-phone.js + modules/radio-tracks.json (exact)' },
   { item:'Gloria Tier B space/study/email (NOT sent, Ms GCP gate)', eb:'gloria', home:'phone only, never game world', status:'lazy', path:'campaign/gloria-tier-b/' },
   // --- rejected, do not wire ---
   { item:'Pistols wave-2 (Pope: dirt trash)', eb:'guns-wave2', home:'none', status:'rejected', path:'guns-wave2 pistols' },
