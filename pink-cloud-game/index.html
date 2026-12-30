@@ -19633,7 +19633,7 @@ function initClearView(G) {
 }
 
 
-// ===== module: feel (107 lines) =====
+// ===== module: feel (167 lines) =====
 // feel.js — Pope grade Dec30 00:17: "pretty good, don't know if killing,
 // need run" + talking/screaming people + auto-aim. Screen law kept:
 // only hit/kill feedback + subtitle bar paint; everything else phone.
@@ -19739,6 +19739,66 @@ function initFeel(G){
    if(near.length){var e=pick(near);
     G.bark(e,G.firing?'warn':(e.kind==='soldier'?'greet':Math.random()<0.5?'taunt':'greet'));}
    else if(pos.z>20&&Math.random()<0.5)speak(pick(LINES.papa.greet),'Papa AGM','papa');}
+ });
+
+ // ---- MUZZLE / $ KILL / PLUSHIE DROPS / CARS / CHILL DIALOGUE ----
+ var drops=[],cars=[],lastShots=0,carT=25,dialogEl=div('pce-dialog');
+ dialogEl.style.cssText='position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:10003;display:none;gap:8px;flex-wrap:wrap;justify-content:center;max-width:92vw';
+ function dropPlushie(e){try{if(!window.THREE||!G.scene)return;
+  var g=new THREE.Group();var b=new THREE.Mesh(new THREE.BoxGeometry(.42,.5,.3),new THREE.MeshStandardMaterial({color:0xff5fa2,emissive:0xff2e88,emissiveIntensity:.35}));
+  b.position.y=.35;g.add(b);var ear=new THREE.Mesh(new THREE.SphereGeometry(.13,10,8),b.material);ear.position.set(.16,.68,0);g.add(ear);
+  var ear2=ear.clone();ear2.position.x=-.16;g.add(ear2);
+  g.position.copy(e.group.position);g.position.x+= (Math.random()-.5)*1.4;G.scene.add(g);
+  drops.push({g:g,t:0});}catch(err){}}
+ var _origBark=G.bark;
+ // hook deaths already detected above via killEl; watch kills count for drops/$
+ var lastKills=G.state.kills||0;
+ function spawnCar(){try{if(!window.THREE||!G.scene)return;var pos=G.playerPos();
+  var g=new THREE.Group();var body=new THREE.Mesh(new THREE.BoxGeometry(1.9,.62,4.4),new THREE.MeshStandardMaterial({color:0x14141c,metalness:.6,roughness:.35}));
+  body.position.y=.55;g.add(body);var cab=new THREE.Mesh(new THREE.BoxGeometry(1.7,.55,2.1),new THREE.MeshStandardMaterial({color:0x2ee6c8,metalness:.4,roughness:.2}));
+  cab.position.set(0,1.1,-.2);g.add(cab);
+  [[-.85,1.45],[.85,1.45],[-.85,-1.45],[.85,-1.45]].forEach(function(w){var wh=new THREE.Mesh(new THREE.CylinderGeometry(.36,.36,.28,14),new THREE.MeshStandardMaterial({color:0x090909}));
+   wh.rotation.z=Math.PI/2;wh.position.set(w[0],.36,w[1]);g.add(wh);});
+  var side=Math.random()<.5?-6:6;g.position.set(side,0,pos.z-70);G.scene.add(g);
+  cars.push({g:g,state:'drive',t:0,stopZ:pos.z-14});speak('Car pulling up! Watch the doors!','Pink Cloud','soldier');}catch(err){}}
+ var CHOICES=[['We make money first.',"That's the law. Profit proof, love protected."],
+  ['You riding with me?',"Till the tax man himself shows up."],
+  ['What you hearing?',"Receipts talking loud. Stay ready."],
+  ['Chill a minute.',"Ain't no war on the home block. Breathe."]];
+ function showDialogue(who){dialogEl.innerHTML='';dialogEl.style.display='flex';
+  CHOICES.forEach(function(c){var b=document.createElement('button');b.textContent='💬 '+c[0];
+   b.style.cssText='background:rgba(20,8,26,.88);color:#fff;border:2px solid #ff5fa2;border-radius:999px;padding:10px 14px;font:800 14px system-ui;cursor:pointer';
+   b.onclick=function(){dialogEl.style.display='none';speak(c[0],'You','soldier');
+    setTimeout(function(){speak(c[1],who,'soldier');},1400);};dialogEl.appendChild(b);});
+  setTimeout(function(){dialogEl.style.display='none';},9000);}
+ G.talkChill=function(who){showDialogue(who||'Papa AGM');};
+ G.tickers.push(function(dt){if(!G.started)return;var now=performance.now(),pos=G.playerPos();
+  // muzzle blast: bigger flash + smoke + shake per shot
+  var shots=(G.gunState&&G.gunState.shotsFired)||0;
+  if(shots>lastShots){lastShots=shots;try{var m=G.muzzlePos&&G.muzzlePos();
+   if(m&&G.spawnParticles){G.spawnParticles(m,0xffd23f,10,3.2,.18,.14,0);G.spawnParticles(m,0xff7a18,6,2.2,.25,.11,0);G.spawnParticles(m,0xcccccc,5,.8,.7,.08,-.2);}
+   if(G.shake)G.shake(.05);}catch(e){}}
+  // kill $ + plushie drop
+  var k=G.state.kills||0;
+  if(k>lastKills){lastKills=k;killEl.innerHTML='💲💀 KILL CONFIRMED 💲<br><span style="font-size:17px">+$ loot · plushie dropped — grab it!</span>';
+   killEl.style.display='block';killUntil=now+1800;if(G.playCash)G.playCash(1);
+   var dead=(G.enemies||[]).filter(function(e){return !e.alive&&e.group;}).pop();if(dead)dropPlushie(dead);}
+  // pickups
+  for(var i=drops.length-1;i>=0;i--){var d=drops[i];d.t+=dt;d.g.rotation.y+=dt*2.4;d.g.position.y=Math.abs(Math.sin(d.t*3))*.18;
+   if(Math.hypot(d.g.position.x-pos.x,d.g.position.z-pos.z)<1.7){G.state.stock=(G.state.stock||0)+2;
+    if(G.phone&&G.phone.message)G.phone.message('🧸 Plushie picked up +2 supply (stock '+Math.floor(G.state.stock)+')');
+    speak('Got it! Supply up!','You','soldier');G.scene.remove(d.g);drops.splice(i,1);}
+   else if(d.t>45){G.scene.remove(d.g);drops.splice(i,1);}}
+  // cars pull up, people jump out
+  carT-=dt;if(carT<=0&&pos.z<10){carT=55+Math.random()*40;spawnCar();}
+  cars.forEach(function(c){if(c.state==='drive'){c.g.position.z+=dt*13;
+    if(c.g.position.z>=c.stopZ){c.state='stop';c.t=0;
+     if(G.spawnRivalWave)G.spawnRivalWave(3);
+     speak('They jumping out! Receipts!','Pink Cloud','soldier');}}
+   else{c.t+=dt;if(c.t>14){c.g.position.z+=dt*16;if(c.t>20){G.scene.remove(c.g);c.state='gone';}}}});
+  cars=cars.filter(function(c){return c.state!=='gone';});
+  // chill moment: home block, no firing -> dialogue choices sometimes
+  if(pos.z>24&&!G.firing&&Math.random()<dt*0.02)showDialogue(Math.random()<.5?'Papa AGM':'Mendie');
  });
 }
 
