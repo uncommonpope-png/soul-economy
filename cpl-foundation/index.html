@@ -3733,6 +3733,15 @@ import('./modules/radio-phone.js').then(m=>{
  window.__integrator.wired.push('radio-phone')})
  .catch(e=>{window.__integrator.failed.push('radio-phone: '+e.message);console.warn('radio-phone',e)});
 
+// ===== EYE PERCEPTION INTO FOUNDATION (Pope Dec 30 surgeon switch:
+// Eye brains piece — gang sentries at their own void cities notice the
+// player stepwise unaware->suspicious->alert, LKP memory, hearing hook;
+// exact byte-copy modules/eye/perception.js, Pope grade owed). CPL untouched.
+import('./modules/perception-foundation.js').then(m=>{
+ window.__perceptionApp=m.installPerceptionFoundation({player});
+ window.__integrator.wired.push('perception-foundation')})
+ .catch(e=>{window.__integrator.failed.push('perception-foundation: '+e.message);console.warn('perception-foundation',e)});
+
 // integrator ticker: sky v3/v4 + laneD update(time,dt,camera.position) + pink update/sync
 __wire('integrator-ticker',()=>{
  let last=performance.now();
