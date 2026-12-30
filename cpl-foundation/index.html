@@ -3299,11 +3299,25 @@ import('./modules/clean-screen-phone.js').then(m=>{
  window.__integrator.wired.push('clean-screen-phone')})
  .catch(e=>{window.__integrator.failed.push('clean-screen-phone: '+e.message);console.warn('clean-screen-phone',e)});
 
+// ===== FACTION VOID CITIES + ARCHERS/MAGICIANS (Pope Dec 30 surgeon switch:
+// blueprint sprinkled throughout CPL void, each gang own void city/color/
+// outfit, heroes standing at their faction city). CPL itself untouched.
+import('./modules/faction-void-cities.js').then(m=>{
+ window.__factionCities=m.installFactionVoidCities(THREE,scene,{player});
+ window.__integrator.wired.push('faction-void-cities')})
+ .catch(e=>{window.__integrator.failed.push('faction-void-cities: '+e.message);console.warn('faction-void-cities',e)});
+Promise.all([import('three/addons/loaders/GLTFLoader.js'),
+ import('./modules/archers-magicians.js')])
+ .then(([{GLTFLoader},m])=>{window.__heroes=m.installArchersMagicians(THREE,GLTFLoader,scene);
+  window.__integrator.wired.push('archers-magicians')})
+ .catch(e=>{window.__integrator.failed.push('archers-magicians: '+e.message);console.warn('archers-magicians',e)});
+
 // integrator ticker: sky v3/v4 + laneD update(time,dt,camera.position) + pink update/sync
 __wire('integrator-ticker',()=>{
  let last=performance.now();
  (function loop(now){requestAnimationFrame(loop);const dt=Math.min((now-last)/1000,.05);last=now;const time=now/1000;
   if(window.__bp&&window.__bp.active)return;
+  try{if(window.__heroes)window.__heroes.tick(dt)}catch(e){}
   try{if(window.SkyPlanetsV3)SkyPlanetsV3.tick(time,camera)}catch(e){}
   try{if(window.SkyPlanetsV4)SkyPlanetsV4.tick(time)}catch(e){}
   try{if(window.__laneD)window.__laneD.update(time,dt,camera.position)}catch(e){if(!window.__laneDErr){window.__laneDErr=1;console.warn('laneD',e)}}

@@ -1,0 +1,63 @@
+// everything-building-manifest.js — Pope Dec 30 2026: ALL Everything
+// Building stuff into CPL foundation. Every EB category mapped to a CPL
+// home (void city / faction / phone app), with honest status:
+//   wired      = already in CPL index/blueprint
+//   merge      = built module/asset, goes in the one merge push
+//   lazy       = catalogued here, GLB loads on demand (do NOT push GBs;
+//                repo already ~1.94GB, Pages ~7min, pushes cancel builds)
+//   rejected   = Pope graded no, never wire as-is
+// Phone app "Everything" lists this manifest; tap = teleport to its home.
+
+export const EVERYTHING_IN_CPL = [
+  // --- already wired ---
+  { item:'Blueprint 25 modules (factions/economy/minions/territory/gunfx/audio/characters/phone/creator)', eb:'blueprint', home:'New City (313,179) Teal Kings', status:'wired', path:'modules/blueprint-all.js' },
+  { item:'Exact Pink Cloud street/houses/theater/Papa', eb:'pink', home:'CPL middle, next to library', status:'wired', path:'modules/pink-enterable.js + pink-exact.js' },
+  { item:'CPL library pyramid/books/planets', eb:'cpl-map', home:'CPL middle', status:'wired', path:'inline (cpl-library.js swap owed)' },
+  { item:'Billboards product pictures / void cities / ships', eb:'world', home:'CPL + void', status:'wired', path:'modules/billboards-void-ships.js' },
+  { item:'God mode fly/dpad/place', eb:'creator', home:'phone + pad', status:'wired', path:'modules/god-mode.js' },
+  { item:'Rifles AK/M4/HK416/SVD (Pope: pretty good)', eb:'guns-wave2', home:'foundation rack', status:'wired', path:'modules/rifles.js + assets/rifles/' },
+  { item:'Archer bow/arrow/quiver GLBs', eb:'rigs', home:'foundation', status:'wired', path:'modules/archer-bow.js + assets/archer/' },
+  { item:'Mechanics street factions/territory/economy/minions', eb:'mechanisms', home:'Market Row / War Row', status:'wired', path:'modules/mechanics-street.js' },
+  { item:'Sky/planets v3+v4 pulse/texture', eb:'sky', home:'CPL sky, positions moved 0', status:'wired', path:'inline sky-planets v3/v4' },
+  { item:'Live marker/presence streaming to Betty', eb:'creator', home:'phone chip', status:'wired', path:'POPE LIVE LINK + pink-cloud-city worker' },
+  // --- merge push (built this session / child-card lane) ---
+  { item:'Clean screen: mousepad+FIRE only, all else exact blueprint phone + Teleport towns/cities', eb:'phone', home:'screen + phone', status:'merge', path:'modules/clean-screen-phone.js (404 live = child cards)' },
+  { item:'Each faction/gang own void city/color/outfit (Pink/Receipts/Teal/Police/222 Facets)', eb:'factions', home:'Soul Home/Arena Core/New City/Neon Citadel/Soul Arena', status:'merge', path:'modules/faction-void-cities.js' },
+  { item:'Archers + magicians good GLBs animated (Mage/Archer/Skeleton Mage/Skeleton Archer)', eb:'rigs-typed', home:'faction void cities', status:'merge', path:'modules/archers-magicians.js + assets/heroes/ (16MB)' },
+  { item:'Surgeon grafts: void pads, bloom/IBL, orbit, colliders, roads-Pink seam, plots', eb:'surgeon', home:'CPL foundation', status:'merge', path:'index.html local 225,594 vs live 213,578' },
+  { item:'Voice barks papa/soldier/character + gun sounds', eb:'soundboard', home:'blueprint audio', status:'merge', path:'fix feel.js base or copy sounds/ into cpl-foundation/' },
+  // --- lazy catalog (in EB, load on demand, never bulk-push) ---
+  { item:'84 typed rigs separate (heroes/civilians/skeletons/animals)', eb:'rigs-typed', home:'faction cities + phone roster', status:'lazy', path:'rigs-way-more/typed-catalog.json (357MB repos)' },
+  { item:'Every GLB ever made 2,538 singly labeled', eb:'glb-board', home:'phone Everything app', status:'lazy', path:'EB catalog; load picked GLB only' },
+  { item:'11 hero guns + gun store SOUL & STEEL + finishes', eb:'guns', home:'Market Row gun store', status:'lazy', path:'guns/gun-store.js + 65 GLBs (141MB)' },
+  { item:'Wave-2 heavy AA12/Barrett/Minigun/RPG + SMGs Uzi/P90/MP7/Thompson', eb:'guns-wave2', home:'gun store', status:'lazy', path:'guns-wave2/ catalog.json' },
+  { item:'Clothes redo 4 outfits sculpted, 5 refs/piece, fit main-8', eb:'clothes', home:'Market Row wardrobe', status:'lazy', path:'market/clothes-redo/ (286MB market)' },
+  { item:'Jewelry hero 8 pieces, 5 refs each, worn main-8', eb:'jewelry', home:'Market Row jewelry', status:'lazy', path:'market/clothes-redo/jewelry-hero/' },
+  { item:'Market buildings/shelves/robbery, clothes 44, jewelry 31, stores', eb:'market', home:'Market Row', status:'lazy', path:'market/buildings-shelves, clothes, jewelry' },
+  { item:'Cars 35 CC0 + drive/traffic/garage', eb:'cars', home:'CPL streets', status:'lazy', path:'cars/drive-system.js traffic.js garage.js' },
+  { item:'Story bible + 24 missions + cutscenes + first mission', eb:'story', home:'Soul Lane start, phone missions', status:'lazy', path:'story/' },
+  { item:'Soul Notes 209 approved (+223 EB count reconcile)', eb:'soul-notes', home:'phone Soul Notes app', status:'lazy', path:'soul-notes/all-soul-notes.json' },
+  { item:'Soundboard 40 pads, NPC lines, dialogue map', eb:'soundboard', home:'phone soundboard app', status:'lazy', path:'sounds/ 20 mp3 + EB soundboard' },
+  { item:'Character explode 1,894 pieces, mix-match creator', eb:'creator', home:'phone Soul Studio', status:'lazy', path:'character-creator/creator.js (693MB pieces)' },
+  { item:'Avatar 8 of 10 (Pope: does not like them)', eb:'avatar', home:'phone avatar picker', status:'lazy', path:'rival-gang-acid-tax/pick-ten/' },
+  { item:'222 Facets gang 6 facets/colorways', eb:'gang', home:'Soul Arena', status:'lazy', path:'rival-gang-acid-tax/gang.js' },
+  { item:'Eye brains 19 (loop/fire/aim/faction/recruit/loot/bark/dialogue/voice...)', eb:'eye', home:'CPL loop adapter', status:'lazy', path:'eye-watch/modules/' },
+  { item:'Mechanisms shooting/movement/phone-bapple/perf/save', eb:'mechanisms', home:'CPL + phone', status:'lazy', path:'prototype/mechanisms/' },
+  { item:'Sky v5 domes / v6 horizon / v7 clouds / v8 aurora', eb:'sky', home:'CPL sky additive', status:'lazy', path:'sky-planets/sky-planets-v5..v8.js' },
+  { item:'CPL module map want/don\'t-want 204 modules', eb:'cpl-map', home:'phone surgeon map', status:'lazy', path:'cpl-foundation/surgeon/CPL-MODULE-MAP.md' },
+  { item:'Gloria Tier B space/study/email (NOT sent, Ms GCP gate)', eb:'gloria', home:'phone only, never game world', status:'lazy', path:'campaign/gloria-tier-b/' },
+  // --- rejected, do not wire ---
+  { item:'Pistols wave-2 (Pope: dirt trash)', eb:'guns-wave2', home:'none', status:'rejected', path:'guns-wave2 pistols' },
+  { item:'Market stores redo (Pope thumbs down)', eb:'market', home:'none until redo sculpt', status:'rejected', path:'market/stores-redo/' },
+  { item:'Old clothes horrible / generic people', eb:'clothes', home:'none, replaced by redo', status:'rejected', path:'market/clothes old' },
+];
+
+export function everythingByStatus(status){
+  return EVERYTHING_IN_CPL.filter(e=>e.status===status);
+}
+export function installEverythingManifest(THREE, scene, opts={}){
+  // Phone-list data only; no scene objects, no bulk GLB loading.
+  return { items:EVERYTHING_IN_CPL,
+           counts:Object.fromEntries(['wired','merge','lazy','rejected']
+             .map(s=>[s,everythingByStatus(s).length])) };
+}
