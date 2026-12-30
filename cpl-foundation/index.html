@@ -197,6 +197,444 @@ for(const [name,x,y,z,c] of voidCities){const g=new THREE.Group();g.position.set
  voidRoot.add(g)}
 window.__voidCities=voidCities;
 
+// SURGEON EXACT CPL void-cosmos WHOLE (src/genesis/void-cosmos.js 427 lines, sha cd711bfa; map CPL-MODULE-MAP.md 2b KEEP WHOLE)
+// Only change: export keywords dropped + block scope (name collisions with sky) + plain bag instead of Genesis registry.
+// Fed the 24 exact void-city foundation coordinates above; per world exact sun+planet+2 moons, 4000 void stars, 4 nebulae, dome r8000, pyramidion.
+{
+window.THREE=THREE;
+// src/genesis/void-cosmos.js
+// VOID COSMOS — the void's own sky, separate from the city's cosmic layer.
+// Sun, planet, moon, starfield, nebula, and void sky dome for the Lost Worlds region.
+// Never touches index.html or any city code. Called by void-population.js.
+// Flag-gated by window.__GENESIS_VOID_COSMOS (default ON).
+
+const COSMOS_CONFIG = {
+  starCount: 4000,
+  starRadiusMin: 1500,
+  starRadiusMax: 3500,
+  nebulaCount: 4,
+  sunRadius: 6,
+  planetRadiusMin: 10,
+  planetRadiusMax: 18,
+  moonCountPerPlanet: 2,
+  moonRadiusMin: 2.5,
+  moonRadiusMax: 5,
+  skyDomeRadius: 8000,
+  skyDomeTint: 0x050510,
+  cosmosGroupRadius: 300,
+  orbitBaseSpeed: 0.0003,
+  pyramidBaseSize: 150,
+  pyramidPulseAmplitude: 0.25,
+};
+
+const NEBULA_PALETTES = [
+  { core: [120, 50, 200], outer: [40, 150, 255] },
+  { core: [200, 80, 180], outer: [100, 30, 180] },
+  { core: [40, 200, 200], outer: [20, 100, 220] },
+  { core: [220, 100, 50], outer: [180, 40, 100] },
+];
+
+// PYRAMIDION CONSTANTS
+const PYRAMIDION_COLORS = {
+  grounded: 0x44aaff,   // cyan — Work district
+  inverted: 0xffaa22,   // amber — Love/Expansion
+};
+
+function seededRandom(seed) {
+  let s = 0;
+  for (let i = 0; i < seed.length; i++) s = ((s << 5) - s + seed.charCodeAt(i)) | 0;
+  return () => { s = (s * 16807 + 0) % 2147483647; return (s & 0x7fffffff) / 2147483647; };
+}
+
+function createNebulaTexture(T, palette) {
+  const canvas = document.createElement('canvas');
+  canvas.width = 512;
+  canvas.height = 512;
+  const ctx = canvas.getContext('2d');
+  const cx = 256;
+  const cy = 256;
+  ctx.globalCompositeOperation = 'lighter';
+  const outerGrad = ctx.createRadialGradient(cx, cy, 512 * 0.15, cx, cy, 512);
+  outerGrad.addColorStop(0, `rgba(${palette.core[0]},${palette.core[1]},${palette.core[2]},0.35)`);
+  outerGrad.addColorStop(0.5, `rgba(${palette.outer[0]},${palette.outer[1]},${palette.outer[2]},0.15)`);
+  outerGrad.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = outerGrad;
+  ctx.fillRect(0, 0, 512, 512);
+  const coreGrad = ctx.createRadialGradient(cx, cy, 0, cx, cy, 512 * 0.3);
+  coreGrad.addColorStop(0, `rgba(${palette.core[0]},${palette.core[1]},${palette.core[2]},0.75)`);
+  coreGrad.addColorStop(0.5, `rgba(${palette.core[0]},${palette.core[1]},${palette.core[2]},0.2)`);
+  coreGrad.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = coreGrad;
+  ctx.fillRect(0, 0, 512, 512);
+  ctx.globalCompositeOperation = 'source-over';
+  return new T.CanvasTexture(canvas);
+}
+
+function installVoidCosmos(Genesis) {
+  if (!Genesis) return null;
+  if (Genesis.VoidCosmos) return Genesis.VoidCosmos;
+
+  const T = window.THREE;
+  if (!T) return null;
+
+  function flagOn() {
+    return typeof window !== 'undefined' && window.__GENESIS_VOID_COSMOS !== false;
+  }
+
+  function buildCosmos(worldPositions, scene) {
+    if (!worldPositions || worldPositions.length === 0) return null;
+
+    const cosmosGroup = new T.Group();
+    cosmosGroup.name = 'void-cosmos';
+
+    const rng = seededRandom('void-cosmos-seed');
+
+    // --- Void Starfield ---
+    const starCount = COSMOS_CONFIG.starCount;
+    const starGeo = new T.BufferGeometry();
+    const starPos = new Float32Array(starCount * 3);
+    const starCols = new Float32Array(starCount * 3);
+    const starPhases = new Float32Array(starCount);
+    for (let i = 0; i < starCount; i++) {
+      const r = COSMOS_CONFIG.starRadiusMin + rng() * (COSMOS_CONFIG.starRadiusMax - COSMOS_CONFIG.starRadiusMin);
+      const theta = Math.random() * Math.PI * 2;
+      const phi = Math.acos(2 * Math.random() - 1);
+      starPos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+      starPos[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta) * 0.4;
+      starPos[i * 3 + 2] = r * Math.cos(phi);
+      const hueChoice = rng();
+      let hue;
+      if (hueChoice < 0.3) hue = 0.55 + rng() * 0.3;
+      else if (hueChoice < 0.55) hue = 0.0 + rng() * 0.08;
+      else if (hueChoice < 0.75) hue = 0.15 + rng() * 0.1;
+      else hue = rng();
+      const c = new T.Color().setHSL(hue, 0.5 + rng() * 0.4, 0.4 + rng() * 0.5);
+      starCols[i * 3] = c.r;
+      starCols[i * 3 + 1] = c.g;
+      starCols[i * 3 + 2] = c.b;
+      starPhases[i] = Math.random() * Math.PI * 2;
+    }
+    starGeo.setAttribute('position', new T.BufferAttribute(starPos, 3));
+    starGeo.setAttribute('color', new T.BufferAttribute(starCols, 3));
+    starGeo.setAttribute('phase', new T.BufferAttribute(starPhases, 1));
+    const starMat = new T.PointsMaterial({
+      size: 0.6,
+      vertexColors: true,
+      transparent: true,
+      opacity: 0.9,
+      blending: T.AdditiveBlending,
+      depthWrite: false,
+      fog: false,
+      sizeAttenuation: true,
+    });
+    const stars = new T.Points(starGeo, starMat);
+    stars.name = 'void-stars';
+    cosmosGroup.add(stars);
+
+    // --- Void Nebulae ---
+    const nebulae = [];
+    NEBULA_PALETTES.forEach((palette, i) => {
+      const tex = createNebulaTexture(T, palette);
+      const mat = new T.SpriteMaterial({
+        map: tex,
+        transparent: true,
+        blending: T.AdditiveBlending,
+        depthWrite: false,
+        opacity: 0.15 + rng() * 0.1,
+      });
+      const sprite = new T.Sprite(mat);
+      const angle = (i / NEBULA_PALETTES.length) * Math.PI * 2 + 0.5;
+      const dist = 800 + rng() * 600;
+      sprite.position.set(
+        Math.cos(angle) * dist,
+        (rng() - 0.5) * 100,
+        Math.sin(angle) * dist
+      );
+      sprite.scale.set(400 + rng() * 200, 400 + rng() * 200, 1);
+      sprite.name = 'void-nebula-' + i;
+      cosmosGroup.add(sprite);
+      nebulae.push(sprite);
+    });
+
+    // --- Suns, Planets, Moons per World ---
+    const suns = [];
+    const planets = [];
+    const moons = [];
+
+    worldPositions.forEach((pos, i) => {
+      if (!pos) return;
+      const worldIndex = i;
+
+      // --- Sun ---
+      const sunGroup = new T.Group();
+      const sunColor = TYPE_COLORS_void[i % TYPE_COLORS_void.length];
+      const sunRadius = COSMOS_CONFIG.sunRadius;
+      const sunGeo = new T.SphereGeometry(sunRadius, 24, 24);
+      const sunMat = new T.MeshBasicMaterial({ color: sunColor });
+      const sunMesh = new T.Mesh(sunGeo, sunMat);
+      sunGroup.add(sunMesh);
+
+      const sunGlowGeo = new T.SphereGeometry(sunRadius * 3, 16, 16);
+      const sunGlowMat = new T.SpriteMaterial({
+        color: sunColor,
+        transparent: true,
+        opacity: 0.3,
+        blending: T.AdditiveBlending,
+        depthWrite: false,
+      });
+      const sunGlow = new T.Sprite(sunGlowMat);
+      sunGlow.scale.set(sunRadius * 6, sunRadius * 6, 1);
+      sunGroup.add(sunGlow);
+
+      const sunLight = new T.PointLight(sunColor, 2.0, 500);
+      sunGroup.add(sunLight);
+
+      sunGroup.position.copy(pos);
+      sunGroup.position.y += 60 + rng() * 40;
+      sunGroup.name = 'void-sun-' + i;
+      cosmosGroup.add(sunGroup);
+      suns.push(sunGroup);
+
+      // --- Planet ---
+      const planetGroup = new T.Group();
+      const planetHue = rng();
+      const planetRadius = COSMOS_CONFIG.planetRadiusMin + rng() * (COSMOS_CONFIG.planetRadiusMax - COSMOS_CONFIG.planetRadiusMin);
+      const planetGeo = new T.SphereGeometry(planetRadius, 32, 32);
+      const planetColor = new T.Color().setHSL(planetHue, 0.4 + rng() * 0.4, 0.3 + rng() * 0.3);
+      const planetEmissive = new T.Color().setHSL(planetHue, 0.6, 0.15);
+      const planetMat = new T.MeshStandardMaterial({
+        color: planetColor,
+        emissive: planetEmissive,
+        emissiveIntensity: 0.5,
+        roughness: 0.5,
+        metalness: 0.2,
+      });
+      const planetMesh = new T.Mesh(planetGeo, planetMat);
+      planetGroup.add(planetMesh);
+
+      const atmosRadius = planetRadius * 1.15;
+      const atmosGeo = new T.SphereGeometry(atmosRadius, 32, 32);
+      const atmosMat = new T.MeshBasicMaterial({
+        color: sunColor,
+        transparent: true,
+        opacity: 0.08,
+        side: T.BackSide,
+        depthWrite: false,
+      });
+      const atmosMesh = new T.Mesh(atmosGeo, atmosMat);
+      planetGroup.add(atmosMesh);
+
+      const hasRing = rng() > 0.5;
+      if (hasRing) {
+        const ringInner = planetRadius * 1.3;
+        const ringOuter = planetRadius * 2.2;
+        const ringGeo = new T.RingGeometry(ringInner, ringOuter, 48);
+        const ringMat = new T.MeshBasicMaterial({
+          color: 0xffcc88,
+          transparent: true,
+          opacity: 0.5,
+          side: T.DoubleSide,
+          depthWrite: false,
+        });
+        const ringMesh = new T.Mesh(ringGeo, ringMat);
+        ringMesh.rotation.x = Math.PI * 0.3 + rng() * 0.3;
+        planetGroup.add(ringMesh);
+      }
+
+      planetGroup.position.copy(pos);
+      planetGroup.position.x += 70 + rng() * 40;
+      planetGroup.position.y += 100 + rng() * 60;
+      planetGroup.position.z += 50 + rng() * 40;
+      planetGroup.name = 'void-planet-' + i;
+      cosmosGroup.add(planetGroup);
+      planets.push({ group: planetGroup, mesh: planetMesh, baseY: planetGroup.position.y });
+
+      // --- Moons ---
+      for (let m = 0; m < COSMOS_CONFIG.moonCountPerPlanet; m++) {
+        const moonGroup = new T.Group();
+        const moonRadius = COSMOS_CONFIG.moonRadiusMin + rng() * (COSMOS_CONFIG.moonRadiusMax - COSMOS_CONFIG.moonRadiusMin);
+        const moonGeo = new T.SphereGeometry(moonRadius, 16, 16);
+        const moonColor = new T.Color().setHSL(rng(), 0.2, 0.5 + rng() * 0.3);
+        const moonMat = new T.MeshStandardMaterial({ color: moonColor, roughness: 0.7, metalness: 0.1 });
+        const moonMesh = new T.Mesh(moonGeo, moonMat);
+        moonGroup.add(moonMesh);
+
+        const orbitSpeed = COSMOS_CONFIG.orbitBaseSpeed * (0.7 + rng() * 0.8);
+        const orbitRadius = planetRadius * 2.5 + rng() * planetRadius * 2;
+        const orbitInclination = (rng() - 0.5) * 0.6;
+
+        moonGroup.userData = { orbitSpeed, orbitRadius, orbitInclination, offset: rng() * Math.PI * 2, parentPlanetY: planetGroup.position.y };
+
+        moonGroup.name = 'void-moon-' + i + '-' + m;
+        planetGroup.add(moonGroup);
+        moons.push(moonGroup);
+      }
+    });
+
+    // --- Void Sky Dome ---
+    const skyDomeGeo = new T.SphereGeometry(COSMOS_CONFIG.skyDomeRadius, 24, 16);
+    const skyDomeMat = new T.MeshBasicMaterial({
+      color: COSMOS_CONFIG.skyDomeTint,
+      transparent: true,
+      opacity: 0.04,
+      side: T.BackSide,
+      depthWrite: false,
+    });
+    const skyDome = new T.Mesh(skyDomeGeo, skyDomeMat);
+    skyDome.name = 'void-sky-dome';
+    cosmosGroup.add(skyDome);
+
+    scene.add(cosmosGroup);
+    return cosmosGroup;
+  }
+
+  const TYPE_COLORS_void = [0xffcc44, 0x44aaff, 0xff6644, 0x44ff88, 0xcc44ff, 0xff44aa, 0xffaa22, 0x22ffcc, 0x8866ff, 0xff8833];
+
+  function tickCosmos(dt) {
+    if (!flagOn()) return;
+    const cosmosGroup = Genesis._voidCosmosGroup;
+    if (!cosmosGroup) return;
+
+    cosmosGroup.children.forEach(child => {
+      if (child.name && child.name.startsWith('void-moon-')) {
+        const ud = child.userData;
+        if (ud && ud.orbitSpeed) {
+          const angle = Date.now() * ud.orbitSpeed + (ud.offset || 0);
+          child.position.x = Math.cos(angle) * ud.orbitRadius;
+          child.position.z = Math.sin(angle) * ud.orbitRadius;
+          child.position.y = Math.sin(angle * 0.7 + ud.offset) * ud.orbitInclination * ud.orbitRadius * 0.3;
+        }
+      }
+      if (child.name && child.name.startsWith('void-nebula-')) {
+        child.rotation.y += dt * 0.00005;
+      }
+      if (child.name && child.name.startsWith('void-sun-')) {
+        const pulse = 1.0 + Math.sin(Date.now() * 0.001) * 0.05;
+        child.scale.setScalar(pulse);
+      }
+      if (child.name && child.name.startsWith('void-planet-')) {
+        if (child.children[0]) {
+          child.children[0].rotation.y += dt * 0.01;
+        }
+      }
+    });
+  }
+
+  function disposeCosmos() {
+    const cosmosGroup = Genesis._voidCosmosGroup;
+    if (!cosmosGroup) return;
+    cosmosGroup.children.forEach(child => {
+      child.traverse(obj => {
+        if (obj.geometry) obj.geometry.dispose();
+        if (obj.material) {
+          if (obj.material.map) obj.material.map.dispose();
+          obj.material.dispose();
+        }
+      });
+    });
+    if (cosmosGroup.parent) cosmosGroup.parent.remove(cosmosGroup);
+    Genesis._voidCosmosGroup = null;
+  }
+
+  function populateCosmos(worldPositions, scene) {
+    if (!flagOn()) return;
+    if (Genesis._voidCosmosGroup) disposeCosmos();
+    const group = buildCosmos(worldPositions, scene);
+    Genesis._voidCosmosGroup = group;
+  }
+
+  function spawnPyramidion() {
+    if (!flagOn() || !Genesis._voidCosmosGroup) return null;
+    if (Genesis._pyramidionGroup) {
+      if (Genesis._pyramidionGroup.parent) Genesis._pyramidionGroup.parent.remove(Genesis._pyramidionGroup);
+      Genesis._pyramidionGroup = null;
+    }
+
+    const group = new T.Group();
+    group.name = 'bifrost-pyramidion';
+
+    const pyramidRadius = COSMOS_CONFIG.pyramidBaseSize;
+    const height = pyramidRadius * 1.618;
+
+    // Grounded pyramid at Y=0
+    const groundGeo = new T.CylinderGeometry(pyramidRadius, 0, height, 24);
+    const groundMat = new T.MeshStandardMaterial({
+      color: new T.Color(PYRAMIDION_COLORS.grounded),
+      emissive: new T.Color(PYRAMIDION_COLORS.grounded),
+      emissiveIntensity: 0.5,
+      transparent: true,
+      opacity: 0.5,
+      roughness: 0.4,
+      metalness: 0.3,
+    });
+    const groundPyramid = new T.Mesh(groundGeo, groundMat);
+    groundPyramid.position.y = height / 2;
+    group.add(groundPyramid);
+
+    // Halo ring for grounded
+    const groundRingGeo = new T.RingGeometry(pyramidRadius * 1.1, pyramidRadius * 1.2, 48);
+    const groundRingMat = new T.MeshBasicMaterial({ color: PYRAMIDION_COLORS.grounded, transparent: true, opacity: 0.3, side: T.DoubleSide });
+    const groundRing = new T.Mesh(groundRingGeo, groundRingMat);
+    groundRing.rotation.x = -Math.PI / 2;
+    groundRing.position.y = height + 10;
+    group.add(groundRing);
+
+    // Inverted pyramid at Y=200
+    const invGeo = new T.CylinderGeometry(pyramidRadius * 0.8, 0, height * 0.8, 24);
+    const invMat = new T.MeshStandardMaterial({
+      color: new T.Color(PYRAMIDION_COLORS.inverted),
+      emissive: new T.Color(PYRAMIDION_COLORS.inverted),
+      emissiveIntensity: 0.4,
+      transparent: true,
+      opacity: 0.5,
+      roughness: 0.4,
+      metalness: 0.3,
+    });
+    const invPyramid = new T.Mesh(invGeo, invMat);
+    invPyramid.position.set(0, 200 + height * 0.4, 0);
+    group.add(invPyramid);
+
+    // Halo ring for inverted
+    const invRingGeo = new T.RingGeometry(pyramidRadius * 0.9, pyramidRadius * 1.0, 48);
+    const invRingMat = new T.MeshBasicMaterial({ color: PYRAMIDION_COLORS.inverted, transparent: true, opacity: 0.3, side: T.DoubleSide });
+    const invRing = new T.Mesh(invRingGeo, invRingMat);
+    invRing.rotation.x = -Math.PI / 2;
+    invRing.position.set(0, 200, 0);
+    group.add(invRing);
+
+    Genesis._pyramidionGroup = group;
+    Genesis._voidCosmosGroup.add(group);
+    Genesis._pyramidInstances = Genesis._pyramidInstances || [];
+    Genesis._pyramidInstances = [groundPyramid, invPyramid];
+
+    console.log('[VoidCosmos] Pyramidion spawned: grounded at Y=0, inverted at Y=200');
+    return group;
+  }
+
+  const api = {
+    installVoidCosmos,
+    populateCosmos,
+    tickCosmos,
+    disposeCosmos,
+    spawnPyramidion,
+    summary: () => ({ enabled: flagOn(), cosmosGroup: !!Genesis._voidCosmosGroup, pyramidion: !!Genesis._pyramidionGroup }),
+  };
+
+  Genesis.VoidCosmos = api;
+
+  if (Genesis.EngineScheduler && typeof Genesis.EngineScheduler.defineTick === 'function') {
+    Genesis.EngineScheduler.defineTick('void-cosmos', (dt) => tickCosmos(dt), () => flagOn());
+  }
+
+  return api;
+}
+
+const __voidBag={};const __voidCosmos=installVoidCosmos(__voidBag);
+__voidCosmos.populateCosmos(voidCities.map(c=>new THREE.Vector3(c[1],c[2],c[3])),scene);
+__voidCosmos.spawnPyramidion();
+window.__voidCosmos=__voidCosmos;window.__voidCosmosGroup=__voidBag._voidCosmosGroup;
+}
+
 // ENTIRE CPL SKY exact from buyasoul-cpl index.html: stars/dust/dome/horizon/galaxies/nebulae/planets + sky layer
         // ========== STARS ==========
         const starCount = 5000;
@@ -671,7 +1109,7 @@ addEventListener('pointerup',e=>{if(e.pointerId===lookId)lookId=null});
 const jumpBtn=document.createElement('button');jumpBtn.textContent='JUMP';jumpBtn.style.cssText='position:fixed;right:24px;bottom:36px;width:84px;height:84px;border-radius:50%;background:#00ffcc;color:#000;font:900 16px system-ui;border:0;z-index:20;touch-action:none';
 jumpBtn.addEventListener('pointerdown',e=>{e.preventDefault();if(grounded){vy=7;grounded=false}});document.body.appendChild(jumpBtn);
 const clock=new THREE.Clock();
-function tick(){requestAnimationFrame(tick);const dt=Math.min(clock.getDelta(),.05);const time=clock.elapsedTime;universeSkyDome.rotation.y+=0.00005;for(const h of horizonBodies){h.mesh.rotation.y+=h.spin;if(h.ring)h.ring.rotation.z+=h.spin*0.8}stars.rotation.y+=0.0003;stars.rotation.x+=0.0002;floatingDust.rotation.y+=0.0008;floatDustUniforms.uTime.value=time;planets.forEach((p,i)=>{p.rotation.x+=0.003+i*0.0005;p.rotation.y+=0.004+i*0.0003});rings.forEach(r=>r.rotation.z+=0.008);galaxies.forEach((g,i)=>{g.rotation.y+=0.00015*(1+i*0.2)*(i%2===0?1:-1);g.rotation.x+=0.00005*(i%2===0?1:-1)});nebulae.forEach(n=>n.sprite.material.rotation+=n.rotSpeed);for(const c of skyClouds){c.obj.position.y=c.baseY+Math.sin(time*0.3+c.phase)*(1+c.drift);c.obj.rotation.y+=0.0008*c.drift}for(const w of skyWorlds){w.mesh.rotation.y+=w.spin;w.mesh.rotation.x+=w.spin*0.5;const a=w.baseAng+time*w.orbit*0.016;w.mesh.position.x=Math.cos(a)*w.rad;w.mesh.position.z=Math.sin(a)*w.rad;w.mesh.position.y=w.y+Math.sin(time*0.4+w.phase)*1.2;if(w.ring){w.ring.position.copy(w.mesh.position);w.ring.rotation.z+=0.004}}for(const g of skyGalaxies){g.rotation.y+=0.0004;g.rotation.x+=0.0001}for(const c of skyCities){c.obj.position.y=c.baseY+Math.sin(time*0.25+c.phase)*1.5;c.obj.rotation.y+=c.spin*0.016}skyBackdrop.rotation.y+=0.00005;for(const n of skyNebulae){n.obj.position.y=n.baseY+Math.sin(time*0.12+n.phase)*n.bob;n.obj.material.rotation+=n.spin}for(const a of skyAnchors){if(a.follow)a.obj.position.copy(a.follow.position);a.obj.position.y=a.baseY+Math.sin(time*0.16+a.phase)*a.bob;a.obj.rotation.y+=a.spin;a.obj.rotation.z+=a.spin*0.35}for(const c of skyConstellations)c.obj.material.opacity=0.2+Math.sin(time*0.35+c.phase)*0.08;
+function tick(){requestAnimationFrame(tick);const dt=Math.min(clock.getDelta(),.05);const time=clock.elapsedTime;universeSkyDome.rotation.y+=0.00005;for(const h of horizonBodies){h.mesh.rotation.y+=h.spin;if(h.ring)h.ring.rotation.z+=h.spin*0.8}stars.rotation.y+=0.0003;stars.rotation.x+=0.0002;floatingDust.rotation.y+=0.0008;floatDustUniforms.uTime.value=time;planets.forEach((p,i)=>{p.rotation.x+=0.003+i*0.0005;p.rotation.y+=0.004+i*0.0003});rings.forEach(r=>r.rotation.z+=0.008);galaxies.forEach((g,i)=>{g.rotation.y+=0.00015*(1+i*0.2)*(i%2===0?1:-1);g.rotation.x+=0.00005*(i%2===0?1:-1)});nebulae.forEach(n=>n.sprite.material.rotation+=n.rotSpeed);for(const c of skyClouds){c.obj.position.y=c.baseY+Math.sin(time*0.3+c.phase)*(1+c.drift);c.obj.rotation.y+=0.0008*c.drift}for(const w of skyWorlds){w.mesh.rotation.y+=w.spin;w.mesh.rotation.x+=w.spin*0.5;const a=w.baseAng+time*w.orbit*0.016;w.mesh.position.x=Math.cos(a)*w.rad;w.mesh.position.z=Math.sin(a)*w.rad;w.mesh.position.y=w.y+Math.sin(time*0.4+w.phase)*1.2;if(w.ring){w.ring.position.copy(w.mesh.position);w.ring.rotation.z+=0.004}}for(const g of skyGalaxies){g.rotation.y+=0.0004;g.rotation.x+=0.0001}for(const c of skyCities){c.obj.position.y=c.baseY+Math.sin(time*0.25+c.phase)*1.5;c.obj.rotation.y+=c.spin*0.016}skyBackdrop.rotation.y+=0.00005;if(window.__voidCosmos)window.__voidCosmos.tickCosmos(dt);for(const n of skyNebulae){n.obj.position.y=n.baseY+Math.sin(time*0.12+n.phase)*n.bob;n.obj.material.rotation+=n.spin}for(const a of skyAnchors){if(a.follow)a.obj.position.copy(a.follow.position);a.obj.position.y=a.baseY+Math.sin(time*0.16+a.phase)*a.bob;a.obj.rotation.y+=a.spin;a.obj.rotation.z+=a.spin*0.35}for(const c of skyConstellations)c.obj.material.opacity=0.2+Math.sin(time*0.35+c.phase)*0.08;
 
  if(mode==='walk'){controls.enabled=false;const joyMag=Math.min(1,Math.hypot(joy.x,joy.y));const sp=((keys.ShiftLeft||keys.ShiftRight)||joyMag>.92)?14:6;const f=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw)),r=new THREE.Vector3(-f.z,0,f.x);const mv=new THREE.Vector3();
   if(keys.KeyW)mv.add(f);if(keys.KeyS)mv.sub(f);if(keys.KeyD)mv.add(r);if(keys.KeyA)mv.sub(r);if(joyMag>.08){mv.addScaledVector(f,-joy.y);mv.addScaledVector(r,joy.x)}
@@ -2004,6 +2442,43 @@ dpad.querySelectorAll('[data-d]').forEach(b=>{b.addEventListener('pointerdown',e
 let dDrag=null;dpad.querySelector('#dDrag').addEventListener('pointerdown',e=>{dDrag={x:e.clientX-dpad.offsetLeft,y:e.clientY-dpad.offsetTop}});
 addEventListener('pointermove',e=>{if(dDrag){dpad.style.left=(e.clientX-dDrag.x)+'px';dpad.style.top=(e.clientY-dDrag.y)+'px';dpad.style.right='auto';dpad.style.bottom='auto'}});
 addEventListener('pointerup',()=>dDrag=null);
+
+
+// ENTERABLE EXACT PINK INTERIOR (14x16x7 cloud room, screen/sofa/exit exact numbers) + Papa + theater/links
+const inn=new THREE.Group();inn.position.set(0,0,-140);inn.name='Pink Cloud Interior EXACT';scene.add(inn);
+function innBox(w,hh,d,c,x,y,z){const m=new THREE.Mesh(new THREE.BoxGeometry(w,hh,d),new THREE.MeshStandardMaterial({color:c,roughness:.95,emissive:0x331a2a}));m.position.set(x,y,z);inn.add(m);return m}
+innBox(14,.2,16,0xefb9dc,0,-.14,0);innBox(14,7,.3,0xe9b8e0,0,3.5,-8);innBox(14,7,.3,0xf4bddd,0,3.5,8);innBox(.3,7,16,0xf7c4e2,-7,3.5,0);innBox(.3,7,16,0xf7c4e2,7,3.5,0);innBox(14,.3,16,0xfff0fa,0,7,0);
+const rug=new THREE.Mesh(new THREE.CylinderGeometry(3.3,3.3,.08,40),new THREE.MeshBasicMaterial({color:0xfff0fa}));rug.position.set(0,0,-1.3);inn.add(rug);
+const screen=new THREE.Mesh(new THREE.PlaneGeometry(7,3.94),new THREE.MeshBasicMaterial({color:0x180a2a}));screen.position.set(0,3,-7.8);screen.name='THEATER SCREEN tap';inn.add(screen);
+const scrSign=sign('🎬 THEATER — TAP SCREEN','#ff77cc');scrSign.position.set(0,5.6,-7.7);inn.add(scrSign);
+innBox(4.2,.7,1.7,0xf792c6,0,.5,1);innBox(1.6,2.8,.2,0xc9a6ee,3.5,1.4,7.8);
+for(const [c,i,d,x,y,z] of [[0xffc6ec,.45,14,-5,3.5,-1],[0xfff1d6,.35,16,4,5.5,3],[0xbfe3ff,.25,14,0,3,-5]]){const L=new THREE.PointLight(c,i*30,d);L.position.set(x,y,z);inn.add(L)}
+let insidePink=false,returnPos=null;
+const enterHud=document.createElement('div');enterHud.style.cssText='position:fixed;left:50%;bottom:190px;transform:translateX(-50%);z-index:45;background:rgba(60,8,44,.95);border:3px solid #ff77cc;border-radius:16px;padding:12px;color:#fff;font:900 18px system-ui;text-align:center';
+enterHud.innerHTML='<button id=doorBtn style="font-size:20px;padding:14px">🚪 ENTER HOUSE</button><div id=doorInfo style="font-size:14px"></div>';document.body.appendChild(enterHud);
+const DOORS=[[-5.6,-2,'222'],[-5.6,-11,'224'],[-5.6,-20,'226'],[5.6,-2,'228'],[5.6,-11,'230'],[5.6,-20,'232']];
+function nearestDoor(){let best=null,bd=1e9;for(const d of DOORS){const dist=Math.hypot(player.position.x-d[0],player.position.z-d[1]);if(dist<bd){bd=dist;best=d}}return{best,bd}}
+setInterval(()=>{if(insidePink){enterHud.querySelector('#doorBtn').textContent='🚪 EXIT TO SOUL LANE';enterHud.querySelector('#doorInfo').textContent='Inside Pink Cloud · tap theater screen / links below';return}
+ const{best,bd}=nearestDoor();enterHud.style.display=bd<7?'block':'none';enterHud.querySelector('#doorBtn').textContent='🚪 ENTER '+best[2]+' SOUL LANE';enterHud.querySelector('#doorInfo').textContent=bd<2?'At the door — tap ENTER':'Walk to a pink house door ('+bd.toFixed(1)+'m)'},300);
+enterHud.querySelector('#doorBtn').onclick=()=>{if(!insidePink){returnPos=player.position.clone();insidePink=true;player.position.set(3.5,.9,-134);yaw=.35;pitch=0}
+ else{insidePink=false;if(returnPos)player.position.copy(returnPos);else player.position.set(0,.9,6)}gInfo()};
+// theater + links inside
+const linkHud=document.createElement('div');linkHud.style.cssText='position:fixed;left:12px;top:150px;z-index:40;background:rgba(20,4,32,.92);border:2px solid #ff77cc;border-radius:14px;padding:10px;color:#fff;font:800 15px system-ui';
+linkHud.innerHTML='<b>🔗 PINK LINKS</b><br><button id=lTheater>🎬 Theater</button> <button id=lRoom>🏠 Exact Room</button><br><button id=lMall>🛍 Mall</button> <button id=lThrone>👑 Throne</button>';
+document.body.appendChild(linkHud);
+linkHud.querySelector('#lTheater').onclick=()=>window.open('https://uncommonpope-png.github.io/soul-economy/pink-cloud-room/','_blank');
+linkHud.querySelector('#lRoom').onclick=()=>window.open('https://uncommonpope-png.github.io/soul-economy/pink-cloud-room/','_blank');
+linkHud.querySelector('#lMall').onclick=()=>window.open('https://uncommonpope-png.github.io/soul-economy/betty-plush-mall/','_blank');
+linkHud.querySelector('#lThrone').onclick=()=>window.open('https://uncommonpope-png.github.io/soul-economy/throne-room/','_blank');
+renderer.domElement.addEventListener('pointerdown',e=>{if(!insidePink)return;const r=renderer.domElement.getBoundingClientRect();const v=new THREE.Vector2(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);
+ const ray=new THREE.Raycaster();ray.setFromCamera(v,camera);if(ray.intersectObject(screen).length)window.open('https://uncommonpope-png.github.io/soul-economy/pink-cloud-room/','_blank')});
+// Papa AGM exact GLB street + interior greeter
+import('three/addons/loaders/GLTFLoader.js').then(({GLTFLoader})=>{new GLTFLoader().load('https://raw.githubusercontent.com/uncommonpope-png/soul-economy/main/assets/papa-agm/pin-rigged.glb',g=>{
+ const m=g.scene;const box=new THREE.Box3().setFromObject(m);m.scale.setScalar(.95*1.8/((box.max.y-box.min.y)||1));m.position.set(.9,0,1);m.name='Papa AGM';scene.add(m);
+ const mix=new THREE.AnimationMixer(m);g.animations.forEach(a=>mix.clipAction(a).play());
+ const m2=m.clone();m2.position.set(-3.4,0,-137.4);scene.add(m2);window.__papa=m;
+ setInterval(()=>{mix.update(.05);m.position.z+=Math.sin(Date.now()*.0004)*.01;m.rotation.y=Math.sin(Date.now()*.0004)>0?Math.PI:0},50);
+},undefined,e=>console.warn('Papa',e))});
 
 window.CPL_FOUNDATION={scene,camera,renderer,player,plots};
 </script></body></html>
