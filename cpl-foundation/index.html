@@ -3943,6 +3943,17 @@ import('./modules/clock-foundation.js').then(m=>{
  window.__integrator.wired.push('clock-foundation')})
  .catch(e=>{window.__integrator.failed.push('clock-foundation: '+e.message);console.warn('clock-foundation',e)});
 
+// Eye plushie-drop WIRED (surgeon 12:53 CST, foundation only):
+// killed people burst plushies in their gang color, magnet
+// pickup feeds supply + real market plushie stock, kill-confirm
+// + pickup signal bark-director for dollar/plushie sounds.
+// killAt(pos,faction) is the one kill seam. Exact
+// modules/eye/plushie-drop.js. CPL untouched, Pope grade owed.
+import('./modules/plushie-drop-foundation.js').then(m=>{
+ window.__plushieDropApp=m.installPlushieDropFoundation({THREE,scene,player});
+ window.__integrator.wired.push('plushie-drop-foundation')})
+ .catch(e=>{window.__integrator.failed.push('plushie-drop-foundation: '+e.message);console.warn('plushie-drop-foundation',e)});
+
 // integrator ticker: sky v3/v4 + laneD update(time,dt,camera.position) + pink update/sync
 __wire('integrator-ticker',()=>{
  let last=performance.now();
