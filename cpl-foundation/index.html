@@ -3435,6 +3435,14 @@ import('./modules/soul-studio-phone.js').then(m=>{
  window.__integrator.wired.push('soul-studio-phone')})
  .catch(e=>{window.__integrator.failed.push('soul-studio-phone: '+e.message);console.warn('soul-studio-phone',e)});
 
+// ===== CLOTHES REDO WARDROBE INTO PHONE (Pope Dec 30 surgeon switch:
+// Everything Building 4 sculpted outfits into foundation; real report data,
+// 5 refs/piece, Pope grade owed, GLB bodies lazy). CPL untouched.
+import('./modules/clothes-wardrobe-phone.js').then(m=>{
+ window.__wardrobeApp=m.installClothesWardrobePhone();
+ window.__integrator.wired.push('clothes-wardrobe-phone')})
+ .catch(e=>{window.__integrator.failed.push('clothes-wardrobe-phone: '+e.message);console.warn('clothes-wardrobe-phone',e)});
+
 // integrator ticker: sky v3/v4 + laneD update(time,dt,camera.position) + pink update/sync
 __wire('integrator-ticker',()=>{
  let last=performance.now();

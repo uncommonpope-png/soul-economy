@@ -1,0 +1,146 @@
+{
+ "source": "market/clothes-redo/*/REPORT.md real scan",
+ "outfits": [
+  {
+   "slug": "pink-fluffy-set",
+   "title": "Pink fluffy set \u2014 clothes redo outfit 1",
+   "glbBytes": 6958732,
+   "refImages": 20,
+   "wearing": [
+    "fit-char2-v1.png",
+    "fit-char2.png",
+    "fit-char7.png"
+   ],
+   "match": 15,
+   "partial": 5,
+   "points": [
+    "Light-pink fluffy color family \u2014 MATCH (deeper/saturated vs ref pastel in render light)",
+    "Fluffy pile read (sheen+bump+silhouette noise) \u2014 PARTIAL (reads plush, not long fur strands)",
+    "Hood down behind neck/shoulders \u2014 PARTIAL (roll present, lumpier than ref)",
+    "Deep V zip opening \u2014 PARTIAL (V panel + tapes present, narrower than ref cleavage V)",
+    "Center zipper + pull + teeth \u2014 MATCH",
+    "\"Betty Plush\" hot-pink left chest \u2014 MATCH (legible, correct side)",
+    "Black \"222\" left forearm \u2014 MATCH",
+    "Ribbed sleeve cuffs \u2014 MATCH",
+    "Cropped hem at waist \u2014 MATCH",
+    "Curvy bust/cinched waist torso \u2014 PARTIAL (chunkier, sleeves balloon-separate)",
+    "Matching joggers, high waist + drawstring \u2014 MATCH",
+    "Black \"222\" left hip \u2014 MATCH",
+    "Patch pocket + \"Betty Plush\" left thigh \u2014 MATCH",
+    "Hot-pink \"Betty Plush\" right thigh \u2014 MATCH",
+    "Thick thigh tapering to ankle \u2014 MATCH",
+    "Bunched cuffed ankles over boots \u2014 MATCH (3 stacked rolls)",
+    "Platform sole with black line \u2014 MATCH",
+    "Black crisscross laces + buckle tabs \u2014 MATCH (v3 fix; v2 bars were wrong)",
+    "Hot-pink dripping heart on toe \u2014 MATCH (v3 fix; v2 was two dots)",
+    "Overall proportions vs ref woman \u2014 PARTIAL (ghost form squatter/chunkier; elongates correctly on characters, see fit renders)"
+   ],
+   "grade": "Pope grade owed \u2014 redo, old clothes graded horrible"
+  },
+  {
+   "slug": "black-fitted-wide",
+   "title": "Outfit 2 redo \u2014 black fitted hoodie / wide-leg pants \u2014 REPORT",
+   "glbBytes": 4463240,
+   "refImages": 20,
+   "wearing": [
+    "wearing-1-betty-pink-dreads.png",
+    "wearing-2-blonde-bob.png"
+   ],
+   "match": 18,
+   "partial": 2,
+   "points": [
+    "Fitted hoodie torso, not boxy \u2014 loft rings bust .182 / waist .138 / hem .160. MATCH",
+    "Cinched waist above belt, hourglass curve. MATCH",
+    "Bust shaping, underbust crease. PARTIAL (soft, no seam lines)",
+    "Hood down behind neck/shoulders, rim fold. MATCH (side render)",
+    "Collar rib at neckline. MATCH",
+    "Two long black drawstrings to mid-torso. MATCH",
+    "Silver aglets + eyelets. MATCH",
+    "Small pink BETTY PLUSH / 222, wearer's left chest, two lines. MATCH",
+    "Pink PLT 222 on wearer's left forearm near cuff. PARTIAL (P wraps forearm curve, reads LT 222 front-on)",
+    "Long fitted sleeves close to body, ribbed cuffs. MATCH",
+    "No kangaroo pocket (absent in ref). MATCH",
+    "Hoodie tucked into belted waistband. MATCH",
+    "Black belt strap, gold rectangular frame buckle + pin, centered. MATCH",
+    "Belt loops over waistband. MATCH",
+    "High-waist pants, waistband at natural waist. MATCH",
+    "Wide straight legs, no taper, hip-to-floor plumb. MATCH",
+    "Front pleats + pressed center crease each leg. MATCH",
+    "Slash pockets, fly, gold button. MATCH",
+    "Floor-length hem covering shoe top, slight pool/flare. MATCH",
+    "Black platform loafers: chunky lug sole, heel block, strap + silver buckle, round toe. MATCH"
+   ],
+   "grade": "Pope grade owed \u2014 redo, old clothes graded horrible"
+  },
+  {
+   "slug": "crop-ripped-jeans",
+   "title": "Outfit 3 Redo \u2014 White Scoop Crop + Ripped Baggy Jeans + Chunky Sneakers",
+   "glbBytes": 3146924,
+   "refImages": 16,
+   "wearing": [
+    "wearing-1-blonde-bob-main8.png",
+    "wearing-2-afro-puffs-main8.png",
+    "wearing-2-graffiti-girl-main8.png"
+   ],
+   "match": 17,
+   "partial": 3,
+   "points": [
+    "White ribbed knit \u2014 vertical rib texture + bump. MATCH",
+    "Scoop neckline, front lowered. MATCH",
+    "Black trim at neckline. MATCH",
+    "Black hem band under bust. MATCH",
+    "Red minus block viewer-left chest. MATCH",
+    "Red plus block viewer-right chest. MATCH",
+    "PLT 222 small at hem right. MATCH",
+    "Short sleeves with black cuff. MATCH (v2 buried \u2192 fixed final)",
+    "Crop hem above navel, midriff bare. MATCH",
+    "Bust shaping, under-bust crease (brush inflate/crease). PARTIAL (stylized)",
+    "High waistband + silver button. MATCH",
+    "Belt loops \u00d75. MATCH",
+    "Fly stitch + curved front pockets (texture). PARTIAL (flat stitch, no 3D pocket bag)",
+    "Baggy wide legs, pooling hem. MATCH",
+    "Mid-blue denim wash + thigh fade. MATCH",
+    "Big shredded thigh rips both legs, white threads. MATCH",
+    "Bigger shredded knee rips both legs, white threads + fray. MATCH",
+    "Dark skin showing through rips. MATCH",
+    "Black chunky sneakers, thick sculpted sole + tread lugs. MATCH",
+    "Sneaker laces + toe cap + heel tab. PARTIAL (laces simple bars)"
+   ],
+   "grade": "Pope grade owed \u2014 redo, old clothes graded horrible"
+  },
+  {
+   "slug": "ruffle-dress",
+   "title": "Outfit 4 \u2014 Pink Fluffy Ruffle Dress (clothes redo)",
+   "glbBytes": 9711820,
+   "refImages": 25,
+   "wearing": [
+    "wearing-2-characters.png"
+   ],
+   "match": 17,
+   "partial": 3,
+   "points": [
+    "Sweetheart neckline dip at center front \u2014 MATCH",
+    "Two rounded fluffy bust mounds \u2014 MATCH",
+    "Fluffy trim tube along sweetheart edge \u2014 MATCH",
+    "Big puff sleeves at shoulders \u2014 MATCH",
+    "Fluffy sleeve cuffs \u2014 MATCH",
+    "Satin waistband band \u2014 MATCH",
+    "Gold \"PLT Betty Plush\" waistband text \u2014 MATCH (readable in render)",
+    "Tiered ruffle skirt, 4 tiers \u2014 MATCH",
+    "High-low hem: front short, sides/back long to near boots \u2014 MATCH",
+    "Scalloped fluffy ruffle trim on every tier hem \u2014 MATCH (reads popcorn/wormy, see wrong #1)",
+    "Sheer pink tulle under-layer \u2014 PARTIAL (alpha tulle present, mostly hidden by trims)",
+    "Pink fluffy leggings, thick thighs \u2014 MATCH",
+    "Gold \"222\" right thigh text \u2014 PARTIAL (partly covered by front ruffles)",
+    "Gold \"PROFIT LOVE TAX\" left thigh text \u2014 PARTIAL (partly covered)",
+    "Small calf text \"Pink Poison\" \u2014 MATCH",
+    "Platform soles, glossy pink \u2014 MATCH",
+    "Fluffy boot shafts with fur bands \u2014 MATCH",
+    "3 satin straps per boot \u2014 MATCH",
+    "Gold buckles, 3 per boot outer side \u2014 MATCH (small in front view)",
+    "All-pink fluffy palette, blonde bob mannequin anchor \u2014 MATCH (face featureless mannequin)"
+   ],
+   "grade": "Pope grade owed \u2014 redo, old clothes graded horrible"
+  }
+ ]
+}
