@@ -3468,6 +3468,15 @@ import('./modules/sky-v14-v15.js').then(m=>{
  window.__integrator.wired.push('sky-v14-v15')})
  .catch(e=>{window.__integrator.failed.push('sky-v14-v15: '+e.message);console.warn('sky-v14-v15',e)});
 
+// ===== SKY V16 INTO FOUNDATION (Pope Dec 30 surgeon switch: Everything
+// Building sky v16 banded jet-stream drift + great storm oval into
+// foundation, additive on V3-V15; exact byte-copy in modules/sky/,
+// positions moved 0, Pope grade owed). CPL untouched, screen clean.
+import('./modules/sky-v16.js').then(m=>{
+ window.__skyV16App=m.installSkyV16(THREE,scene);
+ window.__integrator.wired.push('sky-v16')})
+ .catch(e=>{window.__integrator.failed.push('sky-v16: '+e.message);console.warn('sky-v16',e)});
+
 // integrator ticker: sky v3/v4 + laneD update(time,dt,camera.position) + pink update/sync
 __wire('integrator-ticker',()=>{
  let last=performance.now();

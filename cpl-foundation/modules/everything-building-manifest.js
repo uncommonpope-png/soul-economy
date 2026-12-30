@@ -21,7 +21,7 @@ export const EVERYTHING_IN_CPL = [
   { item:'Sky/planets v3+v4 pulse/texture', eb:'sky', home:'CPL sky, positions moved 0', status:'wired', path:'inline sky-planets v3/v4' },
   { item:'Sky v5-v13 WIRED additive on V3+V4: domes/horizon, planet surface, clouds, aurora, meteors, comet, moonlets, night lights, ring detail (positions moved 0, Pope grade owed)', eb:'sky', home:'CPL sky additive', status:'wired', path:'modules/sky-v5-v13.js + modules/sky/ 9 exact' },
   { item:'Sky v14 polar aurora ovals + v15 planet/cloud-box lightning WIRED additive on V3-V13 (exact byte-copies, positions moved 0, tests pass, Pope grade owed)', eb:'sky', home:'CPL sky additive', status:'wired', path:'modules/sky-v14-v15.js + modules/sky/ 2 exact' },
-  { item:'Sky v16 banded jet-stream drift + great storm oval BUILT additive (positions moved 0, tests pass, Pope grade owed, NOT wired — surgeon wires after v15)', eb:'sky', home:'CPL sky additive', status:'merge', path:'campaign/pink-cloud-game/sky-planets/sky-planets-v16.js' },
+  { item:'Sky v16 banded jet-stream drift + great storm oval WIRED additive on V3-V15 (exact byte-copy, positions moved 0, tests pass, Pope grade owed)', eb:'sky', home:'CPL sky additive', status:'wired', path:'modules/sky-v16.js + modules/sky/sky-planets-v16.js' },
   { item:'Live marker/presence streaming to Betty', eb:'creator', home:'phone chip', status:'wired', path:'POPE LIVE LINK + pink-cloud-city worker' },
   // --- merge push (built this session / child-card lane) ---
   { item:'Clean screen: mousepad+FIRE only, all else exact blueprint phone + Teleport towns/cities', eb:'phone', home:'screen + phone', status:'wired', path:'modules/clean-screen-phone.js' },
