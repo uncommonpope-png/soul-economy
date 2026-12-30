@@ -22,6 +22,7 @@ export const EVERYTHING_IN_CPL = [
   { item:'Sky v5-v13 WIRED additive on V3+V4: domes/horizon, planet surface, clouds, aurora, meteors, comet, moonlets, night lights, ring detail (positions moved 0, Pope grade owed)', eb:'sky', home:'CPL sky additive', status:'wired', path:'modules/sky-v5-v13.js + modules/sky/ 9 exact' },
   { item:'Sky v14 polar aurora ovals + v15 planet/cloud-box lightning WIRED additive on V3-V13 (exact byte-copies, positions moved 0, tests pass, Pope grade owed)', eb:'sky', home:'CPL sky additive', status:'wired', path:'modules/sky-v14-v15.js + modules/sky/ 2 exact' },
   { item:'Sky v16 banded jet-stream drift + great storm oval WIRED additive on V3-V15 (exact byte-copy, positions moved 0, tests pass, Pope grade owed)', eb:'sky', home:'CPL sky additive', status:'wired', path:'modules/sky-v16.js + modules/sky/sky-planets-v16.js' },
+  { item:'Sky v17 polar cyclone clusters (8N ditetragonal + 5S pentagon + central eyes) + Saturn hexagon standing-wave jet built/tested additive on V3-V16 (positions moved 0, Pope grade owed)', eb:'sky', home:'CPL sky additive', status:'merge', path:'campaign/pink-cloud-game/sky-planets/sky-planets-v17.js (wire: modules/sky/ + adapter after v16)' },
   { item:'Live marker/presence streaming to Betty', eb:'creator', home:'phone chip', status:'wired', path:'POPE LIVE LINK + pink-cloud-city worker' },
   // --- merge push (built this session / child-card lane) ---
   { item:'Clean screen: mousepad+FIRE only, all else exact blueprint phone + Teleport towns/cities', eb:'phone', home:'screen + phone', status:'wired', path:'modules/clean-screen-phone.js' },
@@ -46,7 +47,7 @@ export const EVERYTHING_IN_CPL = [
   { item:'222 Facets gang 6 facets/colorways, banners at Soul Arena (bodies lazy GLB)', eb:'gang', home:'Soul Arena', status:'wired', path:'modules/facets222-home.js + modules/gang-222.js (exact gang.js)' },
   { item:'Eye brains 24 exact running (loop/kill-chain loot+heat+bark/faction economy, phone Eye app live audit)', eb:'eye', home:'foundation loop + phone Eye app', status:'wired', path:'modules/eye-brains.js + modules/eye/ 24 exact' },
   { item:'Mechanisms 6 exact running (shooting/save/bapple/crosshair in phone; movement+perf loaded, no double-drive)', eb:'mechanisms', home:'phone Mechanisms app', status:'wired', path:'modules/mechanisms-phone.js + modules/mechanisms/ 6 exact' },
-  { item:'CPL module map want/don\'t-want 204 modules', eb:'cpl-map', home:'phone surgeon map', status:'lazy', path:'cpl-foundation/surgeon/CPL-MODULE-MAP.md' },
+  { item:'CPL map WIRED in phone: 110 scanned verdict pieces (manifest 204 claim not reproduced; 40 KEEP/13 KEEP-SWIPED/51 STRIP/6 Pope-call), want/don\'t-want filters + tap records Pope pick, CPL locked untouched', eb:'cpl-map', home:'phone CPL Map app', status:'wired', path:'modules/cpl-map-phone.js + modules/cpl-map-data.json' },
   { item:'Gloria Tier B space/study/email (NOT sent, Ms GCP gate)', eb:'gloria', home:'phone only, never game world', status:'lazy', path:'campaign/gloria-tier-b/' },
   // --- rejected, do not wire ---
   { item:'Pistols wave-2 (Pope: dirt trash)', eb:'guns-wave2', home:'none', status:'rejected', path:'guns-wave2 pistols' },

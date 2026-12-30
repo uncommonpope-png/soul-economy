@@ -3486,6 +3486,15 @@ import('./modules/avatar-picker-phone.js').then(m=>{
  window.__integrator.wired.push('avatar-picker-phone')})
  .catch(e=>{window.__integrator.failed.push('avatar-picker-phone: '+e.message);console.warn('avatar-picker-phone',e)});
 
+// ===== CPL MAP INTO FOUNDATION PHONE (Pope Dec 30 surgeon switch:
+// CPL perfect/locked, no surgeon CPL — this is the want/don't-want record
+// of what the foundation took, 110 scanned pieces, tap records Pope pick,
+// Pope grade owed). CPL untouched, screen clean.
+import('./modules/cpl-map-phone.js').then(m=>{
+ window.__cplMapApp=m.installCplMapPhone();
+ window.__integrator.wired.push('cpl-map-phone')})
+ .catch(e=>{window.__integrator.failed.push('cpl-map-phone: '+e.message);console.warn('cpl-map-phone',e)});
+
 // integrator ticker: sky v3/v4 + laneD update(time,dt,camera.position) + pink update/sync
 __wire('integrator-ticker',()=>{
  let last=performance.now();

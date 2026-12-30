@@ -1,0 +1,772 @@
+[
+ {
+  "section": "2. VOID + SKY — keep all the void, swipe its cities",
+  "lines": "3990–3992",
+  "what": "Scene bg `0x010008` + FogExp2 0.0015",
+  "verdict": "KEEP",
+  "note": "KEEP | See fog trap §0"
+ },
+ {
+  "section": "2. VOID + SKY — keep all the void, swipe its cities",
+  "lines": "4630–4656",
+  "what": "Hemisphere + directional + 4 neon point lights + pyramidGlow",
+  "verdict": "KEEP",
+  "note": "KEEP | Drop `window.__genesisLights` (4640, city-clock hook)"
+ },
+ {
+  "section": "2. VOID + SKY — keep all the void, swipe its cities",
+  "lines": "4657–4678",
+  "what": "Stars: 5,000 pts, box 500×250×200",
+  "verdict": "KEEP",
+  "note": "KEEP | Near-field star shell around library"
+ },
+ {
+  "section": "2. VOID + SKY — keep all the void, swipe its cities",
+  "lines": "4680–4725",
+  "what": "Floating dust, 800 pts, GPU shader",
+  "verdict": "KEEP",
+  "note": "KEEP | `floatDustUniforms.uTime` must tick (§8)"
+ },
+ {
+  "section": "2. VOID + SKY — keep all the void, swipe its cities",
+  "lines": "4727–4743",
+  "what": "Accent lights (pyramid cyan, heaven gold, 4 rim)",
+  "verdict": "KEEP-SWIPED",
+  "note": "KEEP-SWIPED | Keep pyramid+rim; heaven light goes with heaven (§5)"
+ },
+ {
+  "section": "2. VOID + SKY — keep all the void, swipe its cities",
+  "lines": "4745–4791",
+  "what": "Universe sky dome r=470, canvas nebula texture",
+  "verdict": "OPT",
+  "note": "OPT | Redundant with void dome r=8000; keep only if void-cosmos dome dropped"
+ },
+ {
+  "section": "2. VOID + SKY — keep all the void, swipe its cities",
+  "lines": "4813–4853",
+  "what": "`createSpiralGalaxy()` + 6 galaxies z −10…−26",
+  "verdict": "KEEP",
+  "note": "KEEP | Reused by sky galaxies 9745–9754 — export the factory"
+ },
+ {
+  "section": "2. VOID + SKY — keep all the void, swipe its cities",
+  "lines": "4899–4946",
+  "what": "Nebula sprites ×3, r 55–80",
+  "verdict": "KEEP",
+  "note": "KEEP | `nebulae[]` tick 15724–15728"
+ },
+ {
+  "section": "2. VOID + SKY — keep all the void, swipe its cities",
+  "lines": "6208–6298",
+  "what": "Wisps/dust points, GPU embers, floating orbs, floating pages",
+  "verdict": "KEEP",
+  "note": "KEEP | Library ambience; ember uniforms tick. Orbs/pages feed DragControls 11087 — strip drag, keep drift"
+ },
+ {
+  "section": "2. VOID + SKY — keep all the void, swipe its cities",
+  "lines": "9682–9711",
+  "what": "Sky layer root + 18 cloud clusters y 18–52",
+  "verdict": "KEEP",
+  "note": "KEEP | `skyLayer` group; clouds tick 15686–15688"
+ },
+ {
+  "section": "2. VOID + SKY — keep all the void, swipe its cities",
+  "lines": "9745–9754",
+  "what": "Sky galaxies (reuse factory, scale 2.2)",
+  "verdict": "KEEP",
+  "note": "KEEP | "
+ },
+ {
+  "section": "2. VOID + SKY — keep all the void, swipe its cities",
+  "lines": "9755–9781",
+  "what": "Sky cities**: 4 floating discs+pillars+point lights",
+  "verdict": "KEEP-SWIPED",
+  "note": "KEEP-SWIPED | Keep disc plate only (foundation in the sky), strip pillars + 4 point lights (light budget) — or strip whole; Pope call"
+ },
+ {
+  "section": "2. VOID + SKY — keep all the void, swipe its cities",
+  "lines": "9782–9862",
+  "what": "Sky backdrop: 2,600 stars r180–540, nebulae, anchor planets, constellations",
+  "verdict": "KEEP",
+  "note": "KEEP | Best cheap depth layer in the file; `fog:false` already"
+ },
+ {
+  "section": "2. VOID + SKY — keep all the void, swipe its cities",
+  "lines": "9863–9895",
+  "what": "`surfaceCompanionRoots` / vertical-stack registration",
+  "verdict": "STRIP",
+  "note": "STRIP | Genesis stratum bookkeeping; references orbs/pages/books/souls/avatars"
+ },
+ {
+  "section": "2. VOID + SKY — keep all the void, swipe its cities",
+  "lines": "1–11",
+  "what": "Header + `installVoidCosmos` import",
+  "verdict": "KEEP",
+  "note": "KEEP the import idea only"
+ },
+ {
+  "section": "2. VOID + SKY — keep all the void, swipe its cities",
+  "lines": "12–106",
+  "what": "`WORLD_COUNT=30`, ring constants, `WORLD_COORDINATES` (30 plots), `WORLD_CONFIG` names/types",
+  "verdict": "KEEP-SWIPED",
+  "note": "KEEP-SWIPED → §6 data** (coords+names; drop plt/quest fields)"
+ },
+ {
+  "section": "2. VOID + SKY — keep all the void, swipe its cities",
+  "lines": "107–192",
+  "what": "`TYPE_COLORS`, `TYPE_QUESTS`, `TYPE_DENIZEN_NAMES`",
+  "verdict": "STRIP",
+  "note": "STRIP (quest/NPC); colors OPT for pad tint"
+ },
+ {
+  "section": "2. VOID + SKY — keep all the void, swipe its cities",
+  "lines": "193–311",
+  "what": "RNG, `install()`, material/light factories, world state, sovereign refs",
+  "verdict": "STRIP",
+  "note": "STRIP"
+ },
+ {
+  "section": "2. VOID + SKY — keep all the void, swipe its cities",
+  "lines": "312–396",
+  "what": "`createBeacon` — platform disc r80/90 + rings r85/95 + beam + orb + label + light",
+  "verdict": "KEEP-SWIPED",
+  "note": "KEEP-SWIPED**: platform+rings = the foundation pad; strip beam/orb/halos/label/point light"
+ },
+ {
+  "section": "2. VOID + SKY — keep all the void, swipe its cities",
+  "lines": "397–609",
+  "what": "`createCitySkeleton` (procedural void buildings)",
+  "verdict": "STRIP",
+  "note": "STRIP — buildings swiped"
+ },
+ {
+  "section": "2. VOID + SKY — keep all the void, swipe its cities",
+  "lines": "610–801",
+  "what": "Portals, quest beacons, `createDenizens` (NPCs)",
+  "verdict": "STRIP",
+  "note": "STRIP"
+ },
+ {
+  "section": "2. VOID + SKY — keep all the void, swipe its cities",
+  "lines": "802–1073",
+  "what": "`createCPLCloneCity` (New City buildings)",
+  "verdict": "STRIP",
+  "note": "STRIP buildings; its plot (313,0,179) stays in §6"
+ },
+ {
+  "section": "2. VOID + SKY — keep all the void, swipe its cities",
+  "lines": "1074–1642",
+  "what": "Grand Tower + terrain heightfield",
+  "verdict": "STRIP",
+  "note": "STRIP; plot (−104,0,401) stays"
+ },
+ {
+  "section": "2. VOID + SKY — keep all the void, swipe its cities",
+  "lines": "1643–1839",
+  "what": "Galaxy / exploding planet / inverted pyramids / soul boids (void set-pieces)",
+  "verdict": "OPT",
+  "note": "OPT — pure void dressing, no NPC/RTS; Pope grade. Default STRIP (void-cosmos already dresses the void)"
+ },
+ {
+  "section": "2. VOID + SKY — keep all the void, swipe its cities",
+  "lines": "1840–2161",
+  "what": "Castle + Colosseum builders",
+  "verdict": "STRIP",
+  "note": "STRIP; plots stay"
+ },
+ {
+  "section": "2. VOID + SKY — keep all the void, swipe its cities",
+  "lines": "2162–3138",
+  "what": "War fleet, SC2 command system, unit production/barracks",
+  "verdict": "STRIP",
+  "note": "STRIP (RTS/combat)"
+ },
+ {
+  "section": "2. VOID + SKY — keep all the void, swipe its cities",
+  "lines": "3139–3420",
+  "what": "`populate()` — raycast clicks, EventBridge farm/market/barracks triggers, world loop",
+  "verdict": "STRIP",
+  "note": "STRIP; only its plot iteration survives as §6 pad loop"
+ },
+ {
+  "section": "2. VOID + SKY — keep all the void, swipe its cities",
+  "lines": "3421–3442",
+  "what": "`_sovereignCityDefs` — 21 sovereign city names + offsets",
+  "verdict": "KEEP-SWIPED",
+  "note": "KEEP-SWIPED → §6 data** (name+offset table only)"
+ },
+ {
+  "section": "2. VOID + SKY — keep all the void, swipe its cities",
+  "lines": "3443–3596",
+  "what": "Sovereign spawn loop + godforge/story/god-powers/Starcraft installs",
+  "verdict": "STRIP",
+  "note": "STRIP"
+ },
+ {
+  "section": "2. VOID + SKY — keep all the void, swipe its cities",
+  "lines": "3597–3629",
+  "what": "`_autoHarvestPlayer`",
+  "verdict": "STRIP",
+  "note": "STRIP (RTS economy)"
+ },
+ {
+  "section": "2. VOID + SKY — keep all the void, swipe its cities",
+  "lines": "3630–4010",
+  "what": "`tick(dt)` — sovereign updates + ~20 RTS subsystem ticks",
+  "verdict": "STRIP",
+  "note": "STRIP; replaced by void-cosmos `tickCosmos`"
+ },
+ {
+  "section": "2. VOID + SKY — keep all the void, swipe its cities",
+  "lines": "4011–4156",
+  "what": "dispose / jumpToWorld / travel panel / scheduler registration",
+  "verdict": "STRIP",
+  "note": "STRIP (travel panel OPT later as editor seed)"
+ },
+ {
+  "section": "3. PLANETS — three separate planet systems, keep all three",
+  "lines": "4792–4811",
+  "what": "Horizon bodies: `addHorizonPlanet` ×2 (ringed crown planet r32 @ −92,48,−155; rose moon r18) + auras/rings",
+  "verdict": "KEEP",
+  "note": "KEEP | `horizonBodies[]` spin tick 15659–15663"
+ },
+ {
+  "section": "3. PLANETS — three separate planet systems, keep all three",
+  "lines": "4947–4978",
+  "what": "Library planets: 12 spheres r0.35–1.3, z −10…−20, 3 ringed, aura shells",
+  "verdict": "KEEP",
+  "note": "KEEP | `planets[]`/`rings[]` tick 15672–15678. Also DragControls targets (11087) — strip drag"
+ },
+ {
+  "section": "3. PLANETS — three separate planet systems, keep all three",
+  "lines": "9712–9744",
+  "what": "Sky worlds: large floating ringed planets orbiting library",
+  "verdict": "KEEP",
+  "note": "KEEP | `skyWorlds[]` orbital tick 15689–15697"
+ },
+ {
+  "section": "3. PLANETS — three separate planet systems, keep all three",
+  "lines": "9829–9847",
+  "what": "Backdrop anchor planets + rings (in sky backdrop)",
+  "verdict": "KEEP",
+  "note": "KEEP | With §2a backdrop"
+ },
+ {
+  "section": "3. PLANETS — three separate planet systems, keep all three",
+  "lines": "void-cosmos 155–269",
+  "what": "Per-plot sun/planet/moons in the far void",
+  "verdict": "KEEP",
+  "note": "KEEP | §2b"
+ },
+ {
+  "section": "3. PLANETS — three separate planet systems, keep all three",
+  "lines": "14893–14975",
+  "what": "36 chamber planets (DOUR-005)",
+  "verdict": "STRIP",
+  "note": "STRIP | Realm content, not foundation sky"
+ },
+ {
+  "section": "3. PLANETS — three separate planet systems, keep all three",
+  "lines": "14414–14695",
+  "what": "Builder's workshop planet etc. (realm set-pieces 13768–15150)",
+  "verdict": "STRIP",
+  "note": "STRIP | "
+ },
+ {
+  "section": "4. LIBRARY — the very middle, KEEP (corrects REPORT.md, which stripped books)",
+  "lines": "3787–3966",
+  "what": "`pltBooks` data (titles/chapters/summaries/shop+cover URLs)",
+  "verdict": "KEEP",
+  "note": "KEEP | Book content; cover URLs are external images — OPT offline fallback"
+ },
+ {
+  "section": "4. LIBRARY — the very middle, KEEP (corrects REPORT.md, which stripped books)",
+  "lines": "3967–3988",
+  "what": "`pltQuotes`",
+  "verdict": "KEEP",
+  "note": "KEEP | Soul whisper lines"
+ },
+ {
+  "section": "4. LIBRARY — the very middle, KEEP (corrects REPORT.md, which stripped books)",
+  "lines": "4980–4988",
+  "what": "Library stone pillars ×2 @ ±3.5, z−3 + wood/stone mats",
+  "verdict": "KEEP",
+  "note": "KEEP | "
+ },
+ {
+  "section": "4. LIBRARY — the very middle, KEEP (corrects REPORT.md, which stripped books)",
+  "lines": "4989–5031",
+  "what": "`books[]`, `runes[]`, `bookTitles`, shelf positions, colors",
+  "verdict": "KEEP",
+  "note": "KEEP | "
+ },
+ {
+  "section": "4. LIBRARY — the very middle, KEEP (corrects REPORT.md, which stripped books)",
+  "lines": "5032–5110",
+  "what": "Cover + spine canvas texture generators",
+  "verdict": "KEEP",
+  "note": "KEEP | "
+ },
+ {
+  "section": "4. LIBRARY — the very middle, KEEP (corrects REPORT.md, which stripped books)",
+  "lines": "5111–5176",
+  "what": "Texture/material caches + shelf+book+runes build loop",
+  "verdict": "KEEP",
+  "note": "KEEP | Books are the library; shared materials already"
+ },
+ {
+  "section": "4. LIBRARY — the very middle, KEEP (corrects REPORT.md, which stripped books)",
+  "lines": "5177–5215",
+  "what": "Pyramid: platform, 4-sided pyramid @ origin, capstone, edges",
+  "verdict": "KEEP",
+  "note": "KEEP | The middle. `platform/capstone/edges` referenced by enter/exit 11124+ (strip that, keep meshes)"
+ },
+ {
+  "section": "4. LIBRARY — the very middle, KEEP (corrects REPORT.md, which stripped books)",
+  "lines": "5216–5310",
+  "what": "Egyptian doorway: portal shader plane, pillars, arch, hieroglyph plane @ z1.45",
+  "verdict": "KEEP",
+  "note": "KEEP | Portal plane is visual; strip its click-to-enter wiring (11124–11400, 10071)"
+ },
+ {
+  "section": "4. LIBRARY — the very middle, KEEP (corrects REPORT.md, which stripped books)",
+  "lines": "5311–5547",
+  "what": "`createGuardian()` procedural character + `avatar = createGuardian()`",
+  "verdict": "STRIP",
+  "note": "STRIP | Character. Only main eight GLBs later; guardian is not one of them. Check refs: `avatar` bob tick 15624–15638 goes too"
+ },
+ {
+  "section": "4. LIBRARY — the very middle, KEEP (corrects REPORT.md, which stripped books)",
+  "lines": "5548–5580",
+  "what": "Neon souls ×40 orbiting library",
+  "verdict": "KEEP",
+  "note": "KEEP | Ambience, not NPCs (no talk/quest). Tick 15597–15618 incl. mouse-flee"
+ },
+ {
+  "section": "4. LIBRARY — the very middle, KEEP (corrects REPORT.md, which stripped books)",
+  "lines": "5581–6207",
+  "what": "Interior chamber + GSK command center dashboards/keyboard/terminal",
+  "verdict": "STRIP",
+  "note": "STRIP | Inside-pyramid systems; foundation library is exterior/middle only"
+ },
+ {
+  "section": "4. LIBRARY — the very middle, KEEP (corrects REPORT.md, which stripped books)",
+  "lines": "6208–6298",
+  "what": "Wisps, embers, orbs, pages",
+  "verdict": "KEEP",
+  "note": "KEEP | §2a"
+ },
+ {
+  "section": "4. LIBRARY — the very middle, KEEP (corrects REPORT.md, which stripped books)",
+  "lines": "11086–11101",
+  "what": "DragControls on books/planets/orbs/capstone + persistence",
+  "verdict": "STRIP",
+  "note": "STRIP | Editor-ish; rebuilt better later. Books stay put"
+ },
+ {
+  "section": "4. LIBRARY — the very middle, KEEP (corrects REPORT.md, which stripped books)",
+  "lines": "11102–11123",
+  "what": "Book reading system state + overlay refs",
+  "verdict": "OPT",
+  "note": "OPT | Reading overlay DOM 700–724 + CSS. Keep only if Pope wants click-to-read in foundation; default STRIP, books remain visible"
+ },
+ {
+  "section": "4. LIBRARY — the very middle, KEEP (corrects REPORT.md, which stripped books)",
+  "lines": "11124–11400",
+  "what": "Pyramid enter/exit camera move",
+  "verdict": "STRIP",
+  "note": "STRIP | Depends on interior chamber"
+ },
+ {
+  "section": "4. LIBRARY — the very middle, KEEP (corrects REPORT.md, which stripped books)",
+  "lines": "11400–11427",
+  "what": "Soul whisper floating text",
+  "verdict": "OPT",
+  "note": "OPT | Pairs with souls/quotes; small"
+ },
+ {
+  "section": "4. LIBRARY — the very middle, KEEP (corrects REPORT.md, which stripped books)",
+  "lines": "13831–14227",
+  "what": "Scribe's Library Realm (separate realm copy)",
+  "verdict": "STRIP",
+  "note": "STRIP | Not the middle library"
+ },
+ {
+  "section": "5. CITIES UNDERNEATH — central plate + dark underside: keep foundation, swipe buildings",
+  "lines": "4033–4050",
+  "what": "Survival fallback group (hemi light, wireframe beacon, GridHelper 26)",
+  "verdict": "STRIP",
+  "note": "STRIP | Boot scaffolding; foundation boots clean or not at all"
+ },
+ {
+  "section": "5. CITIES UNDERNEATH — central plate + dark underside: keep foundation, swipe buildings",
+  "lines": "4051–4066",
+  "what": "Grid floor: 600×600 solid plane y−0.06",
+  "verdict": "KEEP",
+  "note": "KEEP | Real floor/shadow catch. Drop `Genesis.registry.trackObject3D` (4066)"
+ },
+ {
+  "section": "5. CITIES UNDERNEATH — central plate + dark underside: keep foundation, swipe buildings",
+  "lines": "4068–4124",
+  "what": "Infinite shader grid",
+  "verdict": "STRIP",
+  "note": "STRIP | Already killed in-source** (4117–4124 comment: vertical band bug). Do not resurrect"
+ },
+ {
+  "section": "5. CITIES UNDERNEATH — central plate + dark underside: keep foundation, swipe buildings",
+  "lines": "4125–4142",
+  "what": "IBL RoomEnvironment PMREM",
+  "verdict": "KEEP",
+  "note": "KEEP | Scene quality; drop Genesis registry calls"
+ },
+ {
+  "section": "5. CITIES UNDERNEATH — central plate + dark underside: keep foundation, swipe buildings",
+  "lines": "4143–4162",
+  "what": "Composer: RenderPass + UnrealBloom (0.6/0.4/0.85) + vignette + gamma",
+  "verdict": "KEEP",
+  "note": "KEEP | The CPL look. Deferred-composer scheduling 4163–4218 STRIP — composer live from frame 1"
+ },
+ {
+  "section": "5. CITIES UNDERNEATH — central plate + dark underside: keep foundation, swipe buildings",
+  "lines": "4219–4610",
+  "what": "Performance governor / adaptive quality / watchdog / recovery",
+  "verdict": "STRIP",
+  "note": "STRIP | ~390 lines of unknown/bad-code risk; foundation perf = fixed pixelRatio cap (3999) + bloom. Rebuild governor later if graded"
+ },
+ {
+  "section": "5. CITIES UNDERNEATH — central plate + dark underside: keep foundation, swipe buildings",
+  "lines": "4855–4897",
+  "what": "Gradient ground disc r18 + large ground plane 200×200",
+  "verdict": "KEEP-SWIPED",
+  "note": "KEEP-SWIPED | Keep one ground (disc under library); 200-plane duplicates cityGround 6322–6331 — keep cityGround, strip this plane, keep disc"
+ },
+ {
+  "section": "5. CITIES UNDERNEATH — central plate + dark underside: keep foundation, swipe buildings",
+  "lines": "6299–6305",
+  "what": "`cityGroup` root \"Surface Stratum Root\"",
+  "verdict": "KEEP",
+  "note": "KEEP | Drop sector/visibility registration 6303–6304"
+ },
+ {
+  "section": "5. CITIES UNDERNEATH — central plate + dark underside: keep foundation, swipe buildings",
+  "lines": "6306–6321",
+  "what": "Population-engine hero spawn trigger",
+  "verdict": "STRIP",
+  "note": "STRIP | NPC/GLB hero"
+ },
+ {
+  "section": "5. CITIES UNDERNEATH — central plate + dark underside: keep foundation, swipe buildings",
+  "lines": "6322–6338",
+  "what": "City ground 200×200 + neon GridHelper 160/40 opacity .3",
+  "verdict": "KEEP",
+  "note": "KEEP | The map grid foundation"
+ },
+ {
+  "section": "5. CITIES UNDERNEATH — central plate + dark underside: keep foundation, swipe buildings",
+  "lines": "6339–6463",
+  "what": "Dark city underside**: plate 188×1.6×188 y−1.2, 28 structural ribs, 84 hanging towers, 20 anchor columns, instanced windows, catwalk rings",
+  "verdict": "KEEP-SWIPED",
+  "note": "KEEP-SWIPED | Keep plate+ribs+catwalks (the underneath foundation/structure). Hanging towers = buildings underneath → swipe (6384–6422 towers, 6423–6457 windows). Anchor columns OPT (structure, not buildings). Drop Genesis cost/sector/visibility 6459–6462"
+ },
+ {
+  "section": "5. CITIES UNDERNEATH — central plate + dark underside: keep foundation, swipe buildings",
+  "lines": "6464–6475",
+  "what": "Roads: 11×11 grid, spacing 14, 180-long strips",
+  "verdict": "KEEP",
+  "note": "KEEP | Town layout foundation. Road spacing 14 vs building spacing 7 — plots sit 2-per-block"
+ },
+ {
+  "section": "5. CITIES UNDERNEATH — central plate + dark underside: keep foundation, swipe buildings",
+  "lines": "6476–6562",
+  "what": "`buildings[]`, facade texture generator",
+  "verdict": "STRIP",
+  "note": "STRIP | Building skin; `buildings[]` also feeds movement collision — replace with `colliders[]` (§6 movement)"
+ },
+ {
+  "section": "5. CITIES UNDERNEATH — central plate + dark underside: keep foundation, swipe buildings",
+  "lines": "6563–6569",
+  "what": "Premium-slice build trigger",
+  "verdict": "STRIP",
+  "note": "STRIP | "
+ },
+ {
+  "section": "5. CITIES UNDERNEATH — central plate + dark underside: keep foundation, swipe buildings",
+  "lines": "6570–6694",
+  "what": "`makeBuilding()` (box/cylinder/ziggurat/stacked + windows/neon/roof/antenna)",
+  "verdict": "STRIP",
+  "note": "STRIP | But harvest its plot math**: grid loop 6695–6708 = 11×11, spacing 7, center 5×5 skipped, 10% random skip → that plot list IS the foundation layout. Emit empty plot pads/colliders from it, no meshes"
+ },
+ {
+  "section": "5. CITIES UNDERNEATH — central plate + dark underside: keep foundation, swipe buildings",
+  "lines": "6709–6716",
+  "what": "Building-skin comment block",
+  "verdict": "STRIP",
+  "note": "STRIP | "
+ },
+ {
+  "section": "5. CITIES UNDERNEATH — central plate + dark underside: keep foundation, swipe buildings",
+  "lines": "6717–6767",
+  "what": "P7 outer-ring districts (rings r95/125/158, cheap buildings)",
+  "verdict": "KEEP-SWIPED",
+  "note": "KEEP-SWIPED | Keep ring plot coordinates as outer foundation plots; strip `makeCheapBuilding` meshes"
+ },
+ {
+  "section": "5. CITIES UNDERNEATH — central plate + dark underside: keep foundation, swipe buildings",
+  "lines": "6768–6828",
+  "what": "Satellite districts ×4 @ (±78,±72): plaza disc + gateway + 12 buildings",
+  "verdict": "KEEP-SWIPED",
+  "note": "KEEP-SWIPED | Keep plaza disc+gateway as district foundations; strip 12 buildings+cap spheres per district"
+ },
+ {
+  "section": "5. CITIES UNDERNEATH — central plate + dark underside: keep foundation, swipe buildings",
+  "lines": "6829–7158",
+  "what": "Billboards (image/video planes, samsy shader)",
+  "verdict": "STRIP",
+  "note": "STRIP | Content system, external assets"
+ },
+ {
+  "section": "5. CITIES UNDERNEATH — central plate + dark underside: keep foundation, swipe buildings",
+  "lines": "7159–7281",
+  "what": "Positional audio engine",
+  "verdict": "STRIP",
+  "note": "STRIP | Not foundation"
+ },
+ {
+  "section": "5. CITIES UNDERNEATH — central plate + dark underside: keep foundation, swipe buildings",
+  "lines": "7282–7426",
+  "what": "Scroll-world loader",
+  "verdict": "STRIP",
+  "note": "STRIP | Movement is gated on `loaderActive` (9304) — remove gate with it"
+ },
+ {
+  "section": "5. CITIES UNDERNEATH — central plate + dark underside: keep foundation, swipe buildings",
+  "lines": "7427–7774",
+  "what": "Yuka steering, Quarks particles, Rapier physics",
+  "verdict": "STRIP",
+  "note": "STRIP | NPC/physics engines"
+ },
+ {
+  "section": "5. CITIES UNDERNEATH — central plate + dark underside: keep foundation, swipe buildings",
+  "lines": "7775–8125",
+  "what": "Ground traffic GLB cars, GLB avatars, Porsche/Cadillac/Mercedes, showroom, scatter props",
+  "verdict": "STRIP",
+  "note": "STRIP | All GLB. (Cars later = blueprint game, additive)"
+ },
+ {
+  "section": "5. CITIES UNDERNEATH — central plate + dark underside: keep foundation, swipe buildings",
+  "lines": "8126–8416",
+  "what": "Heaven floating city + alive angels",
+  "verdict": "STRIP",
+  "note": "STRIP | City in sky + characters. Sky discs §2a are the foundation version"
+ },
+ {
+  "section": "5. CITIES UNDERNEATH — central plate + dark underside: keep foundation, swipe buildings",
+  "lines": "8417–8437",
+  "what": "Underworld lift portal @ (10,0,−52)",
+  "verdict": "STRIP",
+  "note": "STRIP | Stratum travel"
+ },
+ {
+  "section": "5. CITIES UNDERNEATH — central plate + dark underside: keep foundation, swipe buildings",
+  "lines": "8438–8585",
+  "what": "Heaven stratum prototype (deck/plaza/towers @ y+?)",
+  "verdict": "STRIP",
+  "note": "STRIP | Buildings; movement heaven-clamp 9275–9302 goes with it"
+ },
+ {
+  "section": "5. CITIES UNDERNEATH — central plate + dark underside: keep foundation, swipe buildings",
+  "lines": "8586–8678",
+  "what": "Walking citizen rigs (GLB NPCs)",
+  "verdict": "STRIP",
+  "note": "STRIP | NPCs"
+ },
+ {
+  "section": "5. CITIES UNDERNEATH — central plate + dark underside: keep foundation, swipe buildings",
+  "lines": "9896–10171",
+  "what": "Underworld stratum (cavern @ y−500, crystals, core, lava) + vertical-stack registration/debug facade",
+  "verdict": "STRIP",
+  "note": "STRIP | World beneath #2. **Note:** this is separate from dark underside 6339 — underside is structure under the plate (keep-swiped), underworld is a whole realm (strip)"
+ },
+ {
+  "section": "5. CITIES UNDERNEATH — central plate + dark underside: keep foundation, swipe buildings",
+  "lines": "10172–10592",
+  "what": "Recent-downloads GLB cities (Space City, Heaven City, ground city kits)",
+  "verdict": "STRIP",
+  "note": "STRIP | GLB districts"
+ },
+ {
+  "section": "5. CITIES UNDERNEATH — central plate + dark underside: keep foundation, swipe buildings",
+  "lines": "10593–11085",
+  "what": "Avatar system + office zones",
+  "verdict": "STRIP",
+  "note": "STRIP | Characters"
+ },
+ {
+  "section": "5. CITIES UNDERNEATH — central plate + dark underside: keep foundation, swipe buildings",
+  "lines": "15151–15404",
+  "what": "Nav HUD / realm atmosphere / POI / onboarding",
+  "verdict": "STRIP",
+  "note": "STRIP | HUD rebuild later (editor/RTS-from-above are new builds)"
+ },
+ {
+  "section": "5. CITIES UNDERNEATH — central plate + dark underside: keep foundation, swipe buildings",
+  "lines": "15237–15262",
+  "what": "(inside above) city grid street lights + beacon",
+  "verdict": "OPT",
+  "note": "OPT | Foundation streetlights on road grid — small, pretty; Pope grade"
+ },
+ {
+  "section": "6. MOVEMENT — keep the walk/camera feel, cut every system hanging off it",
+  "lines": "681–697",
+  "what": "Camera panel DOM (ORBIT/PLAY buttons, avatar buttons, status)",
+  "verdict": "KEEP-SWIPED",
+  "note": "KEEP-SWIPED | Keep ORBIT/PLAY + status; strip avatar-kind buttons (characters)"
+ },
+ {
+  "section": "6. MOVEMENT — keep the walk/camera feel, cut every system hanging off it",
+  "lines": "4611–4628",
+  "what": "OrbitControls: damping .08, rotate .6, pan 1.8, screenSpacePanning, min .5 / max 100000, target (0,2,0), **camera.far=100000",
+  "verdict": "KEEP",
+  "note": "KEEP | Editor/orbit half of camera quality"
+ },
+ {
+  "section": "6. MOVEMENT — keep the walk/camera feel, cut every system hanging off it",
+  "lines": "8679–8688",
+  "what": "State: `keyState, cameraMode='orbit', playerYaw=π, playerPitch=.25, playerVelY, playerGrounded, playerFlying, playerFloorY, camDist=7`",
+  "verdict": "KEEP",
+  "note": "KEEP | "
+ },
+ {
+  "section": "6. MOVEMENT — keep the walk/camera feel, cut every system hanging off it",
+  "lines": "8689–8821",
+  "what": "Hub/command-center state, `worldState`+localStorage, quest defs/sigils, resume save",
+  "verdict": "STRIP",
+  "note": "STRIP | Quest/save systems. (Resume-position OPT later)"
+ },
+ {
+  "section": "6. MOVEMENT — keep the walk/camera feel, cut every system hanging off it",
+  "lines": "8822–8926",
+  "what": "Proof modules, multiverse/realm/void installs",
+  "verdict": "STRIP",
+  "note": "STRIP | §2c"
+ },
+ {
+  "section": "6. MOVEMENT — keep the walk/camera feel, cut every system hanging off it",
+  "lines": "8927–8936",
+  "what": "PLT ledger dynamic import",
+  "verdict": "STRIP",
+  "note": "STRIP | "
+ },
+ {
+  "section": "6. MOVEMENT — keep the walk/camera feel, cut every system hanging off it",
+  "lines": "8937–8982",
+  "what": "Denizen identity/make/populate/animate (NPCs)",
+  "verdict": "STRIP",
+  "note": "STRIP | "
+ },
+ {
+  "section": "6. MOVEMENT — keep the walk/camera feel, cut every system hanging off it",
+  "lines": "8983–9027",
+  "what": "`buildSubagentAvatar(kind)` procedural body",
+  "verdict": "KEEP-SWIPED",
+  "note": "KEEP-SWIPED | As **placeholder capsule marker only** (one kind, no visor/core variants) until main-eight GLBs land; or replace with plain capsule. Not a character"
+ },
+ {
+  "section": "6. MOVEMENT — keep the walk/camera feel, cut every system hanging off it",
+  "lines": "9028–9031",
+  "what": "Spawn player @ (0,0,12), `window.__playerNPC`",
+  "verdict": "KEEP",
+  "note": "KEEP | Spawn south of library, facing it (yaw π)"
+ },
+ {
+  "section": "6. MOVEMENT — keep the walk/camera feel, cut every system hanging off it",
+  "lines": "9032–9095",
+  "what": "`swapPlayerToGlb / setPlayerAvatar` (GLB avatar swap)",
+  "verdict": "STRIP",
+  "note": "STRIP | Character system"
+ },
+ {
+  "section": "6. MOVEMENT — keep the walk/camera feel, cut every system hanging off it",
+  "lines": "9096–9118",
+  "what": "`setCameraMode/toggleCameraMode` orbit↔npc + hint text",
+  "verdict": "KEEP",
+  "note": "KEEP | Drop avatar/status-kind text"
+ },
+ {
+  "section": "6. MOVEMENT — keep the walk/camera feel, cut every system hanging off it",
+  "lines": "9119–9122",
+  "what": "Orbit/PLAY button wiring",
+  "verdict": "KEEP",
+  "note": "KEEP | Avatar button wiring 9123–9125 STRIP"
+ },
+ {
+  "section": "6. MOVEMENT — keep the walk/camera feel, cut every system hanging off it",
+  "lines": "9126–9147",
+  "what": "Typing-target guard + keydown/keyup → `keyState`; C toggle, F fly, G free-flight (PlayerCam), ESC",
+  "verdict": "KEEP-SWIPED",
+  "note": "KEEP-SWIPED | Keep WASD/Shift/Space/Q/F/C/ESC; strip G→`Genesis.PlayerCam` (9138) and hub-window lock checks"
+ },
+ {
+  "section": "6. MOVEMENT — keep the walk/camera feel, cut every system hanging off it",
+  "lines": "9148–9175",
+  "what": "Drag-look pointer (yaw/pitch) + wheel zoom (camDist, orbit dolly)",
+  "verdict": "KEEP",
+  "note": "KEEP | The look feel. Pitch clamp inside"
+ },
+ {
+  "section": "6. MOVEMENT — keep the walk/camera feel, cut every system hanging off it",
+  "lines": "9176–9302",
+  "what": "Stratum helpers, surface-return snapshot, heaven footprint/movement clamp",
+  "verdict": "STRIP",
+  "note": "STRIP | Heaven/underworld travel"
+ },
+ {
+  "section": "6. MOVEMENT — keep the walk/camera feel, cut every system hanging off it",
+  "lines": "9303–9370",
+  "what": "`updatePlayerNPC(dt)` core: WASD @8 (Shift 16), fly Space/Q @6/12 clamp floorY..+600, gravity −22, jump vel 9, eye 1.6, cam lerp `1−0.0001^dt`, lookAt eye",
+  "verdict": "KEEP",
+  "note": "KEEP — this is the walkable quality | Clean three couplings: `loaderActive` gate (9304), `enforcePrototypeHeavenMovement()` (9327), ambient-drift-cam offset (9362–9365, OPT)"
+ },
+ {
+  "section": "6. MOVEMENT — keep the walk/camera feel, cut every system hanging off it",
+  "lines": "9328–9356",
+  "what": "Collision: building AABBs from `buildings[]`; pyramid radius-8 push-out; command-center clamp",
+  "verdict": "KEEP-SWIPED",
+  "note": "KEEP-SWIPED | Keep AABB loop over new `colliders[]` (library shelves/pyramid/district gateways/Pink Cloud later). Pyramid r8 is **too fat** — it walls off the whole library center; shrink to pyramid footprint (~2.4) so Pope can walk up to books/door. Strip command-center clamp"
+ },
+ {
+  "section": "6. MOVEMENT — keep the walk/camera feel, cut every system hanging off it",
+  "lines": "9371–9521",
+  "what": "Stratum arrival/transition, talkToNPC, quest record/objective/toast",
+  "verdict": "STRIP",
+  "note": "STRIP | NPC/quest"
+ },
+ {
+  "section": "6. MOVEMENT — keep the walk/camera feel, cut every system hanging off it",
+  "lines": "9522–9681",
+  "what": "Paimon NPC",
+  "verdict": "STRIP",
+  "note": "STRIP | "
+ },
+ {
+  "section": "6. MOVEMENT — keep the walk/camera feel, cut every system hanging off it",
+  "lines": "15955–15967",
+  "what": "Animate: hint text + `updatePlayerNPC(dt)` + `controls.update()`",
+  "verdict": "KEEP",
+  "note": "KEEP | §8"
+ },
+ {
+  "section": "6. MOVEMENT — keep the walk/camera feel, cut every system hanging off it",
+  "lines": "`src/genesis/player-cam.js`",
+  "what": "Alternate free-flight cam (not imported by index; dynamic Genesis install)",
+  "verdict": "STRIP",
+  "note": "STRIP | Duplicate movement system — one walker only"
+ },
+ {
+  "section": "6. MOVEMENT — keep the walk/camera feel, cut every system hanging off it",
+  "lines": "`src/genesis/ambient-drift-camera.js` (25 lines, import 1228)",
+  "what": "Idle camera drift offset",
+  "verdict": "OPT",
+  "note": "OPT | Tiny, harmless; default off"
+ }
+]
