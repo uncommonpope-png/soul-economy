@@ -5538,9 +5538,9 @@ function initCharacter2(G) {
   var V3 = function (x, y, z) { return new THREE.Vector3(x || 0, y || 0, z || 0); };
   var clamp = G.clamp || function (v, a, b) { return Math.max(a, Math.min(b, v)); };
 
-  var TARGET_BODY_H = 1.70;   // sole -> top of head, every character
-  var MAX_TOTAL_H = 2.10;     // hair/ears/spikes cap
-  var MAX_WIDTH = 1.30;       // body+hair width cap (arm verts excluded)
+  var TARGET_BODY_H = 1.62; // Pope: same height as others (~1.85 bots w/ hair)   // sole -> top of head, every character
+  var MAX_TOTAL_H = 1.88;     // hair/ears/spikes cap
+  var MAX_WIDTH = 1.05;       // body+hair width cap (arm verts excluded)
   var NOMINAL_SPEED = 5.2;    // core player.speed; walk clip assumed authored here
 
   var S = {
@@ -10257,7 +10257,7 @@ function initRoster(G) {
     { id: 'plate', label: 'Plush Plate', price: 500,  reduction: 0.30, bonusHp: 25, color: 0x2ee6c8 },
     { id: 'soul',  label: 'Soul Armour', price: 1200, reduction: 0.45, bonusHp: 45, color: 0xffd23f }
   ];
-  var MAX_FOLLOWERS = 3;
+  var MAX_FOLLOWERS = 7; // Pope: pick multiple of main eight as squad
   var STAT_KEYS = ['hp', 'dmg', 'spd', 'arm'];
   var STAT_LABEL = { hp: '❤️ HP', dmg: '💥 DMG', spd: '👟 SPD', arm: '🛡️ ARM' };
   var STAT_CAP = 30;
@@ -19633,7 +19633,7 @@ function initClearView(G) {
 }
 
 
-// ===== module: feel (100 lines) =====
+// ===== module: feel (107 lines) =====
 // feel.js — Pope grade Dec30 00:17: "pretty good, don't know if killing,
 // need run" + talking/screaming people + auto-aim. Screen law kept:
 // only hit/kill feedback + subtitle bar paint; everything else phone.
@@ -19679,6 +19679,13 @@ function initFeel(G){
  function flash(e){if(!e.group)return;e.group.traverse(function(o){if(o.isMesh&&o.material&&o.material.emissive){o.material=o.material.clone();o.material.emissive.setHex(0xff2244);o.material.emissiveIntensity=0.9;}});
   flashT.set(e,performance.now()+140);}
  function unflash(e){if(!e.group)return;e.group.traverse(function(o){if(o.isMesh&&o.material&&o.material.emissive)o.material.emissiveIntensity=0;});}
+ // SQUAD: main eight pickable, allies follow + help (roster followers fight)
+ G.pickSquad=function(ids){if(!G.roster)return[];var out=[];
+  (ids||['ours-0','ours-1','ours-2']).forEach(function(id){var c=G.roster.get&&G.roster.get(id);
+   if(c){c.owned=true;if(G.roster.setFollow(id,true))out.push(c.name);}});
+  if(G.phone&&G.phone.message)G.phone.message('🩷 Squad following: '+out.join(', '));return out;};
+ if(typeof addEventListener==='function')addEventListener('keydown',function(e){
+  if(e.code==='KeyF'&&!e.repeat&&G.started)G.pickSquad();});
  G.tickers.push(function(dt){
   if(!G.started)return;var now=performance.now(),pos=G.playerPos();
   // --- RUN: stamina, real speed, FOV kick, lean/bob blend ---
@@ -19690,7 +19697,7 @@ function initFeel(G){
   G.player.speed=F.sprinting?5.9:5.2; // core x1.55 sprint => ~9.1 m/s run
   stamEl.style.display=(F.stamina<99)?'block':'none';stamBar.style.width=F.stamina+'%';
   stamBar.style.background=F.stamina<25?'#ff3344':'#2ee6c8';
-  if(G.camera&&G.camera.fov){var tf=F.sprinting?70:(G.player.aiming?54:62);
+  if(G.camera&&G.camera.fov){var tf=F.sprinting?74:(G.player.aiming?54:68);
    if(Math.abs(G.camera.fov-tf)>0.1){G.camera.fov+=(tf-G.camera.fov)*Math.min(1,dt*6);G.camera.updateProjectionMatrix();}}
   if(G.player.group){G.player.group.rotation.x=F.sprinting?0.10:0;
    if(moving)G.player.group.position.y=Math.abs(Math.sin(now*0.011*(F.sprinting?1.5:1)))*(F.sprinting?0.07:0.035);}
@@ -19703,7 +19710,7 @@ function initFeel(G){
    var score=Math.abs(dd)+(e===F.target?-0.12:0);
    if(score<bestScore){bestScore=score;best={e:e,d:d,dd:dd};}});
   F.target=best?best.e:null;
-  if(best&&(G.firing||G.player.aiming)){G.player.yaw+=best.dd*Math.min(1,dt*16);
+  if(best&&(G.firing||G.player.aiming||Math.abs(best.dd)<0.35)){G.player.yaw+=best.dd*Math.min(1,dt*(G.firing?22:10));
    G.player.pitch+=((Math.atan2(0.15,best.d))-G.player.pitch)*Math.min(1,dt*8);}
   // --- HIT / KILL CONFIRM: poll hp, damage numbers, flash, loot note ---
   (G.enemies||[]).concat(G.soldiers||[]).forEach(function(e){
