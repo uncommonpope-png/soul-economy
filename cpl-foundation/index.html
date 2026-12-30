@@ -3847,6 +3847,17 @@ import('./modules/crew-foundation.js').then(m=>{
  window.__integrator.wired.push('crew-foundation')})
  .catch(e=>{window.__integrator.failed.push('crew-foundation: '+e.message);console.warn('crew-foundation',e)});
 
+// Eye market-ledger WIRED (surgeon 12:08 CST, foundation only): make
+// money first (Pope) — buy stock with pocket cash, sell/haggle/fence/
+// stall it back, every trade moves supply/demand so price answers
+// back, pocket exposed to robbery, banked safe, market day 600s with
+// rotating headline. Exact module modules/eye/market-ledger.js.
+// CPL untouched, Pope grade owed.
+import('./modules/market-foundation.js').then(m=>{
+ window.__marketApp=m.installMarketFoundation({player});
+ window.__integrator.wired.push('market-foundation')})
+ .catch(e=>{window.__integrator.failed.push('market-foundation: '+e.message);console.warn('market-foundation',e)});
+
 // integrator ticker: sky v3/v4 + laneD update(time,dt,camera.position) + pink update/sync
 __wire('integrator-ticker',()=>{
  let last=performance.now();
