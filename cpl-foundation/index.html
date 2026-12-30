@@ -3451,6 +3451,14 @@ import('./modules/jewelry-icebox-phone.js').then(m=>{
  window.__integrator.wired.push('jewelry-icebox-phone')})
  .catch(e=>{window.__integrator.failed.push('jewelry-icebox-phone: '+e.message);console.warn('jewelry-icebox-phone',e)});
 
+// ===== MARKET ROW (Pope Dec 30 surgeon switch: Everything Building market
+// into foundation; 5 reference-built stores in-world south of Pink + exact
+// shelves/catalogs/robbery in phone Market app, game cash only). CPL untouched.
+import('./modules/market-row.js').then(m=>{
+ window.__marketRowApp=m.installMarketRow(THREE,scene);
+ window.__integrator.wired.push('market-row')})
+ .catch(e=>{window.__integrator.failed.push('market-row: '+e.message);console.warn('market-row',e)});
+
 // integrator ticker: sky v3/v4 + laneD update(time,dt,camera.position) + pink update/sync
 __wire('integrator-ticker',()=>{
  let last=performance.now();
