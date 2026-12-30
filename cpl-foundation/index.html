@@ -2898,7 +2898,7 @@ import('three/addons/loaders/GLTFLoader.js').then(({GLTFLoader})=>{
   const m=g.scene;const box=new THREE.Box3().setFromObject(m);const h=box.max.y-box.min.y||1;m.scale.setScalar(1.8/h);
   m.position.set((i%2?4:-4),0,-30+i*8);scene.add(m);
   const mixer=new THREE.AnimationMixer(m);g.animations.forEach(a=>mixer.clipAction(a).play());
-  window.__walkers.push({m,mixer,dir:i%2?1:-1,speed:1.2+Math.random()});
+  window.__walkers.push({m,mixer,dir:i%2?1:-1,speed:1.2+Math.random(),name:n,idx:i});
  },undefined,e=>console.warn(n,e)));
  const clk=new THREE.Clock();(function walk(){requestAnimationFrame(walk);const dt=Math.min(clk.getDelta(),.05);
   (window.__walkers||[]).forEach(w=>{w.mixer.update(dt);if(w.asPlayer)return;w.m.position.z+=w.dir*w.speed*dt;w.m.rotation.y=w.dir>0?0:Math.PI;
@@ -4012,6 +4012,14 @@ __wire('integrator-ticker',()=>{
    if(pink.state.inside){player.position.x=THREE.MathUtils.clamp(player.position.x,-5.4,5.4);player.position.z=THREE.MathUtils.clamp(player.position.z,-6.3,7)}} }catch(e){if(!window.__pinkErr){window.__pinkErr=1;console.warn('pink',e)}}
  })(performance.now());return true});
 
+// PLAYABLE GAME (Pope Dec 30 2026): all blueprint stuff in foundation world —
+// character pick main eight (no pill), faction fighters War Row + every void
+// city own faction, shooting/kill confirm/sound, debug constants in phone,
+// faction cars + ships raiding other void worlds. CPL world untouched.
+import('./modules/playable-game.js').then(m=>{
+ window.__playableApp=m.installPlayableGame({THREE,scene,camera,renderer,player});
+ window.__integrator.wired.push('playable-game')})
+ .catch(e=>{window.__integrator.failed.push('playable-game: '+e.message);console.warn('playable-game',e)});
 window.CPL_FOUNDATION={scene,camera,renderer,player,plots};
 </script>
 <script>
