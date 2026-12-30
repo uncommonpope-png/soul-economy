@@ -1,0 +1,21 @@
+<!doctype html><meta charset=utf-8><body style="background:#1a0b2e;color:#fff;font-family:system-ui">
+<h2>🧊 GLB Board harness — real module, real phone app</h2>
+<div id="pce-phone" style="width:420px;border:3px solid #ff2e9a;border-radius:24px;padding:14px;background:#120826">
+ <div id="pce-ph-home"><div id="pce-ph-apps"></div></div>
+ <div id="pce-ph-appview"><div id="pce-ph-pagetitle" style="font-weight:900"></div></div>
+</div>
+<style>.pce-ph-page{display:block}.pce-app{background:none;border:0;color:#fff;font-weight:900;cursor:pointer}.pce-app i{display:block;width:56px;height:56px;border-radius:16px;font-size:28px;line-height:56px;font-style:normal}.pce-ph-sec{font-weight:900;font-size:18px}</style>
+<script type="module">
+import { installGlbBoardPhone } from '../modules/glb-board-phone.js';
+const api = installGlbBoardPhone();
+await new Promise(r=>setTimeout(r,900));
+document.querySelector('[data-cat="guns"]').click();
+await new Promise(r=>setTimeout(r,150));
+document.querySelector('[data-glb]').click();
+await new Promise(r=>setTimeout(r,150));
+document.querySelector('[data-dest="Faction void city"]').click();
+await new Promise(r=>setTimeout(r,150));
+const a=api.audit();
+const d=document.createElement('pre'); d.textContent='AUDIT count='+a.count+' cats='+JSON.stringify(a.cats)+' picked='+a.picked+' picks='+JSON.stringify(a.picks); document.body.appendChild(d);
+document.title='READY';
+</script></body>

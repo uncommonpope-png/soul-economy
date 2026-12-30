@@ -29,7 +29,7 @@ export const EVERYTHING_IN_CPL = [
   { item:'Voice barks papa/soldier/character + gun sounds', eb:'soundboard', home:'blueprint audio', status:'wired', path:'cpl-foundation/sounds/ 20 mp3 beside index' },
   // --- lazy catalog (in EB, load on demand, never bulk-push) ---
   { item:'84 typed rigs WIRED roster in phone (5 packs, weapon/socket/verified clips, all CC0; GLB bodies lazy)', eb:'rigs-typed', home:'phone Rigs 84 app + faction cities', status:'wired', path:'modules/rigs-roster-phone.js + modules/rigs-roster-data.json' },
-  { item:'Every GLB ever made 2,538 singly labeled', eb:'glb-board', home:'phone Everything app', status:'lazy', path:'EB catalog; load picked GLB only' },
+  { item:'GLB board WIRED in phone: 325 GLBs singly labeled from real game-tree scan (EB 2,538 claim not reproduced), search/category/pick + where-it-goes, bodies lazy', eb:'glb-board', home:'phone GLB Board app', status:'wired', path:'modules/glb-board-phone.js + modules/glb-board-data.json' },
   { item:'11 hero guns + gun store SOUL & STEEL exact running in phone (buy/equip/ammo; GLBs lazy)', eb:'guns', home:'phone Gun Store app', status:'wired', path:'modules/gun-store-phone.js + modules/gun-store-exact.js' },
   { item:'Wave-2 heavy AA12/Barrett/Minigun/RPG + SMGs Uzi/P90/MP7/Thompson WIRED in phone (exact catalog buy/equip/ammo, pistols excluded, GLBs lazy)', eb:'guns-wave2', home:'phone Wave-2 Guns app', status:'wired', path:'modules/guns-wave2-phone.js + modules/guns-wave2-data.json' },
   { item:'Clothes redo 4 outfits sculpted, 5 refs/piece, fit main-8', eb:'clothes', home:'Market Row wardrobe', status:'lazy', path:'market/clothes-redo/ (286MB market)' },

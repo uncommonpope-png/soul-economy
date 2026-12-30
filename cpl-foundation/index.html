@@ -3417,6 +3417,15 @@ import('./modules/rigs-roster-phone.js').then(m=>{
  window.__integrator.wired.push('rigs-roster-phone')})
  .catch(e=>{window.__integrator.failed.push('rigs-roster-phone: '+e.message);console.warn('rigs-roster-phone',e)});
 
+// ===== GLB BOARD INTO PHONE (Pope Dec 30 surgeon switch: Everything
+// Building every-GLB board into foundation; 325 GLBs singly labeled from
+// real scan, search/category/pick + where-it-goes controls, bodies lazy).
+// CPL untouched, screen clean.
+import('./modules/glb-board-phone.js').then(m=>{
+ window.__glbBoardApp=m.installGlbBoardPhone();
+ window.__integrator.wired.push('glb-board-phone')})
+ .catch(e=>{window.__integrator.failed.push('glb-board-phone: '+e.message);console.warn('glb-board-phone',e)});
+
 // integrator ticker: sky v3/v4 + laneD update(time,dt,camera.position) + pink update/sync
 __wire('integrator-ticker',()=>{
  let last=performance.now();
