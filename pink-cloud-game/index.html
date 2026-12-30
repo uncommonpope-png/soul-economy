@@ -18893,7 +18893,7 @@ if (typeof module !== 'undefined' && module.exports) {
 }
 
 
-// ===== module: clearview (335 lines) =====
+// ===== module: clearview (531 lines) =====
 // modules/clearview.js — CLEAR VIEW + IN-GAME PHONE (Pope phone grade v2)
 // Law: screen clear. ALL popups/messages/controls live in the in-game phone
 // pull-out (📱 right edge, badge = unread). Only thumb essentials stay out:
@@ -19002,6 +19002,26 @@ function initClearView(G) {
     '#pce-ph-back{background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.4);color:#fff;',
     'border-radius:999px;padding:7px 14px;font:900 13px system-ui;cursor:pointer;margin-bottom:8px}',
     '#pce-ph-pagetitle{font:900 19px system-ui;color:#ff8fbf;margin:2px 0 8px}',
+    '#pce-lockring{position:fixed;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;',
+    'border:3px solid #ff3344;border-radius:50%;z-index:10001;pointer-events:none;display:none;',
+    'box-shadow:0 0 14px rgba(255,51,68,.8)}',
+    'body.pce-cross-dot #pce2-cross::before,body.pce-cross-dot #pce2-cross::after{display:none}',
+    'body.pce-cross-dot #pce2-cross i{width:8px;height:8px}',
+    'body.pce-cross-circle #pce2-cross{border:3px solid #fff;border-radius:50%}',
+    'body.pce-cross-circle #pce2-cross::before,body.pce-cross-circle #pce2-cross::after{display:none}',
+    'body.pce-cross-diamond #pce2-cross{transform:translate(-50%,-50%) rotate(45deg) scale(.8);',
+    'border:3px solid #2ee6c8}',
+    'body.pce-cross-diamond #pce2-cross::before,body.pce-cross-diamond #pce2-cross::after{display:none}',
+    'body.pce-cross-pinkx #pce2-cross{transform:translate(-50%,-50%) rotate(45deg)}',
+    'body.pce-cross-pinkx #pce2-cross::before,body.pce-cross-pinkx #pce2-cross::after{background:#ff5fa2}',
+    '.pce-store-item{display:flex;justify-content:space-between;align-items:center;gap:8px;',
+    'background:rgba(255,255,255,.08);border:1.5px solid rgba(255,95,162,.5);border-radius:14px;',
+    'padding:9px 11px;margin:7px 0;font:800 14px system-ui}',
+    '.pce-store-item small{display:block;color:#ffd7ea;font-weight:700;font-size:12px}',
+    '.pce-buy{background:linear-gradient(145deg,#ff5fa2,#b5179e);color:#fff;border:2px solid #fff;',
+    'border-radius:12px;padding:10px 12px;font:900 13px system-ui;cursor:pointer;white-space:nowrap}',
+    '.pce-buy:disabled{opacity:.45}',
+    '.pce-swatch{width:44px;height:44px;border-radius:50%;border:3px solid #fff;cursor:pointer;margin:4px}',
     '@media (max-height:520px){#pce-phone-btn{top:34%}}'
   ].join('\n');
   document.head.appendChild(css);
@@ -19032,6 +19052,8 @@ function initClearView(G) {
     '<button class="pce-app" data-app="controls"><i style="background:linear-gradient(145deg,#ff8866,#d90429)">🪖</i>Crew</button>' +
     '<button class="pce-app" data-app="map"><i style="background:linear-gradient(145deg,#ff3344,#7f1d1d)">🚩</i>Crews</button>' +
     '<button class="pce-app" data-app="controls"><i style="background:linear-gradient(145deg,#ffd7ea,#ff5fa2)">🎨</i>Creator</button>' +
+    '<button class="pce-app" data-app="cross"><i style="background:linear-gradient(145deg,#111,#ff3344)">⊕</i>Crosshair</button>' +
+    '<button class="pce-app" data-app="store"><i style="background:linear-gradient(145deg,#ffd23f,#ff5fa2)">🛍️</i>Store</button>' +
     '</div></div>' +
     '<div id="pce-ph-appview" style="display:none">' +
     '<button id="pce-ph-back" type="button">‹ Apps</button><div id="pce-ph-pagetitle"></div>' +
@@ -19040,6 +19062,8 @@ function initClearView(G) {
     '<div class="pce-ph-page" data-page="obj"><div id="pce-ph-obj"></div></div>' +
     '<div class="pce-ph-page" data-page="controls"><div id="pce-ph-controls"></div></div>' +
     '<div class="pce-ph-page" data-page="map"><div id="pce-ph-map"></div></div>' +
+    '<div class="pce-ph-page" data-page="cross"><div id="pce-ph-cross"></div></div>' +
+    '<div class="pce-ph-page" data-page="store"><div id="pce-ph-store"></div></div>' +
     '</div>';
   document.body.appendChild(phone);
   var msgsEl = phone.querySelector('#pce-ph-msgs');
@@ -19059,7 +19083,7 @@ function initClearView(G) {
     });
     if (open) refreshStatus();
   }
-  var TITLES = { msgs: '💬 Messages', obj: '🎯 Objective', controls: '🎮 Controls', map: '🗺️ Map + Crews' };
+  var TITLES = { msgs: '💬 Messages', obj: '🎯 Objective', controls: '🎮 Controls', map: '🗺️ Map + Crews', cross: '⊕ Crosshair', store: '🛍️ Market Store' };
   function showApp(name) {
     phone.querySelector('#pce-ph-home').style.display = name ? 'none' : 'block';
     phone.querySelector('#pce-ph-appview').style.display = name ? 'block' : 'none';
@@ -19168,6 +19192,178 @@ function initClearView(G) {
     if (txt && txt !== lastPrompt) addMessage(txt);
     lastPrompt = txt;
   };
+
+
+  // ---- crosshair picker (phone app, saved) ----
+  var crossEl = phone.querySelector('#pce-ph-cross');
+  var CROSS = [['classic','✚ Classic'],['dot','• Dot'],['circle','◎ Circle'],
+               ['diamond','◇ Diamond'],['pinkx','✕ Pink X']];
+  function setCross(name) {
+    document.body.className = document.body.className.replace(/\bpce-cross-\w+/g, '').trim();
+    document.body.classList.add('pce-cross-' + name);
+    try { localStorage.setItem('pce-crosshair', name); } catch (e) {}
+    addMessage('⊕ Crosshair: ' + name);
+  }
+  CROSS.forEach(function (c) {
+    var b = document.createElement('button');
+    b.className = 'pce-buy'; b.style.cssText = 'display:block;width:100%;margin:7px 0;padding:14px';
+    b.textContent = c[1];
+    b.addEventListener('click', function () { setCross(c[0]); });
+    crossEl.appendChild(b);
+  });
+  var lockBtn = document.createElement('button');
+  lockBtn.className = 'pce-buy';
+  lockBtn.style.cssText = 'display:block;width:100%;margin:12px 0;padding:14px;background:linear-gradient(145deg,#ff3344,#7f1d1d)';
+  var lockOn = true;
+  try { lockOn = localStorage.getItem('pce-lockon') !== '0'; } catch (e) {}
+  function paintLock() { lockBtn.textContent = '🎯 Lock-on aim: ' + (lockOn ? 'ON' : 'OFF'); }
+  lockBtn.addEventListener('click', function () {
+    lockOn = !lockOn; paintLock();
+    try { localStorage.setItem('pce-lockon', lockOn ? '1' : '0'); } catch (e) {}
+  });
+  paintLock(); crossEl.appendChild(lockBtn);
+  try { var savedCross = localStorage.getItem('pce-crosshair'); if (savedCross) setCross(savedCross); } catch (e) {}
+
+  // lock ring + soft lock-on while firing/aiming (stays on target)
+  var ring = document.createElement('div'); ring.id = 'pce-lockring';
+  document.body.appendChild(ring);
+  G.tickers.push(function (dt) {
+    var locked = null;
+    if (lockOn && G.started && (G.firing || (G.player && G.player.aiming)) && G.enemies) {
+      var pos = G.playerPos(), best = 0.42;
+      G.enemies.forEach(function (e) {
+        if (!e.alive || !e.group) return;
+        var dx = e.group.position.x - pos.x, dz = e.group.position.z - pos.z;
+        var dist = Math.hypot(dx, dz);
+        if (dist < 2 || dist > 48) return;
+        var want = Math.atan2(-dx, -dz);
+        var d = want - G.player.yaw;
+        while (d > Math.PI) d -= Math.PI * 2;
+        while (d < -Math.PI) d += Math.PI * 2;
+        if (Math.abs(d) < best) { best = Math.abs(d); locked = { d: d, dist: dist }; }
+      });
+      if (locked) G.player.yaw += locked.d * Math.min(1, dt * 14);
+    }
+    ring.style.display = locked ? 'block' : 'none';
+    G.lockedOn = !!locked;
+  });
+
+  // simple reload: double-tap FIRE (empty-mag auto-reload already in gunfx)
+  var lastFireTap = 0;
+  document.addEventListener('pointerdown', function (e) {
+    if (e.target && e.target.id === 'pce-fire') {
+      var now = Date.now();
+      if (now - lastFireTap < 380 && G.reloadGun) { G.reloadGun(); addMessage('🔫 Reloading…'); }
+      lastFireTap = now;
+    }
+  }, true);
+
+  // ---- market store app: phones / clothes / merch / supply / jewelry ----
+  var storeEl = phone.querySelector('#pce-ph-store');
+  var carried = 0; // $ value of merchandise on your body = rob risk
+  try { carried = +localStorage.getItem('pce-carried') || 0; } catch (e) {}
+  var ownedPhones = ['bapple'], equippedPhone = 'bapple';
+  try {
+    ownedPhones = JSON.parse(localStorage.getItem('pce-phones') || '["bapple"]');
+    equippedPhone = localStorage.getItem('pce-phone-equipped') || 'bapple';
+  } catch (e) {}
+  var PHONES = [
+    { id: 'bapple', name: '🍎 Bapple Phone', desc: 'Starter. Pink Cloud edition.', price: 0, frame: '#ff5fa2' },
+    { id: 'bapple-plus', name: '🍎 Bapple Phone Plus', desc: 'Bigger screen, gold trim.', price: 500, frame: '#ffd23f' },
+    { id: 'bapple-boy', name: '🎮 Bapple Boy', desc: 'Game-boy shell, teal buttons.', price: 750, frame: '#2ee6c8' },
+    { id: 'bapple-max', name: '👑 Bapple Phone Max', desc: 'Empire flagship. Diamond pink.', price: 1500, frame: '#ff2e88' }
+  ];
+  var GOODS = [
+    { sec: '👕 CLOTHES', id: 'fit-pink', name: 'Pink Poison Fit', desc: 'Branded outfit, +5 respect', price: 300, kind: 'clothes' },
+    { sec: '👕 CLOTHES', id: 'fit-teal', name: 'Teal King Fit', desc: 'Street royalty, +5 respect', price: 300, kind: 'clothes' },
+    { sec: '🧸 MERCH', id: 'merch-box', name: 'Betty Plush Merch Box', desc: 'Carry it, sell it for profit', price: 200, kind: 'merch', value: 320 },
+    { sec: '🏭 SUPPLY WAREHOUSE', id: 'supply-10', name: 'Plushie Supply ×10', desc: '+10 stock for the house', price: 150, kind: 'supply', stock: 10 },
+    { sec: '🏭 SUPPLY WAREHOUSE', id: 'supply-50', name: 'Plushie Supply ×50', desc: '+50 stock, warehouse deal', price: 600, kind: 'supply', stock: 50 },
+    { sec: '💎 JEWELRY', id: 'chain', name: '222 Gold Chain', desc: '+10 respect, shines in war', price: 800, kind: 'jewelry' },
+    { sec: '💎 JEWELRY', id: 'ring', name: 'Soul Collection Ring', desc: '+10 respect', price: 650, kind: 'jewelry' }
+  ];
+  function saveStore() {
+    try {
+      localStorage.setItem('pce-carried', String(carried));
+      localStorage.setItem('pce-phones', JSON.stringify(ownedPhones));
+      localStorage.setItem('pce-phone-equipped', equippedPhone);
+    } catch (e) {}
+  }
+  function applyPhoneFrame() {
+    var ph = PHONES.filter(function (x) { return x.id === equippedPhone; })[0] || PHONES[0];
+    phone.style.borderLeftColor = ph.frame;
+    btn.style.borderColor = ph.frame;
+  }
+  function renderStore() {
+    var s = G.state || {};
+    var html = '<div class="pce-ph-msg">💵 Cash $' + (s.cash || 0) +
+      ' · 🎒 Carried merch $' + carried +
+      (carried >= 200 ? '<small>⚠️ Rob risk: crews can smell carried merchandise. Sell it or stash it home.</small>' : '') +
+      '</div>' +
+      '<button class="pce-buy" id="pce-sell-carried" style="display:block;width:100%;margin:8px 0;padding:14px"' +
+      (carried > 0 ? '' : ' disabled') + '>💰 Sell carried merch ($' + carried + ')</button>' +
+      '<div class="pce-ph-sec">📱 CHARACTER PHONES — buy + swap</div>';
+    PHONES.forEach(function (ph) {
+      var owned = ownedPhones.indexOf(ph.id) >= 0;
+      html += '<div class="pce-store-item"><span>' + ph.name + '<small>' + ph.desc + '</small></span>' +
+        '<button class="pce-buy" data-phone="' + ph.id + '">' +
+        (equippedPhone === ph.id ? 'EQUIPPED' : owned ? 'SWAP' : 'BUY $' + ph.price) + '</button></div>';
+    });
+    var lastSec = '';
+    GOODS.forEach(function (g) {
+      if (g.sec !== lastSec) { html += '<div class="pce-ph-sec">' + g.sec + '</div>'; lastSec = g.sec; }
+      html += '<div class="pce-store-item"><span>' + g.name + '<small>' + g.desc + '</small></span>' +
+        '<button class="pce-buy" data-good="' + g.id + '">BUY $' + g.price + '</button></div>';
+    });
+    storeEl.innerHTML = html;
+    var sell = storeEl.querySelector('#pce-sell-carried');
+    if (sell) sell.addEventListener('click', function () {
+      if (carried <= 0) return;
+      if (G.addCash) G.addCash(carried, 'merch sold'); else s.cash += carried;
+      addMessage('💰 Sold carried merch +$' + carried);
+      carried = 0; saveStore(); renderStore(); refreshStatus();
+    });
+    storeEl.querySelectorAll('[data-phone]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var ph = PHONES.filter(function (x) { return x.id === b.getAttribute('data-phone'); })[0];
+        if (ownedPhones.indexOf(ph.id) < 0) {
+          if ((s.cash || 0) < ph.price) { addMessage('💵 Need $' + ph.price + ' for ' + ph.name); return; }
+          s.cash -= ph.price; ownedPhones.push(ph.id);
+          addMessage('📱 Bought ' + ph.name);
+        }
+        equippedPhone = ph.id; saveStore(); applyPhoneFrame(); renderStore(); refreshStatus();
+        addMessage('📱 Now using ' + ph.name);
+      });
+    });
+    storeEl.querySelectorAll('[data-good]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var g = GOODS.filter(function (x) { return x.id === b.getAttribute('data-good'); })[0];
+        if ((s.cash || 0) < g.price) { addMessage('💵 Need $' + g.price + ' for ' + g.name); return; }
+        s.cash -= g.price;
+        if (g.kind === 'supply') { s.stock = (s.stock || 0) + g.stock; carried += Math.round(g.price * 0.6); }
+        if (g.kind === 'merch') carried += g.value;
+        if (g.kind === 'clothes' || g.kind === 'jewelry') {
+          if (G.addRespect) G.addRespect(g.kind === 'jewelry' ? 10 : 5);
+          carried += Math.round(g.price * 0.5);
+        }
+        addMessage('🛍️ Bought ' + g.name + ' — carried merch $' + carried + (carried >= 200 ? ' ⚠️ rob risk' : ''));
+        saveStore(); renderStore(); refreshStatus();
+      });
+    });
+  }
+  renderStore(); applyPhoneFrame();
+  // rob risk: carrying merch through the war block can get you stuck up
+  setInterval(function () {
+    if (!G.started || carried < 200 || G.inSafeZone) return;
+    var pos = G.playerPos ? G.playerPos() : { z: 0 };
+    if (pos.z > 24) return; // home block safe
+    if (Math.random() < 0.06 + carried / 20000) {
+      var lost = Math.round(carried * (0.3 + Math.random() * 0.4));
+      carried -= lost; saveStore(); renderStore();
+      addMessage('🚨 ROBBED leaving supply! Lost $' + lost + ' of carried merch. Carried now $' + carried);
+      if (G.shake) G.shake(0.3);
+    }
+  }, 8000);
 
   // ---- sweep: pull every overlay/control into the phone, hide the rest ----
   function moveInto(sel, slotSel) {
