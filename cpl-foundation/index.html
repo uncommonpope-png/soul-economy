@@ -3963,6 +3963,18 @@ import('./modules/plushie-drop-foundation.js').then(m=>{
  window.__integrator.wired.push('plushie-drop-foundation')})
  .catch(e=>{window.__integrator.failed.push('plushie-drop-foundation: '+e.message);console.warn('plushie-drop-foundation',e)});
 
+// NPC death caller WIRED (surgeon 13:03 CST, foundation only):
+// real War Row bots (mechanics-street receipts/teal/police +
+// pink allies) already take FIRE/X raycast damage and die /
+// respawn; this caller watches alive->dead and fires
+// __plushieDrop.killAt(pos,faction) once per death (player +
+// gang-vs-gang kills), shoppers excluded, pauses in blueprint.
+// CPL untouched, Pope grade owed.
+import('./modules/npc-death-caller-foundation.js').then(m=>{
+ window.__npcDeathCallerApp=m.installNpcDeathCallerFoundation();
+ window.__integrator.wired.push('npc-death-caller-foundation')})
+ .catch(e=>{window.__integrator.failed.push('npc-death-caller-foundation: '+e.message);console.warn('npc-death-caller-foundation',e)});
+
 // integrator ticker: sky v3/v4 + laneD update(time,dt,camera.position) + pink update/sync
 __wire('integrator-ticker',()=>{
  let last=performance.now();
