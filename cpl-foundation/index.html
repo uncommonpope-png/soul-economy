@@ -73,5 +73,20 @@ bp.querySelector('#bpMark').onclick=()=>{markers.push({x:player.position.x,z:pla
 bp.querySelector('#bpSend').onclick=()=>{const txt=markers.map((m,i)=>`${i+1}. (${m.x.toFixed(0)},${m.z.toFixed(0)}) ${m.note}`).join('\n');navigator.clipboard&&navigator.clipboard.writeText('Betty blueprint:\n'+txt);bp.querySelector('#bpList').innerHTML='Copied — paste to Betty<br>'+txt.replace(/\n/g,'<br>')};
 drawMarkers();
 
+
+// ONLY GLB CHARACTERS: our 8, walking middle city
+import('three/addons/loaders/GLTFLoader.js').then(({GLTFLoader})=>{
+ const names=['1-split-pigtails-doll','2-blonde-bob-doll','3-black-hood-bunny','4-pink-tentacle-eye','5-pink-liberty','6-screaming-buns','7-afro-puffs-headphones','8-graffiti-girl'];
+ const loader=new GLTFLoader();window.__walkers=[];
+ names.forEach((n,i)=>loader.load('https://raw.githubusercontent.com/uncommonpope-png/soul-economy/main/assets/people/'+n+'.glb',g=>{
+  const m=g.scene;const box=new THREE.Box3().setFromObject(m);const h=box.max.y-box.min.y||1;m.scale.setScalar(1.8/h);
+  m.position.set((i%2?4:-4),0,-30+i*8);scene.add(m);
+  const mixer=new THREE.AnimationMixer(m);g.animations.forEach(a=>mixer.clipAction(a).play());
+  window.__walkers.push({m,mixer,dir:i%2?1:-1,speed:1.2+Math.random()});
+ },undefined,e=>console.warn(n,e)));
+ const clk=new THREE.Clock();(function walk(){requestAnimationFrame(walk);const dt=Math.min(clk.getDelta(),.05);
+  (window.__walkers||[]).forEach(w=>{w.mixer.update(dt);w.m.position.z+=w.dir*w.speed*dt;w.m.rotation.y=w.dir>0?0:Math.PI;
+   if(w.m.position.z>36)w.dir=-1;if(w.m.position.z<-36)w.dir=1})})()});
+
 window.CPL_FOUNDATION={scene,camera,renderer,player,plots};
 </script></body></html>
