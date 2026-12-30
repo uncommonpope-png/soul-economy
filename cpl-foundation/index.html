@@ -3751,6 +3751,16 @@ import('./modules/perception-foundation.js').then(m=>{
  window.__integrator.wired.push('perception-foundation')})
  .catch(e=>{window.__integrator.failed.push('perception-foundation: '+e.message);console.warn('perception-foundation',e)});
 
+// ===== EYE BARK-DIRECTOR INTO FOUNDATION (Pope Dec 30 surgeon switch:
+// first consumer of perception signals — gang sentry suspicious/alert/
+// searching requests a bark, director gates cooldowns/echo/cap/earshot,
+// refusals named; decisions only, recorded voices owed, Pope grade
+// owed). Exact byte-copy modules/eye/bark-director.js. CPL untouched.
+import('./modules/bark-foundation.js').then(m=>{
+ window.__barkApp=m.installBarkFoundation({player});
+ window.__integrator.wired.push('bark-foundation')})
+ .catch(e=>{window.__integrator.failed.push('bark-foundation: '+e.message);console.warn('bark-foundation',e)});
+
 // integrator ticker: sky v3/v4 + laneD update(time,dt,camera.position) + pink update/sync
 __wire('integrator-ticker',()=>{
  let last=performance.now();
