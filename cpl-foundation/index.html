@@ -3835,6 +3835,18 @@ import('./modules/turf-foundation.js').then(m=>{
  window.__integrator.wired.push('turf-foundation')})
  .catch(e=>{window.__integrator.failed.push('turf-foundation: '+e.message);console.warn('turf-foundation',e)});
 
+// Eye crew-ledger WIRED (surgeon 12:03 CST, foundation only): recruit/
+// train minions, make money first (Pope) — hire fee + first payday must
+// clear gun-store cash, roster cap from turf respect, payday every
+// 600s seniority-first, short pay warns then burns loyalty, desertion
+// only after grace below loyalty floor, jobs earn loyalty, training
+// rank-capped/reprices wage, low-loyalty collectors skim. Exact module
+// modules/eye/crew-ledger.js. CPL untouched, Pope grade owed.
+import('./modules/crew-foundation.js').then(m=>{
+ window.__crewApp=m.installCrewFoundation({player});
+ window.__integrator.wired.push('crew-foundation')})
+ .catch(e=>{window.__integrator.failed.push('crew-foundation: '+e.message);console.warn('crew-foundation',e)});
+
 // integrator ticker: sky v3/v4 + laneD update(time,dt,camera.position) + pink update/sync
 __wire('integrator-ticker',()=>{
  let last=performance.now();
