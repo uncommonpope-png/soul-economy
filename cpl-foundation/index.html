@@ -2834,4 +2834,71 @@ markBtn.onclick=sendMarker;document.body.appendChild(markBtn);
 setInterval(()=>{window.__popePos={x:player.position.x,y:player.position.y,z:player.position.z}},1000);
 
 window.CPL_FOUNDATION={scene,camera,renderer,player,plots};
-</script></body></html>
+</script>
+<script>
+// POPE LIVE LINK (2026-12-30): position heartbeat + markers/notes POST to
+// pink-cloud-city worker, NO token paste. Betty reads GET /state.
+// Replaces localStorage/clipboard-only markers that Betty could never see.
+(function(){
+ var W='https://pink-cloud-city.uncommonpope.workers.dev';
+ var sid=localStorage.getItem('pope-session'); if(!sid){sid='pope-'+Math.random().toString(36).slice(2,10);localStorage.setItem('pope-session',sid)}
+ var chip=document.createElement('div');
+ chip.style.cssText='position:fixed;left:50%;top:92px;transform:translateX(-50%);z-index:60;background:rgba(6,20,14,.94);border:2px solid #00ff88;border-radius:14px;padding:8px 14px;color:#fff;font:900 15px system-ui;text-align:center;max-width:92vw';
+ chip.textContent='📡 LIVE LINK: connecting…'; document.body.appendChild(chip);
+ function player(){return window.CPL_FOUNDATION&&window.CPL_FOUNDATION.player}
+ function area(pos){return (Math.abs(pos.x)<16&&pos.z>-38&&pos.z<20)?'Pink Cloud Safe Zone':pos.x>30?'CPL Library':Math.hypot(pos.x,pos.z)>300?'Void City':'CPL Grid'}
+ function outbox(){try{return JSON.parse(localStorage.getItem('pope-marker-outbox')||'[]')}catch(e){return[]}}
+ function setOutbox(q){localStorage.setItem('pope-marker-outbox',JSON.stringify(q))}
+ function post(path,body){return fetch(W+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})}
+ function heartbeat(){
+   var pl=player(); if(!pl)return;
+   var pos=pl.position;
+   post('/presence',{sessionId:sid,x:+pos.x.toFixed(1),y:+pos.y.toFixed(1),z:+pos.z.toFixed(1),area:area(pos),source:'cpl-foundation'})
+   .then(function(){chip.textContent='📡 LIVE → BETTY SEES YOU ('+pos.x.toFixed(0)+','+pos.y.toFixed(0)+','+pos.z.toFixed(0)+') '+area(pos);chip.style.borderColor='#00ff88'})
+   .catch(function(){chip.textContent='📴 LIVE LINK DOWN — markers queue on phone, auto-retry';chip.style.borderColor='#ff3355'});
+ }
+ function sendMarker(note){
+   var pl=player(); if(!pl){chip.textContent='📴 not in world yet';return}
+   var pos=pl.position;
+   var body={id:'mk_pope_'+Date.now().toString(36),markerKind:'note',
+     label:(note||'put something here').slice(0,120),note:note||'put something here',
+     x:+pos.x.toFixed(1),y:+pos.y.toFixed(1),z:+pos.z.toFixed(1),
+     meta:{source:'cpl-foundation',area:area(pos)}};
+   chip.textContent='📍 Sending marker to Betty…';
+   post('/markers',body).then(function(m){
+     chip.textContent='✅ BETTY SEES MARKER #'+m.rev+' ('+m.x+','+m.z+') "'+m.note+'"';
+     loadMarkers();
+   }).catch(function(){var q=outbox();q.push(body);setOutbox(q);
+     chip.textContent='📴 Marker queued on phone ('+q.length+') — auto-retrying';});
+ }
+ function flush(){var q=outbox();if(!q.length)return;
+   post('/markers',q[0]).then(function(m){q.shift();setOutbox(q);
+     chip.textContent='✅ BETTY SEES MARKER #'+m.rev+' ('+m.x+','+m.z+')';flush();loadMarkers();
+   }).catch(function(){});}
+ function loadMarkers(){
+   fetch(W+'/state').then(function(r){return r.json()}).then(function(s){
+     var list=document.querySelector('#bpList');
+     if(list&&s.markers)list.innerHTML='<b>☁️ Betty sees '+s.markers.length+' marker(s):</b><br>'+
+       s.markers.map(function(m,i){return (i+1)+'. ('+m.x+','+m.z+') '+(m.note||m.label||'')}).join('<br>');
+     window.__popeServerMarkers=s.markers;window.__popeServerPresence=s.presence;
+   }).catch(function(){});
+ }
+ function noteText(){var i=document.querySelector('#bpNote');return i&&i.value.trim()?i.value.trim():'put something here'}
+ var wired=false;
+ function wire(){
+   if(wired||!player())return;
+   var bpMark=document.querySelector('#bpMark'),bpSend=document.querySelector('#bpSend'),gMark=document.querySelector('#gMark');
+   if(!bpMark)return; wired=true;
+   bpMark.onclick=function(){sendMarker(noteText())};
+   if(bpSend){bpSend.textContent='📍 Send note to Betty LIVE';bpSend.onclick=function(){sendMarker(noteText())}}
+   if(gMark)gMark.onclick=function(){sendMarker(noteText())};
+   Array.prototype.forEach.call(document.querySelectorAll('button'),function(b){
+     if(/MARKER.*BETTY/.test(b.textContent))b.onclick=function(){sendMarker(noteText())};});
+   heartbeat();flush();loadMarkers();
+ }
+ setInterval(wire,500);setInterval(heartbeat,3000);setInterval(flush,8000);setInterval(loadMarkers,15000);
+ addEventListener('online',function(){heartbeat();flush()});
+ window.__popeLive={sendMarker:sendMarker,heartbeat:heartbeat,loadMarkers:loadMarkers};
+})();
+</script>
+</body></html>
