@@ -3930,6 +3930,19 @@ import('./modules/stickup-foundation.js').then(m=>{
  window.__integrator.wired.push('stickup-foundation')})
  .catch(e=>{window.__integrator.failed.push('stickup-foundation: '+e.message);console.warn('stickup-foundation',e)});
 
+// Eye city-clock WIRED (surgeon 12:48 CST, foundation only): the
+// street has a day — starts 08:00 peaceful Pink Cloud morning,
+// 1s = 1 game minute, shop hours at real places, schedules for
+// shopkeeper/factory/civilian/gangster/police/night vendor,
+// crime-wave/rain conditions, streetLife footfall/witness/
+// danger by daylight and zone, phase + shop transitions signal
+// bark-director. Exact modules/eye/city-clock.js. CPL untouched,
+// Pope grade owed.
+import('./modules/clock-foundation.js').then(m=>{
+ window.__clockApp=m.installClockFoundation({player});
+ window.__integrator.wired.push('clock-foundation')})
+ .catch(e=>{window.__integrator.failed.push('clock-foundation: '+e.message);console.warn('clock-foundation',e)});
+
 // integrator ticker: sky v3/v4 + laneD update(time,dt,camera.position) + pink update/sync
 __wire('integrator-ticker',()=>{
  let last=performance.now();
