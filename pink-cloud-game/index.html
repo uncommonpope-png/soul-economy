@@ -18893,6 +18893,344 @@ if (typeof module !== 'undefined' && module.exports) {
 }
 
 
+// ===== module: clearview (335 lines) =====
+// modules/clearview.js — CLEAR VIEW + IN-GAME PHONE (Pope phone grade v2)
+// Law: screen clear. ALL popups/messages/controls live in the in-game phone
+// pull-out (📱 right edge, badge = unread). Only thumb essentials stay out:
+// joystick, FIRE, AIM, tiny cash/health + ammo, tiny contextual prompt.
+// Toasts never paint text on screen — they land in the phone message list.
+function initClearView(G) {
+  if (typeof document === 'undefined' || !document.body) return;
+  if (document.getElementById('pce-phone-btn')) return;
+
+  var css = document.createElement('style');
+  css.id = 'pce-clearview-style';
+  css.textContent = [
+    /* pre-start: nothing bleeds over character select */
+    'body:not(.pce-started) #hud,body:not(.pce-started) #minimap,',
+    'body:not(.pce-started) #pce-controls,body:not(.pce-started) #pce2,',
+    'body:not(.pce-started) #pce-creator-root,body:not(.pce-started) #pce-builder-root,',
+    'body:not(.pce-started) #pce-phone-btn,body:not(.pce-started) #territory-hud,',
+    'body:not(.pce-started) #faction-war-ui{display:none!important}',
+    /* tiny top HUD: cash/health + ammo only */
+    '#hud{display:none!important}',
+    '#hud .pill{background:rgba(20,8,26,.55)!important;border:1px solid rgba(255,95,162,.6)!important;',
+    'border-radius:10px!important;padding:2px 8px!important;font-size:13px!important;line-height:1.2!important}',
+    '#hud .pill>div:nth-child(2){display:none!important}',
+    '#healthwrap{width:84px!important;height:8px!important;border-width:1px!important}',
+    '#stars{font-size:11px!important;letter-spacing:1px!important}',
+    '#ammo{font-size:16px!important}#weapon{font-size:9px!important}',
+    /* no text popups, ever */
+    '#toast{display:none!important}',
+    '#err{display:none!important}',
+    '#pce2-tut,#safestart-tutorial,#perf-overlay,#perf2-overlay,',
+    '#pinkcloud-original-door{display:none!important}',
+    /* loading = small pill, game stays visible */
+    '#loading{inset:auto!important;left:50%!important;bottom:calc(16px + env(safe-area-inset-bottom))!important;',
+    'transform:translateX(-50%)!important;background:rgba(20,8,26,.8)!important;border-radius:999px!important;',
+    'font-size:14px!important;padding:8px 16px!important;z-index:40!important}',
+    /* contextual prompt: one tiny pill, low, translucent */
+    '#prompt{display:none!important}',
+    /* thumb essentials slightly smaller / translucent */
+    '#pce-joy{display:none!important}',
+    '#pce-aim{display:none!important}',
+    '#pce-movezone{position:fixed;left:0;bottom:0;width:46vw;height:72vh;z-index:9998;touch-action:none}',
+    '#pce-fire{width:84px!important;height:84px!important;opacity:.92}',
+    '#pce-aim{width:58px!important;height:58px!important;right:calc(112px + env(safe-area-inset-right))!important;opacity:.85}',
+    '#pce-hint{display:none!important}',
+    /* ---- the phone ---- */
+    '#pce-phone-btn{position:fixed;right:calc(8px + env(safe-area-inset-right));top:42%;z-index:10002;',
+    'width:52px;height:52px;border-radius:16px;border:2px solid rgba(255,255,255,.8);cursor:pointer;',
+    'background:rgba(20,8,26,.78);color:#fff;font-size:24px;line-height:1;padding:0;',
+    'box-shadow:0 4px 16px rgba(0,0,0,.5)}',
+    '#pce-phone-badge{position:absolute;top:-7px;right:-7px;min-width:22px;height:22px;border-radius:999px;',
+    'background:#ff2e88;color:#fff;font:900 12px/22px system-ui;text-align:center;padding:0 5px;display:none}',
+    '#pce-phone-btn.pce-pulse{animation:pcePulse .5s ease 2}',
+    '@keyframes pcePulse{50%{transform:scale(1.18);background:rgba(255,47,140,.9)}}',
+    '#pce-phone{position:fixed;top:0;right:0;bottom:0;z-index:10003;width:min(340px,86vw);',
+    'transform:translateX(105%);transition:transform .28s ease;pointer-events:auto;',
+    'background:linear-gradient(180deg,rgba(42,10,42,.97),rgba(20,8,26,.98));color:#fff;',
+    'border-left:3px solid #ff5fa2;box-shadow:-12px 0 34px rgba(0,0,0,.6);',
+    'font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-y:auto;',
+    'padding:calc(10px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom))}',
+    '#pce-phone.pce-open{transform:translateX(0)}',
+    '#pce-phone h2{margin:0;font-size:20px;color:#ff8fbf}',
+    '#pce-phone .pce-ph-sub{font-size:12px;color:#ffd7ea;font-weight:700;margin:2px 0 8px}',
+    '#pce-phone-close{position:absolute;top:calc(8px + env(safe-area-inset-top));right:10px;width:44px;height:44px;',
+    'border-radius:50%;border:2px solid #2ee6c8;background:rgba(255,95,162,.35);color:#fff;',
+    'font-size:18px;font-weight:900;cursor:pointer}',
+    '.pce-ph-sec{margin:14px 0 6px;font:900 11px system-ui;letter-spacing:.16em;color:#2ee6c8}',
+    '#pce-ph-status{font:800 15px/1.5 system-ui;background:rgba(255,255,255,.07);',
+    'border:1.5px solid rgba(255,95,162,.55);border-radius:14px;padding:8px 12px}',
+    '#pce-ph-msgs{display:flex;flex-direction:column;gap:6px}',
+    '.pce-ph-msg{background:rgba(255,255,255,.08);border-left:4px solid #ff5fa2;border-radius:10px;',
+    'padding:7px 10px;font:700 14px/1.35 system-ui}',
+    '.pce-ph-msg small{display:block;color:#ffd7ea;font-size:11px;font-weight:700}',
+    '.pce-ph-empty{color:#ffd7ea;font:700 13px system-ui;opacity:.8}',
+    /* moved-in controls lay out inside the phone, not fixed on screen */
+    '#pce-phone #pce2-dock{position:static!important;transform:none!important;flex-direction:row!important;',
+    'flex-wrap:wrap!important;gap:8px!important}',
+    '#pce-phone .pce2-big{width:70px!important;height:56px!important}',
+    '#pce-phone #pce-row{position:static!important;display:flex!important;gap:8px!important;margin-top:8px}',
+    '#pce-phone #pce-row .pce-btn{height:52px!important;flex:1}',
+    '#pce-phone #pce-sprint,#pce-phone #pce-reload{position:static!important;width:auto!important;',
+    'height:52px!important;flex:1;padding:0 10px!important;font-size:13px!important}',
+    '#pce-ph-btnrow{display:flex;gap:8px;margin-top:8px}',
+    '#pce-phone #pce-roster-btn,#pce-phone #pce-gang-btn,#pce-phone #pce-build-btn{position:static!important;',
+    'display:block!important;flex:1;min-height:52px}',
+    '#pce-phone #pce-creator-root{position:static!important}',
+    '#pce-phone #pce-creator-root>button{position:static!important;width:100%!important;margin-top:8px;min-height:52px}',
+    '#pce-phone #pce2-obj{position:static!important;transform:none!important;width:100%!important}',
+    '#pce-phone #pce2-legend{position:static!important;transform:none!important;max-width:100%!important;',
+    'justify-content:flex-start!important;margin-top:8px}',
+    '#pce-phone #territory-hud,#pce-phone #faction-war-ui{position:static!important;transform:none!important;',
+    'margin-top:8px;max-width:100%!important}',
+    '#pce-phone #minimap{position:static!important;display:block!important;margin:4px auto 0;',
+    'width:138px!important;height:192px!important}',
+    '#pce-phone #pce-home-guns{position:static!important;transform:none!important;margin-top:8px}',
+    '#pce-phone{border:3px solid #111;border-radius:36px 0 0 36px;',
+    'background:linear-gradient(160deg,#3b0f3f,#14081a 55%,#062a2a)}',
+    '#pce-ph-notch{width:110px;height:22px;background:#000;border-radius:0 0 14px 14px;margin:-10px auto 4px}',
+    '#pce-ph-bar{display:flex;justify-content:space-between;font:800 12px system-ui;color:#ffd7ea;padding:0 4px}',
+    '#pce-ph-apps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 8px;margin:14px 2px}',
+    '.pce-app{background:none;border:none;color:#fff;cursor:pointer;padding:0;font:800 11px system-ui}',
+    '.pce-app i{display:flex;align-items:center;justify-content:center;width:56px;height:56px;margin:0 auto 4px;',
+    'border-radius:16px;font-size:28px;font-style:normal;box-shadow:0 5px 14px rgba(0,0,0,.5);position:relative}',
+    '.pce-app .pce-app-badge{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;border-radius:999px;',
+    'background:#ff2e88;color:#fff;font:900 11px/20px system-ui;padding:0 4px;display:none}',
+    '.pce-ph-page{display:none}.pce-ph-page.pce-on{display:block}',
+    '#pce-ph-back{background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.4);color:#fff;',
+    'border-radius:999px;padding:7px 14px;font:900 13px system-ui;cursor:pointer;margin-bottom:8px}',
+    '#pce-ph-pagetitle{font:900 19px system-ui;color:#ff8fbf;margin:2px 0 8px}',
+    '@media (max-height:520px){#pce-phone-btn{top:34%}}'
+  ].join('\n');
+  document.head.appendChild(css);
+
+  // ---- phone DOM ----
+  var btn = document.createElement('button');
+  btn.id = 'pce-phone-btn'; btn.type = 'button';
+  btn.setAttribute('aria-label', 'Pull out your phone: messages and controls');
+  btn.innerHTML = '📱<span id="pce-phone-badge">0</span>';
+  document.body.appendChild(btn);
+  var badge = btn.querySelector('#pce-phone-badge');
+
+  var phone = document.createElement('div');
+  phone.id = 'pce-phone';
+  phone.innerHTML =
+    '<div id="pce-ph-notch"></div>' +
+    '<div id="pce-ph-bar"><span id="pce-ph-clock">9:41</span><span>🌸 Pink Cloud · 5G ▂▄▆ 🔋</span></div>' +
+    '<h2>📱 Pink Phone</h2><div class="pce-ph-sub">Tap an app. Screen stays clear — see the fight.</div>' +
+    '<button id="pce-phone-close" type="button" aria-label="Put phone away">✕</button>' +
+    '<div id="pce-ph-home">' +
+    '<div id="pce-ph-status">—</div>' +
+    '<div id="pce-ph-apps">' +
+    '<button class="pce-app" data-app="msgs"><i style="background:linear-gradient(145deg,#2ee6c8,#0e8f7d)">💬<span class="pce-app-badge" id="pce-app-badge">0</span></i>Messages</button>' +
+    '<button class="pce-app" data-app="obj"><i style="background:linear-gradient(145deg,#ffd23f,#ff8c42)">🎯</i>Objective</button>' +
+    '<button class="pce-app" data-app="controls"><i style="background:linear-gradient(145deg,#ff5fa2,#b5179e)">🎮</i>Controls</button>' +
+    '<button class="pce-app" data-app="map"><i style="background:linear-gradient(145deg,#4488ff,#2ee6c8)">🗺️</i>Map</button>' +
+    '<button class="pce-app" data-app="controls"><i style="background:linear-gradient(145deg,#aa77ff,#5a189a)">🏗️</i>Build</button>' +
+    '<button class="pce-app" data-app="controls"><i style="background:linear-gradient(145deg,#ff8866,#d90429)">🪖</i>Crew</button>' +
+    '<button class="pce-app" data-app="map"><i style="background:linear-gradient(145deg,#ff3344,#7f1d1d)">🚩</i>Crews</button>' +
+    '<button class="pce-app" data-app="controls"><i style="background:linear-gradient(145deg,#ffd7ea,#ff5fa2)">🎨</i>Creator</button>' +
+    '</div></div>' +
+    '<div id="pce-ph-appview" style="display:none">' +
+    '<button id="pce-ph-back" type="button">‹ Apps</button><div id="pce-ph-pagetitle"></div>' +
+    '<div class="pce-ph-page" data-page="msgs"><div id="pce-ph-msgs">' +
+    '<div class="pce-ph-empty">No messages yet. Play — news lands here, not on your screen.</div></div></div>' +
+    '<div class="pce-ph-page" data-page="obj"><div id="pce-ph-obj"></div></div>' +
+    '<div class="pce-ph-page" data-page="controls"><div id="pce-ph-controls"></div></div>' +
+    '<div class="pce-ph-page" data-page="map"><div id="pce-ph-map"></div></div>' +
+    '</div>';
+  document.body.appendChild(phone);
+  var msgsEl = phone.querySelector('#pce-ph-msgs');
+  var statusEl = phone.querySelector('#pce-ph-status');
+
+  var open = false, unread = 0;
+  function setOpen(v) {
+    open = !!v;
+    phone.classList.toggle('pce-open', open);
+    document.querySelectorAll('body button').forEach(function (b) {
+      if (phone.contains(b) || b.id === 'pce-fire' || b.id === 'pce-phone-btn') return;
+      var t = (b.textContent || '').trim();
+      if (/^(ENTER|EXIT|🛋 CUSTOMIZE|USE|Talk|E — Talk)/.test(t)) {
+        var slot = phone.querySelector('#pce-ph-controls');
+        if (b.parentNode !== slot) { b.style.position = 'static'; b.style.marginTop = '8px'; slot.appendChild(b); }
+      }
+    });
+    if (open) refreshStatus();
+  }
+  var TITLES = { msgs: '💬 Messages', obj: '🎯 Objective', controls: '🎮 Controls', map: '🗺️ Map + Crews' };
+  function showApp(name) {
+    phone.querySelector('#pce-ph-home').style.display = name ? 'none' : 'block';
+    phone.querySelector('#pce-ph-appview').style.display = name ? 'block' : 'none';
+    phone.querySelectorAll('.pce-ph-page').forEach(function (pg) {
+      pg.classList.toggle('pce-on', pg.getAttribute('data-page') === name);
+    });
+    if (name) phone.querySelector('#pce-ph-pagetitle').textContent = TITLES[name] || name;
+    if (name === 'msgs') { unread = 0; badge.style.display = 'none';
+      var ab = phone.querySelector('#pce-app-badge'); if (ab) ab.style.display = 'none'; }
+    refreshStatus();
+  }
+  phone.querySelectorAll('.pce-app').forEach(function (a) {
+    a.addEventListener('click', function () { showApp(a.getAttribute('data-app')); if (G.playClick) G.playClick(); });
+  });
+  phone.querySelector('#pce-ph-back').addEventListener('click', function () { showApp(null); });
+  setInterval(function () {
+    var c = phone.querySelector('#pce-ph-clock');
+    if (c) c.textContent = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+  }, 5000);
+  btn.addEventListener('click', function () { setOpen(!open); if (G.playClick) G.playClick(); });
+  phone.querySelector('#pce-phone-close').addEventListener('click', function () { setOpen(false); });
+  // tapping a control that opens a panel: put phone away so panel is visible
+  phone.querySelector('#pce-ph-controls').addEventListener('click', function (e) {
+    if (e.target && e.target.closest && e.target.closest('button'))
+      setTimeout(function () { setOpen(false); }, 60);
+  });
+
+  // ---- messages: every toast lands here, never on screen ----
+  var seen = {}, msgCount = 0;
+  function addMessage(text) {
+    text = String(text || '').trim();
+    if (!text) return false;
+    var now = Date.now();
+    if (seen[text] && now - seen[text] < 4000) return false;
+    seen[text] = now;
+    var empty = msgsEl.querySelector('.pce-ph-empty');
+    if (empty) empty.remove();
+    var d = document.createElement('div');
+    d.className = 'pce-ph-msg';
+    var time = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    d.innerHTML = '<small>' + time + '</small>';
+    d.appendChild(document.createTextNode(text));
+    msgsEl.insertBefore(d, msgsEl.firstChild);
+    while (msgsEl.children.length > 60) msgsEl.lastChild.remove();
+    msgCount++;
+    if (!open) {
+      unread++;
+      badge.textContent = unread > 99 ? '99+' : String(unread);
+      badge.style.display = 'block';
+      var ab2 = phone.querySelector('#pce-app-badge');
+      if (ab2) { ab2.textContent = badge.textContent; ab2.style.display = 'block'; }
+      btn.classList.remove('pce-pulse'); void btn.offsetWidth; btn.classList.add('pce-pulse');
+    }
+    return true;
+  }
+  var phoneToast = function (msg) { return addMessage(msg); };
+  phoneToast.__clearView = true;
+  G.toast = phoneToast; G.showToast = phoneToast; G.popup = phoneToast; G.notify = phoneToast;
+  if (G.popupManager) { G.popupManager.show = phoneToast; G.popupManager.toast = phoneToast; }
+  G.phone = { open: function () { setOpen(true); }, close: function () { setOpen(false); },
+              message: addMessage, unread: function () { return unread; } };
+
+  function refreshStatus() {
+    var s = G.state || {};
+    statusEl.textContent =
+      '💵 $' + (s.cash || 0) + ' · ❤️ ' + Math.round(s.health || 0) +
+      ' · 🔫 ' + ((G.weapon && G.weapon.name) || '') + ' ' + (s.ammo || 0) +
+      ' · 🧸 stock ' + Math.floor(s.stock || 0) + ' · ⭐ ' + (s.respect || 0) +
+      ' · 🚔 heat ' + Math.floor(s.heat || 0) + ' · 💀 ' + (s.kills || 0);
+  }
+
+  // ---- invisible finger-walk: drag anywhere left side, no joystick shown ----
+  var zone = document.createElement('div');
+  zone.id = 'pce-movezone';
+  zone.setAttribute('aria-label', 'Drag to walk');
+  document.body.appendChild(zone);
+  var drag = null;
+  zone.addEventListener('pointerdown', function (e) {
+    if (!G.started || open) return;
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY };
+    try { zone.setPointerCapture(e.pointerId); } catch (err) {}
+    e.preventDefault(); e.stopPropagation();
+  });
+  zone.addEventListener('pointermove', function (e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var dx = (e.clientX - drag.x) / 55, dy = (e.clientY - drag.y) / 55;
+    var mag = Math.hypot(dx, dy);
+    if (mag > 1) { dx /= mag; dy /= mag; }
+    if (mag < 0.12) { dx = 0; dy = 0; }
+    G.input.mx = dx; G.input.mz = -dy;
+    G.input.sprint = mag > 1.6;
+    e.preventDefault(); e.stopPropagation();
+  });
+  function endDrag(e) {
+    if (!drag || (e && e.pointerId !== drag.id)) return;
+    drag = null; G.input.mx = 0; G.input.mz = 0; G.input.sprint = false;
+  }
+  zone.addEventListener('pointerup', endDrag);
+  zone.addEventListener('pointercancel', endDrag);
+  // contextual prompts -> phone messages (deduped, change-only)
+  var lastPrompt = '';
+  var origSetPrompt = G.setPrompt;
+  G.setPrompt = function (txt) {
+    if (origSetPrompt) origSetPrompt(''); // never paint it
+    txt = String(txt || '').trim();
+    if (txt && txt !== lastPrompt) addMessage(txt);
+    lastPrompt = txt;
+  };
+
+  // ---- sweep: pull every overlay/control into the phone, hide the rest ----
+  function moveInto(sel, slotSel) {
+    var slot = phone.querySelector(slotSel);
+    document.querySelectorAll(sel).forEach(function (n) {
+      if (n.parentNode !== slot) slot.appendChild(n);
+    });
+  }
+  function sweep() {
+    document.body.classList.toggle('pce-started', !!G.started);
+    moveInto('#pce2-obj', '#pce-ph-obj');
+    moveInto('#pce2-dock', '#pce-ph-controls');
+    moveInto('#pce-row', '#pce-ph-controls');
+    moveInto('#minimap', '#pce-ph-map');
+    moveInto('#pce2-legend', '#pce-ph-map');
+    moveInto('#territory-hud', '#pce-ph-map');
+    moveInto('#faction-war-ui', '#pce-ph-map');
+    moveInto('#pce-home-guns', '#pce-ph-controls');
+    // sprint + reload into a phone row (auto-reload on empty still covers fights)
+    var row = phone.querySelector('#pce-ph-btnrow');
+    if (!row) {
+      row = document.createElement('div'); row.id = 'pce-ph-btnrow';
+      phone.querySelector('#pce-ph-controls').appendChild(row);
+    }
+    ['#pce-sprint', '#pce-reload', '#pce-roster-btn'].forEach(function (sel) {
+      var n = document.querySelector(sel);
+      if (n && n.parentNode !== row) row.appendChild(n);
+    });
+    // creator toggle (its chrome stays full-screen when creator is ON)
+    var cr = document.getElementById('pce-creator-root');
+    var crBtn = cr && cr.querySelector(':scope > button');
+    if (crBtn && crBtn.parentNode !== phone.querySelector('#pce-ph-controls'))
+      phone.querySelector('#pce-ph-controls').appendChild(crBtn);
+    // interactions module: unnamed objective/toast/prompt divs
+    document.querySelectorAll('body > div').forEach(function (n) {
+      if (n.id) return;
+      var t = (n.textContent || '').trim();
+      if (n.getAttribute('aria-live') === 'polite') { n.style.display = 'none'; return; } // its toast
+      if (/^Objective:/.test(t)) { // its objective -> phone
+        var slot = phone.querySelector('#pce-ph-obj');
+        if (n.parentNode !== slot) {
+          n.style.cssText = 'background:rgba(255,255,255,.07);color:#fff;font:700 14px/1.4 system-ui;' +
+            'padding:8px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.25);margin-top:8px';
+          slot.appendChild(n);
+        }
+      }
+    });
+    document.querySelectorAll('body button').forEach(function (b) {
+      if (phone.contains(b) || b.id === 'pce-fire' || b.id === 'pce-phone-btn') return;
+      var t = (b.textContent || '').trim();
+      if (/^(ENTER|EXIT|🛋 CUSTOMIZE|USE|Talk|E — Talk)/.test(t)) {
+        var slot = phone.querySelector('#pce-ph-controls');
+        if (b.parentNode !== slot) { b.style.position = 'static'; b.style.marginTop = '8px'; slot.appendChild(b); }
+      }
+    });
+    if (open) refreshStatus();
+  }
+  sweep();
+  setInterval(sweep, 1000);
+  addMessage('📱 Your phone holds messages + controls now. Screen clear — go run the block.');
+}
+
+
 // init world systems
 try{initWorld(G)}catch(e){console.error('world',e)}
 try{initEconomy(G)}catch(e){console.error('economy',e)}
@@ -18917,6 +19255,7 @@ try{initHud2(G)}catch(e){console.error('hud2',e)}
 try{initPerf(G)}catch(e){console.error('perf',e)}
 try{initPerf2(G)}catch(e){console.error('perf2',e)}
 try{initCreatorMode(G)}catch(e){console.error('creator-mode',e)}
+try{initClearView(G)}catch(e){console.error('clearview',e)}
 if(!G.fireGun)G.fireGun=()=>{};
 if(!G.reloadGun)G.reloadGun=()=>{};
 if(!G.trainSoldier)G.trainSoldier=()=>G.toast('Barracks east side');
