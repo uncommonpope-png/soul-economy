@@ -3782,6 +3782,19 @@ import('./modules/cover-foundation.js').then(m=>{
  window.__integrator.wired.push('cover-foundation')})
  .catch(e=>{window.__integrator.failed.push('cover-foundation: '+e.message);console.warn('cover-foundation',e)});
 
+// ===== EYE FACTION-RESPONDERS INTO FOUNDATION (Pope Dec 30 surgeon
+// switch: third perception consumer after bark/cover — alert gang
+// sentry starts 6s witness call at LKP, dropping below alert interrupts
+// it, completed call dispatches car from that gang's own void-city home
+// with distance ETA, occupants suppress/flank around LKP, search ring
+// expands unseen, give up+retire; sim positions only, car/occupant rigs
+// not rendering yet, Pope grade owed). Exact byte-copy
+// modules/eye/faction-responders.js. CPL untouched.
+import('./modules/responders-foundation.js').then(m=>{
+ window.__respondersApp=m.installRespondersFoundation({player});
+ window.__integrator.wired.push('responders-foundation')})
+ .catch(e=>{window.__integrator.failed.push('responders-foundation: '+e.message);console.warn('responders-foundation',e)});
+
 // integrator ticker: sky v3/v4 + laneD update(time,dt,camera.position) + pink update/sync
 __wire('integrator-ticker',()=>{
  let last=performance.now();
