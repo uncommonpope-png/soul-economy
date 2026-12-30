@@ -17,7 +17,7 @@ export const EVERYTHING_IN_CPL = [
   { item:'God mode fly/dpad/place', eb:'creator', home:'phone + pad', status:'wired', path:'modules/god-mode.js' },
   { item:'Rifles AK/M4/HK416/SVD (Pope: pretty good)', eb:'guns-wave2', home:'foundation rack', status:'wired', path:'modules/rifles.js + assets/rifles/' },
   { item:'Archer bow/arrow/quiver GLBs', eb:'rigs', home:'foundation', status:'wired', path:'modules/archer-bow.js + assets/archer/' },
-  { item:'Mechanics street factions/territory/economy/minions', eb:'mechanisms', home:'Market Row / War Row', status:'wired', path:'modules/mechanics-street.js' },
+  { item:'Mechanics street factions/territory/economy/minions (pauses + HUD hides inside blueprint void city)', eb:'mechanisms', home:'Market Row / War Row', status:'wired', path:'modules/mechanics-street.js' },
   { item:'Sky/planets v3+v4 pulse/texture', eb:'sky', home:'CPL sky, positions moved 0', status:'wired', path:'inline sky-planets v3/v4' },
   { item:'Live marker/presence streaming to Betty', eb:'creator', home:'phone chip', status:'wired', path:'POPE LIVE LINK + pink-cloud-city worker' },
   // --- merge push (built this session / child-card lane) ---
@@ -43,7 +43,7 @@ export const EVERYTHING_IN_CPL = [
   { item:'222 Facets gang 6 facets/colorways, banners at Soul Arena (bodies lazy GLB)', eb:'gang', home:'Soul Arena', status:'wired', path:'modules/facets222-home.js + modules/gang-222.js (exact gang.js)' },
   { item:'Eye brains 19 (loop/fire/aim/faction/recruit/loot/bark/dialogue/voice...)', eb:'eye', home:'CPL loop adapter', status:'lazy', path:'eye-watch/modules/' },
   { item:'Mechanisms shooting/movement/phone-bapple/perf/save', eb:'mechanisms', home:'CPL + phone', status:'lazy', path:'prototype/mechanisms/' },
-  { item:'Sky v5 domes / v6 horizon / v7 clouds / v8 aurora', eb:'sky', home:'CPL sky additive', status:'lazy', path:'sky-planets/sky-planets-v5..v8.js' },
+  { item:'Sky v5 domes / v6 horizon / v7 clouds / v8 aurora / v9 meteors / v10 comet / v11 moonlets+shepherd ridges (Pope grade owed, unwired)', eb:'sky', home:'CPL sky additive, positions moved 0', status:'lazy', path:'sky-planets/sky-planets-v5..v11.js + REPORT.md' },
   { item:'CPL module map want/don\'t-want 204 modules', eb:'cpl-map', home:'phone surgeon map', status:'lazy', path:'cpl-foundation/surgeon/CPL-MODULE-MAP.md' },
   { item:'Gloria Tier B space/study/email (NOT sent, Ms GCP gate)', eb:'gloria', home:'phone only, never game world', status:'lazy', path:'campaign/gloria-tier-b/' },
   // --- rejected, do not wire ---

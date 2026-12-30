@@ -466,12 +466,14 @@ export function initMechanicsStreet(ctx = {}) {
     if (bot.alive) toast((crit ? '🎯 HEADSHOT ' : '💥 Hit ') + FACTIONS[bot.faction].name + ' · HP ' + Math.max(0, Math.round(bot.hp)));
   }
   const onKey = (e) => {
+    if (window.__bp && window.__bp.active) return; // in void city: other street pauses
     if (e.code === 'KeyX') onPlayerShoot();
     if (e.code === 'KeyE') interact();
   };
   addEventListener('keydown', onKey);
   // hook the existing FIRE button without owning it (capture, passive read)
   const fireHook = (e) => {
+    if (window.__bp && window.__bp.active) return; // in void city: other street pauses
     const t = e.target;
     if (t && t.tagName === 'BUTTON' && /FIRE/.test(t.textContent || '')) onPlayerShoot();
   };
@@ -657,6 +659,11 @@ export function initMechanicsStreet(ctx = {}) {
   function frame(now) {
     if (disposed) return;
     raf = requestAnimationFrame(frame);
+    if (window.__bp && window.__bp.active) { // in void city: other street pauses
+      if (hud.style.display !== 'none') { hud.style.display = 'none'; toastEl.style.display = 'none'; }
+      last = now; return;
+    }
+    if (hud.style.display === 'none') { hud.style.display = ''; hudDirty = true; }
     const dt = clamp((now - last) / 1000, 0, 0.05);
     last = now;
     tickBots(dt, now / 1000);
