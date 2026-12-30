@@ -3867,6 +3867,17 @@ import('./modules/market-foundation.js').then(m=>{
  window.__integrator.wired.push('market-foundation')})
  .catch(e=>{window.__integrator.failed.push('market-foundation: '+e.message);console.warn('market-foundation',e)});
 
+// Eye property-factory WIRED (surgeon 12:18 CST, foundation only):
+// buy/customize buildings + real plushie factories (Pope) — reserve
+// law never buy broke, furnish grid door-clear, cloth/stuffing in,
+// crew roster = workers, finished pieces collect into market stock,
+// upkeep 600s, raid exposure. Exact modules/eye/property-factory.js.
+// CPL untouched, Pope grade owed.
+import('./modules/property-foundation.js').then(m=>{
+ window.__propertyApp=m.installPropertyFoundation({player});
+ window.__integrator.wired.push('property-foundation')})
+ .catch(e=>{window.__integrator.failed.push('property-foundation: '+e.message);console.warn('property-foundation',e)});
+
 // integrator ticker: sky v3/v4 + laneD update(time,dt,camera.position) + pink update/sync
 __wire('integrator-ticker',()=>{
  let last=performance.now();
