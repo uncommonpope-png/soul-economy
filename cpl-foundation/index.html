@@ -3898,6 +3898,18 @@ import('./modules/alliance-foundation.js').then(m=>{
  window.__integrator.wired.push('alliance-foundation')})
  .catch(e=>{window.__integrator.failed.push('alliance-foundation: '+e.message);console.warn('alliance-foundation',e)});
 
+// Eye rival-ledger WIRED (surgeon 12:33 CST, foundation only): one
+// named rival per rival gang in its own void city remembers you —
+// greeting bark picks the memory that stings most, killing you
+// promotes him, sparing him flips him to crew, intel costs real
+// cash, exploit kills stick, dead rival pays bounty, vendetta
+// board worst-first, ambush suppressed safe/mission/allied. Exact
+// modules/eye/rival-ledger.js. CPL untouched, Pope grade owed.
+import('./modules/rival-foundation.js').then(m=>{
+ window.__rivalApp=m.installRivalFoundation({player});
+ window.__integrator.wired.push('rival-foundation')})
+ .catch(e=>{window.__integrator.failed.push('rival-foundation: '+e.message);console.warn('rival-foundation',e)});
+
 // integrator ticker: sky v3/v4 + laneD update(time,dt,camera.position) + pink update/sync
 __wire('integrator-ticker',()=>{
  let last=performance.now();
