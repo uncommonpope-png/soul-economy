@@ -61,7 +61,7 @@ const RIGS_ELITE=['barbarian','knight','rogue','skeleton_minion','skeleton_warri
 const RIGS_HERO=['heroes/mage','heroes/archer-rogue-hooded','heroes/skeleton-mage','heroes/skeleton-archer'];
 const RIGS_MINION=['minion-a01','minion-a02','minion-b01','minion-b02','minion-c01','minion-c02','minion-d01','minion-d02'];
 const RIGS_CIV=['crowd_spectator_man_blue_tshirt','crowd_spectator_woman_pink_tshirt','crowd_spectator_man_red_shirt_cap','crowd_spectator_woman_purple_jacket','crowd_spectator_old_man_straw_hat','crowd_spectator_old_woman_headscarf','crowd_worker_man_light_blue_shirt','crowd_marshal_man_orange_vest','crowd_mechanic_woman_orange_overalls','crowd_spectator_man_navy_suit_tie','crowd_spectator_woman_green_polo','crowd_spectator_man_white_tshirt_beard','farmer_bento','mentor_zelia','radio_host_lu','team_boss_rosa'];
-const HAND_NAMES=['handslot.r','hand.R','hand.r','RightArm','Mao_D','R_Hand','hand_r'];
+const HAND_NAMES=['handslot.r','hand.R','HandR','hand_R','hand.r','RightArm','Mao_D','R_Hand','hand_r'];
 const CLIPMAP={ // state -> clip name candidates across packs
  idle:['Idle','parado','2H_Ranged_Aiming','movement'],
  walk:['Walking_A','Walking_B','andar','Walk','movement'],
@@ -625,9 +625,9 @@ export function installPlayableGame(ctx){
   function aimPose(body,amount){
     if(!body) return;
     body.traverse(o=>{
-      if(o.name==='upper_arm.R'){ o.rotation.x=-1.25*amount; }
-      if(o.name==='forearm.R'){ o.rotation.x=-.25*amount; }
-      if(o.name==='upper_arm.L'){ o.rotation.x=-.95*amount; o.rotation.z=.35*amount; }
+      if(o.name==='upper_arm.R'||o.name==='UpperArmR'||o.name==='upper_arm_R'){ o.rotation.x=-1.25*amount; }
+      if(o.name==='forearm.R'||o.name==='ForearmR'||o.name==='forearm_R'){ o.rotation.x=-.25*amount; }
+      if(o.name==='upper_arm.L'||o.name==='UpperArmL'||o.name==='upper_arm_L'){ o.rotation.x=-.95*amount; o.rotation.z=.35*amount; }
     });
   }
 
