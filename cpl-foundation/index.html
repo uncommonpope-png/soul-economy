@@ -1,7 +1,7 @@
 <!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>CPL Foundation — Pink Cloud base</title>
 <style>body{margin:0;overflow:hidden;background:#010008;color:#fff;font-family:system-ui}#hud{position:fixed;left:12px;top:12px;background:rgba(6,10,20,.82);padding:10px 14px;border:1px solid #00ffcc55;border-radius:10px;font-weight:700}</style>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script></head>
-<body><div id=hud>CPL FOUNDATION + PINK CLOUD + CPL LIBRARY · WASD walk · Shift run · Space jump · drag look · scroll zoom · C orbit/walk</div>
+<body><div id=hud>CPL FOUNDATION + PINK CLOUD + CPL LIBRARY · LEFT thumb move · push far RUN · RIGHT thumb drag look</div>
 <script type=module>
 import * as THREE from 'three';import{OrbitControls}from 'three/addons/controls/OrbitControls.js';
 // KEPT from CPL index.html:3989-4006 scene/fog/camera/renderer quality
@@ -29,11 +29,28 @@ let drag=false;renderer.domElement.addEventListener('pointerdown',()=>drag=true)
 addEventListener('pointermove',e=>{if(!drag||mode!=='walk')return;yaw-=e.movementX*.005;pitch=Math.max(-.2,Math.min(1.2,pitch+e.movementY*.004))});
 addEventListener('wheel',e=>{camDist=Math.max(3,Math.min(120,camDist+e.deltaY*.02))},{passive:true});
 const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.enabled=false;
+
+// TOUCH: left joystick finger-move, right-side drag look, RUN/JUMP buttons
+const joy={x:0,y:0,id:null};let lookId=null,lx=0,ly=0;
+const joyBase=document.createElement('div');joyBase.style.cssText='position:fixed;left:22px;bottom:28px;width:132px;height:132px;border-radius:50%;background:rgba(255,119,204,.18);border:2px solid #ff77cc;z-index:20;touch-action:none';
+const joyKnob=document.createElement('div');joyKnob.style.cssText='position:absolute;left:41px;top:41px;width:50px;height:50px;border-radius:50%;background:#ff77cc;opacity:.9';
+joyBase.appendChild(joyKnob);document.body.appendChild(joyBase);
+function joySet(e){const r=joyBase.getBoundingClientRect(),cx=r.left+66,cy=r.top+66;let dx=e.clientX-cx,dy=e.clientY-cy;const d=Math.hypot(dx,dy),max=52;if(d>max){dx*=max/d;dy*=max/d}joy.x=dx/max;joy.y=dy/max;joyKnob.style.left=(41+dx)+'px';joyKnob.style.top=(41+dy)+'px'}
+joyBase.addEventListener('pointerdown',e=>{joy.id=e.pointerId;joyBase.setPointerCapture(e.pointerId);joySet(e);e.preventDefault()});
+joyBase.addEventListener('pointermove',e=>{if(e.pointerId===joy.id)joySet(e)});
+const joyEnd=e=>{if(e.pointerId===joy.id){joy.id=null;joy.x=joy.y=0;joyKnob.style.left='41px';joyKnob.style.top='41px'}};
+joyBase.addEventListener('pointerup',joyEnd);joyBase.addEventListener('pointercancel',joyEnd);
+renderer.domElement.style.touchAction='none';
+renderer.domElement.addEventListener('pointerdown',e=>{lookId=e.pointerId;lx=e.clientX;ly=e.clientY});
+addEventListener('pointermove',e=>{if(e.pointerId!==lookId||mode!=='walk')return;yaw-=(e.clientX-lx)*.006;pitch=Math.max(-.2,Math.min(1.2,pitch+(e.clientY-ly)*.005));lx=e.clientX;ly=e.clientY});
+addEventListener('pointerup',e=>{if(e.pointerId===lookId)lookId=null});
+const jumpBtn=document.createElement('button');jumpBtn.textContent='JUMP';jumpBtn.style.cssText='position:fixed;right:24px;bottom:36px;width:84px;height:84px;border-radius:50%;background:#00ffcc;color:#000;font:900 16px system-ui;border:0;z-index:20;touch-action:none';
+jumpBtn.addEventListener('pointerdown',e=>{e.preventDefault();if(grounded){vy=7;grounded=false}});document.body.appendChild(jumpBtn);
 const clock=new THREE.Clock();
 function tick(){requestAnimationFrame(tick);const dt=Math.min(clock.getDelta(),.05);
- if(mode==='walk'){controls.enabled=false;const sp=(keys.ShiftLeft||keys.ShiftRight)?14:6;const f=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw)),r=new THREE.Vector3(-f.z,0,f.x);const mv=new THREE.Vector3();
-  if(keys.KeyW)mv.add(f);if(keys.KeyS)mv.sub(f);if(keys.KeyD)mv.add(r);if(keys.KeyA)mv.sub(r);
-  if(mv.length()){mv.normalize().multiplyScalar(sp*dt);player.position.add(mv);player.rotation.y=Math.atan2(mv.x,mv.z)}
+ if(mode==='walk'){controls.enabled=false;const joyMag=Math.min(1,Math.hypot(joy.x,joy.y));const sp=((keys.ShiftLeft||keys.ShiftRight)||joyMag>.92)?14:6;const f=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw)),r=new THREE.Vector3(-f.z,0,f.x);const mv=new THREE.Vector3();
+  if(keys.KeyW)mv.add(f);if(keys.KeyS)mv.sub(f);if(keys.KeyD)mv.add(r);if(keys.KeyA)mv.sub(r);if(joyMag>.08){mv.addScaledVector(f,-joy.y);mv.addScaledVector(r,joy.x)}
+  if(mv.length()){mv.normalize().multiplyScalar(sp*(joyMag>.08?Math.max(.35,joyMag):1)*dt);player.position.add(mv);player.rotation.y=Math.atan2(mv.x,mv.z)}
   if(keys.Space&&grounded){vy=7;grounded=false}vy-=22*dt;player.position.y+=vy*dt;if(player.position.y<=.9){player.position.y=.9;vy=0;grounded=true}
   player.position.x=THREE.MathUtils.clamp(player.position.x,-290,290);player.position.z=THREE.MathUtils.clamp(player.position.z,-290,290);
   camera.position.set(player.position.x+Math.sin(yaw)*Math.cos(pitch)*camDist,player.position.y+Math.sin(pitch)*camDist+2,player.position.z+Math.cos(yaw)*Math.cos(pitch)*camDist);camera.lookAt(player.position.x,player.position.y+1.2,player.position.z);
