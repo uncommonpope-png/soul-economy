@@ -3761,6 +3761,17 @@ import('./modules/bark-foundation.js').then(m=>{
  window.__integrator.wired.push('bark-foundation')})
  .catch(e=>{window.__integrator.failed.push('bark-foundation: '+e.message);console.warn('bark-foundation',e)});
 
+// ===== EYE COVER-BRAIN INTO FOUNDATION (Pope Dec 30 surgeon switch:
+// second perception consumer — gang sentry alert/searching chooses+
+// reserves cover at its own void-city home scored vs perception LKP,
+// profile per gang, peek turns stagger; geometric facing proxy, NPC
+// bodies not moving to spot yet, Pope grade owed). Exact byte-copy
+// modules/eye/cover-brain.js. CPL untouched.
+import('./modules/cover-foundation.js').then(m=>{
+ window.__coverApp=m.installCoverFoundation({player});
+ window.__integrator.wired.push('cover-foundation')})
+ .catch(e=>{window.__integrator.failed.push('cover-foundation: '+e.message);console.warn('cover-foundation',e)});
+
 // integrator ticker: sky v3/v4 + laneD update(time,dt,camera.position) + pink update/sync
 __wire('integrator-ticker',()=>{
  let last=performance.now();
