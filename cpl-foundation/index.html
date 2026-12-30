@@ -1119,17 +1119,20 @@ renderer.domElement.addEventListener('pointerdown',e=>{lookId=e.pointerId;lx=e.c
 addEventListener('pointermove',e=>{if(e.pointerId!==lookId||mode!=='walk')return;yaw-=(e.clientX-lx)*.006;pitch=Math.max(-1.2,Math.min(1.2,pitch+(e.clientY-ly)*.005));lx=e.clientX;ly=e.clientY});
 addEventListener('pointerup',e=>{if(e.pointerId===lookId)lookId=null});
 const jumpBtn=document.createElement('button');jumpBtn.textContent='JUMP';jumpBtn.style.cssText='position:fixed;right:24px;bottom:36px;width:84px;height:84px;border-radius:50%;background:#00ffcc;color:#000;font:900 16px system-ui;border:0;z-index:20;touch-action:none';
-jumpBtn.addEventListener('pointerdown',e=>{e.preventDefault();if(grounded){vy=7;grounded=false}});document.body.appendChild(jumpBtn);
+jumpBtn.addEventListener('pointerdown',e=>{e.preventDefault();if(grounded){vy=9;grounded=false}});document.body.appendChild(jumpBtn);
 const clock=new THREE.Clock();
 function tick(){requestAnimationFrame(tick);if(window.__bp&&window.__bp.active){window.__bp.tick();return}const dt=Math.min(clock.getDelta(),.05);const time=clock.elapsedTime;universeSkyDome.rotation.y+=0.00005;for(const h of horizonBodies){h.mesh.rotation.y+=h.spin;if(h.ring)h.ring.rotation.z+=h.spin*0.8}stars.rotation.y+=0.0003;stars.rotation.x+=0.0002;floatingDust.rotation.y+=0.0008;floatDustUniforms.uTime.value=time;planets.forEach((p,i)=>{p.rotation.x+=0.003+i*0.0005;p.rotation.y+=0.004+i*0.0003});rings.forEach(r=>r.rotation.z+=0.008);galaxies.forEach((g,i)=>{g.rotation.y+=0.00015*(1+i*0.2)*(i%2===0?1:-1);g.rotation.x+=0.00005*(i%2===0?1:-1)});nebulae.forEach(n=>n.sprite.material.rotation+=n.rotSpeed);for(const c of skyClouds){c.obj.position.y=c.baseY+Math.sin(time*0.3+c.phase)*(1+c.drift);c.obj.rotation.y+=0.0008*c.drift}for(const w of skyWorlds){w.mesh.rotation.y+=w.spin;w.mesh.rotation.x+=w.spin*0.5;const a=w.baseAng+time*w.orbit*0.016;w.mesh.position.x=Math.cos(a)*w.rad;w.mesh.position.z=Math.sin(a)*w.rad;w.mesh.position.y=w.y+Math.sin(time*0.4+w.phase)*1.2;if(w.ring){w.ring.position.copy(w.mesh.position);w.ring.rotation.z+=0.004}}for(const g of skyGalaxies){g.rotation.y+=0.0004;g.rotation.x+=0.0001}for(const c of skyCities){c.obj.position.y=c.baseY+Math.sin(time*0.25+c.phase)*1.5;c.obj.rotation.y+=c.spin*0.016}skyBackdrop.rotation.y+=0.00005;if(window.__voidCosmos)window.__voidCosmos.tickCosmos(dt);for(const n of skyNebulae){n.obj.position.y=n.baseY+Math.sin(time*0.12+n.phase)*n.bob;n.obj.material.rotation+=n.spin}for(const a of skyAnchors){if(a.follow)a.obj.position.copy(a.follow.position);a.obj.position.y=a.baseY+Math.sin(time*0.16+a.phase)*a.bob;a.obj.rotation.y+=a.spin;a.obj.rotation.z+=a.spin*0.35}for(const c of skyConstellations)c.obj.material.opacity=0.2+Math.sin(time*0.35+c.phase)*0.08;
 
  if(window.__godMode&&window.__godMode.enabled){controls.enabled=false;window.__godMode.update(dt)}
- else if(mode==='walk'){controls.enabled=false;const joyMag=Math.min(1,Math.hypot(joy.x,joy.y));const sp=((keys.ShiftLeft||keys.ShiftRight)||joyMag>.92)?14:6;const f=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw)),r=new THREE.Vector3(-f.z,0,f.x);const mv=new THREE.Vector3();
-  if(keys.KeyW)mv.add(f);if(keys.KeyS)mv.sub(f);if(keys.KeyD)mv.add(r);if(keys.KeyA)mv.sub(r);if(joyMag>.08){mv.addScaledVector(f,-joy.y);mv.addScaledVector(r,joy.x)}
-  if(mv.length()){mv.normalize().multiplyScalar(sp*(joyMag>.08?Math.max(.35,joyMag):1)*dt);player.position.add(mv);player.rotation.y=Math.atan2(mv.x,mv.z)}
-  if(keys.Space&&grounded){vy=7;grounded=false}vy-=22*dt;player.position.y+=vy*dt;if(player.position.y<=.9){player.position.y=.9;vy=0;grounded=true}
+ else if(mode==='walk'){controls.enabled=false;
+  // SURGEON exact CPL movement grafted (source index 9303-9370, staged surgeon/cpl-movement-exact.js): walk 8 / Shift-run 16, gravity -22, jump 9, eye 1.6, cam lerp 1-0.0001^dt. Adapter yawCpl=yaw+PI, pitchCpl=-pitch (foundation f=(-sin,-cos) vs CPL forward=(sin,cos)) so facing/camera side unchanged. Joystick kept as analog input layer (full push = run). Pyramid r8 collision NOT grafted: library floats at (42,14,-9) here, origin radius would shove spawn (0,.9,6). Bounds +-290 kept (foundation).
+  const joyMag=Math.min(1,Math.hypot(joy.x,joy.y));const sp=((keys.ShiftLeft||keys.ShiftRight)||joyMag>.92)?16:8;const yawCpl=yaw+Math.PI;const f=new THREE.Vector3(Math.sin(yawCpl),0,Math.cos(yawCpl)),r=new THREE.Vector3(-Math.cos(yawCpl),0,Math.sin(yawCpl)) /* CPL right=(cos,-sin) is screen-LEFT under its own camera (verified numerically vs foundation r); sign flipped in adapter so D/joystick-right strafe screen-right, not inverted */;const mv=new THREE.Vector3();
+  const moveZ=(keys.KeyW?1:0)-(keys.KeyS?1:0)+(joyMag>.08?-joy.y:0),moveX=(keys.KeyD?1:0)-(keys.KeyA?1:0)+(joyMag>.08?joy.x:0);
+  if(moveZ)mv.addScaledVector(f,moveZ);if(moveX)mv.addScaledVector(r,moveX);
+  if(mv.length()){const analog=(keys.KeyW||keys.KeyS||keys.KeyA||keys.KeyD)?1:Math.max(.35,joyMag);mv.normalize().multiplyScalar(sp*analog*dt);player.position.add(mv);player.rotation.y=Math.atan2(mv.x,mv.z)}
+  if(keys.Space&&grounded){vy=9;grounded=false}vy-=22*dt;player.position.y+=vy*dt;if(player.position.y<=.9){player.position.y=.9;vy=0;grounded=true}
   player.position.x=THREE.MathUtils.clamp(player.position.x,-290,290);player.position.z=THREE.MathUtils.clamp(player.position.z,-290,290);
-  camera.position.set(player.position.x+Math.sin(yaw)*Math.cos(pitch)*camDist,player.position.y+Math.sin(pitch)*camDist+2,player.position.z+Math.cos(yaw)*Math.cos(pitch)*camDist);camera.lookAt(player.position.x,player.position.y+1.2,player.position.z);
+  const eye=player.position.clone().add(new THREE.Vector3(0,1.6,0));const look=new THREE.Vector3(Math.sin(yawCpl)*Math.cos(-pitch),Math.sin(-pitch),Math.cos(yawCpl)*Math.cos(-pitch));const camPos=eye.clone().addScaledVector(look,-camDist);const minAbove=camDist>20?(camDist-20)*0.5:0;camPos.y=Math.max(camPos.y,eye.y+minAbove,1.5);camera.position.lerp(camPos,1-Math.pow(0.0001,dt));camera.lookAt(eye);
  }else{controls.enabled=true;controls.target.copy(player.position);controls.update()}
  renderer.render(scene,camera)}tick();
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
@@ -3026,6 +3029,33 @@ __wire('blueprint-portal',()=>{
   const d=Math.hypot(player.position.x-313,player.position.z-179);
   btn.style.display=d<28?'block':'none'},500);
  return beacon});
+
+// ===== VISIBLE SPAWN SIGN + 198 PLOTS (Dec 30 Pope: sees nothing different) =====
+__wire('spawn-sign-198plots',()=>{
+ const banner=document.createElement('button');banner.id='spawnSign';
+ banner.textContent='🌆 VOID CITY BLUEPRINT — FIGHTING + SHOOTING — TAP TO ENTER ▶';
+ banner.style.cssText='position:fixed;left:50%;top:64px;transform:translateX(-50%);z-index:70;background:linear-gradient(90deg,#ff2e9a,#7b2eff,#00d5ff);color:#fff;font:900 clamp(16px,4.5vw,30px) system-ui;padding:16px 22px;border:4px solid #fff;border-radius:18px;box-shadow:0 0 34px #ff2e9a;max-width:94vw;cursor:pointer';
+ banner.onclick=()=>{if(window.__enterBlueprint)window.__enterBlueprint();};
+ document.body.appendChild(banner);
+ // 3D sign right in front of spawn (player 0,.9,6)
+ const c=document.createElement('canvas');c.width=1024;c.height=320;const x=c.getContext('2d');
+ x.fillStyle='#12002b';x.fillRect(0,0,1024,320);x.strokeStyle='#ff2e9a';x.lineWidth=18;x.strokeRect(12,12,1000,296);
+ x.textAlign='center';x.fillStyle='#fff';x.font='900 92px system-ui';x.fillText('VOID CITY',512,118);
+ x.fillStyle='#00ffcc';x.font='900 72px system-ui';x.fillText('BLUEPRINT',512,202);
+ x.fillStyle='#ffd700';x.font='900 52px system-ui';x.fillText('FIGHTING + SHOOTING →',512,278);
+ const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;
+ const sign=new THREE.Mesh(new THREE.PlaneGeometry(16,5),new THREE.MeshBasicMaterial({map:tex,side:THREE.DoubleSide}));
+ sign.position.set(0,4.2,-4);sign.name='SPAWN SIGN Void City Blueprint fighting shooting';scene.add(sign);
+ [-7,7].forEach(px=>{const pole=new THREE.Mesh(new THREE.CylinderGeometry(.18,.18,4.2,10),new THREE.MeshBasicMaterial({color:0xff2e9a}));pole.position.set(px,2.1,-4.1);scene.add(pole);});
+ // 198 foundation plots (18x11) additive, instanced, east field clear of Pink/Library
+ const geo=new THREE.CylinderGeometry(4.2,4.2,.22,24);
+ const mat=new THREE.MeshStandardMaterial({color:0x140a33,emissive:0x2a0a66,emissiveIntensity:.8,roughness:.6,metalness:.3});
+ const inst=new THREE.InstancedMesh(geo,mat,198);inst.name='198 CPL foundation plots';
+ const m4=new THREE.Matrix4();let n=0;
+ for(let r=0;r<11;r++)for(let col=0;col<18;col++){m4.makeTranslation(120+col*11,.11,-90+r*11);inst.setMatrixAt(n++,m4);}
+ inst.instanceMatrix.needsUpdate=true;scene.add(inst);window.__plots198=198;
+ return banner});
+
 // integrator ticker: sky v3/v4 + laneD update(time,dt,camera.position) + pink update/sync
 __wire('integrator-ticker',()=>{
  let last=performance.now();
