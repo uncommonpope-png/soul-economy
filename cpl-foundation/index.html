@@ -3540,6 +3540,15 @@ import('./modules/sky-v23.js').then(m=>{
  window.__integrator.wired.push('sky-v23')})
  .catch(e=>{window.__integrator.failed.push('sky-v23: '+e.message);console.warn('sky-v23',e)});
 
+// ===== SKY V24 INTO FOUNDATION (Pope Dec 30 surgeon switch: Everything
+// Building sky v24 B-ring spokes + cloud-box low-sun shadow elongation
+// into foundation, additive on V3-V23; exact byte-copy in modules/sky/,
+// positions moved 0, Pope grade owed). CPL untouched, screen clean.
+import('./modules/sky-v24.js').then(m=>{
+ window.__skyV24App=m.installSkyV24(THREE,scene);
+ window.__integrator.wired.push('sky-v24')})
+ .catch(e=>{window.__integrator.failed.push('sky-v24: '+e.message);console.warn('sky-v24',e)});
+
 // ===== AVATAR PICK 10 INTO FOUNDATION (Pope Dec 30 surgeon switch:
 // Everything Building avatar pictures into CPL foundation phone, real
 // pictures 8 of 10, #01/#06 never generated labeled, tap pick/reject-all,
