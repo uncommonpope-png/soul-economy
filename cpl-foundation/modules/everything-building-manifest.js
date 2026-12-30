@@ -31,7 +31,7 @@ export const EVERYTHING_IN_CPL = [
   { item:'84 typed rigs separate (heroes/civilians/skeletons/animals)', eb:'rigs-typed', home:'faction cities + phone roster', status:'lazy', path:'rigs-way-more/typed-catalog.json (357MB repos)' },
   { item:'Every GLB ever made 2,538 singly labeled', eb:'glb-board', home:'phone Everything app', status:'lazy', path:'EB catalog; load picked GLB only' },
   { item:'11 hero guns + gun store SOUL & STEEL exact running in phone (buy/equip/ammo; GLBs lazy)', eb:'guns', home:'phone Gun Store app', status:'wired', path:'modules/gun-store-phone.js + modules/gun-store-exact.js' },
-  { item:'Wave-2 heavy AA12/Barrett/Minigun/RPG + SMGs Uzi/P90/MP7/Thompson', eb:'guns-wave2', home:'gun store', status:'lazy', path:'guns-wave2/ catalog.json' },
+  { item:'Wave-2 heavy AA12/Barrett/Minigun/RPG + SMGs Uzi/P90/MP7/Thompson WIRED in phone (exact catalog buy/equip/ammo, pistols excluded, GLBs lazy)', eb:'guns-wave2', home:'phone Wave-2 Guns app', status:'wired', path:'modules/guns-wave2-phone.js + modules/guns-wave2-data.json' },
   { item:'Clothes redo 4 outfits sculpted, 5 refs/piece, fit main-8', eb:'clothes', home:'Market Row wardrobe', status:'lazy', path:'market/clothes-redo/ (286MB market)' },
   { item:'Jewelry hero 8 pieces, 5 refs each, worn main-8', eb:'jewelry', home:'Market Row jewelry', status:'lazy', path:'market/clothes-redo/jewelry-hero/' },
   { item:'Market buildings/shelves/robbery, clothes 44, jewelry 31, stores', eb:'market', home:'Market Row', status:'lazy', path:'market/buildings-shelves, clothes, jewelry' },

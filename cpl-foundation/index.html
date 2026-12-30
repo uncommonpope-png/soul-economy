@@ -3399,6 +3399,15 @@ import('./modules/sky-v5-v13.js').then(m=>{
  window.__integrator.wired.push('sky-v5-v13')})
  .catch(e=>{window.__integrator.failed.push('sky-v5-v13: '+e.message);console.warn('sky-v5-v13',e)});
 
+// ===== GUNS WAVE-2 HEAVY+SMGs INTO PHONE (Pope Dec 30 surgeon switch:
+// Everything Building wave-2 guns into foundation; exact heavy+SMG
+// catalog in phone app buy/equip/ammo, pistols excluded rejected,
+// GLBs lazy). CPL untouched, screen clean.
+import('./modules/guns-wave2-phone.js').then(m=>{
+ window.__gunsWave2App=m.installGunsWave2Phone();
+ window.__integrator.wired.push('guns-wave2-phone')})
+ .catch(e=>{window.__integrator.failed.push('guns-wave2-phone: '+e.message);console.warn('guns-wave2-phone',e)});
+
 // integrator ticker: sky v3/v4 + laneD update(time,dt,camera.position) + pink update/sync
 __wire('integrator-ticker',()=>{
  let last=performance.now();
