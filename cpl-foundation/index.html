@@ -3495,6 +3495,15 @@ import('./modules/sky-v18.js').then(m=>{
  window.__integrator.wired.push('sky-v18')})
  .catch(e=>{window.__integrator.failed.push('sky-v18: '+e.message);console.warn('sky-v18',e)});
 
+// ===== SKY V19 INTO FOUNDATION (Pope Dec 30 surgeon switch: Everything
+// Building sky v19 limb haze + detached stratospheric haze into
+// foundation, additive on V3-V18; exact byte-copy in modules/sky/,
+// positions moved 0, Pope grade owed). CPL untouched, screen clean.
+import('./modules/sky-v19.js').then(m=>{
+ window.__skyV19App=m.installSkyV19(THREE,scene);
+ window.__integrator.wired.push('sky-v19')})
+ .catch(e=>{window.__integrator.failed.push('sky-v19: '+e.message);console.warn('sky-v19',e)});
+
 // ===== AVATAR PICK 10 INTO FOUNDATION (Pope Dec 30 surgeon switch:
 // Everything Building avatar pictures into CPL foundation phone, real
 // pictures 8 of 10, #01/#06 never generated labeled, tap pick/reject-all,
