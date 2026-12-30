@@ -3056,6 +3056,21 @@ __wire('spawn-sign-198plots',()=>{
  inst.instanceMatrix.needsUpdate=true;scene.add(inst);window.__plots198=198;
  return banner});
 
+
+// ===== SCREEN CLEAN (Pope Dec 30): remove all child cards/panels, keep world+controls only =====
+__wire('screen-clean',()=>{
+ const css=document.createElement('style');css.textContent='#hud,#bpPanel,#bpPortalBtn,.pce-card{display:none!important}';
+ document.head.appendChild(css);
+ const keep=/VOID CITY BLUEPRINT|FIRE|EXIT BLUEPRINT|^\s*(⬆|⬇|↖|↗|↙|↘|⬅|➡|▲|▼|◀|▶|\+|GOD|UP|DOWN)\s*$/;
+ const kill=/GOD MODE|CREATOR \/ MARKER|MARKER → BETTY|Place block|Walk as|Fly\/Float|ENTER BLUEPRINT VOID CITY|ENTER HOUSE|CPL FOUNDATION \+ PINK|Blueprint Void City \(New City\)|Mark Pope here|Send note to Betty|rifle|AK-47|HK416|Dragunov|M4 Carbine/i;
+ function sweep(){document.querySelectorAll('body>div,body>button').forEach(el=>{
+   if(el.id==='spawnSign'||el.id==='bpExitBtn')return;
+   const t=(el.textContent||'').trim();
+   if(keep.test(t)&&t.length<90)return;
+   if(el.id==='hud'||el.id==='bpPanel'||el.id==='bpPortalBtn'||kill.test(t))el.style.setProperty('display','none','important');
+ });}
+ sweep();setInterval(sweep,600);window.__screenClean=sweep;return true});
+
 // integrator ticker: sky v3/v4 + laneD update(time,dt,camera.position) + pink update/sync
 __wire('integrator-ticker',()=>{
  let last=performance.now();
