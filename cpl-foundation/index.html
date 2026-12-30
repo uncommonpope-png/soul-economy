@@ -638,23 +638,854 @@ function tick(){requestAnimationFrame(tick);const dt=Math.min(clock.getDelta(),.
  renderer.render(scene,camera)}tick();
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 
-// SURGEON EXACT Pink Cloud Street (Seshat live-before.html measured): road 9x44 z=-9, houses x=+-8.5 z=-2/-11/-20 doors x=+-5.6, 222-232 Soul Lane, trees x=+-5.6
-function sign(text,color){const c=document.createElement('canvas');c.width=512;c.height=128;const x=c.getContext('2d');x.fillStyle='#12041f';x.fillRect(0,0,512,128);x.font='bold 44px system-ui';x.textAlign='center';x.fillStyle=color;x.fillText(text,256,82);const t=new THREE.CanvasTexture(c);return new THREE.Mesh(new THREE.PlaneGeometry(7,1.75),new THREE.MeshBasicMaterial({map:t,side:THREE.DoubleSide}))}
-const pink=new THREE.Group();pink.name='Pink Cloud Street EXACT';scene.add(pink);
-const pground=new THREE.Mesh(new THREE.PlaneGeometry(60,56),new THREE.MeshStandardMaterial({color:0x2e7d4f,roughness:1}));pground.rotation.x=-Math.PI/2;pground.position.set(0,.02,-9);pink.add(pground);
-const road=new THREE.Mesh(new THREE.PlaneGeometry(9,44),new THREE.MeshStandardMaterial({color:0xff9fd0,roughness:.9,emissive:0x441133}));road.rotation.x=-Math.PI/2;road.position.set(0,.06,-9);pink.add(road);
-const ADDR=['222 Soul Lane','224 Soul Lane','226 Soul Lane','228 Soul Lane','230 Soul Lane','232 Soul Lane'];
-let ai=0;for(const side of[-1,1])for(const z of[-2,-11,-20]){
- const house=new THREE.Group();house.name=ADDR[ai];
- const body=new THREE.Mesh(new THREE.BoxGeometry(5.8,4.6,6),new THREE.MeshStandardMaterial({color:side<0?0xffc2dd:0xff9fd0,roughness:.95,emissive:0x331122}));body.position.y=2.3;house.add(body);
- const roof=new THREE.Mesh(new THREE.ConeGeometry(4.6,2.6,4),new THREE.MeshStandardMaterial({color:0xd94f9e,roughness:.9}));roof.position.y=5.9;roof.rotation.y=Math.PI/4;house.add(roof);
- const door=new THREE.Mesh(new THREE.PlaneGeometry(1.3,2.6),new THREE.MeshBasicMaterial({color:0x5a1a44}));door.position.set(-side*2.91,1.3,0);door.rotation.y=-side*Math.PI/2;house.add(door);
- const s=sign(ADDR[ai],'#ffffff');s.scale.set(.55,.55,.55);s.position.set(-side*3,3.6,0);s.rotation.y=-side*Math.PI/2;house.add(s);
- house.position.set(side*8.5,0,z);pink.add(house);ai++}
-for(const side of[-1,1])for(const z of[2.5,-6.5,-15.5,-24.5]){
- const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.18,.28,2.2,8),new THREE.MeshStandardMaterial({color:0x8a5a3b}));trunk.position.set(side*5.6,1.1,z);pink.add(trunk);
- const puff=new THREE.Mesh(new THREE.SphereGeometry(1.5,18,14),new THREE.MeshStandardMaterial({color:0xffb8de,roughness:1,emissive:0x442233}));puff.position.set(side*5.6,3.2,z);pink.add(puff)}
-const ps=sign('PINK CLOUD · SOUL LANE','#ff77cc');ps.position.set(0,6,10);pink.add(ps);
+// SURGEON EXACT Pink Cloud whole code inlined (pink-exact.js, source sha 6ed1e2ef)
+// pink-exact.js — SURGEON EXTRACTION, no simulation, no invented numbers.
+// Source (fetched 2026-12-30T07:08Z): https://uncommonpope-png.github.io/soul-economy/pink-cloud-room/
+// Repo twin (byte-identical, sha256 6ed1e2efbcb888da64539e170cae55b1b314cf2384f95925f00025da4e5d600d,
+// 1,016K, 4,658 lines): https://raw.githubusercontent.com/uncommonpope-png/soul-economy/main/pink-cloud-room/index.html
+// Line refs below are lines in that file. Three.js r128 is inlined there (line 39);
+// this module takes THREE as an argument so CPL can pass its own copy. API notes:
+// r128 names used verbatim (sRGBEncoding, ACESFilmicToneMapping, CircleGeometry...).
+// What is NOT copied: movie catalog/video, comments, live-chat, posters/PICS data-URIs,
+// GLTFLoader itself, buy-card DOM. Their street-relevant numbers are in PINK_EXACT.
+// Usage:
+//   import { buildPinkStreet, createPinkMovement, PINK_EXACT } from './pink-exact.js';
+//   const pink = buildPinkStreet(THREE); scene.add(pink.out);       // street+6 core houses+trees+sky
+//   const people = buildPinkPeopleHouses(THREE); pink.out.add(people.group); // 240-254 row (optional)
+//   const mv = createPinkMovement(THREE, { doors: pink.doors });   // exact walk/look/joystick math
+//   // per frame: mv.step(dt); camera.position.copy(mv.pos); camera.rotation.set(mv.pitch,mv.yaw,0,'YXZ');
+
+const PINK_EXACT = {
+  source: {
+    live: 'https://uncommonpope-png.github.io/soul-economy/pink-cloud-room/',
+    repo: 'uncommonpope-png/soul-economy', repoPath: 'pink-cloud-room/index.html', branch: 'main',
+    sha256: '6ed1e2efbcb888da64539e170cae55b1b314cf2384f95925f00025da4e5d600d',
+    title: 'Pink Cloud Street', three: 'r128 inlined (line 39)',
+  },
+  renderer: { // lines 45-51, 227-229
+    antialias: true, pixelRatioCap: 1.5, outputEncoding: 'sRGBEncoding',
+    toneMapping: 'ACESFilmicToneMapping', toneMappingExposure: 0.82,
+    camera: { fov: 70, aspect: 1, near: 0.1, far: 200 }, // fov recomputed in resize(), see movement
+    hemisphere: { sky: 0xfff0fb, ground: 0xc79ad8, intensity: 0.72 },
+    sun: { color: 0xffe6f4, intensity: 0.32, position: [4, 10, 6] },
+    skyGradient: ['#a9d4ff', '#d9d4ff', '#ffd6ec'], clearColor: '#f3c3e5',
+    fog: { color: '#f6d3ee', near: 25, far: 70 },
+  },
+  street: { // lines 74-93. ground(): fuzz rbox(w,.2,d,.08) at [0,y,-9], rep=w*1.6, furLen=.07, layers=3
+    grass: { color: '#c5ecc9', w: 60, d: 56, y: -0.22, centerZ: -9 },  // spans x[-30,30] z[-37,19]
+    road:  { color: '#f5b4d5', w: 9,  d: 44, y: -0.14, centerZ: -9 },  // spans x[-4.5,4.5] z[-31,13]
+    thickness: 0.2, cornerRadius: 0.08,
+    trees: { // lines 86-90: both sides x=+-5.6, z in [2.5,-6.5,-15.5,-24.5] (spacing 9, offset +4.5 from houses)
+      x: 5.6, z: [2.5, -6.5, -15.5, -24.5],
+      trunk: { geo: 'CylinderGeometry(.14,.22,2.4,10)', color: '#d9a7c0', y: 1.2, rep: 2, furLen: 0.05, layers: 2 },
+      canopyOffsets: [[0, 3.1, 0, 1.1], [0.7, 2.7, 0.2, 0.7], [-0.6, 2.8, -0.3, 0.75], [0.1, 3.9, 0.1, 0.7]],
+      pink: '#ffa6d5', lav: '#c8aaf5', canopyRep: 6, canopyFurLen: 0.2,
+      colorRule: 'list = (i + (s>0)) % 2 ? lav : pink  // i = z index, s = side sign',
+      collisionRadius: 0.6, // line 221, at [+-5.6, tree z]
+    },
+    skyClouds: { count: 26, x: [-30, 30], y: [9, 16], z: [-45, 15], // lines 91-92, random each load
+      puff2Offset: [1.5, -0.3, 0], scale1: [1, 2], scale2: [0.7, 1.3], color: '#fff2fa', rep: 5, furLen: 0.18, layers: 2 },
+  },
+  coreHouses: { // lines 77-85 + 96-100. THE original street: 6 houses, 3 per side.
+    // Order pushed into doors[]: s=-1 i=0,1,2 then s=+1 i=0,1,2.
+    // Addresses assigned in a SEPARATE loop with the same s,i order (line 97), so:
+    //   222=(-8.5,-2) 224=(-8.5,-11) 226=(-8.5,-20) 228=(8.5,-2) 230=(8.5,-11) 232=(8.5,-20)
+    // NOTE: no 234/236/238 houses exist in code; 222-232 core, then 240-254 people row.
+    body: { geo: 'rbox(4.6,3.4,5,.5)', x: 8.5, y: 1.7, z0: -2, zStep: -9, perSide: 3, rep: 5, furLen: 0.13 },
+    // body spans x[6.2,10.8] (mirrored left), z center +-2.5, gap between houses = 4
+    colors: ['#f7a8cf', '#ffc2dd', '#d9bdf5', '#f9b3d8', '#b9d8fb', '#ffbfd0'], // hcol, picked hcol[i*2+si]
+    colorByHouse: { 222: '#f7a8cf', 224: '#d9bdf5', 226: '#b9d8fb', 228: '#ffc2dd', 230: '#f9b3d8', 232: '#ffbfd0' },
+    roof: { geo: 'ConeGeometry(4,2.3,24)', y: 4.5, rep: 9, furLen: 0.14, colorRule: "i%2 ? '#c9a6ee' : '#f088bd'" },
+    doorSlab: { geo: 'rbox(.25,2.3,1.3,.11)', x: 6.12, y: 1.15, color: '#fff0f8', rep: 2, furLen: 0.05, layers: 3 },
+    knob: { x: 5.92, y: 1.1, zOffsetRule: 'z + .38*s', scale: 0.08, color: '#e86fb4' },
+    windows: { geo: 'CircleGeometry(.5,24)', ring: 'TorusGeometry(.55,.1,8,24)', x: 6.05, y: 2,
+               zOffsets: [-1.7, 1.7], rotYRule: '-s*PI/2', glass: '#cfe8ff', ringColor: '#fff' },
+    addressSign: { geo: 'PlaneGeometry(1.7,.53)', x: 6.05, y: 2.85, rotYRule: '-sd*PI/2',
+                   canvas: [256, 80], bg: '#fff3fb', border: '#e86fb4', ink: '#6b3f70', font: 'bold 30px system-ui' },
+    doorTrigger: { x: 5.6, radius: 2 }, // doors.push({x:s*5.6,z}); near if hypot(pos-door) < 2 (line 224)
+    themes: [ // lines 512-519, indexed by doors.indexOf(home) — interior decor per core house
+      { addr: '222 Soul Lane', name: 'Ms GCP Theater House', rug: '#ff8fc7', lamp: '#ffd6ec', tint: '#ff8fc7', pics: ['msgcp', 'group', 'woman'] },
+      { addr: '224 Soul Lane', name: 'Poe Podcast House', rug: '#7db4f0', lamp: '#bfe3ff', tint: '#72bdf0', pics: ['poe', 'group', 'cartoon'] },
+      { addr: '226 Soul Lane', name: 'Booboo Pink House', rug: '#ffb8de', lamp: '#fff0fa', tint: '#ffa6d5', pics: ['woman', 'cartoon', 'group'] },
+      { addr: '228 Soul Lane', name: 'Galaxy Soul House', rug: '#8e6fd8', lamp: '#c8aaf5', tint: '#8e6fd8', pics: ['group', 'msgcp', 'poe'] },
+      { addr: '230 Soul Lane', name: 'Mint Soul House', rug: '#7fd8c9', lamp: '#d8fff4', tint: '#5fc9b8', pics: ['cartoon', 'woman', 'msgcp'] },
+      { addr: '232 Soul Lane', name: 'Sunset Soul House', rug: '#ffb37d', lamp: '#ffe3c2', tint: '#ff9e7d', pics: ['woman', 'poe', 'group'] },
+    ],
+  },
+  peopleHouses: { // lines 4406-4656 additive layer: 8 houses closing both ends of the block.
+    // Full verbatim HOUSES data (incl. Stripe buy links) is exported as PINK_PEOPLE_HOUSES below.
+    // Row A z=-34 facing +z (north:0): 240 Mendie x-13.5, 242 Honey Blossom x-4.5, 244 Blackbunny x4.5, 246 Drippy x13.5
+    // Row B z=15 facing -z (north:1, rotY=PI): 248 Spike Pink Poison x-13.5, 250 Jester x-4.5, 252 Listen x4.5, 254 Tag x13.5
+    // x spacing 9, same rhythm as core z spacing 9.
+    body: { geo: 'BoxGeometry(7.2,3.8,4.6)', y: 1.9 },
+    roof: { geo: 'ConeGeometry(3.9,2.2,24)', y: 4.9, scale: [1, 1, 0.68] },
+    trim: { geo: 'BoxGeometry(7.5,.28,4.9)', y: 3.85, color: '#fff3fb' },
+    door: { geo: 'BoxGeometry(.98,2.05,.14)', pos: [0, 1.03, 2.34], color: '#fff0f8',
+            knob: { r: 0.09, pos: [0.34, 1.05, 2.46], color: '#e86fb4' },
+            numberPlate: { geo: 'PlaneGeometry(.8,.4)', pos: [0, 1.62, 2.42] } },
+    windows: { x: [-3.15, 3.15], y: 2.72, z: 2.32, r: 0.42, ringR: 0.46, ringTube: 0.07 },
+    sign: { geo: 'PlaneGeometry(4.7,.46)', pos: [0, 3.56, 2.36] },
+    path: { geo: 'BoxGeometry(1.25,.07,2.6)', pos: [0, 0.05, 3.6], color: '#ffd6ec' },
+    mailbox: { groupPos: [3.35, 0, 4.3], post: 'CylinderGeometry(.06,.06,1.05,8) y=.52 #8a6a4a',
+               box: 'BoxGeometry(.72,.42,.5) y=1.22 #e86fb4', lid: 'BoxGeometry(.76,.1,.54) y=1.47 #fff3fb',
+               nameSign: 'PlaneGeometry(1.95,.48) y=1.98 DoubleSide' },
+    sidePuffs: { x: [-4.0, 4.0], trunk: 'CylinderGeometry(.09,.13,1.1,8) y=.55 z=.4 #d9a7c0',
+                 puff: 'SphereGeometry(.58,16,12) y=1.45 z=.4, color hi%2?#c8aaf5:#ffa6d5' },
+    pictureSpots: [[-2.7, 1.6], [-1.35, 1.6], [1.35, 1.6], [2.7, 1.6], [0, 2.88]], // PIC_POS keychain plushie purse bookbag set(top)
+    picture: { w: 1.16, h: 1.32, topW: 1.02, topH: 1.02, framePad: 0.14, frameDepth: 0.08, z: 2.34, picZ: 2.4,
+               label: 'PlaneGeometry(1.18,.3) y=py-ph/2-.24 z=2.4' },
+    streetEnds: [ // lines 4432-4436, [w,h,d,color,x,y,z]
+      [33, 0.12, 2.6, '#fff0f8', 0, 0.03, -30.4], [33, 0.12, 2.6, '#fff0f8', 0, 0.03, 11.4],
+      [9, 0.1, 3, '#f5b4d5', 0, 0.02, -32], [33, 0.1, 1.6, '#c5ecc9', 0, 0.01, -37.6],
+      [33, 0.1, 1.6, '#c5ecc9', 0, 0.01, 18.6],
+    ],
+    assetBase: '../assets/', rawBase: 'https://raw.githubusercontent.com/uncommonpope-png/soul-economy/main/assets/',
+    characterRoutes: { // lines 4534-4549, 4616-4650
+      lanes: [-3.5, -2.6, -1.7, -0.8, 0.1, 2.7, 3.5, -3.05], // LANES[hi]
+      frontZ: 'north ? 11.1 : -30.1', farZ: 'north ? -29.5 : 10.5',
+      route: '[[H.x,frontZ],[lane,frontZ],[lane,farZ],[lane,frontZ],[H.x,frontZ]]',
+      speed: '.55 + hi*.045', arriveRadius: 0.18, pauseAtWp13: '2.5 + (house % 5) s',
+      talkRadius: 3.3, talkFor: 4.4, cooldown: 14, nextTalk: '16 + rand*10',
+      glb: "assets/people/<slug>.glb, scaled to H.height, grounded by bbox min.y; Walk timeScale 1.1",
+    },
+  },
+  interior: { // lines 102-162: ONE shared cloud room behind every core door (inn group, hidden outside)
+    room: { w: 14, d: 16, h: 7 }, // walls z=+-8 (14x7), x=+-7 (16x7), ceiling y=7, floor fuzz rbox(14,.2,16,.08) y=-.14 #efb9dc
+    wallColors: { back: '#e9b8e0', front: '#f4bddd', sides: '#f7c4e2', emissive: '#6a3458' },
+    rug: { geo: 'CylinderGeometry(3.3,3.3,.08,40)', pos: [0, 0, -1.3], color: '#fff0fa' },
+    screen: { geo: 'PlaneGeometry(7,3.94)', pos: [0, 3, -7.9] },
+    sofa: { geo: "rbox(4.2,.7,1.7,.34)", pos: [0, 0.5, 1], color: '#f792c6' },
+    exitDoor: { geo: 'rbox(1.6,2.8,.2,.09)', pos: [3.5, 1.4, 7.9], color: '#c9a6ee', knob: [3, 1.3, 7.75] },
+    lights: [[0xffc6ec, 0.45, 14, -5, 3.5, -1], [0xfff1d6, 0.35, 16, 4, 5.5, 3], [0xbfe3ff, 0.25, 14, 0, 3, -5]],
+    bounds: { x: [-5.6, 5.6], z: [-6.5, 7.2] }, // line 217
+    sofaCollision: { center: [0, 1.3], rx: 3, rz: 1.5 }, // ellipse push-out, line 218
+    sitTrigger: { center: [0, 0.8], radius: 3.6 }, exitTrigger: { center: [3.5, 7.2], radius: 1.8 }, // line 223
+    seatCam: { pos: [0, 2.3, 2], lerp: '1 - .005^dt', yawClamp: [-1.3, 1.3] }, // line 226
+  },
+  movement: { // lines 164, 196-231. This is the feel Pope wants preserved in CPL.
+    spawn: { pos: [0, 1.7, 6], yaw: 0, pitch: 0 }, // yaw 0 faces -z, down the street toward 222/228
+    eyeHeight: 1.7, // pos.y never changes outside seat cam; no jump, no gravity, no run in original
+    speed: 4.2, // units/sec, line 215: l = max(1,hypot(f,s))/(4.2*dt); f/=l; s/=l
+    dtCap: 0.05,
+    keys: 'W/ArrowUp fwd, S/ArrowDown back, D right, A left; ArrowLeft/Right turn yaw at 2 rad/s (line 214); E or Enter = act()',
+    dragLook: { yawPerPx: 0.005, pitchPerPx: 0.004, pitchClamp: [-0.7, 0.7] }, // line 203, note +pitch on drag down
+    joystick: { // lines 205-209 + CSS lines 16-17: #joy 116px circle left18 bottom22, #knob 46px
+      sizePx: 116, knobPx: 46, divisorPx: 45, knobTravelPx: 34,
+      math: 'x=(cx-cx0)/45 y=(cy-cy0)/45; l=max(1,hypot); jx=x/l jy=y/l; f includes -jy, s includes +jx',
+    },
+    stepMath: 'pos.x += -sin(yaw)*f + cos(yaw)*s;  pos.z += -cos(yaw)*f - sin(yaw)*s  (f,s already scaled by 4.2*dt)',
+    outsideBounds: { x: [-5.6, 5.6], z: [-28, 9] }, // line 220 — THE SEAM: see notes
+    insideBounds: { x: [-5.6, 5.6], z: [-6.5, 7.2] },
+    treeCollision: { centers: 'x=+-5.6, z=[2.5,-6.5,-15.5,-24.5]', radius: 0.6 },
+    // No house-body collision: x clamp 5.6 < door slab 6.12 < body face 6.2 keeps you out.
+    travel: { fadeMs: 380, fadeColor: '#ffd9ef', // lines 25, 170
+      enter: 'pos.set(3.5,1.7,6); yaw=.35; pitch=0; inside=true',
+      exit: 's=sign(home.x); pos.set(home.x - s*1.4, 1.7, home.z); yaw=s*PI/2; pitch=0',
+      sit: 'seat=true; yaw=0; pitch=.08', stand: 'pos.set(0,1.7,-1); yaw=PI; pitch=0' },
+    resizeFov: { // lines 166-168
+      seated: 'max(55, 2*atan(.45/aspect)*180/PI)', walking: 'max(68, 2*atan(.42/aspect)*180/PI)',
+      seatedCatalogViewOffset: 'setViewOffset(w,h,0,h*.17,w,h)' },
+    camera: "cam.position.copy(pos) walking; cam.rotation.set(pitch,yaw,0,'YXZ')",
+  },
+  neighborsProcedural: { // lines 560-651, lightweight figures (comment says until GLB custody cleared)
+    person: 'torso Cylinder(.24,.34,.85,12) y.95; head Sphere(.27) y1.72; hair Sphere(.29) y1.82 z-.05 scale(1,.82,1); arms Cylinder(.07,.07,.62) x+-.36 y1.15; legs Cylinder(.09,.09,.62) x+-.14 y.32 #5b4a7a',
+    mower: { colors: ['#ff8fc7', '#8a5a3b', '#2b1a2e'], pos: [-4.6, 0, -6], path: 'z=-6+sin(t*.45)*3.2' },
+    waterer: { colors: ['#7db4f0', '#c98a5e', '#f2d38a'], pos: [4.8, 0, -11], rotY: -0.6 },
+    sweeper: { colors: ['#c8aaf5', '#6b4226', '#1d1420'], pos: [5.2, 0, -2], rotY: 'PI/2' },
+    walker: { colors: ['#ffd6ec', '#8a5a3b', '#3a2438'], pos: [1.8, 0, 4], path: 'z=4-((t*.55)%26), rotY=PI' },
+    resident: { colors: ['#ff6fb5', '#7a4a2e', '#201420'], pos: [-3.4, 0, 2.6], rotY: 0.7, inside: true },
+  },
+  papaAGM: { // lines 4286-4401
+    glb: ['https://raw.githubusercontent.com/uncommonpope-png/soul-economy/master/assets/papa-agm/pin-rigged.glb',
+          'https://uncommonpope-png.github.io/soul-economy/assets/papa-agm/pin-rigged.glb'],
+    // NOTE first URL says master, people layer says main; repo default that served live = main (raw main == live bytes).
+    scale: 0.95, x: 0.9, zStart: 1, zMin: -16, zMax: 3, speed: 0.85, walkTimeScale: 1.15,
+    talkRadius: 3.4, talkFor: 4.2, nextTalk: '9 + rand*5', bubbleY: 2.25,
+  },
+};
+
+// Verbatim HOUSES array from line 4413 (240-254, incl. product buy links). Do not hand-edit.
+const PINK_PEOPLE_HOUSES = [
+ {
+  "house": 240,
+  "name": "Mendie",
+  "desc": "Split-Pigtails Doll",
+  "slug": "1-split-pigtails-doll",
+  "height": 1.35,
+  "color": "#f7a8cf",
+  "roof": "#8e6fd8",
+  "x": -13.5,
+  "z": -34,
+  "north": 0,
+  "products": [
+   {
+    "piece": "Keychain",
+    "price": 100,
+    "name": "Betty Plush \u2014 Mendie Keychain",
+    "buy": "https://buy.stripe.com/6oUaEX4pqboTfzzga9fnP2B?client_reference_id=BP-240-MENDIE-KEYCHAIN",
+    "sku": "BP-240-MENDIE-KEYCHAIN",
+    "img": "mendie-keychain.jpg",
+    "collectionPhoto": false
+   },
+   {
+    "piece": "Plushie",
+    "price": 400,
+    "name": "Betty Plush \u2014 Mendie Plushie",
+    "buy": "https://buy.stripe.com/dRm4gz7BCeB5bjj4rrfnP2C?client_reference_id=BP-240-MENDIE-PLUSHIE",
+    "sku": "BP-240-MENDIE-PLUSHIE",
+    "img": "mendie-plushie.jpg",
+    "collectionPhoto": false
+   },
+   {
+    "piece": "Purse",
+    "price": 800,
+    "name": "Betty Plush \u2014 Mendie Purse",
+    "buy": "https://buy.stripe.com/7sY14n09a2Sn8778HHfnP2D?client_reference_id=BP-240-MENDIE-PURSE",
+    "sku": "BP-240-MENDIE-PURSE",
+    "img": "mendie-purse.jpg",
+    "collectionPhoto": false
+   },
+   {
+    "piece": "Book Bag",
+    "price": 650,
+    "name": "Betty Plush \u2014 Mendie Book bag",
+    "buy": "https://buy.stripe.com/5kQaEX9JK1Ojaff6zzfnO1Z?client_reference_id=BP-240-MENDIE-BOOKBAG",
+    "sku": "BP-240-MENDIE-BOOKBAG",
+    "img": "mendie-book-bag.jpg",
+    "collectionPhoto": false
+   },
+   {
+    "piece": "Full Soul Collection Set",
+    "price": 1950,
+    "name": "Betty Plush \u2014 Mendie Full Soul Collection Set",
+    "buy": "https://buy.stripe.com/fZuaEXaNO3Wrdrr8HHfnP2E?client_reference_id=BP-240-MENDIE-SET",
+    "sku": "BP-240-MENDIE-SET",
+    "img": "mendie-set.jpg",
+    "collectionPhoto": false
+   }
+  ]
+ },
+ {
+  "house": 242,
+  "name": "Honey Blossom",
+  "desc": "Blonde Bob Doll",
+  "slug": "2-blonde-bob-doll",
+  "height": 1.45,
+  "color": "#ffe3a8",
+  "roof": "#f088bd",
+  "x": -4.5,
+  "z": -34,
+  "north": 0,
+  "products": [
+   {
+    "piece": "Keychain",
+    "price": 100,
+    "name": "Betty Plush \u2014 Honey Blossom Keychain",
+    "buy": "https://buy.stripe.com/9B68wPe003Wrbjj0bbfnQ0l?client_reference_id=BP-242-HONEYBLOSSOM-KEYCHAIN",
+    "sku": "BP-242-HONEYBLOSSOM-KEYCHAIN",
+    "img": "honey-blossom-keychain.jpg",
+    "collectionPhoto": false
+   },
+   {
+    "piece": "Plushie",
+    "price": 400,
+    "name": "Betty Plush \u2014 Honey Blossom Plushie",
+    "buy": "https://buy.stripe.com/00w9AT4pqeB5877aPPfnQ0m?client_reference_id=BP-242-HONEYBLOSSOM-PLUSHIE",
+    "sku": "BP-242-HONEYBLOSSOM-PLUSHIE",
+    "img": "honey-blossom-plushie.jpg",
+    "collectionPhoto": false
+   },
+   {
+    "piece": "Purse",
+    "price": 800,
+    "name": "Betty Plush \u2014 Honey Blossom Purse",
+    "buy": "https://buy.stripe.com/3cIcN54pqgJd4UVaPPfnQ0n?client_reference_id=BP-242-HONEYBLOSSOM-PURSE",
+    "sku": "BP-242-HONEYBLOSSOM-PURSE",
+    "img": "honey-blossom-purse.jpg",
+    "collectionPhoto": false
+   },
+   {
+    "piece": "Book Bag",
+    "price": 650,
+    "name": "Betty Plush \u2014 Honey Blossom Book Bag",
+    "buy": "https://buy.stripe.com/8x27sL7BC0Kf877e21fnQ0o?client_reference_id=BP-242-HONEYBLOSSOM-BOOKBAG",
+    "sku": "BP-242-HONEYBLOSSOM-BOOKBAG",
+    "img": "honey-blossom-book-bag.jpg",
+    "collectionPhoto": false
+   },
+   {
+    "piece": "Full Soul Collection Set",
+    "price": 1950,
+    "name": "Betty Plush \u2014 Honey Blossom Full Soul Collection Set",
+    "buy": "https://buy.stripe.com/aFa28raNOdx19bbbTTfnQ0p?client_reference_id=BP-242-HONEYBLOSSOM-SET",
+    "sku": "BP-242-HONEYBLOSSOM-SET",
+    "img": "honey-blossom-set.jpg",
+    "collectionPhoto": false
+   }
+  ]
+ },
+ {
+  "house": 244,
+  "name": "Blackbunny",
+  "desc": "Black Hood Bunny",
+  "slug": "3-black-hood-bunny",
+  "height": 1.6,
+  "color": "#b9a8d8",
+  "roof": "#3b2a4d",
+  "x": 4.5,
+  "z": -34,
+  "north": 0,
+  "products": [
+   {
+    "piece": "Keychain",
+    "price": 100,
+    "name": "Betty Plush \u2014 Black Bunny Keychain",
+    "buy": "https://buy.stripe.com/14AdR93lm0KfgDD8HHfnP36?client_reference_id=BP-244-BLACKBUNNY-KEYCHAIN",
+    "sku": "BP-244-BLACKBUNNY-KEYCHAIN",
+    "img": "collection-blackbunny.jpg",
+    "collectionPhoto": true
+   },
+   {
+    "piece": "Plushie",
+    "price": 400,
+    "name": "Betty Plush \u2014 Black Bunny Plushie",
+    "buy": "https://buy.stripe.com/28EdR909a64z733cXXfnP37?client_reference_id=BP-244-BLACKBUNNY-PLUSHIE",
+    "sku": "BP-244-BLACKBUNNY-PLUSHIE",
+    "img": "collection-blackbunny.jpg",
+    "collectionPhoto": true
+   },
+   {
+    "piece": "Purse",
+    "price": 800,
+    "name": "Betty Plush \u2014 Black Bunny Purse",
+    "buy": "https://buy.stripe.com/bJefZh4pq78Dcnn8HHfnP38?client_reference_id=BP-244-BLACKBUNNY-PURSE",
+    "sku": "BP-244-BLACKBUNNY-PURSE",
+    "img": "collection-blackbunny.jpg",
+    "collectionPhoto": true
+   },
+   {
+    "piece": "Book Bag",
+    "price": 650,
+    "name": "Betty Plush \u2014 Black Bunny Book Bag",
+    "buy": "https://buy.stripe.com/14A3cvcVWakP9bb3nnfnP39?client_reference_id=BP-244-BLACKBUNNY-BOOKBAG",
+    "sku": "BP-244-BLACKBUNNY-BOOKBAG",
+    "img": "collection-blackbunny.jpg",
+    "collectionPhoto": true
+   },
+   {
+    "piece": "Full Soul Collection Set",
+    "price": 1950,
+    "name": "Betty Plush \u2014 Black Bunny Full Soul Collection Set",
+    "buy": "https://buy.stripe.com/aFa8wP9JK2SnfzzbTTfnP3a?client_reference_id=BP-244-BLACKBUNNY-SET",
+    "sku": "BP-244-BLACKBUNNY-SET",
+    "img": "collection-blackbunny.jpg",
+    "collectionPhoto": true
+   }
+  ]
+ },
+ {
+  "house": 246,
+  "name": "Drippy",
+  "desc": "Pink Tentacle Eye",
+  "slug": "4-pink-tentacle-eye",
+  "height": 1.8,
+  "color": "#ffb8de",
+  "roof": "#5fc9b8",
+  "x": 13.5,
+  "z": -34,
+  "north": 0,
+  "products": [
+   {
+    "piece": "Keychain",
+    "price": 100,
+    "name": "Betty Plush \u2014 Drippy Keychain",
+    "buy": "https://buy.stripe.com/7sY6oH1de0Kf5YZ8HHfnP2y?client_reference_id=BP-246-DRIPPY-KEYCHAIN",
+    "sku": "BP-246-DRIPPY-KEYCHAIN",
+    "img": "drippy-keychain.jpg",
+    "collectionPhoto": false
+   },
+   {
+    "piece": "Plushie",
+    "price": 400,
+    "name": "Betty Plush \u2014 Drippy Plushie",
+    "buy": "https://buy.stripe.com/00w8wP1de8cH5YZ3nnfnP2z?client_reference_id=BP-246-DRIPPY-PLUSHIE",
+    "sku": "BP-246-DRIPPY-PLUSHIE",
+    "img": "drippy-plushie.jpg",
+    "collectionPhoto": false
+   },
+   {
+    "piece": "Purse",
+    "price": 800,
+    "name": "Betty Plush \u2014 Drippy Purse",
+    "buy": "https://buy.stripe.com/3cIfZh8FGgJdbjj3nnfnO1Q?client_reference_id=BP-246-DRIPPY-PURSE",
+    "sku": "BP-246-DRIPPY-PURSE",
+    "img": "drippy-purse.jpg",
+    "collectionPhoto": false
+   },
+   {
+    "piece": "Book Bag",
+    "price": 650,
+    "name": "Betty Plush \u2014 Drippy Book bag",
+    "buy": "https://buy.stripe.com/dRm3cvf449gL0EF6zzfnO1V?client_reference_id=BP-246-DRIPPY-BOOKBAG",
+    "sku": "BP-246-DRIPPY-BOOKBAG",
+    "img": "drippy-book-bag.jpg",
+    "collectionPhoto": false
+   },
+   {
+    "piece": "Full Soul Collection Set",
+    "price": 1950,
+    "name": "Betty Plush \u2014 Drippy Full Soul Collection Set",
+    "buy": "https://buy.stripe.com/7sY7sL8FGcsX4UV0bbfnP2A?client_reference_id=BP-246-DRIPPY-SET",
+    "sku": "BP-246-DRIPPY-SET",
+    "img": "drippy-set.jpg",
+    "collectionPhoto": false
+   }
+  ]
+ },
+ {
+  "house": 248,
+  "name": "Spike Pink Poison",
+  "desc": "Pink Liberty",
+  "slug": "5-pink-liberty",
+  "height": 1.75,
+  "color": "#ff9fce",
+  "roof": "#e84a7a",
+  "x": -13.5,
+  "z": 15,
+  "north": 1,
+  "products": [
+   {
+    "piece": "Keychain",
+    "price": 100,
+    "name": "Betty Plush \u2014 Spike Pink Poison Keychain",
+    "buy": "https://buy.stripe.com/dRm4gz1decsXfzze21fnP2M?client_reference_id=BP-248-SPIKE-KEYCHAIN",
+    "sku": "BP-248-SPIKE-KEYCHAIN",
+    "img": "collection-spike.jpg",
+    "collectionPhoto": true
+   },
+   {
+    "piece": "Plushie",
+    "price": 400,
+    "name": "Betty Plush \u2014 Spike Pink Poison Plushie",
+    "buy": "https://buy.stripe.com/bJebJ13lmgJdevv8HHfnP2N?client_reference_id=BP-248-SPIKE-PLUSHIE",
+    "sku": "BP-248-SPIKE-PLUSHIE",
+    "img": "collection-spike.jpg",
+    "collectionPhoto": true
+   },
+   {
+    "piece": "Purse",
+    "price": 800,
+    "name": "Betty Plush \u2014 Spike Pink Poison Purse",
+    "buy": "https://buy.stripe.com/4gMdR909aeB5fzz0bbfnP2O?client_reference_id=BP-248-SPIKE-PURSE",
+    "sku": "BP-248-SPIKE-PURSE",
+    "img": "collection-spike.jpg",
+    "collectionPhoto": true
+   },
+   {
+    "piece": "Book Bag",
+    "price": 650,
+    "name": "Betty Plush \u2014 Spike Pink Poison Book Bag",
+    "buy": "https://buy.stripe.com/fZu14n5tu1Oj877e21fnP2P?client_reference_id=BP-248-SPIKE-BOOKBAG",
+    "sku": "BP-248-SPIKE-BOOKBAG",
+    "img": "collection-spike.jpg",
+    "collectionPhoto": true
+   },
+   {
+    "piece": "Full Soul Collection Set",
+    "price": 1950,
+    "name": "Betty Plush \u2014 Spike Pink Poison Full Soul Collection Set",
+    "buy": "https://buy.stripe.com/eVq5kDf4478D1IJ8HHfnP2Q?client_reference_id=BP-248-SPIKE-SET",
+    "sku": "BP-248-SPIKE-SET",
+    "img": "collection-spike.jpg",
+    "collectionPhoto": true
+   }
+  ]
+ },
+ {
+  "house": 250,
+  "name": "Jester",
+  "desc": "Screaming Buns",
+  "slug": "6-screaming-buns",
+  "height": 1.65,
+  "color": "#ffc2dd",
+  "roof": "#7db4f0",
+  "x": -4.5,
+  "z": 15,
+  "north": 1,
+  "products": [
+   {
+    "piece": "Keychain",
+    "price": 100,
+    "name": "Betty Plush \u2014 Red - Blue Jester Keychain",
+    "buy": "https://buy.stripe.com/6oUdR91de2Sn5YZe21fnP2W?client_reference_id=BP-250-JESTER-KEYCHAIN",
+    "sku": "BP-250-JESTER-KEYCHAIN",
+    "img": "collection-jester.jpg",
+    "collectionPhoto": true
+   },
+   {
+    "piece": "Plushie",
+    "price": 400,
+    "name": "Betty Plush \u2014 Red - Blue Jester Plushie",
+    "buy": "https://buy.stripe.com/dRm9ATg88fF9bjje21fnP2X?client_reference_id=BP-250-JESTER-PLUSHIE",
+    "sku": "BP-250-JESTER-PLUSHIE",
+    "img": "collection-jester.jpg",
+    "collectionPhoto": true
+   },
+   {
+    "piece": "Purse",
+    "price": 800,
+    "name": "Betty Plush \u2014 Red - Blue Jester Purse",
+    "buy": "https://buy.stripe.com/fZudR92hiboT9bb1fffnP2Y?client_reference_id=BP-250-JESTER-PURSE",
+    "sku": "BP-250-JESTER-PURSE",
+    "img": "collection-jester.jpg",
+    "collectionPhoto": true
+   },
+   {
+    "piece": "Book Bag",
+    "price": 650,
+    "name": "Betty Plush \u2014 Red - Blue Jester Book Bag",
+    "buy": "https://buy.stripe.com/3cI3cv3lmcsX4UV8HHfnP2Z?client_reference_id=BP-250-JESTER-BOOKBAG",
+    "sku": "BP-250-JESTER-BOOKBAG",
+    "img": "collection-jester.jpg",
+    "collectionPhoto": true
+   },
+   {
+    "piece": "Full Soul Collection Set",
+    "price": 1950,
+    "name": "Betty Plush \u2014 Red - Blue Jester Full Soul Collection Set",
+    "buy": "https://buy.stripe.com/5kQ8wPbRS8cH7334rrfnP30?client_reference_id=BP-250-JESTER-SET",
+    "sku": "BP-250-JESTER-SET",
+    "img": "collection-jester.jpg",
+    "collectionPhoto": true
+   }
+  ]
+ },
+ {
+  "house": 252,
+  "name": "Listen",
+  "desc": "Afro Puffs Headphones",
+  "slug": "7-afro-puffs-headphones",
+  "height": 1.7,
+  "color": "#d9bdf5",
+  "roof": "#ff8fc7",
+  "x": 4.5,
+  "z": 15,
+  "north": 1,
+  "products": [
+   {
+    "piece": "Keychain",
+    "price": 100,
+    "name": "Betty Plush \u2014 Listen Keychain",
+    "buy": "https://buy.stripe.com/eVq9ATaNOakP4UV6zzfnP2H?client_reference_id=BP-252-LISTEN-KEYCHAIN",
+    "sku": "BP-252-LISTEN-KEYCHAIN",
+    "img": "listen-keychain.jpg",
+    "collectionPhoto": false
+   },
+   {
+    "piece": "Plushie",
+    "price": 400,
+    "name": "Betty Plush \u2014 Listen Plushie",
+    "buy": "https://buy.stripe.com/9B69AT9JKgJdcnn2jjfnP2I?client_reference_id=BP-252-LISTEN-PLUSHIE",
+    "sku": "BP-252-LISTEN-PLUSHIE",
+    "img": "listen-plushie.jpg",
+    "collectionPhoto": false
+   },
+   {
+    "piece": "Purse",
+    "price": 800,
+    "name": "Betty Plush \u2014 Listen Purse",
+    "buy": "https://buy.stripe.com/dRmfZh6xygJd8775vvfnO3y?client_reference_id=BP-252-LISTEN-PURSE",
+    "sku": "BP-252-LISTEN-PURSE",
+    "img": "listen-purse.jpg",
+    "collectionPhoto": false
+   },
+   {
+    "piece": "Book Bag",
+    "price": 650,
+    "name": "Betty Plush \u2014 Listen Book Bag",
+    "buy": "https://buy.stripe.com/cNi14n1de78D0EF3nnfnP2J?client_reference_id=BP-252-LISTEN-BOOKBAG",
+    "sku": "BP-252-LISTEN-BOOKBAG",
+    "img": "listen-book-bag.jpg",
+    "collectionPhoto": false
+   },
+   {
+    "piece": "Full Soul Collection Set",
+    "price": 1950,
+    "name": "Betty Plush \u2014 Listen Full Soul Collection Set",
+    "buy": "https://buy.stripe.com/9B614n5tuboTgDDaPPfnP2K?client_reference_id=BP-252-LISTEN-SET",
+    "sku": "BP-252-LISTEN-SET",
+    "img": "listen-set.jpg",
+    "collectionPhoto": false
+   }
+  ]
+ },
+ {
+  "house": 254,
+  "name": "Tag",
+  "desc": "Graffiti Girl",
+  "slug": "8-graffiti-girl",
+  "height": 1.7,
+  "color": "#b9d8fb",
+  "roof": "#c8aaf5",
+  "x": 13.5,
+  "z": 15,
+  "north": 1,
+  "products": [
+   {
+    "piece": "Keychain",
+    "price": 100,
+    "name": "Betty Plush \u2014 Tag Keychain",
+    "buy": "https://buy.stripe.com/3cIfZh7BCeB5evv5vvfnQ2h?client_reference_id=BP-254-TAG-KEYCHAIN",
+    "sku": "BP-254-TAG-KEYCHAIN",
+    "img": "tag-keychain.jpg",
+    "collectionPhoto": false
+   },
+   {
+    "piece": "Plushie",
+    "price": 400,
+    "name": "Betty Plush \u2014 Tag Plushie",
+    "buy": "https://buy.stripe.com/aFaeVdf44akP4UV7DDfnQ2i?client_reference_id=BP-254-TAG-PLUSHIE",
+    "sku": "BP-254-TAG-PLUSHIE",
+    "img": "tag-plushie.jpg",
+    "collectionPhoto": false
+   },
+   {
+    "piece": "Purse",
+    "price": 800,
+    "name": "Betty Plush \u2014 Tag Purse",
+    "buy": "https://buy.stripe.com/14AdR9f44csX9bb0bbfnQ2j?client_reference_id=BP-254-TAG-PURSE",
+    "sku": "BP-254-TAG-PURSE",
+    "img": "tag-purse.jpg",
+    "collectionPhoto": false
+   },
+   {
+    "piece": "Book Bag",
+    "price": 650,
+    "name": "Betty Plush \u2014 Tag Book Bag",
+    "buy": "https://buy.stripe.com/6oU5kD7BC3Wr2MN5vvfnQ2k?client_reference_id=BP-254-TAG-BOOKBAG",
+    "sku": "BP-254-TAG-BOOKBAG",
+    "img": "tag-book-bag.jpg",
+    "collectionPhoto": false
+   },
+   {
+    "piece": "Full Soul Collection Set",
+    "price": 1950,
+    "name": "Betty Plush \u2014 Tag Full Soul Collection Set",
+    "buy": "https://buy.stripe.com/bJe9AT6xyeB5cnne21fnQ2l?client_reference_id=BP-254-TAG-SET",
+    "sku": "BP-254-TAG-SET",
+    "img": "tag-set.jpg",
+    "collectionPhoto": false
+   }
+  ]
+ }
+];
+
+// ---------- verbatim helpers (lines 52-72) ----------
+function makeHelpers(T) {
+  const V = (x, y, z) => new T.Vector3(x, y, z);
+  function paint(w, h, fn) { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); fn(g, w, h); const t = new T.CanvasTexture(c); t.c = g; return t; }
+  function grad(g, w, h, cols) { const l = g.createLinearGradient(0, 0, 0, h); cols.forEach((c, i) => l.addColorStop(i / (cols.length - 1), c)); g.fillStyle = l; g.fillRect(0, 0, w, h); }
+  const fur = paint(128, 128, (g, w, h) => { g.fillStyle = '#000'; g.fillRect(0, 0, w, h); for (let i = 0; i < 2600; i++) { const v = 90 + Math.random() * 165 | 0; g.fillStyle = `rgb(${v},${v},${v})`; g.fillRect(Math.random() * w, Math.random() * h, 2, 2); } });
+  // Shell fur: a solid core plus thin see-through layers pushed out along the normals (line 57)
+  function fuzz(group, geo, color, list, rep = 4, len = .12, layers = 4) {
+    const d = new T.Object3D();
+    for (let i = 0; i <= layers; i++) {
+      const m = new T.MeshLambertMaterial({ color: new T.Color(color).lerp(new T.Color('#fff'), i * .07), emissive: new T.Color(color).multiplyScalar(.18) });
+      if (i) { const t = fur.clone(); t.needsUpdate = true; t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(rep, rep); m.alphaMap = t; m.alphaTest = .25 + i * .1;
+        const o = (len * i / layers).toFixed(4); m.onBeforeCompile = s => { s.vertexShader = s.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>\ntransformed+=normalize(normal)*${o};`); }; m.customProgramCacheKey = () => 'f' + o; }
+      const im = new T.InstancedMesh(geo, m, list.length); im.frustumCulled = false;
+      list.forEach((p, k) => { d.position.set(p[0], p[1], p[2]); d.scale.set(p[3] || 1, p[4] || p[3] || 1, p[5] || p[3] || 1); d.rotation.set(0, p[6] || 0, p[7] || 0); d.updateMatrix(); im.setMatrixAt(k, d.matrix); });
+      group.add(im); }
+  }
+  function rbox(w, h, d, r) { const g = new T.BoxGeometry(w, h, d, 8, 8, 8), p = g.attributes.position, n = g.attributes.normal, H = V(w / 2 - r, h / 2 - r, d / 2 - r), v = V(), c = V();
+    for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); c.copy(v).clamp(H.clone().negate(), H); v.sub(c).normalize(); n.setXYZ(i, v.x, v.y, v.z); v.multiplyScalar(r).add(c); p.setXYZ(i, v.x, v.y, v.z); } return g; }
+  function flat(group, geo, mat, x, y, z, ry = 0) { const m = new T.Mesh(geo, mat); m.position.set(x, y, z); m.rotation.y = ry; group.add(m); return m; }
+  const glow = c => new T.MeshBasicMaterial({ color: c });
+  const ball = new T.SphereGeometry(1, 18, 14), rnd = (a, b) => a + Math.random() * (b - a);
+  return { V, paint, grad, fur, fuzz, rbox, flat, glow, ball, rnd };
+}
+
+// ---------- street + core houses, verbatim lines 54, 74-100 ----------
+function buildPinkStreet(T) {
+  const { paint, grad, fuzz, rbox, flat, glow, ball, rnd } = makeHelpers(T);
+  const out = new T.Group(); out.name = 'PinkCloudStreet';
+  const skyOut = paint(16, 256, (g, w, h) => grad(g, w, h, ['#a9d4ff', '#d9d4ff', '#ffd6ec'])); // line 54
+  // Street
+  const ground = (g, c, w, d, y) => fuzz(g, rbox(w, .2, d, .08), c, [[0, y, -9]], w * 1.6, .07, 3);
+  ground(out, '#c5ecc9', 60, 56, -.22); ground(out, '#f5b4d5', 9, 44, -.14);
+  const doors = [], hcol = ['#f7a8cf', '#ffc2dd', '#d9bdf5', '#f9b3d8', '#b9d8fb', '#ffbfd0'];
+  const hg = rbox(4.6, 3.4, 5, .5), roof = new T.ConeGeometry(4, 2.3, 24), dg = rbox(.25, 2.3, 1.3, .11);
+  [-1, 1].forEach((s, si) => [0, 1, 2].forEach(i => { const x = s * 8.5, z = -2 - i * 9, c = hcol[i * 2 + si];
+    fuzz(out, hg, c, [[x, 1.7, z]], 5, .13);
+    fuzz(out, roof, i % 2 ? '#c9a6ee' : '#f088bd', [[x, 4.5, z]], 9, .14);
+    fuzz(out, dg, '#fff0f8', [[s * 6.12, 1.15, z]], 2, .05, 3);
+    flat(out, ball, glow('#e86fb4'), s * 5.92, 1.1, z + .38 * s).scale.setScalar(.08);
+    [-1.7, 1.7].forEach(k => { const w = flat(out, new T.CircleGeometry(.5, 24), glow('#cfe8ff'), s * 6.05, 2, z + k, -s * Math.PI / 2); flat(w, new T.TorusGeometry(.55, .1, 8, 24), glow('#fff'), 0, 0, 0); });
+    doors.push({ x: s * 5.6, z }); }));
+  const trunks = [], pink = [], lav = [];
+  [-1, 1].forEach(s => [2.5, -6.5, -15.5, -24.5].forEach((z, i) => { const x = s * 5.6, list = (i + (s > 0)) % 2 ? lav : pink; trunks.push([x, 1.2, z]);
+    [[0, 3.1, 0, 1.1], [.7, 2.7, .2, .7], [-.6, 2.8, -.3, .75], [.1, 3.9, .1, .7]].forEach(a => list.push([x + a[0], a[1], z + a[2], a[3]])); }));
+  fuzz(out, new T.CylinderGeometry(.14, .22, 2.4, 10), '#d9a7c0', trunks, 2, .05, 2);
+  fuzz(out, ball, '#ffa6d5', pink, 6, .2); fuzz(out, ball, '#c8aaf5', lav, 6, .2);
+  const sky = []; for (let i = 0; i < 26; i++) { const x = rnd(-30, 30), y = rnd(9, 16), z = rnd(-45, 15); sky.push([x, y, z, rnd(1, 2)], [x + 1.5, y - .3, z, rnd(.7, 1.3)]); }
+  fuzz(out, ball, '#fff2fa', sky, 5, .18, 2);
+  // House addresses
+  const addr = ['222 Soul Lane', '224 Soul Lane', '226 Soul Lane', '228 Soul Lane', '230 Soul Lane', '232 Soul Lane']; let ai = 0;
+  [-1, 1].forEach(sd => [0, 1, 2].forEach(i => { const z = -2 - i * 9;
+    const t = paint(256, 80, (g, w, h) => { g.fillStyle = '#fff3fb'; g.fillRect(0, 0, w, h); g.strokeStyle = '#e86fb4'; g.lineWidth = 6; g.strokeRect(3, 3, w - 6, h - 6); g.fillStyle = '#6b3f70'; g.font = 'bold 30px system-ui'; g.textAlign = 'center'; g.fillText(addr[ai++], w / 2, 50); });
+    flat(out, new T.PlaneGeometry(1.7, .53), new T.MeshBasicMaterial({ map: t }), sd * 6.05, 2.85, z, -sd * Math.PI / 2); }));
+  doors.forEach((d, i) => { d.addr = addr[i]; d.theme = PINK_EXACT.coreHouses.themes[i]; });
+  return { out, doors, skyOut, helpers: { paint, grad, fuzz, rbox, flat, glow, ball, rnd } };
+}
+
+// ---------- people houses 240-254 shell, verbatim geometry lines 4431-4480 ----------
+// Pictures load from assetBase (default '../assets/') with raw-GitHub fallback, as in source.
+// Buy-card / raycast / GLB neighbors are NOT rebuilt here; their numbers are in PINK_EXACT.peopleHouses.
+function buildPinkPeopleHouses(T, opts = {}) {
+  const ASSET_BASE = opts.assetBase || '../assets/';
+  const RAW_BASE = 'https://raw.githubusercontent.com/uncommonpope-png/soul-economy/main/assets/';
+  const group = new T.Group(); group.name = 'PinkPeopleHouses';
+  const rayTargets = [];
+  function canvasTex(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
+    const t = new T.CanvasTexture(c); if(T.SRGBColorSpace)t.colorSpace=T.SRGBColorSpace; return t; }
+  function signTex(lines, bg, fg) { return canvasTex(512, 128, function (g, w, h) {
+    g.fillStyle = bg; g.fillRect(0, 0, w, h); g.strokeStyle = '#e86fb4'; g.lineWidth = 10; g.strokeRect(5, 5, w - 10, h - 10);
+    g.fillStyle = fg; g.textAlign = 'center';
+    if (lines.length === 1) { g.font = 'bold 54px system-ui'; g.fillText(lines[0], w / 2, 84); }
+    else { g.font = 'bold 46px system-ui'; g.fillText(lines[0], w / 2, 56); g.font = 'bold 34px system-ui'; g.fillText(lines[1], w / 2, 102); }
+  }); }
+  function labelTex(text) { return canvasTex(384, 96, function (g, w, h) {
+    g.fillStyle = '#fff3fb'; g.fillRect(0, 0, w, h); g.strokeStyle = '#e86fb4'; g.lineWidth = 6; g.strokeRect(3, 3, w - 6, h - 6);
+    g.fillStyle = '#6b3f70'; g.font = 'bold 40px system-ui'; g.textAlign = 'center'; g.fillText(text, w / 2, 63); }); }
+  function mesh(geo, mat, x, y, z, parent) { const m = new T.Mesh(geo, mat); m.position.set(x, y, z); (parent || group).add(m); return m; }
+  const lam = c => new T.MeshLambertMaterial({ color: c, emissive: new T.Color(c).multiplyScalar(.16) });
+  const basic = c => new T.MeshBasicMaterial({ color: c });
+  // sidewalks + street ends
+  mesh(new T.BoxGeometry(33, .12, 2.6), lam('#fff0f8'), 0, .03, -30.4);
+  mesh(new T.BoxGeometry(33, .12, 2.6), lam('#fff0f8'), 0, .03, 11.4);
+  mesh(new T.BoxGeometry(9, .1, 3), lam('#f5b4d5'), 0, .02, -32);
+  mesh(new T.BoxGeometry(33, .1, 1.6), lam('#c5ecc9'), 0, .01, -37.6);
+  mesh(new T.BoxGeometry(33, .1, 1.6), lam('#c5ecc9'), 0, .01, 18.6);
+  const texLoader = new T.TextureLoader(); texLoader.setCrossOrigin('anonymous');
+  const PIC_POS = [[-2.7, 1.6], [-1.35, 1.6], [1.35, 1.6], [2.7, 1.6], [0, 2.88]];
+  PINK_PEOPLE_HOUSES.forEach(function (H, hi) {
+    const hg = new T.Group(); hg.position.set(H.x, 0, H.z); hg.rotation.y = H.north ? Math.PI : 0; hg.name = 'House' + H.house; group.add(hg);
+    mesh(new T.BoxGeometry(7.2, 3.8, 4.6), lam(H.color), 0, 1.9, 0, hg);
+    const roof = mesh(new T.ConeGeometry(3.9, 2.2, 24), lam(H.roof), 0, 4.9, 0, hg); roof.scale.set(1, 1, .68);
+    mesh(new T.BoxGeometry(7.5, .28, 4.9), basic('#fff3fb'), 0, 3.85, 0, hg);
+    mesh(new T.BoxGeometry(.98, 2.05, .14), basic('#fff0f8'), 0, 1.03, 2.34, hg);
+    mesh(new T.SphereGeometry(.09, 10, 8), basic('#e86fb4'), .34, 1.05, 2.46, hg);
+    mesh(new T.PlaneGeometry(.8, .4), new T.MeshBasicMaterial({ map: labelTex(String(H.house)) }), 0, 1.62, 2.42, hg);
+    [-3.15, 3.15].forEach(function (wx) {
+      mesh(new T.CircleGeometry(.42, 24), basic('#cfe8ff'), wx, 2.72, 2.32, hg);
+      mesh(new T.TorusGeometry(.46, .07, 8, 24), basic('#fff'), wx, 2.72, 2.34, hg); });
+    mesh(new T.PlaneGeometry(4.7, .46), new T.MeshBasicMaterial({ map: signTex([H.house + ' \u2022 ' + H.name.toUpperCase()], '#fff3fb', '#6b3f70') }), 0, 3.56, 2.36, hg);
+    mesh(new T.BoxGeometry(1.25, .07, 2.6), lam('#ffd6ec'), 0, .05, 3.6, hg);
+    const mb = new T.Group(); mb.position.set(3.35, 0, 4.3); hg.add(mb);
+    mesh(new T.CylinderGeometry(.06, .06, 1.05, 8), basic('#8a6a4a'), 0, .52, 0, mb);
+    mesh(new T.BoxGeometry(.72, .42, .5), basic('#e86fb4'), 0, 1.22, 0, mb);
+    mesh(new T.BoxGeometry(.76, .1, .54), basic('#fff3fb'), 0, 1.47, 0, mb);
+    mesh(new T.PlaneGeometry(1.95, .48), new T.MeshBasicMaterial({ map: signTex([H.house + ' ' + H.name, H.desc], '#fff3fb', '#6b3f70'), side: T.DoubleSide }), 0, 1.98, 0, mb);
+    [-4.0, 4.0].forEach(function (tx) {
+      mesh(new T.CylinderGeometry(.09, .13, 1.1, 8), lam('#d9a7c0'), tx, .55, .4, hg);
+      mesh(new T.SphereGeometry(.58, 16, 12), lam(hi % 2 ? '#c8aaf5' : '#ffa6d5'), tx, 1.45, .4, hg); });
+    H.products.forEach(function (P, pi) {
+      const px = PIC_POS[pi][0], py = PIC_POS[pi][1], top = pi === 4;
+      const pw = top ? 1.02 : 1.16, ph = top ? 1.02 : 1.32;
+      const frame = mesh(new T.BoxGeometry(pw + .14, ph + .14, .08), basic(pi % 2 ? '#e86fb4' : '#d4a017'), px, py, 2.34, hg);
+      const pic = mesh(new T.PlaneGeometry(pw, ph), new T.MeshBasicMaterial({ color: '#ffd6ec' }), px, py, 2.4, hg);
+      (function (picMesh, imgName) {
+        const apply = t => { if(T.SRGBColorSpace)t.colorSpace=T.SRGBColorSpace; picMesh.material.map = t; picMesh.material.color.set('#fff'); picMesh.material.needsUpdate = true; };
+        texLoader.load(ASSET_BASE + 'people-products/' + imgName, apply, undefined, function () {
+          texLoader.load(RAW_BASE + 'people-products/' + imgName, apply); });
+      })(pic, P.img);
+      const lab = mesh(new T.PlaneGeometry(1.18, .3), new T.MeshBasicMaterial({ map: labelTex(P.piece === 'Full Soul Collection Set' ? 'Full Set $' + P.price : P.piece + ' $' + P.price) }), px, py - ph / 2 - .24, 2.4, hg);
+      const data = { house: H.house, character: H.name, desc: H.desc, piece: P.piece, price: P.price, name: P.name,
+                     buy: P.buy, sku: P.sku, img: ASSET_BASE + 'people-products/' + P.img, rawImg: RAW_BASE + 'people-products/' + P.img, collectionPhoto: P.collectionPhoto };
+      [frame, pic, lab].forEach(m => { m.userData.buyData = data; rayTargets.push(m); });
+    });
+  });
+  return { group, rayTargets };
+}
+
+// ---------- movement, verbatim math lines 164, 196-231 (DOM decoupled) ----------
+// opts: { doors, outsideBounds } — outsideBounds defaults to the EXACT original clamp.
+// CPL seam: pass wider bounds to let the player walk past z=-28 / z=9 into the next
+// street; every other number stays original. opts.onTravel(kind, state) replaces the
+// 380ms fade + tip text; state changes themselves are the original ones.
+function createPinkMovement(T, opts = {}) {
+  const clamp = T.MathUtils.clamp;
+  const doors = opts.doors || [];
+  const bounds = opts.outsideBounds || { x: [-5.6, 5.6], z: [-28, 9] };
+  const st = {
+    pos: new T.Vector3(0, 1.7, 6), yaw: 0, pitch: 0,
+    inside: false, seat: false, busy: false, near: null,
+    home: doors[0] || null, keys: {}, jx: 0, jy: 0, catalog: true,
+  };
+  function travel(fn) { // line 170, fade handled by caller via onTravel
+    st.busy = true;
+    if (opts.onTravel) opts.onTravel('fade-in', st);
+    setTimeout(() => { fn(); if (opts.onTravel) opts.onTravel('fade-out', st); st.busy = false; }, 380);
+  }
+  function act() { // lines 171-175 (movie start omitted; onSit hook instead)
+    if (st.busy || !st.near) return;
+    if (st.near === 'sit') { st.seat = true; st.yaw = 0; st.pitch = .08; st.catalog = true; if (opts.onSit) opts.onSit(st); }
+    else if (st.near === 'exit') travel(() => { st.inside = false; const s = Math.sign(st.home.x); st.pos.set(st.home.x - s * 1.4, 1.7, st.home.z); st.yaw = s * Math.PI / 2; st.pitch = 0; });
+    else { st.home = st.near; travel(() => { st.inside = true; st.pos.set(3.5, 1.7, 6); st.yaw = .35; st.pitch = 0; }); }
+  }
+  function stand() { st.seat = false; st.pos.set(0, 1.7, -1); st.yaw = Math.PI; st.pitch = 0; } // line 196
+  // input: same formulas as lines 197-209. Caller wires DOM events to these.
+  function key(code, down) { st.keys[code] = down ? 1 : 0; }
+  function dragLook(dxPx, dyPx) { st.yaw += dxPx * .005; st.pitch = Math.max(-.7, Math.min(.7, st.pitch + dyPx * .004)); }
+  function stick(clientX, clientY, rect) { // rect = joy.getBoundingClientRect()
+    let x = (clientX - rect.left - rect.width / 2) / 45, y = (clientY - rect.top - rect.height / 2) / 45,
+        l = Math.max(1, Math.hypot(x, y));
+    st.jx = x / l; st.jy = y / l;
+    return { knobX: st.jx * 34, knobY: st.jy * 34 };
+  }
+  function stickEnd() { st.jx = st.jy = 0; }
+  function step(rawDt) { // lines 212-226, minus rendering
+    const dt = Math.min(rawDt, .05), k = c => st.keys[c] ? 1 : 0;
+    if (!st.seat && !st.busy) {
+      st.yaw += (k('ArrowLeft') - k('ArrowRight')) * dt * 2;
+      let f = k('KeyW') + k('ArrowUp') - k('KeyS') - k('ArrowDown') - st.jy,
+          s = k('KeyD') - k('KeyA') + st.jx,
+          l = Math.max(1, Math.hypot(f, s)) / (4.2 * dt); f /= l; s /= l;
+      st.pos.x += -Math.sin(st.yaw) * f + Math.cos(st.yaw) * s;
+      st.pos.z += -Math.cos(st.yaw) * f - Math.sin(st.yaw) * s;
+      if (st.inside) { st.pos.x = clamp(st.pos.x, -5.6, 5.6); st.pos.z = clamp(st.pos.z, -6.5, 7.2);
+        const dx = st.pos.x / 3, dz = (st.pos.z - 1.3) / 1.5, d = Math.hypot(dx, dz);
+        if (d && d < 1) { st.pos.x = dx / d * 3; st.pos.z = 1.3 + dz / d * 1.5; } }
+      else { st.pos.x = clamp(st.pos.x, bounds.x[0], bounds.x[1]); st.pos.z = clamp(st.pos.z, bounds.z[0], bounds.z[1]);
+        for (const sx of [-5.6, 5.6]) for (const z of [2.5, -6.5, -15.5, -24.5]) {
+          const dx = st.pos.x - sx, dz = st.pos.z - z, d = Math.hypot(dx, dz);
+          if (d && d < .6) { st.pos.x = sx + dx / d * .6; st.pos.z = z + dz / d * .6; } } }
+    }
+    st.near = null;
+    if (!st.seat) { if (st.inside) { if (Math.hypot(st.pos.x - 3.5, st.pos.z - 7.2) < 1.8) st.near = 'exit';
+                                     else if (Math.hypot(st.pos.x, st.pos.z - .8) < 3.6) st.near = 'sit'; }
+      else st.near = doors.find(d => Math.hypot(st.pos.x - d.x, st.pos.z - d.z) < 2) || null; }
+    if (st.seat) st.yaw = clamp(st.yaw, -1.3, 1.3);
+    return st;
+  }
+  function applyCamera(cam, dt) { // lines 226-227
+    if (st.seat) cam.position.lerp(new T.Vector3(0, 2.3, 2), 1 - Math.pow(.005, Math.min(dt, .05)));
+    else cam.position.copy(st.pos);
+    cam.rotation.set(st.pitch, st.yaw, 0, 'YXZ');
+  }
+  function resizeFov(aspect) { // lines 166-168
+    return st.seat ? Math.max(55, 2 * Math.atan(.45 / aspect) * 180 / Math.PI)
+                   : Math.max(68, 2 * Math.atan(.42 / aspect) * 180 / Math.PI);
+  }
+  return { state: st, act, stand, key, dragLook, stick, stickEnd, step, applyCamera, resizeFov,
+           get pos() { return st.pos; }, get yaw() { return st.yaw; }, get pitch() { return st.pitch; },
+           get near() { return st.near; }, get inside() { return st.inside; } };
+}
+
+const __pinkDefault= { PINK_EXACT, PINK_PEOPLE_HOUSES, buildPinkStreet, buildPinkPeopleHouses, createPinkMovement };
+
+const __pink=buildPinkStreet(THREE);scene.add(__pink.out);const __people=buildPinkPeopleHouses(THREE,{assetBase:"https://raw.githubusercontent.com/uncommonpope-png/soul-economy/main/assets/"});__pink.out.add(__people.group);window.__pinkExact={pink:__pink,people:__people};
+function sign(text,color){const c=document.createElement("canvas");c.width=512;c.height=128;const x=c.getContext("2d");x.fillStyle="#12041f";x.fillRect(0,0,512,128);x.font="bold 44px system-ui";x.textAlign="center";x.fillStyle=color;x.fillText(text,256,82);return new THREE.Mesh(new THREE.PlaneGeometry(7,1.75),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),side:THREE.DoubleSide}))}
 // CPL LIBRARY next to Pink Cloud room (east plot)
 const lib=new THREE.Group();lib.position.set(42,0,0);scene.add(lib);
 const pyr=new THREE.Mesh(new THREE.ConeGeometry(16,20,4),new THREE.MeshStandardMaterial({color:0x1a1440,roughness:.5,metalness:.4,emissive:0x110a33,transparent:true,opacity:.92}));pyr.position.y=10;pyr.rotation.y=Math.PI/4;lib.add(pyr);
