@@ -3346,6 +3346,14 @@ import('./modules/soundboard-phone.js').then(m=>{
  window.__integrator.wired.push('soundboard-phone')})
  .catch(e=>{window.__integrator.failed.push('soundboard-phone: '+e.message);console.warn('soundboard-phone',e)});
 
+// ===== SOUL NOTES INTO PHONE (Pope Dec 30 surgeon switch: Everything
+// Building Soul Notes into foundation; 203 exact approved notes in phone
+// app, lazy-fetched data, search + detail. CPL untouched, screen clean.
+import('./modules/soul-notes-phone.js').then(m=>{
+ window.__soulNotesApp=m.installSoulNotesPhone();
+ window.__integrator.wired.push('soul-notes-phone')})
+ .catch(e=>{window.__integrator.failed.push('soul-notes-phone: '+e.message);console.warn('soul-notes-phone',e)});
+
 // integrator ticker: sky v3/v4 + laneD update(time,dt,camera.position) + pink update/sync
 __wire('integrator-ticker',()=>{
  let last=performance.now();
