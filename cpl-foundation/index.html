@@ -2942,7 +2942,7 @@ for(let i=0;i<40;i++){const sp=new THREE.Sprite(new THREE.SpriteMaterial({color:
 let ammo=30;const cross=document.createElement('div');cross.textContent='+';cross.style.cssText='position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);color:#00ffcc;font:900 34px system-ui;z-index:25;text-shadow:0 0 8px #000';document.body.appendChild(cross);
 const fireBtn=document.createElement('button');fireBtn.id='fireBtn';fireBtn.textContent='🔥 FIRE 30';fireBtn.style.cssText='position:fixed;right:118px;bottom:36px;width:96px;height:96px;border-radius:50%;background:#ff3355;color:#fff;font:900 17px system-ui;border:3px solid #ffd700;z-index:30;touch-action:none';document.body.appendChild(fireBtn);
 const muzzle=new THREE.PointLight(0xffaa33,0,30);scene.add(muzzle);
-function shoot(){if(ammo<=0){ammo=30;fireBtn.textContent='🔥 FIRE 30';return}ammo--;fireBtn.textContent='🔥 FIRE '+ammo;
+function shoot(){if(window.__ammoGate){const g=window.__ammoGate();ammo=g.mag;fireBtn.textContent=g.label;if(!g.ok)return}else{if(ammo<=0){ammo=30;fireBtn.textContent='🔥 FIRE 30';return}ammo--;fireBtn.textContent='🔥 FIRE '+ammo}
  const dir=new THREE.Vector3();camera.getWorldDirection(dir);const from=camera.position.clone();
  const end=from.clone().addScaledVector(dir,220);const geo=new THREE.BufferGeometry().setFromPoints([from.clone().add(new THREE.Vector3(0,-.4,0)),end]);
  const line=new THREE.Line(geo,new THREE.LineBasicMaterial({color:0xffdd55}));scene.add(line);setTimeout(()=>scene.remove(line),90);
@@ -3803,6 +3803,16 @@ import('./modules/responders-foundation.js').then(m=>{
  window.__respondersApp=m.installRespondersFoundation({THREE,scene,player});
  window.__integrator.wired.push('responders-foundation')})
  .catch(e=>{window.__integrator.failed.push('responders-foundation: '+e.message);console.warn('responders-foundation',e)});
+
+// Eye ammo-supply WIRED (surgeon 11:48 CST, foundation only): bullets
+// must be bought (Pope) — rifle loadout gates FIRE, empty pull reloads,
+// dry = no shot + buy-ammo label, R reloads, phone gun-store ammo
+// purchases feed reserve, carry-risk seam for robbery. Exact module
+// modules/eye/ammo-supply.js. CPL untouched, Pope grade owed.
+import('./modules/ammo-foundation.js').then(m=>{
+ window.__ammoApp=m.installAmmoFoundation({player});
+ window.__integrator.wired.push('ammo-foundation')})
+ .catch(e=>{window.__integrator.failed.push('ammo-foundation: '+e.message);console.warn('ammo-foundation',e)});
 
 // integrator ticker: sky v3/v4 + laneD update(time,dt,camera.position) + pink update/sync
 __wire('integrator-ticker',()=>{
