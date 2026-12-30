@@ -3513,6 +3513,15 @@ import('./modules/sky-v20.js').then(m=>{
  window.__integrator.wired.push('sky-v20')})
  .catch(e=>{window.__integrator.failed.push('sky-v20: '+e.message);console.warn('sky-v20',e)});
 
+// ===== SKY V21 INTO FOUNDATION (Pope Dec 30 surgeon switch: Everything
+// Building sky v21 ring shadow on disc + cloud-box self-shadow underside
+// into foundation, additive on V3-V20; exact byte-copy in modules/sky/,
+// positions moved 0, Pope grade owed). CPL untouched, screen clean.
+import('./modules/sky-v21.js').then(m=>{
+ window.__skyV21App=m.installSkyV21(THREE,scene);
+ window.__integrator.wired.push('sky-v21')})
+ .catch(e=>{window.__integrator.failed.push('sky-v21: '+e.message);console.warn('sky-v21',e)});
+
 // ===== AVATAR PICK 10 INTO FOUNDATION (Pope Dec 30 surgeon switch:
 // Everything Building avatar pictures into CPL foundation phone, real
 // pictures 8 of 10, #01/#06 never generated labeled, tap pick/reject-all,
