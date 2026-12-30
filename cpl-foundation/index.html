@@ -3531,6 +3531,15 @@ import('./modules/sky-v22.js').then(m=>{
  window.__integrator.wired.push('sky-v22')})
  .catch(e=>{window.__integrator.failed.push('sky-v22: '+e.message);console.warn('sky-v22',e)});
 
+// ===== SKY V23 INTO FOUNDATION (Pope Dec 30 surgeon switch: Everything
+// Building sky v23 Saturnshine on rings + cloud-box shadow on lower deck
+// into foundation, additive on V3-V22; exact byte-copy in modules/sky/,
+// positions moved 0, Pope grade owed). CPL untouched, screen clean.
+import('./modules/sky-v23.js').then(m=>{
+ window.__skyV23App=m.installSkyV23(THREE,scene);
+ window.__integrator.wired.push('sky-v23')})
+ .catch(e=>{window.__integrator.failed.push('sky-v23: '+e.message);console.warn('sky-v23',e)});
+
 // ===== AVATAR PICK 10 INTO FOUNDATION (Pope Dec 30 surgeon switch:
 // Everything Building avatar pictures into CPL foundation phone, real
 // pictures 8 of 10, #01/#06 never generated labeled, tap pick/reject-all,
