@@ -3363,6 +3363,15 @@ import('./modules/eye-brains.js').then(m=>{
  window.__integrator.wired.push('eye-brains')})
  .catch(e=>{window.__integrator.failed.push('eye-brains: '+e.message);console.warn('eye-brains',e)});
 
+// ===== MECHANISMS INTO PHONE (Pope Dec 30 surgeon switch: Everything
+// Building mechanisms into foundation; 6 exact modules in
+// modules/mechanisms/, shooting/save/bapple/crosshair running in phone
+// app, movement+perf loaded not double-driving). CPL untouched.
+import('./modules/mechanisms-phone.js').then(m=>{
+ window.__mechanismsApp=m.installMechanismsPhone();
+ window.__integrator.wired.push('mechanisms-phone')})
+ .catch(e=>{window.__integrator.failed.push('mechanisms-phone: '+e.message);console.warn('mechanisms-phone',e)});
+
 // integrator ticker: sky v3/v4 + laneD update(time,dt,camera.position) + pink update/sync
 __wire('integrator-ticker',()=>{
  let last=performance.now();
