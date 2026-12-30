@@ -1,0 +1,77 @@
+<!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>CPL Foundation — Pink Cloud base</title>
+<style>body{margin:0;overflow:hidden;background:#010008;color:#fff;font-family:system-ui}#hud{position:fixed;left:12px;top:12px;background:rgba(6,10,20,.82);padding:10px 14px;border:1px solid #00ffcc55;border-radius:10px;font-weight:700}</style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script></head>
+<body><div id=hud>CPL FOUNDATION + PINK CLOUD + CPL LIBRARY · WASD walk · Shift run · Space jump · drag look · scroll zoom · C orbit/walk</div>
+<script type=module>
+import * as THREE from 'three';import{OrbitControls}from 'three/addons/controls/OrbitControls.js';
+// KEPT from CPL index.html:3989-4006 scene/fog/camera/renderer quality
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x010008);scene.fog=new THREE.FogExp2(0x010008,0.0015);
+const camera=new THREE.PerspectiveCamera(45,innerWidth/innerHeight,0.1,3000);camera.position.set(12,10,18);
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=0.75;document.body.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0x88ccff,0x05060c,1.4));const sun=new THREE.DirectionalLight(0xffe0b3,2);sun.position.set(60,90,40);scene.add(sun);
+// KEPT CPL city ground 200x200 + neon grid 160/40 (index ~6320)
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(600,600),new THREE.MeshStandardMaterial({color:0x05070d,roughness:.85,metalness:.2,emissive:0x03040a}));ground.rotation.x=-Math.PI/2;ground.position.y=-.06;scene.add(ground);
+const grid=new THREE.GridHelper(160,40,0x2a6cff,0xff3df0);grid.material.transparent=true;grid.material.opacity=.35;grid.position.y=.01;scene.add(grid);
+const grid2=new THREE.GridHelper(600,60,0x112244,0x0a0520);grid2.material.transparent=true;grid2.material.opacity=.25;scene.add(grid2);
+// CITY PLOTS foundation only: 21 sovereign-city pads on map grid, NO buildings/NPC/GLB/RTS
+const plots=[];const padGeo=new THREE.CylinderGeometry(9,9,.25,48);const ringGeo=new THREE.TorusGeometry(9,.12,8,64);
+for(let i=0;i<21;i++){const a=i/21*Math.PI*2,r=i?70:0,x=Math.cos(a)*r,z=Math.sin(a)*r;
+ const pad=new THREE.Mesh(padGeo,new THREE.MeshStandardMaterial({color:i?0x0a1030:0x20103a,roughness:.7,metalness:.3,emissive:i?0x061040:0x300a50,emissiveIntensity:.6}));pad.position.set(x,.12,z);scene.add(pad);
+ const ring=new THREE.Mesh(ringGeo,new THREE.MeshBasicMaterial({color:i?0x00ffcc:0xff3df0}));ring.rotation.x=Math.PI/2;ring.position.set(x,.3,z);scene.add(ring);plots.push({i,x,z,r:9});}
+// planetary sky quality: stars + planets (CPL sky pull, procedural, no assets)
+const starGeo=new THREE.BufferGeometry(),sp=[];for(let i=0;i<3000;i++){const a=Math.random()*6.28,e=Math.random()*1.4,R=900;sp.push(Math.cos(a)*Math.cos(e)*R,Math.sin(e)*R,Math.sin(a)*Math.cos(e)*R)}starGeo.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));scene.add(new THREE.Points(starGeo,new THREE.PointsMaterial({color:0xcceeff,size:1.6,sizeAttenuation:false})));
+[[0xff88cc,-300,180,-500,40],[0x66ccff,380,240,-420,55],[0xffcc66,80,320,-650,30]].forEach(([c,x,y,z,r])=>{const p=new THREE.Mesh(new THREE.SphereGeometry(r,32,24),new THREE.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:.35}));p.position.set(x,y,z);scene.add(p)});
+// WALKABLE: CPL WASD/shift/space/drag-look/scroll-zoom, player = simple capsule marker (character stripped)
+const player=new THREE.Mesh(new THREE.CapsuleGeometry(.35,1,6,12),new THREE.MeshStandardMaterial({color:0xff77cc,emissive:0x661144}));player.position.set(0,.9,14);scene.add(player);
+let yaw=0,pitch=.35,camDist=14,vy=0,grounded=true,mode='walk';const keys={};
+addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='KeyC')mode=mode==='walk'?'orbit':'walk';if(e.code==='Space')e.preventDefault()});addEventListener('keyup',e=>keys[e.code]=false);
+let drag=false;renderer.domElement.addEventListener('pointerdown',()=>drag=true);addEventListener('pointerup',()=>drag=false);
+addEventListener('pointermove',e=>{if(!drag||mode!=='walk')return;yaw-=e.movementX*.005;pitch=Math.max(-.2,Math.min(1.2,pitch+e.movementY*.004))});
+addEventListener('wheel',e=>{camDist=Math.max(3,Math.min(120,camDist+e.deltaY*.02))},{passive:true});
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.enabled=false;
+const clock=new THREE.Clock();
+function tick(){requestAnimationFrame(tick);const dt=Math.min(clock.getDelta(),.05);
+ if(mode==='walk'){controls.enabled=false;const sp=(keys.ShiftLeft||keys.ShiftRight)?14:6;const f=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw)),r=new THREE.Vector3(-f.z,0,f.x);const mv=new THREE.Vector3();
+  if(keys.KeyW)mv.add(f);if(keys.KeyS)mv.sub(f);if(keys.KeyD)mv.add(r);if(keys.KeyA)mv.sub(r);
+  if(mv.length()){mv.normalize().multiplyScalar(sp*dt);player.position.add(mv);player.rotation.y=Math.atan2(mv.x,mv.z)}
+  if(keys.Space&&grounded){vy=7;grounded=false}vy-=22*dt;player.position.y+=vy*dt;if(player.position.y<=.9){player.position.y=.9;vy=0;grounded=true}
+  player.position.x=THREE.MathUtils.clamp(player.position.x,-290,290);player.position.z=THREE.MathUtils.clamp(player.position.z,-290,290);
+  camera.position.set(player.position.x+Math.sin(yaw)*Math.cos(pitch)*camDist,player.position.y+Math.sin(pitch)*camDist+2,player.position.z+Math.cos(yaw)*Math.cos(pitch)*camDist);camera.lookAt(player.position.x,player.position.y+1.2,player.position.z);
+ }else{controls.enabled=true;controls.target.copy(player.position);controls.update()}
+ renderer.render(scene,camera)}tick();
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+
+// PINK CLOUD ROOM inside CPL: safe-zone street at center plot
+function sign(text,color){const c=document.createElement('canvas');c.width=512;c.height=128;const x=c.getContext('2d');x.fillStyle='#12041f';x.fillRect(0,0,512,128);x.font='bold 52px system-ui';x.textAlign='center';x.fillStyle=color;x.fillText(text,256,82);const t=new THREE.CanvasTexture(c);return new THREE.Mesh(new THREE.PlaneGeometry(10,2.5),new THREE.MeshBasicMaterial({map:t,side:THREE.DoubleSide}))}
+const pink=new THREE.Group();scene.add(pink);
+const road=new THREE.Mesh(new THREE.PlaneGeometry(14,90),new THREE.MeshStandardMaterial({color:0x2a1030,roughness:.9}));road.rotation.x=-Math.PI/2;road.position.y=.05;pink.add(road);
+for(let i=0;i<8;i++){const side=i%2?1:-1,z=-35+Math.floor(i/2)*20;
+ const house=new THREE.Group();const body=new THREE.Mesh(new THREE.BoxGeometry(9,6,9),new THREE.MeshStandardMaterial({color:i%2?0xffaacc:0xff77bb,roughness:.8,emissive:0x441133}));body.position.y=3;house.add(body);
+ const roof=new THREE.Mesh(new THREE.ConeGeometry(7,3.5,4),new THREE.MeshStandardMaterial({color:0x772255}));roof.position.y=7.7;roof.rotation.y=Math.PI/4;house.add(roof);
+ const door=new THREE.Mesh(new THREE.PlaneGeometry(1.6,3),new THREE.MeshBasicMaterial({color:0x331133}));door.position.set(-side*4.51,1.5,0);door.rotation.y=-side*Math.PI/2;house.add(door);
+ house.position.set(side*13,0,z);pink.add(house)}
+const ps=sign('PINK CLOUD','#ff77cc');ps.position.set(0,7,38);pink.add(ps);
+// CPL LIBRARY next to Pink Cloud room (east plot)
+const lib=new THREE.Group();lib.position.set(42,0,0);scene.add(lib);
+const pyr=new THREE.Mesh(new THREE.ConeGeometry(16,20,4),new THREE.MeshStandardMaterial({color:0x1a1440,roughness:.5,metalness:.4,emissive:0x110a33,transparent:true,opacity:.92}));pyr.position.y=10;pyr.rotation.y=Math.PI/4;lib.add(pyr);
+const cap=new THREE.Mesh(new THREE.OctahedronGeometry(2.2),new THREE.MeshBasicMaterial({color:0xffd700}));cap.position.y=21.5;lib.add(cap);
+for(let i=0;i<12;i++){const a=i/12*6.28;const shelf=new THREE.Mesh(new THREE.BoxGeometry(1,4,3),new THREE.MeshStandardMaterial({color:[0xff5577,0x55ccff,0xffcc55,0x88ff88][i%4],emissive:0x222222}));shelf.position.set(Math.cos(a)*11,2,Math.sin(a)*11);shelf.rotation.y=-a;lib.add(shelf)}
+const ls=sign('CPL LIBRARY','#ffd700');ls.position.set(0,6,17);lib.add(ls);
+player.position.set(0,.9,34);yaw=Math.PI;
+
+
+// CREATOR / BLUEPRINT MODE: walk, tell Betty where stuff goes
+const bp=document.createElement('div');bp.style.cssText='position:fixed;right:12px;top:12px;background:rgba(6,10,20,.9);padding:12px;border:1px solid #ff77cc;border-radius:12px;color:#fff;font:700 15px system-ui;max-width:300px';
+bp.innerHTML='<b>🎨 CREATOR</b><br><button id=bpMode>Blueprint: OFF</button> <button id=bpMark>📍 Mark here</button><br><input id=bpNote placeholder="Tell Betty: put ___ here" style="width:95%;margin:6px 0;padding:8px"><button id=bpSend>Send note to Betty</button><div id=bpList style="font-size:13px;margin-top:6px"></div>';
+document.body.appendChild(bp);
+let blueprint=false;const markers=JSON.parse(localStorage.getItem('cpl-blueprint')||'[]');
+function drawMarkers(){bp.querySelector('#bpList').innerHTML=markers.map((m,i)=>`${i+1}. (${m.x.toFixed(0)},${m.z.toFixed(0)}) ${m.note}`).join('<br>');
+ markers.forEach(m=>{if(m._mesh)return;const pin=new THREE.Mesh(new THREE.ConeGeometry(.6,2.4,12),new THREE.MeshBasicMaterial({color:0x00ffcc}));pin.rotation.x=Math.PI;pin.position.set(m.x,2,m.z);scene.add(pin);m._mesh=pin;
+ const s2=sign(m.note.slice(0,18)||'HERE','#00ffcc');s2.scale.set(.5,.5,.5);s2.position.set(m.x,4,m.z);scene.add(s2)})}
+bp.querySelector('#bpMode').onclick=e=>{blueprint=!blueprint;e.target.textContent='Blueprint: '+(blueprint?'ON':'OFF');grid.material.opacity=blueprint?.8:.35};
+bp.querySelector('#bpMark').onclick=()=>{markers.push({x:player.position.x,z:player.position.z,note:bp.querySelector('#bpNote').value||'put something here'});localStorage.setItem('cpl-blueprint',JSON.stringify(markers.map(({_mesh,...m})=>m)));drawMarkers()};
+bp.querySelector('#bpSend').onclick=()=>{const txt=markers.map((m,i)=>`${i+1}. (${m.x.toFixed(0)},${m.z.toFixed(0)}) ${m.note}`).join('\n');navigator.clipboard&&navigator.clipboard.writeText('Betty blueprint:\n'+txt);bp.querySelector('#bpList').innerHTML='Copied — paste to Betty<br>'+txt.replace(/\n/g,'<br>')};
+drawMarkers();
+
+window.CPL_FOUNDATION={scene,camera,renderer,player,plots};
+</script></body></html>
