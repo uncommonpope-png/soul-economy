@@ -17458,7 +17458,7 @@ if (typeof module !== 'undefined' && module.exports) {
 })(typeof window !== 'undefined' ? window : this);
 
 
-// ===== module: creator-mode (1619 lines) =====
+// ===== module: creator-mode (1650 lines) =====
 // =====================================================================
 // PINK CLOUD EMPIRE — creator-mode.js  (Lane F: Pope Creator Mode)
 // Creator Mode lives INSIDE the same live game (pink-cloud-game), not a
@@ -17838,23 +17838,28 @@ function initCreatorMode(G) {
   var flushing = false;
   function flushOutbox() {
     var base = apiBase(), token = writeToken();
-    if (!base || !token || flushing || !outbox.length || typeof fetch === 'undefined') {
-      syncState = (!base || !token) ? 'local' : syncState;
+    // POPE LIVE LINK: markers/notes POST with NO token paste (worker accepts
+    // single markers from Pope's game origin). Placements/audio still need
+    // the secret write token, never shipped in code.
+    var idx = -1;
+    for (var i = 0; i < outbox.length; i++)
+      if (token || outbox[i].path === '/markers') { idx = i; break; }
+    if (!base || flushing || idx < 0 || typeof fetch === 'undefined') {
+      syncState = !base ? 'local' : syncState;
       updateSyncChip();
-      // Marker queue empty but audio still queued (e.g. token just added).
       if (base && token && !outbox.length) uploadPendingVoice();
       return Promise.resolve(false);
     }
     flushing = true; syncState = 'syncing'; updateSyncChip();
-    var item = outbox[0];
+    var item = outbox[idx];
+    var headers = { 'Content-Type': 'application/json' };
+    if (token) headers['Authorization'] = 'Bearer ' + token;
     return fetch(base + item.path, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
-      body: JSON.stringify(item.body)
+      method: 'POST', headers: headers, body: JSON.stringify(item.body)
     }).then(function (r) {
       flushing = false;
       if (!r.ok) throw new Error('HTTP ' + r.status);
-      outbox.shift();
+      outbox.splice(idx, 1);
       syncState = outbox.length ? 'syncing' : 'synced';
       saveLocal();
       if (outbox.length) return flushOutbox();
@@ -18598,7 +18603,8 @@ function initCreatorMode(G) {
     var base = apiBase(), token = writeToken();
     var label;
     if (!base) label = '📴 saved on phone';
-    else if (!token) label = '🔑 tap: add token';
+    else if (!token && syncState === 'synced') label = '📡 LIVE · Betty sees markers';
+    else if (!token) label = '📡 LIVE markers · Betty sees you';
     else if (syncState === 'synced') label = '☁️ synced · Betty sees it';
     else if (syncState === 'syncing') label = '☁️ syncing…';
     else if (syncState === 'offline') label = '📴 offline · ' + outbox.length + ' queued';
@@ -19049,6 +19055,31 @@ function initCreatorMode(G) {
 
   loadLocal();
   updateSyncChip();
+  pullRemote().then(flushOutbox);
+  // POPE LIVE LINK heartbeat: Betty reads GET /state presence + markers.
+  var popeSid = 'pope-blueprint';
+  try { popeSid = localStorage.getItem('pope-session') ||
+    ('pope-' + Math.random().toString(36).slice(2, 10));
+    localStorage.setItem('pope-session', popeSid); } catch (e) {}
+  function popeHeartbeat() {
+    var base = apiBase(); if (!base || typeof fetch === 'undefined') return;
+    var p = playerPos(); if (!p) return;
+    fetch(base + '/presence', { method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ sessionId: popeSid, x: +(+p.x).toFixed(1),
+        y: +((+p.y) || 0).toFixed(1), z: +(+p.z).toFixed(1),
+        yaw: (G.player && G.player.yaw) || 0,
+        area: 'Blueprint street', source: 'blueprint-creator' })
+    }).then(function (r) { if (r.ok && syncState !== 'syncing') {
+      syncState = outbox.length ? syncState : 'synced'; updateSyncChip(); } })
+      .catch(function () { syncState = 'offline'; updateSyncChip(); });
+  }
+  if (typeof setInterval !== 'undefined') {
+    setInterval(popeHeartbeat, 3000);
+    setInterval(function () { flushOutbox(); }, 8000);
+    setInterval(function () { pullRemote(); }, 20000);
+  }
+  popeHeartbeat();
 
   var api = {
     toggle: toggle, enter: enter, exit: exit,
