@@ -3459,6 +3459,15 @@ import('./modules/market-row.js').then(m=>{
  window.__integrator.wired.push('market-row')})
  .catch(e=>{window.__integrator.failed.push('market-row: '+e.message);console.warn('market-row',e)});
 
+// ===== SKY V14-V15 INTO FOUNDATION (Pope Dec 30 surgeon switch: Everything
+// Building sky v14 polar aurora ovals + v15 planet/cloud lightning into
+// foundation, additive on V3-V13; exact byte-copies in modules/sky/,
+// positions moved 0, Pope grade owed). CPL untouched, screen clean.
+import('./modules/sky-v14-v15.js').then(m=>{
+ window.__skyV14V15App=m.installSkyV14V15(THREE,scene);
+ window.__integrator.wired.push('sky-v14-v15')})
+ .catch(e=>{window.__integrator.failed.push('sky-v14-v15: '+e.message);console.warn('sky-v14-v15',e)});
+
 // integrator ticker: sky v3/v4 + laneD update(time,dt,camera.position) + pink update/sync
 __wire('integrator-ticker',()=>{
  let last=performance.now();
