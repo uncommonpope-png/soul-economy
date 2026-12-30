@@ -1,0 +1,18 @@
+<!doctype html><meta charset=utf-8><base href="../"><body style="background:#1a0b2e;color:#fff;font-family:system-ui">
+<h2>🖼️ Avatar 10 harness — real module, real pictures</h2>
+<div id="pce-phone" style="width:420px;border:3px solid #ff2e9a;border-radius:24px;padding:14px;background:#120826">
+ <div id="pce-ph-home"><div id="pce-ph-apps"></div></div>
+ <div id="pce-ph-appview"><div id="pce-ph-pagetitle" style="font-weight:900"></div></div>
+</div>
+<style>.pce-ph-page{display:block}.pce-app{background:none;border:0;color:#fff;font-weight:900;cursor:pointer}.pce-app i{display:block;width:56px;height:56px;border-radius:16px;font-size:28px;line-height:56px;font-style:normal}.pce-ph-sec{font-weight:900;font-size:18px}</style>
+<script type="module">
+import { installAvatarPickerPhone } from './modules/avatar-picker-phone.js';
+const api = installAvatarPickerPhone();
+await new Promise(r=>setTimeout(r,1200));
+document.querySelector('[data-avatar="08"]').click();
+await new Promise(r=>setTimeout(r,300));
+const imgs=[...document.querySelectorAll('img')];
+const a=api.audit();
+const d=document.createElement('pre'); d.textContent='AUDIT shown='+a.shown+' missing='+a.missing.join(',')+' picked='+a.picked+' imgs='+imgs.length+' loaded='+imgs.filter(i=>i.complete&&i.naturalWidth>0).length; document.body.appendChild(d);
+document.title='READY';
+</script></body>
