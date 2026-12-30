@@ -3330,6 +3330,14 @@ import('./modules/everything-building-manifest.js').then(m=>{
  window.__integrator.wired.push('everything-building-manifest')})
  .catch(e=>{window.__integrator.failed.push('everything-building-manifest: '+e.message);console.warn('everything-building-manifest',e)});
 
+// ===== STORY MISSIONS INTO PHONE (Pope Dec 30 surgeon switch: Everything
+// Building story into foundation; 24 missions in phone app, Mission 1
+// playable via exact first-mission.js copy). CPL untouched, screen clean.
+import('./modules/story-missions-phone.js').then(m=>{
+ window.__story=m.installStoryMissionsPhone();
+ window.__integrator.wired.push('story-missions-phone')})
+ .catch(e=>{window.__integrator.failed.push('story-missions-phone: '+e.message);console.warn('story-missions-phone',e)});
+
 // integrator ticker: sky v3/v4 + laneD update(time,dt,camera.position) + pink update/sync
 __wire('integrator-ticker',()=>{
  let last=performance.now();

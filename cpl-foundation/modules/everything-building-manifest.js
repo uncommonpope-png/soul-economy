@@ -35,7 +35,7 @@ export const EVERYTHING_IN_CPL = [
   { item:'Jewelry hero 8 pieces, 5 refs each, worn main-8', eb:'jewelry', home:'Market Row jewelry', status:'lazy', path:'market/clothes-redo/jewelry-hero/' },
   { item:'Market buildings/shelves/robbery, clothes 44, jewelry 31, stores', eb:'market', home:'Market Row', status:'lazy', path:'market/buildings-shelves, clothes, jewelry' },
   { item:'Cars 35 CC0 + drive/traffic/garage', eb:'cars', home:'CPL streets', status:'lazy', path:'cars/drive-system.js traffic.js garage.js' },
-  { item:'Story bible + 24 missions + cutscenes + first mission', eb:'story', home:'Soul Lane start, phone missions', status:'lazy', path:'story/' },
+  { item:'Story 24 missions in phone + Mission 1 playable (exact first-mission.js)', eb:'story', home:'phone Missions app', status:'wired', path:'modules/story-missions-phone.js + modules/story-first-mission.js' },
   { item:'Soul Notes 209 approved (+223 EB count reconcile)', eb:'soul-notes', home:'phone Soul Notes app', status:'lazy', path:'soul-notes/all-soul-notes.json' },
   { item:'Soundboard 40 pads, NPC lines, dialogue map', eb:'soundboard', home:'phone soundboard app', status:'lazy', path:'sounds/ 20 mp3 + EB soundboard' },
   { item:'Character explode 1,894 pieces, mix-match creator', eb:'creator', home:'phone Soul Studio', status:'lazy', path:'character-creator/creator.js (693MB pieces)' },
