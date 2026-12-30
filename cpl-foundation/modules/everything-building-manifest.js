@@ -19,6 +19,7 @@ export const EVERYTHING_IN_CPL = [
   { item:'Archer bow/arrow/quiver GLBs', eb:'rigs', home:'foundation', status:'wired', path:'modules/archer-bow.js + assets/archer/' },
   { item:'Mechanics street factions/territory/economy/minions (pauses + HUD hides inside blueprint void city)', eb:'mechanisms', home:'Market Row / War Row', status:'wired', path:'modules/mechanics-street.js' },
   { item:'Sky/planets v3+v4 pulse/texture', eb:'sky', home:'CPL sky, positions moved 0', status:'wired', path:'inline sky-planets v3/v4' },
+  { item:'Sky v5-v13 WIRED additive on V3+V4: domes/horizon, planet surface, clouds, aurora, meteors, comet, moonlets, night lights, ring detail (positions moved 0, Pope grade owed)', eb:'sky', home:'CPL sky additive', status:'wired', path:'modules/sky-v5-v13.js + modules/sky/ 9 exact' },
   { item:'Live marker/presence streaming to Betty', eb:'creator', home:'phone chip', status:'wired', path:'POPE LIVE LINK + pink-cloud-city worker' },
   // --- merge push (built this session / child-card lane) ---
   { item:'Clean screen: mousepad+FIRE only, all else exact blueprint phone + Teleport towns/cities', eb:'phone', home:'screen + phone', status:'wired', path:'modules/clean-screen-phone.js' },
@@ -43,7 +44,6 @@ export const EVERYTHING_IN_CPL = [
   { item:'222 Facets gang 6 facets/colorways, banners at Soul Arena (bodies lazy GLB)', eb:'gang', home:'Soul Arena', status:'wired', path:'modules/facets222-home.js + modules/gang-222.js (exact gang.js)' },
   { item:'Eye brains 24 exact running (loop/kill-chain loot+heat+bark/faction economy, phone Eye app live audit)', eb:'eye', home:'foundation loop + phone Eye app', status:'wired', path:'modules/eye-brains.js + modules/eye/ 24 exact' },
   { item:'Mechanisms 6 exact running (shooting/save/bapple/crosshair in phone; movement+perf loaded, no double-drive)', eb:'mechanisms', home:'phone Mechanisms app', status:'wired', path:'modules/mechanisms-phone.js + modules/mechanisms/ 6 exact' },
-  { item:'Sky v5 domes / v6 horizon / v7 clouds / v8 aurora / v9 meteors / v10 comet / v11 moonlets+shepherd ridges / v12 night-side city lights+terminator (Pope grade owed, unwired)', eb:'sky', home:'CPL sky additive, positions moved 0', status:'lazy', path:'sky-planets/sky-planets-v5..v12.js + REPORT.md' },
   { item:'CPL module map want/don\'t-want 204 modules', eb:'cpl-map', home:'phone surgeon map', status:'lazy', path:'cpl-foundation/surgeon/CPL-MODULE-MAP.md' },
   { item:'Gloria Tier B space/study/email (NOT sent, Ms GCP gate)', eb:'gloria', home:'phone only, never game world', status:'lazy', path:'campaign/gloria-tier-b/' },
   // --- rejected, do not wire ---

@@ -1,0 +1,52 @@
+<!doctype html><meta charset=utf-8><title>sky v5-v13 harness</title>
+<style>body{margin:0;background:#0a0618;font-family:system-ui}
+#audit{position:fixed;left:12px;top:12px;color:#ffd23f;font:900 15px system-ui;
+ background:rgba(0,0,0,.55);padding:10px 14px;border-radius:12px;max-width:640px}</style>
+<div id=audit>loading…</div>
+<script type="importmap">{"imports":{"three":"../../prototype/lib/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { installSkyV5V13 } from '../modules/sky-v5-v13.js';
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(innerWidth,innerHeight);document.body.appendChild(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x0a0618);
+scene.add(new THREE.HemisphereLight(0xffd7ea,0x221133,1.2));
+const sun=new THREE.DirectionalLight(0xffffff,2);sun.position.set(30,50,20);scene.add(sun);
+// foundation-exact names: Universe Sky Dome r470 + void-sky-dome
+const dome=new THREE.Mesh(new THREE.SphereGeometry(470,64,32),
+ new THREE.MeshBasicMaterial({color:0x1a0b38,side:THREE.BackSide}));
+dome.name='Universe Sky Dome';scene.add(dome);
+const vd=new THREE.Mesh(new THREE.SphereGeometry(800,24,16),
+ new THREE.MeshBasicMaterial({color:0x12062a,side:THREE.BackSide,transparent:true,opacity:.04}));
+vd.name='void-sky-dome';scene.add(vd);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(320,320),
+ new THREE.MeshStandardMaterial({color:0x1d3a2a}));ground.rotation.x=-Math.PI/2;scene.add(ground);
+function planet(name,x,y,z,r,color){
+ const p=new THREE.Mesh(new THREE.SphereGeometry(r,32,24),
+  new THREE.MeshStandardMaterial({color}));
+ p.name=name;p.position.set(x,y,z);scene.add(p);return p;}
+planet('Left Horizon Crown Planet',-120,90,-260,26,0xff9fd0);
+planet('Right Distant Rose Moon',150,120,-300,18,0xe8c3d4);
+planet('Teal Giant',40,150,-340,34,0x1de9c3);
+// ring around teal giant (v13 detail target via planet)
+const ring=new THREE.Mesh(new THREE.RingGeometry(44,62,64),
+ new THREE.MeshBasicMaterial({color:0xffd7ea,side:THREE.DoubleSide,transparent:true,opacity:.5}));
+ring.position.set(40,150,-340);ring.rotation.x=Math.PI/2.4;scene.add(ring);
+// cloud cluster: group of flattened lobes (v7 target)
+const cloud=new THREE.Group();cloud.position.set(-60,60,-180);
+for(let i=0;i<5;i++){const lobe=new THREE.Mesh(new THREE.SphereGeometry(3,16,12),
+ new THREE.MeshStandardMaterial({color:0xf2e2ea,transparent:true,opacity:.8}));
+ lobe.scale.y=.32;lobe.position.set(i*5-10,(i%2)*2,0);cloud.add(lobe);}
+scene.add(cloud);
+const camera=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.1,2000);
+camera.position.set(0,18,60);camera.lookAt(0,80,-260);
+const app=installSkyV5V13(THREE,scene);
+let frames=0;
+(function loop(){requestAnimationFrame(loop);renderer.render(scene,camera);
+ if(++frames===5){const a=app.audit();
+  document.getElementById('audit').textContent=
+   'SKY V5-V13 AUDIT failed ['+a.failed.join(',')+'] ticks '+a.ticks+
+   ' | '+Object.entries(a.results).map(([k,v])=>k+':'+JSON.stringify(v)).join(' ');
+  window.__done=true;}
+})();
+</script>

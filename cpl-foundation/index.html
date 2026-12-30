@@ -3390,6 +3390,15 @@ import('./modules/cars-foundation.js').then(m=>{
  window.__integrator.wired.push('cars-foundation')})
  .catch(e=>{window.__integrator.failed.push('cars-foundation: '+e.message);console.warn('cars-foundation',e)});
 
+// ===== SKY V5-V13 INTO FOUNDATION (Pope Dec 30 surgeon switch: Everything
+// Building sky into foundation, additive on inline V3+V4; exact v5..v13
+// byte-copies in modules/sky/, positions moved 0, Pope grade owed).
+// CPL untouched, screen clean, pauses in blueprint void city.
+import('./modules/sky-v5-v13.js').then(m=>{
+ window.__skyApp=m.installSkyV5V13(THREE,scene);
+ window.__integrator.wired.push('sky-v5-v13')})
+ .catch(e=>{window.__integrator.failed.push('sky-v5-v13: '+e.message);console.warn('sky-v5-v13',e)});
+
 // integrator ticker: sky v3/v4 + laneD update(time,dt,camera.position) + pink update/sync
 __wire('integrator-ticker',()=>{
  let last=performance.now();
