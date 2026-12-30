@@ -6,10 +6,13 @@
 // spawns the street fleet on exact CPL roads (spacing 14) clear of the Pink
 // footprint x[-30,30] z[-37,19], runs the exact tickers (paused inside the
 // blueprint void city), and puts fleet + garage in the exact blueprint phone.
-// Traffic exact module is loaded but NOT spawned here: its road contract is
-// the blueprint 20m spine (x[-10,10], z[-72,28]) which would drive through
-// Pink houses in the foundation — it waits for its CPL-road adapter piece,
-// labeled honestly in the phone app. 35 CC0 GLB cars stay lazy.
+// Traffic CPL-road adapter (surgeon tick 2026-12-30 03:53): the exact
+// traffic module keeps its blueprint 20m spine contract (lanes x=+-2.6/+-6,
+// z[-72,28]) UNCHANGED in local coords; this adapter runs it in its own G
+// whose scene is an offset group at x=+56 (East Boulevard, asphalt
+// x[46,66] z[-72,28], clear of Pink x[-30,30]) and transforms playerPos +
+// colliders into local coords, so faction traffic drives, stops for the
+// player, honks and barks on a real foundation road. 35 CC0 GLB cars lazy.
 export function installCarsFoundation(THREE, scene, camera, player) {
   const geoCache = new Map(), matCache = new Map();
   const mat = (color, o = {}) => {
@@ -46,12 +49,19 @@ export function installCarsFoundation(THREE, scene, camera, player) {
     parent.add(m); return m;
   };
 
-  let drive = null, garage = null, page = null, msg = 'Loading exact cars…';
-  const api = { G, get drive() { return drive; }, get garage() { return garage; },
+  let drive = null, garage = null, traffic = null, page = null, msg = 'Loading exact cars…';
+  const TRAFFIC_X = 56; // East Boulevard centre; lanes land x=50/53.4/58.6/62
+  const api = { G, trafficX: TRAFFIC_X,
+    get drive() { return drive; }, get garage() { return garage; },
+    get traffic() { return traffic; },
     audit: () => drive ? { cars: drive.cars.length,
       fleet: drive.serialize(), driving: drive.driving(),
       garageCars: garage ? garage.catalog.length : 0,
-      owned: garage ? garage.ownedCars().length : 0, cash: G.state.cash }
+      owned: garage ? garage.ownedCars().length : 0, cash: G.state.cash,
+      trafficActive: traffic ? traffic.activeCount() : 0,
+      trafficWorld: traffic ? traffic.cars().map(c =>
+        ({ faction: c.faction, x: c.x + TRAFFIC_X, z: c.z,
+           speed: +c.speed.toFixed(1) })) : [] }
       : { loaded: false } };
   window.__cars = api;
 
@@ -85,7 +95,8 @@ export function installCarsFoundation(THREE, scene, camera, player) {
       ' · handling ' + m.handling + ' · armor ' + m.armor + '</span></button>').join('') +
     '<div style="font:700 13px system-ui;color:#ffd7ea;margin-top:10px">Owned: ' +
     (garage.ownedCars().map(c => c.modelId).join(', ') || 'none yet') +
-    ' · traffic exact module loaded, spawns after its CPL-road adapter (its lanes are the blueprint spine, would cross Pink houses here) · 35 CC0 GLB cars lazy</div>' +
+    ' · 🚦 traffic LIVE on East Boulevard (x=56, east of Pink): ' +
+    (traffic ? traffic.activeCount() : 0) + ' faction/civilian cars driving, they stop + honk + bark · 35 CC0 GLB cars lazy</div>' +
     '<div style="font:900 14px system-ui;color:#ffd23f;margin-top:10px">' + msg + '</div>';
     page.querySelectorAll('[data-buy]').forEach(b => b.onclick = () => {
       const car = garage.buy(b.dataset.buy);
@@ -105,11 +116,36 @@ export function installCarsFoundation(THREE, scene, camera, player) {
     try {
       await load('./cars/drive-system.js');
       await load('./cars/garage.js');
-      await load('./cars/traffic.js'); // exact, not spawned (see header)
+      await load('./cars/traffic.js'); // exact, spawned via adapter below
       drive = window.initDriveSystem(G);
       garage = window.initGarage(G, { door: { x: 42, z: 28, r: 5 } });
       FLEET.forEach(spec => drive.spawnCar(spec));
-      msg = 'Fleet on CPL roads. Coupe is 14m east on the z=28 road.';
+      // --- East Boulevard + exact traffic (adapter, header) ---
+      const blvd = new THREE.Group(); blvd.position.x = TRAFFIC_X; scene.add(blvd);
+      const flat = (w, d, x, z, color, y = .03) => {
+        const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d),
+          new THREE.MeshStandardMaterial({ color, roughness: .95 }));
+        m.rotation.x = -Math.PI / 2; m.position.set(x, y, z); blvd.add(m); return m;
+      };
+      flat(20, 100, 0, -22, 0x1c1c26);                    // asphalt z[-72,28]
+      flat(.28, 100, 0, -22, 0xffd23f, .045);            // centre line
+      flat(.18, 100, -5, -22, 0xf2f2f2, .045);           // dividers (exact +-5)
+      flat(.18, 100, 5, -22, 0xf2f2f2, .045);
+      flat(.22, 100, -9.68, -22, 0xff2e9a, .045);        // edges (exact +-9.68)
+      flat(.22, 100, 9.68, -22, 0xff2e9a, .045);
+      const TG = { THREE, scene: blvd, camera, state: G.state,
+        player: { group: player, yaw: 0 }, tickers: [], colliders: [],
+        shootables: [], box: G.box, cyl: G.cyl, toast: G.toast };
+      TG.playerPos = () => ({ x: player.position.x - TRAFFIC_X,
+                              y: player.position.y, z: player.position.z });
+      traffic = window.initTraffic(TG, { maxActive: 10,
+        onBark: (car, text) => {
+          const d = Math.hypot(car.x + TRAFFIC_X - player.position.x,
+                               car.z - player.position.z);
+          if (d < 30 && window.__toast) window.__toast('🚗 ' + text);
+        } });
+      api.trafficG = TG;
+      msg = 'Fleet on CPL roads + traffic live on East Boulevard (x=56).';
       // exact tickers, paused in blueprint void city; colliders refreshed
       // from foundation placed pieces each frame (hw/hd exact CPL math)
       let last = performance.now();
@@ -120,6 +156,12 @@ export function installCarsFoundation(THREE, scene, camera, player) {
         G.colliders = (window.__colliders || []).map(b =>
           ({ x: b.x, z: b.z, hw: (b.w || 4) / 2, hd: (b.d || 4) / 2 }));
         for (const t of G.tickers) { try { t(dt); } catch (e) { console.warn('cars tick', e); } }
+        if (api.trafficG) { // traffic colliders in boulevard-local coords
+          api.trafficG.colliders = G.colliders.map(b =>
+            ({ x: b.x - TRAFFIC_X, z: b.z, hw: b.hw, hd: b.hd }));
+          for (const t of api.trafficG.tickers)
+            { try { t(dt); } catch (e) { console.warn('traffic tick', e); } }
+        }
       })(performance.now());
     } catch (e) { msg = 'Cars failed: ' + e.message; }
     render();

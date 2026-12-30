@@ -3384,7 +3384,7 @@ import('./modules/gun-store-phone.js').then(m=>{
 // ===== CARS INTO FOUNDATION (Pope Dec 30 surgeon switch: Everything
 // Building cars into foundation; exact drive/garage/traffic byte-copies in
 // modules/cars/, fleet on CPL roads clear of Pink, garage in phone app,
-// traffic loaded not spawned until CPL-road adapter). CPL untouched.
+// traffic LIVE via CPL-road adapter on East Boulevard x=56). CPL untouched.
 import('./modules/cars-foundation.js').then(m=>{
  window.__carsApp=m.installCarsFoundation(THREE,scene,camera,player);
  window.__integrator.wired.push('cars-foundation')})

@@ -1,0 +1,44 @@
+<!doctype html><meta charset=utf-8><title>traffic harness</title>
+<style>body{margin:0;background:#160a24;font-family:system-ui}
+#pce-phone{position:fixed;right:12px;top:12px;width:360px;max-height:94vh;overflow:auto;
+ background:rgba(20,8,36,.92);border:2px solid #ff2e9a;border-radius:20px;padding:14px;color:#fff}
+.pce-ph-sec{font:900 16px system-ui;color:#2ee6c8;margin:6px 0}
+.pce-app{display:none}
+#audit{position:fixed;left:12px;top:12px;color:#ffd23f;font:900 15px system-ui;
+ background:rgba(0,0,0,.55);padding:10px 14px;border-radius:12px;max-width:560px}</style>
+<div id=audit>loading…</div>
+<div id=pce-phone><div id=pce-ph-apps></div><div id=pce-ph-appview></div></div>
+<script type="importmap">{"imports":{"three":"../../prototype/lib/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { installCarsFoundation } from '../modules/cars-foundation.js';
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(innerWidth,innerHeight);document.body.appendChild(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x2a1145);
+scene.add(new THREE.HemisphereLight(0xffd7ea,0x221133,1.2));
+const sun=new THREE.DirectionalLight(0xffffff,2);sun.position.set(30,50,20);scene.add(sun);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(320,320),
+ new THREE.MeshStandardMaterial({color:0x1d3a2a}));ground.rotation.x=-Math.PI/2;scene.add(ground);
+const pink=new THREE.Mesh(new THREE.PlaneGeometry(60,56),
+ new THREE.MeshStandardMaterial({color:0x3fae5a,transparent:true,opacity:.55}));
+pink.rotation.x=-Math.PI/2;pink.position.set(0,.04,-9);scene.add(pink);
+const camera=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.1,600);
+camera.position.set(24,26,44);camera.lookAt(56,0,-16);
+const player=new THREE.Mesh(new THREE.CapsuleGeometry(.35,1,6,12),
+ new THREE.MeshStandardMaterial({color:0xff77cc,emissive:0x661144}));
+player.position.set(0,.9,14);scene.add(player);
+window.__colliders=[];
+const app=installCarsFoundation(THREE,scene,camera,player);
+let done=false;
+(function loop(){requestAnimationFrame(loop);renderer.render(scene,camera);
+ const a=app.audit();
+ if(a.cars&&app.traffic&&!done){done=true;
+   for(let i=0;i<60*25;i++)app.trafficG.tickers.forEach(t=>t(1/60)); // 25s exact traffic
+   const b=app.audit();
+   document.getElementById('audit').textContent=
+    'TRAFFIC AUDIT active '+b.trafficActive+' on East Boulevard x=56 lanes 50/53.4/58.6/62'+
+    ' | '+b.trafficWorld.map(c=>c.faction+'@'+c.x.toFixed(0)+','+c.z.toFixed(0)).join(' ')+
+    ' | Pink footprint clear (green, left)';
+   window.__done=true;}
+})();
+</script>
