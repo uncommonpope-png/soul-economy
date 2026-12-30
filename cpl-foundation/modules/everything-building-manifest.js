@@ -40,7 +40,7 @@ export const EVERYTHING_IN_CPL = [
   { item:'Soundboard 40 pads, NPC lines, dialogue map', eb:'soundboard', home:'phone soundboard app', status:'lazy', path:'sounds/ 20 mp3 + EB soundboard' },
   { item:'Character explode 1,894 pieces, mix-match creator', eb:'creator', home:'phone Soul Studio', status:'lazy', path:'character-creator/creator.js (693MB pieces)' },
   { item:'Avatar 8 of 10 (Pope: does not like them)', eb:'avatar', home:'phone avatar picker', status:'lazy', path:'rival-gang-acid-tax/pick-ten/' },
-  { item:'222 Facets gang 6 facets/colorways', eb:'gang', home:'Soul Arena', status:'lazy', path:'rival-gang-acid-tax/gang.js' },
+  { item:'222 Facets gang 6 facets/colorways, banners at Soul Arena (bodies lazy GLB)', eb:'gang', home:'Soul Arena', status:'wired', path:'modules/facets222-home.js + modules/gang-222.js (exact gang.js)' },
   { item:'Eye brains 19 (loop/fire/aim/faction/recruit/loot/bark/dialogue/voice...)', eb:'eye', home:'CPL loop adapter', status:'lazy', path:'eye-watch/modules/' },
   { item:'Mechanisms shooting/movement/phone-bapple/perf/save', eb:'mechanisms', home:'CPL + phone', status:'lazy', path:'prototype/mechanisms/' },
   { item:'Sky v5 domes / v6 horizon / v7 clouds / v8 aurora', eb:'sky', home:'CPL sky additive', status:'lazy', path:'sky-planets/sky-planets-v5..v8.js' },

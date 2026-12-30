@@ -3312,6 +3312,14 @@ Promise.all([import('three/addons/loaders/GLTFLoader.js'),
   window.__integrator.wired.push('archers-magicians')})
  .catch(e=>{window.__integrator.failed.push('archers-magicians: '+e.message);console.warn('archers-magicians',e)});
 
+// ===== THE 222 FACETS GANG HOME (Pope Dec 30 surgeon switch: blueprint
+// gang into foundation; exact gang.js byte-copy + six facet banners in
+// own colorways at Soul Arena, their own void city). Bodies lazy GLB.
+import('./modules/facets222-home.js').then(m=>{
+ window.__facets222=m.installFacets222Home(THREE,scene,{});
+ window.__integrator.wired.push('facets222-home')})
+ .catch(e=>{window.__integrator.failed.push('facets222-home: '+e.message);console.warn('facets222-home',e)});
+
 // ===== EVERYTHING BUILDING MANIFEST (Pope Dec 30 surgeon switch: all
 // Everything Building content into CPL foundation; manifest = phone-list
 // data, lazy items load on demand, rejected never wired). Sound piece:
