@@ -3910,6 +3910,17 @@ import('./modules/rival-foundation.js').then(m=>{
  window.__integrator.wired.push('rival-foundation')})
  .catch(e=>{window.__integrator.failed.push('rival-foundation: '+e.message);console.warn('rival-foundation',e)});
 
+// Eye stickup-ledger WIRED (surgeon 12:38 CST, foundation only):
+// money can be taken — Market Row registers + gang home safes,
+// scout prices take vs risk, clerk complies/stalls/flees/resists,
+// bags fill under silent-alarm clock, dirty cash fences clean,
+// crew roles from real roster, exposure prices being robbed back.
+// Exact modules/eye/stickup-ledger.js. CPL untouched, Pope grade owed.
+import('./modules/stickup-foundation.js').then(m=>{
+ window.__stickupApp=m.installStickupFoundation({player});
+ window.__integrator.wired.push('stickup-foundation')})
+ .catch(e=>{window.__integrator.failed.push('stickup-foundation: '+e.message);console.warn('stickup-foundation',e)});
+
 // integrator ticker: sky v3/v4 + laneD update(time,dt,camera.position) + pink update/sync
 __wire('integrator-ticker',()=>{
  let last=performance.now();
