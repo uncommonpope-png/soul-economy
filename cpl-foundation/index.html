@@ -3878,6 +3878,17 @@ import('./modules/property-foundation.js').then(m=>{
  window.__integrator.wired.push('property-foundation')})
  .catch(e=>{window.__integrator.failed.push('property-foundation: '+e.message);console.warn('property-foundation',e)});
 
+// Eye alliance-ledger WIRED (surgeon 12:23 CST, foundation only):
+// five gangs remember — trust/grievance, pacts quoted by archetype,
+// war with a reason, betrayal witnessed map-wide, call to arms,
+// tribute cycles move real cash, exhaustion -> peace table, hegemon
+// coalition threat, attitude feeds market. Exact
+// modules/eye/alliance-ledger.js. CPL untouched, Pope grade owed.
+import('./modules/alliance-foundation.js').then(m=>{
+ window.__allianceApp=m.installAllianceFoundation({player});
+ window.__integrator.wired.push('alliance-foundation')})
+ .catch(e=>{window.__integrator.failed.push('alliance-foundation: '+e.message);console.warn('alliance-foundation',e)});
+
 // integrator ticker: sky v3/v4 + laneD update(time,dt,camera.position) + pink update/sync
 __wire('integrator-ticker',()=>{
  let last=performance.now();
