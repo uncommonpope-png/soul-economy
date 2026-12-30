@@ -1,18 +1,59 @@
 <!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>CPL Foundation — Pink Cloud base</title>
-<style>body{margin:0;overflow:hidden;background:#010008;color:#fff;font-family:system-ui}#hud{position:fixed;left:12px;top:12px;background:rgba(6,10,20,.82);padding:10px 14px;border:1px solid #00ffcc55;border-radius:10px;font-weight:700}</style>
+<style>body{margin:0;overflow:hidden;background:#010008;color:#fff;font-family:system-ui}#hud{display:none!important;position:fixed;left:12px;top:12px;background:rgba(6,10,20,.82);padding:10px 14px;border:1px solid #00ffcc55;border-radius:10px;font-weight:700}#pope-live-chip{display:none!important}#pce-phone #pope-live-chip{display:block!important;position:static!important;transform:none!important;margin:10px 0!important}</style>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script></head>
 <body><div id=hud>CPL FOUNDATION + PINK CLOUD + CPL LIBRARY · LEFT thumb move · push far RUN · RIGHT thumb drag look</div>
 <script type=module>
 import * as THREE from 'three';import{OrbitControls}from 'three/addons/controls/OrbitControls.js';
+import{EffectComposer}from 'three/addons/postprocessing/EffectComposer.js';import{RenderPass}from 'three/addons/postprocessing/RenderPass.js';import{UnrealBloomPass}from 'three/addons/postprocessing/UnrealBloomPass.js';import{ShaderPass}from 'three/addons/postprocessing/ShaderPass.js';import{VignetteShader}from 'three/addons/shaders/VignetteShader.js';import{GammaCorrectionShader}from 'three/addons/shaders/GammaCorrectionShader.js';import{RoomEnvironment}from 'three/addons/environments/RoomEnvironment.js'; /* exact CPL imports 1211-1217, map KEEP */
 // KEPT from CPL index.html:3989-4006 scene/fog/camera/renderer quality
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x010008);scene.fog=new THREE.FogExp2(0x010008,0.0015);
 const camera=new THREE.PerspectiveCamera(45,innerWidth/innerHeight,0.1,12000);camera.position.set(12,10,18);
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=0.75;document.body.appendChild(renderer.domElement);
+// SURGEON exact CPL IBL 4125-4142 (Genesis registry/boot stripped per map) + POSTPROCESSING 4143-4162: RenderPass + UnrealBloom(threshold .4/strength .6/radius .7 exact overwritten values) + Vignette(.85/.7) + GammaCorrection. Composer live from frame 1 (deferred scheduling stripped).
+const pmremGenerator=new THREE.PMREMGenerator(renderer);pmremGenerator.compileEquirectangularShader();const cplEnvTarget=pmremGenerator.fromScene(new RoomEnvironment(),0.04);scene.environment=cplEnvTarget.texture;
+const renderScene=new RenderPass(scene,camera);const bloomPass=new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),1.5,0.4,0.85);bloomPass.threshold=0.4;bloomPass.strength=0.6;bloomPass.radius=0.7;
+const effectComposer=new EffectComposer(renderer);effectComposer.addPass(renderScene);effectComposer.addPass(bloomPass);
+const vignettePass=new ShaderPass(VignetteShader);vignettePass.uniforms['offset'].value=0.85;vignettePass.uniforms['darkness'].value=0.7;effectComposer.addPass(vignettePass);
+const gammaPass=new ShaderPass(GammaCorrectionShader);effectComposer.addPass(gammaPass);
+window.__cplComposer={effectComposer,bloomPass,vignettePass,gammaPass,envTarget:cplEnvTarget};
 scene.add(new THREE.HemisphereLight(0x88ccff,0x05060c,1.4));const sun=new THREE.DirectionalLight(0xffe0b3,2);sun.position.set(60,90,40);scene.add(sun);
 // KEPT CPL city ground 200x200 + neon grid 160/40 (index ~6320)
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshStandardMaterial({color:0x05070d,roughness:.85,metalness:.2,emissive:0x03040a}));ground.rotation.x=-Math.PI/2;ground.position.y=-.06;scene.add(ground);
 const grid=new THREE.GridHelper(160,40,0x2a6cff,0xff3df0);grid.material.transparent=true;grid.material.opacity=.35;grid.position.y=.01;scene.add(grid);
 const grid2=new THREE.GridHelper(600,60,0x112244,0x0a0520);grid2.material.transparent=true;grid2.material.opacity=.25;scene.add(grid2);
+// SURGEON exact CPL gradient ground disc 4855-4881 (map KEEP-SWIPED: disc under library kept, 200-plane stripped as duplicate of city ground). Adapter only: disc center moved to library ground projection (42,-9) since library floats there, and clipped at Pink footprint east edge x=30 (same seam law as roads/plots) so no dark tint over Soul Lane yards.
+        // ========== GRADIENT GROUND ==========
+        function createGroundTexture() {
+            const canvas = document.createElement('canvas');
+            canvas.width = 1024; canvas.height = 1024;
+            const ctx = canvas.getContext('2d');
+            const cx = 512, cy = 512;
+            const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, 512);
+            grad.addColorStop(0, '#000000');
+            grad.addColorStop(0.3, '#0a0a14');
+            grad.addColorStop(0.6, '#151525');
+            grad.addColorStop(1, '#1a1a2e');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, 1024, 1024);
+            return new THREE.CanvasTexture(canvas);
+        }
+        const groundGeo = new THREE.CircleGeometry(18, 64);
+        const groundMat = new THREE.MeshStandardMaterial({
+            map: createGroundTexture(),
+            transparent: true, opacity: 0.7,
+            side: THREE.DoubleSide,
+            roughness: 0.9, metalness: 0.0
+        });
+        const groundDisc = new THREE.Mesh(groundGeo, groundMat);
+        groundDisc.name = 'Surface Core Ground Disc';
+        groundDisc.rotation.x = -Math.PI / 2;
+        groundDisc.position.y = -0.05;
+        groundDisc.receiveShadow = true;
+        scene.add(groundDisc);
+        groundDisc.position.x = 42; groundDisc.position.z = -9;
+        renderer.localClippingEnabled = true;
+        groundMat.clippingPlanes = [new THREE.Plane(new THREE.Vector3(1, 0, 0), -30)];
+        window.__groundDisc = groundDisc;
 // CITY PLOTS foundation only: 21 sovereign-city pads on map grid, NO buildings/NPC/GLB/RTS
 const plots=[];const padGeo=new THREE.CylinderGeometry(9,9,.25,48);const ringGeo=new THREE.TorusGeometry(9,.12,8,64);
 for(let i=0;i<21;i++){const a=i/21*Math.PI*2,r=i?70:0,x=Math.cos(a)*r,z=Math.sin(a)*r;
@@ -207,15 +248,175 @@ const emptyPlots=(()=>{const inner=[],outer=[];
 
         window.__darkCityUndersideRoot = darkCityUndersideRoot;
 
-// SURGEON: VOID CITIES foundations at EXACT CPL coordinates (AGENTS.md/void-population), buildings swiped, plates/rings/beacons kept
+// SURGEON §6 VOID FOUNDATION PADS — exact CPL, buildings/NPC/RTS swiped (map KEEP-SWIPED)
+// Source src/genesis/void-population.js:12-106 (WORLD_COORDINATES 30 + WORLD_CONFIG names/types,
+// plt fields stripped), 107-119 TYPE_COLORS (pad tint coupling, map OPT), 312-339 createBeacon
+// pad only (platform disc + 2 rings; beam/orb/halos/label/point light 341-392 stripped),
+// 3421-3442 sovereign table (21, name+offset only, fn/ref stripped, y=0).
+// Replaces the earlier non-exact hex plate/beacon/cone rendering at the first 24 world coords;
+// voidCities data below is UNCHANGED so void-cosmos sun/planet feed + city HUD do not move.
+// Deviations named: materials fog:false (map §0 fog trap); _std -> MeshStandardMaterial
+// (source _std 212-231 normal path); pads bucketed by exact type color into InstancedMeshes
+// (shared exact geometry/materials, 3 draw calls per color) instead of 51x3 meshes.
 const voidCities=[["Physics Gate",-490,0,59,0xaa66ff],["Arena Core",-360,0,-21,0xff3355],["Soul Home",-218,0,-288,0xffaa00],["New City",313,0,179,0x00ffcc],["Grand Tower",-104,0,401,0xffdd00],["Neon Citadel",2090,39.6,221,0x00ccff],["Shadow Forge",2301,19.1,632,0xff6600],["Crystal Nexus",400,0,400,0x88ffff],["Void Empire",-23,-27.3,1409,0x8844ff],["Ember Sanctum",-976,-22.6,510,0xff4422],["Frost Wilds",-589,0,-118,0xaaddff],["Storm Hub",-2211,-14.1,-567,0x4466ff],["Soul Arena",-1048,-8.8,-2792,0xff4488],["Cosmic Garden",1553,17.3,-2135,0x44ff88],["Phantom Spire",1152,32.5,-561,0xcc88ff],["Abyssal Market",2200,12.5,1800,0x2288aa],["Sunken Archive",-1800,-6.2,2100,0x2266aa],["Radiant Foundry",2600,8,-1200,0xffaa22],["Hollow Court",-1500,4.5,-2300,0x8888aa],["Stormhold Castle",3800,0,0,0x6688ff],["Cosmic Colosseum",0,0,-4000,0xffcc66],["Obsidian Spire",3100,0,900,0x332244],["Verdant Coil",-2600,0,-900,0x22aa66],["Solar Spire",0,0,4200,0xffdd44]];
-const voidRoot=new THREE.Group();voidRoot.name='Void Cities Foundations';scene.add(voidRoot);
-for(const [name,x,y,z,c] of voidCities){const g=new THREE.Group();g.position.set(x,y,z);g.name=name;
- const plate=new THREE.Mesh(new THREE.CylinderGeometry(90,70,6,6),new THREE.MeshStandardMaterial({color:0x0a0e24,emissive:c,emissiveIntensity:.12,roughness:.7,metalness:.4}));plate.position.y=-3;g.add(plate);
- const ring=new THREE.Mesh(new THREE.TorusGeometry(90,1.2,8,72),new THREE.MeshBasicMaterial({color:c}));ring.rotation.x=Math.PI/2;g.add(ring);
- const beacon=new THREE.Mesh(new THREE.CylinderGeometry(1,3,120,8),new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.35}));beacon.position.y=60;g.add(beacon);
- const under=new THREE.Mesh(new THREE.ConeGeometry(55,90,6),new THREE.MeshStandardMaterial({color:0x050711,emissive:c,emissiveIntensity:.08,roughness:.85}));under.rotation.x=Math.PI;under.position.y=-51;g.add(under);
- voidRoot.add(g)}
+{
+const WORLD_COUNT = 30;
+const MIN_DIST = 360; // Lost Mechanics Ring starts here (CPL Territory ends at 360u)
+const MAX_DIST = 3000;
+const WAKE_RADIUS = 800;
+const SLEEP_RADIUS = 1200;
+const NO_BUILD_ZONE = 360; // CPL Territory: 0-360u forbidden zone
+
+// Explicit world coordinates from VOID-COORDINATES.md / void-map.html
+// Zone 1: Lost Mechanics Ring (360-600u) - 3 Lost Mechanics cities
+// Zone 2: Lost Worlds Ring (600-3000u) - 10 Worlds
+const WORLD_COORDINATES = [
+  // Lost Mechanics Ring (360-600u)
+  { x: -490, y: 0, z: 59, zone: 'lost-mechanics' },    // Lost Mech I - Physics Gate
+  { x: -360, y: 0, z: -21, zone: 'lost-mechanics' },  // Lost Mech II - Arena Core  
+  { x: -218, y: 0, z: -288, zone: 'lost-mechanics' }, // Lost Mech III - Soul Home
+  // Lost Worlds Ring (600-3000u)
+  { x: 2090, y: 39.6, z: 221 },    // Neon Citadel — combat
+  { x: 2301, y: 19.1, z: 632 },    // Shadow Forge — crafting
+  { x: 400, y: 0, z: 400 },        // Crystal Nexus — trading/refactored
+  { x: -23, y: -27.3, z: 1409 },   // Void Empire — exploration
+  { x: -976, y: -22.6, z: 510 },   // Ember Sanctum — breeding
+  { x: -589, y: 0, z: -118 },      // Frost Wilds — governance/PLT Engine
+  { x: -2211, y: -14.1, z: -567 }, // Storm Hub — economy
+  { x: -1048, y: -8.8, z: -2792 }, // Soul Arena — building
+  { x: 1553, y: 17.3, z: -2135 },  // Cosmic Garden — conversation
+  { x: 1152, y: 32.5, z: -561 },   // Phantom Spire — districts
+  // New City — CPL clone at (313, 0, 179) in Lost Mechanics Ring
+  { x: 313, y: 0, z: 179, zone: 'lost-mechanics', cplclone: true },   // New City — LM bible randomized
+  // Grand Tower — the central tower at (-104, 0, 401)
+  { x: -104, y: 0, z: 401, zone: 'lost-mechanics' },
+  // Stormhold Castle — Outer Void at 3800u
+  { x: 3800, y: 0, z: 0, zone: 'outer-void' },
+  // Cosmic Colosseum — Outer Void at 4000u
+  { x: 0, y: 0, z: -4000, zone: 'outer-void' },
+  // Expansion cities — new districts beyond the original ring
+  { x: 2200, y: 12.5, z: 1800, zone: 'lost-worlds' },   // Abyssal Market — trade
+  { x: -1800, y: -6.2, z: 2100, zone: 'lost-worlds' },  // Sunken Archive — knowledge
+  { x: 2600, y: 8.0, z: -1200, zone: 'lost-worlds' },  // Radiant Foundry — industry
+  { x: -1500, y: 4.5, z: -2300, zone: 'lost-worlds' }, // Hollow Court — governance
+  { x: 3100, y: 0, z: 900, zone: 'outer-void' },       // Obsidian Spire — military
+  { x: -2600, y: 0, z: -900, zone: 'outer-void' },      // Verdant Coil — bio-lab
+  { x: 0, y: 0, z: 4200, zone: 'outer-void' },         // Solar Spire — energy
+  // === NEW CITIES (Expansion Pack 1) ===
+  { x: 3500, y: 0, z: -2500, zone: 'outer-void' },      // Chrono Bastion — time manipulation
+  { x: -3200, y: 0, z: 1800, zone: 'outer-void' },      // Quantum Foundry — reality bending
+  { x: 1800, y: 0, z: 3200, zone: 'lost-worlds' },      // Stellar Archive — cosmic knowledge
+  { x: -2800, y: 0, z: -2800, zone: 'outer-void' },     // Voidheart Citadel — soul mastery
+  { x: 4200, y: 0, z: 1200, zone: 'outer-void' },       // Aurora Spire — light magic
+  { x: -1200, y: 0, z: 3500, zone: 'lost-worlds' },     // Deepforge Depths — underground industry
+];
+
+const WORLD_CONFIG = [
+  // Lost Mechanics Ring (360-600u)
+  { name: 'Lost Mech I - Physics Gate', type: 'physics' },
+  { name: 'Lost Mech II - Arena Core', type: 'arena' },
+  { name: 'Lost Mech III - Soul Home', type: 'soulhome' },
+  // Lost Worlds Ring (600-3000u)
+  { name: 'Neon Citadel', type: 'combat' },
+  { name: 'Shadow Forge', type: 'crafting' },
+  { name: 'Crystal Nexus', type: 'trading' },
+  { name: 'Void Empire', type: 'exploration' },
+  { name: 'Ember Sanctum', type: 'breeding' },
+  { name: 'Frost Wilds', type: 'governance' },
+  { name: 'Storm Hub', type: 'economy' },
+  { name: 'Soul Arena', type: 'building' },
+  { name: 'Cosmic Garden', type: 'conversation' },
+  { name: 'Phantom Spire', type: 'districts' },
+  // New City — CPL clone with LM bible randomization
+  { name: 'New City', type: 'cplclone' },
+  // Grand Tower — the central tower
+  { name: 'Grand Tower', type: 'grandtower' },
+  // Stormhold Castle — Outer Void fortress
+  { name: 'Stormhold Castle', type: 'castle' },
+  // Cosmic Colosseum — Outer Void arena
+  { name: 'Cosmic Colosseum', type: 'colosseum' },
+  // Expansion cities
+  { name: 'Abyssal Market', type: 'trading' },
+  { name: 'Sunken Archive', type: 'exploration' },
+  { name: 'Radiant Foundry', type: 'crafting' },
+  { name: 'Hollow Court', type: 'governance' },
+  { name: 'Obsidian Spire', type: 'combat' },
+  { name: 'Verdant Coil', type: 'breeding' },
+  { name: 'Solar Spire', type: 'economy' },
+  // === NEW CITIES (Expansion Pack 1) ===
+  { name: 'Chrono Bastion', type: 'time' },
+  { name: 'Quantum Foundry', type: 'reality' },
+  { name: 'Stellar Archive', type: 'knowledge' },
+  { name: 'Voidheart Citadel', type: 'soul' },
+  { name: 'Aurora Spire', type: 'light' },
+  { name: 'Deepforge Depths', type: 'industry' },
+];
+
+const NAMES = WORLD_CONFIG.map(w => w.name);
+const TYPES = WORLD_CONFIG.map(w => w.type);
+
+const TYPE_COLORS = {
+  // Lost Mechanics Archetypes
+  physics: 0xaa66ff, gacha: 0xff66cc, evolve: 0x66ff88,
+  typeadv: 0xff8844, arena: 0xff3355, idle: 0x00ffaa,
+  prestige: 0xffdd00, pantheon: 0x4488ff, soulhome: 0xffaa00,
+  persona: 0x00ffcc, economy: 0x00ffaa, achievement: 0xff7722,
+  // Original types
+  combat: 0xff3355, crafting: 0x66ff88, trading: 0xffdd00, exploration: 0xaa66ff,
+  breeding: 0xff66cc, governance: 0xff8844, building: 0x4488ff,
+   conversation: 0xffaa00, districts: 0x00ffcc, cplclone: 0x66ffff, grandtower: 0xffcc44,   castle: 0xcc8844, colosseum: 0xff8844,
+  // Expansion Pack 1 types
+  time: 0xaa66ff, reality: 0xff66cc, knowledge: 0x4488ff, soul: 0xffaa00, light: 0xffdd00, industry: 0x66ff88
+};
+const SOVEREIGN_PLOTS = [
+  { name: 'Shattered Front', offsetX: 900, offsetZ: 300 },
+  { name: 'Obsidian Spire', offsetX: 400, offsetZ: 0 },
+  { name: 'Resonant Veil', offsetX: -600, offsetZ: 400 },
+  { name: 'Solar Forge', offsetX: -900, offsetZ: -300 },
+  { name: 'Bioluminescent Hive', offsetX: 1200, offsetZ: -500 },
+  { name: 'Neon Zenith', offsetX: 600, offsetZ: -800 },
+  { name: 'Iron Foundry', offsetX: -800, offsetZ: -600 },
+  { name: 'Aetherium Skylands', offsetX: 1500, offsetZ: 0 },
+  { name: 'Elysian Vault', offsetX: 1000, offsetZ: -1200 },
+  { name: 'Astral Spire', offsetX: 0, offsetZ: 1200 },
+  { name: 'Quantum Rift', offsetX: -1200, offsetZ: -1200 },
+  { name: 'Chronos Temple', offsetX: 300, offsetZ: -1500 },
+  { name: 'Glacial Matrix', offsetX: -1500, offsetZ: 300 },
+  { name: 'Abyssal Trench', offsetX: 0, offsetZ: -1800 },
+  { name: 'Hyperion Array', offsetX: -1000, offsetZ: 1500 },
+  { name: 'Titan Graveyard', offsetX: 1800, offsetZ: 600 },
+  { name: 'Rift Warzone', offsetX: 800, offsetZ: 1000 },
+  { name: 'Vortex Siege', offsetX: -1600, offsetZ: -800 },
+  { name: 'Genesis Citadel', offsetX: 0, offsetZ: -2200 },
+  { name: 'Omega Crucible', offsetX: 2000, offsetZ: 0 },
+  { name: 'Sovereign Marketplace', offsetX: -400, offsetZ: -900 },
+];
+const VOID_PLOTS = WORLD_COORDINATES.map((c, i) => ({ name: NAMES[i], type: TYPES[i], x: c.x, y: c.y, z: c.z, zone: c.zone || 'lost-worlds', sovereign: false }))
+  .concat(SOVEREIGN_PLOTS.map(s => ({ name: s.name, type: 'sovereign', x: s.offsetX, y: 0, z: s.offsetZ, zone: 'sovereign', sovereign: true })));
+const voidPadRoot = new THREE.Group(); voidPadRoot.name = 'Void Foundation Pads (§6 exact)'; scene.add(voidPadRoot);
+// Exact createBeacon pad pieces (312-339): platform disc r80/90 h2 y-1, rings r85/r95 y+0.5.
+const platGeo = new THREE.CylinderGeometry(80, 90, 2, 24);
+const ringGeo = new THREE.TorusGeometry(85, 0.8, 8, 48);
+const ring2Geo = new THREE.TorusGeometry(95, 0.4, 8, 48);
+const _padBuckets = new Map();
+for (const p of VOID_PLOTS) { const color = TYPE_COLORS[p.type] || 0x66ffff; if (!_padBuckets.has(color)) _padBuckets.set(color, []); _padBuckets.get(color).push(p); }
+const _m4 = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _v = new THREE.Vector3(), _s = new THREE.Vector3(1, 1, 1);
+for (const [color, plots] of _padBuckets) {
+  const plat = new THREE.InstancedMesh(platGeo, new THREE.MeshStandardMaterial({ color: 0x0a0a1a, emissive: color, emissiveIntensity: 0.08, metalness: 0.8, roughness: 0.4, fog: false }), plots.length);
+  plat.name = 'voidPad-platform-' + color.toString(16); plat.receiveShadow = true;
+  const ring = new THREE.InstancedMesh(ringGeo, new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.4, fog: false }), plots.length);
+  ring.name = 'voidPad-ring85-' + color.toString(16);
+  const ring2 = new THREE.InstancedMesh(ring2Geo, new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.2, fog: false }), plots.length);
+  ring2.name = 'voidPad-ring95-' + color.toString(16);
+  plots.forEach((p, i) => {
+    _q.identity(); _m4.compose(_v.set(p.x, p.y - 1, p.z), _q, _s); plat.setMatrixAt(i, _m4);
+    _q.setFromEuler(_e.set(-Math.PI / 2, 0, 0)); _m4.compose(_v.set(p.x, p.y + 0.5, p.z), _q, _s); ring.setMatrixAt(i, _m4); ring2.setMatrixAt(i, _m4);
+  });
+  plat.instanceMatrix.needsUpdate = ring.instanceMatrix.needsUpdate = ring2.instanceMatrix.needsUpdate = true;
+  voidPadRoot.add(plat, ring, ring2);
+}
+window.__voidPlots = VOID_PLOTS; window.__voidPads = voidPadRoot;
+}
 window.__voidCities=voidCities;
 
 // SURGEON EXACT CPL void-cosmos WHOLE (src/genesis/void-cosmos.js 427 lines, sha cd711bfa; map CPL-MODULE-MAP.md 2b KEEP WHOLE)
@@ -1111,7 +1312,26 @@ addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='KeyC')mode=mode===
 let drag=false;renderer.domElement.addEventListener('pointerdown',()=>drag=true);addEventListener('pointerup',()=>drag=false);
 addEventListener('pointermove',e=>{if(!drag||mode!=='walk')return;yaw-=e.movementX*.005;pitch=Math.max(-1.2,Math.min(1.2,pitch+e.movementY*.004))});
 addEventListener('wheel',e=>{camDist=Math.max(3,Math.min(2500,camDist+e.deltaY*.02))},{passive:true});
-const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.enabled=false;
+// SURGEON exact CPL OrbitControls 4611-4628 (map KEEP: damping .08, rotate .6, pan 1.8, screenSpacePanning, min .5/max 100000, target (0,2,0), camera.far=100000 so void dome r8000 + far pads never clip). Adapter: controls.enabled=false after exact block (walk mode owns camera; orbit branch in tick re-targets to player + enables). Exact enableZoom=false kept: foundation wheel handler owns camDist zoom, same as CPL custom wheel.
+        // ========== ORBIT CONTROLS ==========
+        const controls = new OrbitControls(camera, renderer.domElement);
+        controls.keys = { LEFT: 'KeyA', UP: 'KeyW', RIGHT: 'KeyD', BOTTOM: 'KeyS' }; // WASD pan in orbit mode
+        controls.enableDamping = true;
+        controls.enableZoom = false; // custom wheel handler manages zoom to avoid double-fire
+        controls.enableRotate = true;
+        controls.enablePan = true;
+        controls.dampingFactor = 0.08;
+        controls.zoomSpeed = 2.0;
+        controls.rotateSpeed = 0.6;
+        controls.panSpeed = 1.8;
+        controls.screenSpacePanning = true; // keep horizon level while panning
+        controls.minDistance = 0.5;
+        controls.maxDistance = 100000; // unlimited: fly anywhere, see everything
+        controls.target.set(0, 2, 0);
+        // Far plane opened so distant districts + endless grid stay rendered.
+        camera.far = 100000;
+        camera.updateProjectionMatrix();
+controls.enabled=false;window.__cplControls=controls;
 
 // TOUCH: left joystick finger-move, right-side drag look, RUN/JUMP buttons
 const joy={x:0,y:0,id:null};let lookId=null,lx=0,ly=0;
@@ -1144,8 +1364,8 @@ function tick(){requestAnimationFrame(tick);if(window.__bp&&window.__bp.active){
   if(player.position.y<5.9)for(const b of colliders){const hw=(b.w||4)/2+0.7,hd=(b.d||4)/2+0.7;const dx=player.position.x-b.x,dz=player.position.z-b.z;if(Math.abs(dx)<hw&&Math.abs(dz)<hd){const px=hw-Math.abs(dx),pz=hd-Math.abs(dz);if(px<pz)player.position.x+=dx>=0?px:-px;else player.position.z+=dz>=0?pz:-pz}} /* exact CPL footprint push-out 9328-9356; y<5.9 guard = pillar/block top 5, god-fly over stays free */
   const eye=player.position.clone().add(new THREE.Vector3(0,1.6,0));const look=new THREE.Vector3(Math.sin(yawCpl)*Math.cos(-pitch),Math.sin(-pitch),Math.cos(yawCpl)*Math.cos(-pitch));const camPos=eye.clone().addScaledVector(look,-camDist);const minAbove=camDist>20?(camDist-20)*0.5:0;camPos.y=Math.max(camPos.y,eye.y+minAbove,1.5);camera.position.lerp(camPos,1-Math.pow(0.0001,dt));camera.lookAt(eye);
  }else{controls.enabled=true;controls.target.copy(player.position);controls.update()}
- renderer.render(scene,camera)}tick();
-addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+ try{effectComposer.render()}catch(e){renderer.render(scene,camera)}}tick(); /* exact CPL animate render slice: composer, plain fallback */
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);effectComposer.setSize(innerWidth,innerHeight)});
 
 // SURGEON EXACT Pink Cloud whole code inlined (pink-exact.js, source sha 6ed1e2ef)
 // pink-exact.js — SURGEON EXTRACTION, no simulation, no invented numbers.
@@ -3035,7 +3255,7 @@ __wire('blueprint-portal',()=>{
    window.__integrator.wired.push('blueprint-all')}
   window.__bp.setActive(true);exit.style.display='block';btn.style.display='none'}catch(e){window.__integrator.failed.push('blueprint-all: '+e.message);console.warn('blueprint-all',e);btn.textContent='🌆 ENTER BLUEPRINT VOID CITY'}loading=false};
  window.__installBlueprint=async()=>{if(!window.__bp){const [{GLTFLoader},m]=await Promise.all([import('three/addons/loaders/GLTFLoader.js'),import('./modules/blueprint-all.js')]);window.__bp=m.installBlueprintVoidCity(THREE,GLTFLoader,renderer,{voidCity:{name:'New City',x:313,y:0,z:179}});window.__bp.setActive(false);window.__integrator.wired.push('blueprint-all-phone')}return window.__bp};
- setTimeout(()=>{window.__installBlueprint().catch(e=>console.warn('phone preload',e))},1200);
+ // NO blueprint preload: it leaked blueprint HUD cards over CPL (Pope child cards 3h). Phone is exact blueprint phone module; blueprint installs only on Teleport/Enter.
  window.__exitBlueprint=()=>{if(window.__bp)window.__bp.setActive(false);exit.style.display='none';player.position.set(313,2,196)};
  btn.onclick=()=>window.__enterBlueprint();exit.onclick=()=>window.__exitBlueprint();
  const panelBtn=document.querySelector('#bpEnter');if(panelBtn)panelBtn.onclick=()=>window.__enterBlueprint();
@@ -3071,43 +3291,13 @@ __wire('spawn-sign-198plots',()=>{
  return banner});
 
 
-// ===== SCREEN CLEAN (Pope Dec 30): remove all child cards/panels, keep world+controls only =====
-__wire('screen-clean',()=>{
- const css=document.createElement('style');css.textContent='#hud,#bpPanel,#bpPortalBtn,.pce-card{display:none!important}';
- document.head.appendChild(css);
- const keep=/VOID CITY BLUEPRINT|FIRE|EXIT BLUEPRINT|^\s*(⬆|⬇|↖|↗|↙|↘|⬅|➡|▲|▼|◀|▶|\+|GOD|UP|DOWN)\s*$/;
- const kill=/GOD MODE|CREATOR \/ MARKER|MARKER → BETTY|Place block|Walk as|Fly\/Float|ENTER BLUEPRINT VOID CITY|ENTER HOUSE|CPL FOUNDATION \+ PINK|Blueprint Void City \(New City\)|Mark Pope here|Send note to Betty|rifle|AK-47|HK416|Dragunov|M4 Carbine/i;
- function sweep(){document.querySelectorAll('body>div,body>button').forEach(el=>{
-   if(el.id==='spawnSign'||el.id==='bpExitBtn')return;
-   const t=(el.textContent||'').trim();
-   if(keep.test(t)&&t.length<90)return;
-   if(el.id==='hud'||el.id==='bpPanel'||el.id==='bpPortalBtn'||kill.test(t))el.style.setProperty('display','none','important');
- });}
- sweep();setInterval(sweep,600);window.__screenClean=sweep;return true});
-
-
-// ===== MOUSEPAD + FIRE ONLY (Pope): all else inside EXACT blueprint phone (#pce-phone) =====
-__wire('mousepad-fire-phone',()=>{
- const css=document.createElement('style');css.textContent=
-  '#mousepad{width:168px!important;height:168px!important;left:18px!important;bottom:22px!important;background:radial-gradient(circle at 50% 50%,rgba(255,119,204,.28),rgba(20,8,40,.55) 68%)!important;border:3px solid rgba(255,119,204,.85)!important;box-shadow:0 0 24px rgba(255,47,140,.45);backdrop-filter:blur(2px)}'+
-  '#mousepad::after{content:"MOVE";position:absolute;left:0;right:0;bottom:14px;text-align:center;color:#ffd7ea;font:900 13px system-ui;letter-spacing:.22em;pointer-events:none}'+
-  '#fireBtn{right:22px!important;bottom:28px!important;width:112px!important;height:112px!important;font-size:20px!important;box-shadow:0 0 26px rgba(255,51,85,.6)}'+
-  '#pce-phone-btn{display:block!important;z-index:10002!important}'+
-  '#pce-phone #bpPanel,#pce-phone #spawnSign{position:static!important;transform:none!important;display:block!important;width:100%!important;max-width:100%!important;margin:10px 0!important}';
- document.head.appendChild(css);
- const keepIds=new Set(['mousepad','fireBtn','pce-phone-btn','pce-phone','bpExitBtn','bp-root']);
- function sweep(){
-  const slot=document.querySelector('#pce-ph-controls');
-  document.querySelectorAll('body>div,body>button').forEach(el=>{
-   if(keepIds.has(el.id))return;
-   const t=(el.textContent||'').trim();
-   if(t==='+'||t==='JUMP'){el.style.setProperty('display',t==='+'?'block':'none','important');return;}
-   if(slot&&(el.id==='bpPanel'||el.id==='spawnSign'||/GOD MODE|CREATOR|MARKER|ENTER HOUSE|rifle|AK-47/i.test(t))){
-     if(el.parentNode!==slot){el.style.position='static';el.style.transform='none';el.style.display='block';slot.appendChild(el);}return;}
-   el.style.setProperty('display','none','important');
-  });
- }
- sweep();setInterval(sweep,700);window.__mousepadFireOnly=sweep;return true});
+// ===== CLEAN SCREEN + EXACT BLUEPRINT PHONE (Pope): mousepad + FIRE only,
+// everything else inside phone, teleport towns/cities in phone. Module merge.
+import('./modules/clean-screen-phone.js').then(m=>{
+ window.__cleanPhone=m.initCleanScreenPhone({player,voidCities,
+  enter:()=>window.__enterBlueprint(),exit:()=>window.__exitBlueprint()});
+ window.__integrator.wired.push('clean-screen-phone')})
+ .catch(e=>{window.__integrator.failed.push('clean-screen-phone: '+e.message);console.warn('clean-screen-phone',e)});
 
 // integrator ticker: sky v3/v4 + laneD update(time,dt,camera.position) + pink update/sync
 __wire('integrator-ticker',()=>{
@@ -3131,7 +3321,7 @@ window.CPL_FOUNDATION={scene,camera,renderer,player,plots};
 (function(){
  var W='https://pink-cloud-city.uncommonpope.workers.dev';
  var sid=localStorage.getItem('pope-session'); if(!sid){sid='pope-'+Math.random().toString(36).slice(2,10);localStorage.setItem('pope-session',sid)}
- var chip=document.createElement('div');
+ var chip=document.createElement('div');chip.id='pope-live-chip';
  chip.style.cssText='position:fixed;left:50%;top:92px;transform:translateX(-50%);z-index:60;background:rgba(6,20,14,.94);border:2px solid #00ff88;border-radius:14px;padding:8px 14px;color:#fff;font:900 15px system-ui;text-align:center;max-width:92vw';
  chip.textContent='📡 LIVE LINK: connecting…'; document.body.appendChild(chip);
  function player(){return window.CPL_FOUNDATION&&window.CPL_FOUNDATION.player}
