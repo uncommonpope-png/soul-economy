@@ -3596,6 +3596,15 @@ import('./modules/sky-v29.js').then(m=>{
  window.__integrator.wired.push('sky-v29')})
  .catch(e=>{window.__integrator.failed.push('sky-v29: '+e.message);console.warn('sky-v29',e)});
 
+// ===== SKY V30 INTO FOUNDATION (Pope Dec 30 surgeon switch: Everything
+// Building sky v30 ring G-ring arc + cloud-box shadow fogbow into
+// foundation, additive on V3-V29; exact byte-copy in modules/sky/,
+// positions moved 0, Pope grade owed). CPL untouched.
+import('./modules/sky-v30.js').then(m=>{
+ window.__skyV30App=m.installSkyV30(THREE,scene);
+ window.__integrator.wired.push('sky-v30')})
+ .catch(e=>{window.__integrator.failed.push('sky-v30: '+e.message);console.warn('sky-v30',e)});
+
 // ===== AVATAR PICK 10 INTO FOUNDATION (Pope Dec 30 surgeon switch:
 // Everything Building avatar pictures into CPL foundation phone, real
 // pictures 8 of 10, #01/#06 never generated labeled, tap pick/reject-all,
