@@ -6,11 +6,11 @@
 import * as THREE from 'three';import{OrbitControls}from 'three/addons/controls/OrbitControls.js';
 // KEPT from CPL index.html:3989-4006 scene/fog/camera/renderer quality
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x010008);scene.fog=new THREE.FogExp2(0x010008,0.0015);
-const camera=new THREE.PerspectiveCamera(45,innerWidth/innerHeight,0.1,3000);camera.position.set(12,10,18);
+const camera=new THREE.PerspectiveCamera(45,innerWidth/innerHeight,0.1,12000);camera.position.set(12,10,18);
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=0.75;document.body.appendChild(renderer.domElement);
 scene.add(new THREE.HemisphereLight(0x88ccff,0x05060c,1.4));const sun=new THREE.DirectionalLight(0xffe0b3,2);sun.position.set(60,90,40);scene.add(sun);
 // KEPT CPL city ground 200x200 + neon grid 160/40 (index ~6320)
-const ground=new THREE.Mesh(new THREE.PlaneGeometry(600,600),new THREE.MeshStandardMaterial({color:0x05070d,roughness:.85,metalness:.2,emissive:0x03040a}));ground.rotation.x=-Math.PI/2;ground.position.y=-.06;scene.add(ground);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshStandardMaterial({color:0x05070d,roughness:.85,metalness:.2,emissive:0x03040a}));ground.rotation.x=-Math.PI/2;ground.position.y=-.06;scene.add(ground);
 const grid=new THREE.GridHelper(160,40,0x2a6cff,0xff3df0);grid.material.transparent=true;grid.material.opacity=.35;grid.position.y=.01;scene.add(grid);
 const grid2=new THREE.GridHelper(600,60,0x112244,0x0a0520);grid2.material.transparent=true;grid2.material.opacity=.25;scene.add(grid2);
 // CITY PLOTS foundation only: 21 sovereign-city pads on map grid, NO buildings/NPC/GLB/RTS
@@ -18,6 +18,140 @@ const plots=[];const padGeo=new THREE.CylinderGeometry(9,9,.25,48);const ringGeo
 for(let i=0;i<21;i++){const a=i/21*Math.PI*2,r=i?70:0,x=Math.cos(a)*r,z=Math.sin(a)*r;
  const pad=new THREE.Mesh(padGeo,new THREE.MeshStandardMaterial({color:i?0x0a1030:0x20103a,roughness:.7,metalness:.3,emissive:i?0x061040:0x300a50,emissiveIntensity:.6}));pad.position.set(x,.12,z);scene.add(pad);
  const ring=new THREE.Mesh(ringGeo,new THREE.MeshBasicMaterial({color:i?0x00ffcc:0xff3df0}));ring.rotation.x=Math.PI/2;ring.position.set(x,.3,z);scene.add(ring);plots.push({i,x,z,r:9});}
+// SURGEON exact CPL Dark City Underside lines 6339-6462, Genesis registration stripped
+        // ========== DARK CITY UNDERSIDE — FINITE STRUCTURAL VISTA ==========
+        // Craig's mandate: the city has a city beneath it. This is not a playable realm and
+        // uses no world-sized plane, shader grid, external asset, or animation loop.
+        const darkCityUndersideRoot = new THREE.Group();
+        darkCityUndersideRoot.name = 'darkCityUndersideRoot';
+        darkCityUndersideRoot.position.y = -0.35;
+        scene.add(darkCityUndersideRoot);
+
+        const undersidePlateMat = new THREE.MeshStandardMaterial({ color: 0x050711, emissive: 0x02040c, emissiveIntensity: 0.5, roughness: 0.82, metalness: 0.38 });
+        const undersideStructureMat = new THREE.MeshStandardMaterial({ color: 0x111827, emissive: 0x050914, emissiveIntensity: 0.42, roughness: 0.72, metalness: 0.52 });
+        const undersideTowerMat = new THREE.MeshStandardMaterial({ color: 0x080b14, emissive: 0x02040a, emissiveIntensity: 0.35, roughness: 0.86, metalness: 0.3 });
+        const undersidePlate = new THREE.Mesh(new THREE.BoxGeometry(188, 1.6, 188), undersidePlateMat);
+        undersidePlate.name = 'Dark City Underside Plate';
+        undersidePlate.position.y = -1.2;
+        darkCityUndersideRoot.add(undersidePlate);
+
+        const undersideInstanceMatrix = new THREE.Matrix4();
+        const undersideInstanceQuat = new THREE.Quaternion();
+        const undersideInstancePos = new THREE.Vector3();
+        const undersideInstanceScale = new THREE.Vector3();
+
+        const ribInstances = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), undersideStructureMat, 28);
+        ribInstances.name = 'Dark City Structural Ribs';
+        let ribIndex = 0;
+        for (let i = -6; i <= 6; i++) {
+            undersideInstancePos.set(0, -2.7, i * 14);
+            undersideInstanceScale.set(184, 1.35, 1.6);
+            undersideInstanceMatrix.compose(undersideInstancePos, undersideInstanceQuat, undersideInstanceScale);
+            ribInstances.setMatrixAt(ribIndex++, undersideInstanceMatrix);
+            undersideInstancePos.set(i * 14, -2.75, 0);
+            undersideInstanceScale.set(1.6, 1.35, 184);
+            undersideInstanceMatrix.compose(undersideInstancePos, undersideInstanceQuat, undersideInstanceScale);
+            ribInstances.setMatrixAt(ribIndex++, undersideInstanceMatrix);
+        }
+        undersideInstancePos.set(0, -4.2, 0);
+        undersideInstanceScale.set(138, 1.8, 2.4);
+        undersideInstanceMatrix.compose(undersideInstancePos, undersideInstanceQuat, undersideInstanceScale);
+        ribInstances.setMatrixAt(ribIndex++, undersideInstanceMatrix);
+        undersideInstanceScale.set(2.4, 1.8, 138);
+        undersideInstanceMatrix.compose(undersideInstancePos, undersideInstanceQuat, undersideInstanceScale);
+        ribInstances.setMatrixAt(ribIndex++, undersideInstanceMatrix);
+        ribInstances.count = ribIndex;
+        ribInstances.instanceMatrix.needsUpdate = true;
+        darkCityUndersideRoot.add(ribInstances);
+
+        const undersideTowerData = [];
+        const hangingTowers = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), undersideTowerMat, 84);
+        hangingTowers.name = 'Dark City Hanging Towers';
+        let towerIndex = 0;
+        for (let gx = -5; gx <= 5; gx++) {
+            for (let gz = -5; gz <= 5; gz++) {
+                if ((gx * gx + gz * gz) < 5 || ((gx * 17 + gz * 11) & 3) === 0) continue;
+                const x = gx * 15 + Math.sin(gz * 2.1) * 2.4;
+                const z = gz * 15 + Math.cos(gx * 1.7) * 2.4;
+                const height = 10 + ((Math.abs(gx * 19 + gz * 13) % 9) * 4.1);
+                const width = 3.4 + (Math.abs(gx + gz) % 4) * 1.15;
+                const depth = 3.2 + (Math.abs(gx - gz) % 3) * 1.3;
+                undersideInstancePos.set(x, -3.4 - height / 2, z);
+                undersideInstanceScale.set(width, height, depth);
+                undersideInstanceMatrix.compose(undersideInstancePos, undersideInstanceQuat, undersideInstanceScale);
+                hangingTowers.setMatrixAt(towerIndex++, undersideInstanceMatrix);
+                undersideTowerData.push({ x, z, height, width, depth });
+                if (towerIndex >= 84) break;
+            }
+            if (towerIndex >= 84) break;
+        }
+        hangingTowers.count = towerIndex;
+        hangingTowers.instanceMatrix.needsUpdate = true;
+        darkCityUndersideRoot.add(hangingTowers);
+
+        const anchorColumns = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.6, 1.3, 1, 8), undersideStructureMat, 20);
+        anchorColumns.name = 'Dark City Anchor Columns';
+        for (let i = 0; i < 20; i++) {
+            const a = (i / 20) * Math.PI * 2;
+            const radius = i % 2 ? 76 : 88;
+            const height = 28 + (i % 5) * 5;
+            undersideInstancePos.set(Math.cos(a) * radius, -2.6 - height / 2, Math.sin(a) * radius);
+            undersideInstanceScale.set(1, height, 1);
+            undersideInstanceMatrix.compose(undersideInstancePos, undersideInstanceQuat, undersideInstanceScale);
+            anchorColumns.setMatrixAt(i, undersideInstanceMatrix);
+        }
+        anchorColumns.instanceMatrix.needsUpdate = true;
+        darkCityUndersideRoot.add(anchorColumns);
+
+        const undersideWindowColors = [0x39e8ff, 0xff4fc9, 0xffb449];
+        const undersideWindows = undersideWindowColors.map((color, colorIndex) => {
+            const material = new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.78 });
+            const mesh = new THREE.InstancedMesh(new THREE.BoxGeometry(0.7, 0.18, 0.08), material, 40);
+            mesh.name = 'Dark City Windows ' + colorIndex;
+            let count = 0;
+            for (let i = colorIndex; i < undersideTowerData.length && count < 40; i += 3) {
+                const tower = undersideTowerData[i];
+                for (let row = 0; row < 2 && count < 40; row++) {
+                    const y = -7 - ((i * 3 + row * 7) % Math.max(4, Math.floor(tower.height - 4)));
+                    undersideInstancePos.set(tower.x, y, tower.z + tower.depth / 2 + 0.05);
+                    undersideInstanceScale.set(1, 1, 1);
+                    undersideInstanceMatrix.compose(undersideInstancePos, undersideInstanceQuat, undersideInstanceScale);
+                    mesh.setMatrixAt(count++, undersideInstanceMatrix);
+                }
+            }
+            mesh.count = count;
+            mesh.instanceMatrix.needsUpdate = true;
+            darkCityUndersideRoot.add(mesh);
+            return mesh;
+        });
+
+        const catwalkPoints = [];
+        const catwalkRings = [34, 58, 82];
+        for (const radius of catwalkRings) {
+            for (let i = 0; i < 48; i++) {
+                const a0 = (i / 48) * Math.PI * 2;
+                const a1 = ((i + 1) / 48) * Math.PI * 2;
+                catwalkPoints.push(new THREE.Vector3(Math.cos(a0) * radius, -6 - radius * 0.025, Math.sin(a0) * radius));
+                catwalkPoints.push(new THREE.Vector3(Math.cos(a1) * radius, -6 - radius * 0.025, Math.sin(a1) * radius));
+            }
+        }
+        const catwalkLines = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(catwalkPoints), new THREE.LineBasicMaterial({ color: 0x38d8ee, transparent: true, opacity: 0.42 }));
+        catwalkLines.name = 'Dark City Catwalk Rails';
+        darkCityUndersideRoot.add(catwalkLines);
+
+        window.__darkCityUndersideRoot = darkCityUndersideRoot;
+
+// SURGEON: VOID CITIES foundations at EXACT CPL coordinates (AGENTS.md/void-population), buildings swiped, plates/rings/beacons kept
+const voidCities=[["Physics Gate",-490,0,59,0xaa66ff],["Arena Core",-360,0,-21,0xff3355],["Soul Home",-218,0,-288,0xffaa00],["New City",313,0,179,0x00ffcc],["Grand Tower",-104,0,401,0xffdd00],["Neon Citadel",2090,39.6,221,0x00ccff],["Shadow Forge",2301,19.1,632,0xff6600],["Crystal Nexus",400,0,400,0x88ffff],["Void Empire",-23,-27.3,1409,0x8844ff],["Ember Sanctum",-976,-22.6,510,0xff4422],["Frost Wilds",-589,0,-118,0xaaddff],["Storm Hub",-2211,-14.1,-567,0x4466ff],["Soul Arena",-1048,-8.8,-2792,0xff4488],["Cosmic Garden",1553,17.3,-2135,0x44ff88],["Phantom Spire",1152,32.5,-561,0xcc88ff],["Abyssal Market",2200,12.5,1800,0x2288aa],["Sunken Archive",-1800,-6.2,2100,0x2266aa],["Radiant Foundry",2600,8,-1200,0xffaa22],["Hollow Court",-1500,4.5,-2300,0x8888aa],["Stormhold Castle",3800,0,0,0x6688ff],["Cosmic Colosseum",0,0,-4000,0xffcc66],["Obsidian Spire",3100,0,900,0x332244],["Verdant Coil",-2600,0,-900,0x22aa66],["Solar Spire",0,0,4200,0xffdd44]];
+const voidRoot=new THREE.Group();voidRoot.name='Void Cities Foundations';scene.add(voidRoot);
+for(const [name,x,y,z,c] of voidCities){const g=new THREE.Group();g.position.set(x,y,z);g.name=name;
+ const plate=new THREE.Mesh(new THREE.CylinderGeometry(90,70,6,6),new THREE.MeshStandardMaterial({color:0x0a0e24,emissive:c,emissiveIntensity:.12,roughness:.7,metalness:.4}));plate.position.y=-3;g.add(plate);
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(90,1.2,8,72),new THREE.MeshBasicMaterial({color:c}));ring.rotation.x=Math.PI/2;g.add(ring);
+ const beacon=new THREE.Mesh(new THREE.CylinderGeometry(1,3,120,8),new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.35}));beacon.position.y=60;g.add(beacon);
+ const under=new THREE.Mesh(new THREE.ConeGeometry(55,90,6),new THREE.MeshStandardMaterial({color:0x050711,emissive:c,emissiveIntensity:.08,roughness:.85}));under.rotation.x=Math.PI;under.position.y=-51;g.add(under);
+ voidRoot.add(g)}
+window.__voidCities=voidCities;
+
 // ENTIRE CPL SKY exact from buyasoul-cpl index.html: stars/dust/dome/horizon/galaxies/nebulae/planets + sky layer
         // ========== STARS ==========
         const starCount = 5000;
@@ -471,8 +605,8 @@ const player=new THREE.Mesh(new THREE.CapsuleGeometry(.35,1,6,12),new THREE.Mesh
 let yaw=0,pitch=.35,camDist=14,vy=0,grounded=true,mode='walk';const keys={};
 addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='KeyC')mode=mode==='walk'?'orbit':'walk';if(e.code==='Space')e.preventDefault()});addEventListener('keyup',e=>keys[e.code]=false);
 let drag=false;renderer.domElement.addEventListener('pointerdown',()=>drag=true);addEventListener('pointerup',()=>drag=false);
-addEventListener('pointermove',e=>{if(!drag||mode!=='walk')return;yaw-=e.movementX*.005;pitch=Math.max(-.2,Math.min(1.2,pitch+e.movementY*.004))});
-addEventListener('wheel',e=>{camDist=Math.max(3,Math.min(120,camDist+e.deltaY*.02))},{passive:true});
+addEventListener('pointermove',e=>{if(!drag||mode!=='walk')return;yaw-=e.movementX*.005;pitch=Math.max(-1.2,Math.min(1.2,pitch+e.movementY*.004))});
+addEventListener('wheel',e=>{camDist=Math.max(3,Math.min(2500,camDist+e.deltaY*.02))},{passive:true});
 const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.enabled=false;
 
 // TOUCH: left joystick finger-move, right-side drag look, RUN/JUMP buttons
@@ -487,7 +621,7 @@ const joyEnd=e=>{if(e.pointerId===joy.id){joy.id=null;joy.x=joy.y=0;joyKnob.styl
 joyBase.addEventListener('pointerup',joyEnd);joyBase.addEventListener('pointercancel',joyEnd);
 renderer.domElement.style.touchAction='none';
 renderer.domElement.addEventListener('pointerdown',e=>{lookId=e.pointerId;lx=e.clientX;ly=e.clientY});
-addEventListener('pointermove',e=>{if(e.pointerId!==lookId||mode!=='walk')return;yaw-=(e.clientX-lx)*.006;pitch=Math.max(-.2,Math.min(1.2,pitch+(e.clientY-ly)*.005));lx=e.clientX;ly=e.clientY});
+addEventListener('pointermove',e=>{if(e.pointerId!==lookId||mode!=='walk')return;yaw-=(e.clientX-lx)*.006;pitch=Math.max(-1.2,Math.min(1.2,pitch+(e.clientY-ly)*.005));lx=e.clientX;ly=e.clientY});
 addEventListener('pointerup',e=>{if(e.pointerId===lookId)lookId=null});
 const jumpBtn=document.createElement('button');jumpBtn.textContent='JUMP';jumpBtn.style.cssText='position:fixed;right:24px;bottom:36px;width:84px;height:84px;border-radius:50%;background:#00ffcc;color:#000;font:900 16px system-ui;border:0;z-index:20;touch-action:none';
 jumpBtn.addEventListener('pointerdown',e=>{e.preventDefault();if(grounded){vy=7;grounded=false}});document.body.appendChild(jumpBtn);
@@ -504,23 +638,30 @@ function tick(){requestAnimationFrame(tick);const dt=Math.min(clock.getDelta(),.
  renderer.render(scene,camera)}tick();
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 
-// PINK CLOUD ROOM inside CPL: safe-zone street at center plot
-function sign(text,color){const c=document.createElement('canvas');c.width=512;c.height=128;const x=c.getContext('2d');x.fillStyle='#12041f';x.fillRect(0,0,512,128);x.font='bold 52px system-ui';x.textAlign='center';x.fillStyle=color;x.fillText(text,256,82);const t=new THREE.CanvasTexture(c);return new THREE.Mesh(new THREE.PlaneGeometry(10,2.5),new THREE.MeshBasicMaterial({map:t,side:THREE.DoubleSide}))}
-const pink=new THREE.Group();scene.add(pink);
-const road=new THREE.Mesh(new THREE.PlaneGeometry(14,90),new THREE.MeshStandardMaterial({color:0x2a1030,roughness:.9}));road.rotation.x=-Math.PI/2;road.position.y=.05;pink.add(road);
-for(let i=0;i<8;i++){const side=i%2?1:-1,z=-35+Math.floor(i/2)*20;
- const house=new THREE.Group();const body=new THREE.Mesh(new THREE.BoxGeometry(9,6,9),new THREE.MeshStandardMaterial({color:i%2?0xffaacc:0xff77bb,roughness:.8,emissive:0x441133}));body.position.y=3;house.add(body);
- const roof=new THREE.Mesh(new THREE.ConeGeometry(7,3.5,4),new THREE.MeshStandardMaterial({color:0x772255}));roof.position.y=7.7;roof.rotation.y=Math.PI/4;house.add(roof);
- const door=new THREE.Mesh(new THREE.PlaneGeometry(1.6,3),new THREE.MeshBasicMaterial({color:0x331133}));door.position.set(-side*4.51,1.5,0);door.rotation.y=-side*Math.PI/2;house.add(door);
- house.position.set(side*13,0,z);pink.add(house)}
-const ps=sign('PINK CLOUD','#ff77cc');ps.position.set(0,7,38);pink.add(ps);
+// SURGEON EXACT Pink Cloud Street (Seshat live-before.html measured): road 9x44 z=-9, houses x=+-8.5 z=-2/-11/-20 doors x=+-5.6, 222-232 Soul Lane, trees x=+-5.6
+function sign(text,color){const c=document.createElement('canvas');c.width=512;c.height=128;const x=c.getContext('2d');x.fillStyle='#12041f';x.fillRect(0,0,512,128);x.font='bold 44px system-ui';x.textAlign='center';x.fillStyle=color;x.fillText(text,256,82);const t=new THREE.CanvasTexture(c);return new THREE.Mesh(new THREE.PlaneGeometry(7,1.75),new THREE.MeshBasicMaterial({map:t,side:THREE.DoubleSide}))}
+const pink=new THREE.Group();pink.name='Pink Cloud Street EXACT';scene.add(pink);
+const pground=new THREE.Mesh(new THREE.PlaneGeometry(60,56),new THREE.MeshStandardMaterial({color:0x2e7d4f,roughness:1}));pground.rotation.x=-Math.PI/2;pground.position.set(0,.02,-9);pink.add(pground);
+const road=new THREE.Mesh(new THREE.PlaneGeometry(9,44),new THREE.MeshStandardMaterial({color:0xff9fd0,roughness:.9,emissive:0x441133}));road.rotation.x=-Math.PI/2;road.position.set(0,.06,-9);pink.add(road);
+const ADDR=['222 Soul Lane','224 Soul Lane','226 Soul Lane','228 Soul Lane','230 Soul Lane','232 Soul Lane'];
+let ai=0;for(const side of[-1,1])for(const z of[-2,-11,-20]){
+ const house=new THREE.Group();house.name=ADDR[ai];
+ const body=new THREE.Mesh(new THREE.BoxGeometry(5.8,4.6,6),new THREE.MeshStandardMaterial({color:side<0?0xffc2dd:0xff9fd0,roughness:.95,emissive:0x331122}));body.position.y=2.3;house.add(body);
+ const roof=new THREE.Mesh(new THREE.ConeGeometry(4.6,2.6,4),new THREE.MeshStandardMaterial({color:0xd94f9e,roughness:.9}));roof.position.y=5.9;roof.rotation.y=Math.PI/4;house.add(roof);
+ const door=new THREE.Mesh(new THREE.PlaneGeometry(1.3,2.6),new THREE.MeshBasicMaterial({color:0x5a1a44}));door.position.set(-side*2.91,1.3,0);door.rotation.y=-side*Math.PI/2;house.add(door);
+ const s=sign(ADDR[ai],'#ffffff');s.scale.set(.55,.55,.55);s.position.set(-side*3,3.6,0);s.rotation.y=-side*Math.PI/2;house.add(s);
+ house.position.set(side*8.5,0,z);pink.add(house);ai++}
+for(const side of[-1,1])for(const z of[2.5,-6.5,-15.5,-24.5]){
+ const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.18,.28,2.2,8),new THREE.MeshStandardMaterial({color:0x8a5a3b}));trunk.position.set(side*5.6,1.1,z);pink.add(trunk);
+ const puff=new THREE.Mesh(new THREE.SphereGeometry(1.5,18,14),new THREE.MeshStandardMaterial({color:0xffb8de,roughness:1,emissive:0x442233}));puff.position.set(side*5.6,3.2,z);pink.add(puff)}
+const ps=sign('PINK CLOUD · SOUL LANE','#ff77cc');ps.position.set(0,6,10);pink.add(ps);
 // CPL LIBRARY next to Pink Cloud room (east plot)
 const lib=new THREE.Group();lib.position.set(42,0,0);scene.add(lib);
 const pyr=new THREE.Mesh(new THREE.ConeGeometry(16,20,4),new THREE.MeshStandardMaterial({color:0x1a1440,roughness:.5,metalness:.4,emissive:0x110a33,transparent:true,opacity:.92}));pyr.position.y=10;pyr.rotation.y=Math.PI/4;lib.add(pyr);
 const cap=new THREE.Mesh(new THREE.OctahedronGeometry(2.2),new THREE.MeshBasicMaterial({color:0xffd700}));cap.position.y=21.5;lib.add(cap);
 for(let i=0;i<12;i++){const a=i/12*6.28;const shelf=new THREE.Mesh(new THREE.BoxGeometry(1,4,3),new THREE.MeshStandardMaterial({color:[0xff5577,0x55ccff,0xffcc55,0x88ff88][i%4],emissive:0x222222}));shelf.position.set(Math.cos(a)*11,2,Math.sin(a)*11);shelf.rotation.y=-a;lib.add(shelf)}
 const ls=sign('CPL LIBRARY','#ffd700');ls.position.set(0,6,17);lib.add(ls);
-player.position.set(0,.9,34);yaw=Math.PI;
+player.position.set(0,.9,6);yaw=0;
 
 
 // CREATOR / BLUEPRINT MODE: walk, tell Betty where stuff goes
@@ -548,8 +689,30 @@ import('three/addons/loaders/GLTFLoader.js').then(({GLTFLoader})=>{
   window.__walkers.push({m,mixer,dir:i%2?1:-1,speed:1.2+Math.random()});
  },undefined,e=>console.warn(n,e)));
  const clk=new THREE.Clock();(function walk(){requestAnimationFrame(walk);const dt=Math.min(clk.getDelta(),.05);
-  (window.__walkers||[]).forEach(w=>{w.mixer.update(dt);w.m.position.z+=w.dir*w.speed*dt;w.m.rotation.y=w.dir>0?0:Math.PI;
+  (window.__walkers||[]).forEach(w=>{w.mixer.update(dt);if(w.asPlayer)return;w.m.position.z+=w.dir*w.speed*dt;w.m.rotation.y=w.dir>0?0:Math.PI;
    if(w.m.position.z>36)w.dir=-1;if(w.m.position.z<-36)w.dir=1})})()});
+
+
+// GOD MODE: fly/float/walk/place, walk as main 8, Pope marker Betty sees
+let god=false,fly=false,walkAs=-1;const placed=[];
+const godHud=document.createElement('div');godHud.style.cssText='position:fixed;left:12px;bottom:176px;z-index:30;background:rgba(20,4,32,.92);border:2px solid #ffd700;border-radius:14px;padding:10px;color:#fff;font:800 15px system-ui;max-width:330px';
+godHud.innerHTML='<b>👑 GOD MODE</b> <button id=gToggle>OFF</button><br><button id=gFly>🕊 Fly/Float</button> <button id=gUp>⬆ Up</button> <button id=gDown>⬇ Down</button><br><button id=gChar>🚶 Walk as: Capsule</button><br><button id=gPlace>🏠 Place block here</button> <button id=gMark>📍 Mark Pope here</button><div id=gInfo style="font-size:13px;margin-top:6px"></div>';
+document.body.appendChild(godHud);
+const charNames=['Capsule','Mendie','Honey Blossom','Blackbunny','Drippy','Spike Pink Poison','Jester','Listen','Tag'];
+function gInfo(){godHud.querySelector('#gInfo').textContent=`Pope at (${player.position.x.toFixed(1)}, ${player.position.y.toFixed(1)}, ${player.position.z.toFixed(1)}) · ${god?'GOD':'walk'}${fly?' · FLYING':''} · as ${charNames[walkAs+1]}`;window.__popePos={x:player.position.x,y:player.position.y,z:player.position.z,god,fly,walkAs:charNames[walkAs+1],t:Date.now()};localStorage.setItem('pope-pos',JSON.stringify(window.__popePos))}
+setInterval(gInfo,500);gInfo();
+godHud.querySelector('#gToggle').onclick=e=>{god=!god;fly=god;e.target.textContent=god?'ON':'OFF';gInfo()};
+godHud.querySelector('#gFly').onclick=()=>{fly=!fly;god=god||fly;gInfo()};
+godHud.querySelector('#gUp').onclick=()=>{player.position.y+=4;gInfo()};
+godHud.querySelector('#gDown').onclick=()=>{player.position.y=Math.max(.9,player.position.y-4);gInfo()};
+godHud.querySelector('#gChar').onclick=e=>{walkAs=(walkAs+2)%9-1;e.target.textContent='🚶 Walk as: '+charNames[walkAs+1];
+ (window.__walkers||[]).forEach((w,i)=>{w.asPlayer=(i===walkAs)});player.visible=walkAs<0;gInfo()};
+godHud.querySelector('#gPlace').onclick=()=>{const b=new THREE.Mesh(new THREE.BoxGeometry(6,5,6),new THREE.MeshStandardMaterial({color:[0xff77cc,0x00ffcc,0xffd700,0x88aaff][placed.length%4],emissive:0x221133}));const fx=-Math.sin(yaw),fz=-Math.cos(yaw);b.position.set(player.position.x+fx*10,2.5,player.position.z+fz*10);scene.add(b);placed.push({x:b.position.x,z:b.position.z});localStorage.setItem('god-placed',JSON.stringify(placed));gInfo()};
+godHud.querySelector('#gMark').onclick=()=>{const pin=new THREE.Mesh(new THREE.ConeGeometry(.8,3,12),new THREE.MeshBasicMaterial({color:0xffd700}));pin.rotation.x=Math.PI;pin.position.set(player.position.x,player.position.y+3,player.position.z);scene.add(pin);const note='Betty: Pope marker at ('+player.position.x.toFixed(1)+','+player.position.y.toFixed(1)+','+player.position.z.toFixed(1)+') as '+charNames[walkAs+1];navigator.clipboard&&navigator.clipboard.writeText(note);godHud.querySelector('#gInfo').textContent=note+' — copied, paste to Betty';localStorage.setItem('pope-marker',note)};
+// fly physics hook: patch tick movement via interval (additive)
+setInterval(()=>{if(fly){if(keys.Space)player.position.y+=.35;if(keys.ShiftLeft)player.position.y=Math.max(.9,player.position.y-.35)}
+ const w=(window.__walkers||[])[walkAs];if(w&&walkAs>=0){w.m.position.set(player.position.x,Math.max(0,player.position.y-.9),player.position.z);w.m.rotation.y=yaw+Math.PI}},50);
+addEventListener('keydown',e=>{if(e.code==='KeyG')godHud.querySelector('#gToggle').click();if(e.code==='KeyF')godHud.querySelector('#gFly').click()});
 
 window.CPL_FOUNDATION={scene,camera,renderer,player,plots};
 </script></body></html>
