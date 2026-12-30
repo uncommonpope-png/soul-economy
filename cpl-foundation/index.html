@@ -3743,6 +3743,15 @@ import('./modules/sky-v45.js').then(m=>{
  window.__integrator.wired.push('sky-v45')})
  .catch(e=>{window.__integrator.failed.push('sky-v45: '+e.message);console.warn('sky-v45',e)});
 
+// ===== SKY V46 INTO FOUNDATION (Pope Dec 30 surgeon switch: Everything
+// Building sky v46 Kuiper Gap empty lane + cloud-box 17-reflection bow
+// sunward into foundation, additive on V3-V45; exact module in
+// modules/sky/, positions moved 0, Pope grade owed). CPL untouched.
+import('./modules/sky-v46.js').then(m=>{
+ window.__skyV46App=m.installSkyV46(THREE,scene);
+ window.__integrator.wired.push('sky-v46')})
+ .catch(e=>{window.__integrator.failed.push('sky-v46: '+e.message);console.warn('sky-v46',e)});
+
 // ===== AVATAR PICK 10 INTO FOUNDATION (Pope Dec 30 surgeon switch:
 // Everything Building avatar pictures into CPL foundation phone, real
 // pictures 8 of 10, #01/#06 never generated labeled, tap pick/reject-all,
