@@ -17271,6 +17271,1628 @@ if (typeof window !== 'undefined') window.initPerf2 = initPerf2;
 if (typeof globalThis !== 'undefined') globalThis.initPerf2 = initPerf2;
 
 
+// ===== module: creator-mode (1619 lines) =====
+// =====================================================================
+// PINK CLOUD EMPIRE — creator-mode.js  (Lane F: Pope Creator Mode)
+// Creator Mode lives INSIDE the same live game (pink-cloud-game), not a
+// separate page. Toggle in-game; the world never pauses: factions,
+// economy, bots and soldiers keep ticking, and Pope's own avatar keeps
+// playing as an NPC (walks the block, collects plushie cash, trains,
+// fights light, retreats home to heal) while Pope watches and builds.
+//
+//   Views:  WALK (orbit follow on Pope NPC) · AERIAL (45deg orbit) ·
+//           OVERHEAD (top-down). 1 finger drag = pan/orbit (or drag the
+//           ghost / selected building), 2 fingers = pinch zoom + pan,
+//           wheel = zoom, WASD/arrows = pan (aerial/overhead).
+//   Build:  scroll catalog (Lane B creator/catalog.js ids, half scale
+//           in-game, real footprint recorded in meta) onto the EMPTY
+//           inner blocks around the original Pink Cloud main block +
+//           war block (world2 left cols x[-28,-8]/[8,28] rows
+//           z[-40,-24]/[-8,8]/[24,42] unbuilt; alleys x[20,28]/[-28,-20]
+//           kept clear). Original block itself is refused for buildings.
+//   Edit:   tap a placed building/marker -> move (drag), recolor
+//           (swatches), change type (tap catalog), rotate, rename/note,
+//           delete. Markers (note/build-here/buy/rally/danger/defend)
+//           with descriptions can go anywhere, incl. the original block.
+//   Voice:  🎙️ card -> tap ground -> mic (MediaRecorder + live Web Speech
+//           transcript where available) or keyboard composer -> voice
+//           marker (kind:'marker', meta.voice; Lane G shape) POSTs like any
+//           marker, audio blob then POSTs to
+//           /api/worlds/pink-cloud-main/markers/:id/audio (queued in memory
+//           until the marker syncs; retry on sync/online). Tap a voice pin
+//           (or ▶ in its editor) to play it back, volume by distance.
+//           Self-contained minimal port of creator/voice-markers.js — the
+//           assembler inlines this file, so no imports. Mic denied /
+//           unsupported / insecure -> keyboard box, same pin either way.
+//   Sync:   every edit POSTs to the shared world API (Lane E,
+//           creator/api/worker.js): POST /placements + POST /markers
+//           (upsert-by-id, status:'deleted' tombstone), GET /state on
+//           enter to merge. Base URL from G.creatorApiBase /
+//           window.PCE_CREATOR_API / localStorage 'pce-creator-api';
+//           write token pasted once via the key button, held in
+//           sessionStorage only. No API/token/offline -> localStorage
+//           'pce-creator-mode-v1' + outbox that flushes when reachable,
+//           so Betty sees edits once the Worker is deployed/connected
+//           and writes them into code (betty-poll.mjs).
+//
+// INTEGRATION (minimal hook, additive only):
+//   assemble.py order: append 'creator-mode' LAST (after perf2) so its
+//   ticker runs after camera2/builder/controls and owns the camera +
+//   NPC input for the next frame. core.html: try{initCreatorMode(G)}
+//   after initPerf2(G). Entering closes builder.js panel/RTS cam
+//   (G.builder.close()) so ghost/RTS handlers never fight creator.
+// API: G.creatorMode {toggle,enter,exit,isOn,setView,view,place,
+//      addMarker,placements,markers,selected,syncNow,apiBase,npc}
+// Plain JS, no imports (assembler inlines this file).
+// =====================================================================
+
+function initCreatorMode(G) {
+  'use strict';
+  if (!G || G.__creatorModeInit) return G && G.creatorMode;
+  G.__creatorModeInit = true;
+
+  var THREE = G.THREE;
+  var scene = G.scene;
+  if (!Array.isArray(G.tickers)) G.tickers = [];
+  if (!Array.isArray(G.colliders)) G.colliders = [];
+  if (!Array.isArray(G.enemies)) G.enemies = [];
+  G.state = G.state || {};
+
+  function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+  function toast(m) { if (G.toast) G.toast(m); }
+  function nowIso() { return new Date().toISOString(); }
+  function uid(p) {
+    return p + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  }
+  function playerPos() {
+    var p = null;
+    try { p = G.playerPos && G.playerPos(); } catch (e) {}
+    if (!p && G.player && G.player.group) p = G.player.group.position;
+    return p || { x: 0, y: 0, z: 26 };
+  }
+
+  // ---------- catalog (Lane B ids; in-game footprint = half scale) ----------
+  var SCALE = 0.5;
+  var CATALOG = [
+    { id: 'barracks', name: 'Barracks', icon: '🪖', w: 14, d: 10, h: 6, color: 0x8a7a63, roof: 0x4c4438, accent: 0xff5fa2, desc: 'Trains + houses soldiers' },
+    { id: 'plushie-factory', name: 'Plushie Factory', icon: '🧸', w: 16, d: 12, h: 8, color: 0xf2c9d8, roof: 0x7a4a63, accent: 0xff2e88, desc: 'Workers make plushies' },
+    { id: 'garage', name: 'Garage', icon: '🚗', w: 12, d: 10, h: 5, color: 0x9aa3ad, roof: 0x3d454e, accent: 0x22d3ee, desc: 'Park + repair cars' },
+    { id: 'hospital', name: 'Hospital', icon: '🏥', w: 14, d: 12, h: 11, color: 0xf4f6f8, roof: 0xd6455b, accent: 0xffffff, desc: 'Heals soldiers + crew' },
+    { id: 'arsenal', name: 'Arsenal', icon: '🔫', w: 10, d: 8, h: 5, color: 0x565d52, roof: 0x2e332c, accent: 0xf5c542, desc: 'Guns + ammo racks' },
+    { id: 'workshop', name: 'Workshop', icon: '🛠️', w: 10, d: 8, h: 5, color: 0xc98d5e, roof: 0x6e4a2f, accent: 0xffd166, desc: 'Repairs + builds upgrades' },
+    { id: 'club', name: 'Club', icon: '🪩', w: 16, d: 14, h: 9, color: 0x2b2135, roof: 0x171021, accent: 0xff2e88, desc: 'Music, lights, line at door' },
+    { id: 'custom-home', name: 'Custom Home', icon: '🏠', w: 12, d: 10, h: 7, color: 0xf7d9c4, roof: 0xb3543f, accent: 0xff8fab, desc: 'Your house, your name' },
+    { id: 'store', name: 'Store', icon: '🛍️', w: 12, d: 9, h: 6, color: 0xffe3ee, roof: 0x8e2a56, accent: 0x22d3ee, desc: 'Customers walk in + buy' },
+    { id: 'guard-post', name: 'Guard Post', icon: '🗼', w: 4, d: 4, h: 7, color: 0x7d7466, roof: 0x3f3a30, accent: 0xff5fa2, desc: 'Searchlight watches a corner' },
+    { id: 'warehouse', name: 'Warehouse', icon: '📦', w: 18, d: 12, h: 8, color: 0xb8b0a4, roof: 0x5c564c, accent: 0xf5c542, desc: 'Crates + stock stacked high' }
+  ];
+  var BY_ID = {};
+  CATALOG.forEach(function (d) { BY_ID[d.id] = d; });
+  var MARKER_KINDS = [
+    { id: 'note', icon: '📌', name: 'Note' }, { id: 'build-here', icon: '🏗️', name: 'Build here' },
+    { id: 'buy', icon: '💰', name: 'Buy' }, { id: 'rally', icon: '🚩', name: 'Rally' },
+    { id: 'danger', icon: '⚠️', name: 'Danger' }, { id: 'defend', icon: '🛡️', name: 'Defend' }
+  ];
+  var SWATCHES = [0xff5fa2, 0xff2e88, 0x2ee6c8, 0xffd23f, 0xaa77ff, 0xff8866,
+    0xf4f6f8, 0x2b2135, 0x7ac74f, 0x4488ff, 0xf2c9d8, 0x8a5a3b];
+
+  // Empty inner blocks around original main (home z>31) + war block.
+  // Alleys x[20,28] / x[-28,-20] stay clear, so usable x is [8,20]/[-20,-8].
+  var ZONES = [];
+  [[8, 20], [-20, -8]].forEach(function (xr) {
+    [[-40, -24], [-8, 8], [24, 42]].forEach(function (zr) {
+      ZONES.push({ x0: xr[0], x1: xr[1], z0: zr[0], z1: zr[1] });
+    });
+  });
+  var BOUNDS = (G.worldBounds) || { minX: -88, maxX: 88, minZ: -128, maxZ: 44 };
+
+  function footprint(def, rot) {
+    var w = def.w * SCALE, d = def.d * SCALE;
+    return rot ? { w: d, d: w } : { w: w, d: d };
+  }
+  // Pure placement check (also exported for node tests).
+  function validateSpot(def, x, z, rot, placements, colliders, ignoreId) {
+    if (!def) return 'Pick a building first';
+    var f = footprint(def, rot);
+    var x0 = x - f.w / 2, x1 = x + f.w / 2, z0 = z - f.d / 2, z1 = z + f.d / 2;
+    if (x0 > -14.5 && x1 < 14.5 && z1 > -36 && z0 < 44)
+      return 'Original Pink Cloud block — build on the empty blocks around it';
+    var inZone = ZONES.some(function (zn) {
+      return x0 >= zn.x0 && x1 <= zn.x1 && z0 >= zn.z0 && z1 <= zn.z1;
+    });
+    if (!inZone) return 'Empty blocks only (glowing lots beside home + war block)';
+    var i, c;
+    for (i = 0; i < (colliders || []).length; i++) {
+      c = colliders[i];
+      if (c.__creatorId && c.__creatorId === ignoreId) continue;
+      if (x0 < c.x + c.hw + 0.1 && x1 > c.x - c.hw - 0.1 &&
+          z0 < c.z + c.hd + 0.1 && z1 > c.z - c.hd - 0.1)
+        return 'Something is already there';
+    }
+    for (i = 0; i < (placements || []).length; i++) {
+      var p = placements[i];
+      if (p.id === ignoreId || p.status === 'deleted') continue;
+      var pf = footprint(BY_ID[p.buildingId] || def, p.rot);
+      if (Math.abs(p.x - x) < (pf.w + f.w) / 2 + 0.2 &&
+          Math.abs(p.z - z) < (pf.d + f.d) / 2 + 0.2)
+        return 'Overlaps your ' + ((BY_ID[p.buildingId] || {}).name || 'building');
+    }
+    return null;
+  }
+
+  // ---------- state ----------
+  var on = false;
+  var view = 'aerial';                 // walk | aerial | overhead
+  var cam = { cx: 0, cz: 4, dist: 46, yaw: 0.5, pitch: 0.85 }; // orbit target
+  var placements = [];                 // {id,buildingId,x,z,rot,color,label,note,status,group,collider,parts}
+  var markers = [];                    // {id,markerKind,x,z,label,note,status,group}
+  var armed = null;                    // catalog def being placed (ghost)
+  var armedMarker = null;              // marker kind being placed
+  var armedVoice = false;              // 🎙️ voice marker being placed
+  var ghost = { x: 14, z: 0, rot: 0, valid: false, reason: '' };
+  var selected = null;                 // placement or marker record
+  var outbox = [];                     // pending POSTs {path, body}
+  var syncState = 'local';             // local | syncing | synced | offline
+  var LS_KEY = 'pce-creator-mode-v1';
+
+  var root = null, ghostGroup = null, ghostMats = [], zoneGroup = null;
+  if (THREE && scene) {
+    root = new THREE.Group(); root.name = 'pink-cloud-creator-mode'; scene.add(root);
+    zoneGroup = new THREE.Group(); zoneGroup.visible = false; root.add(zoneGroup);
+    ZONES.forEach(function (zn) {
+      var w = zn.x1 - zn.x0, d = zn.z1 - zn.z0;
+      var pad = new THREE.Mesh(new THREE.BoxGeometry(w, 0.07, d),
+        new THREE.MeshBasicMaterial({ color: 0x2ee6c8, transparent: true, opacity: 0.14, depthWrite: false }));
+      pad.position.set((zn.x0 + zn.x1) / 2, 0.1, (zn.z0 + zn.z1) / 2);
+      zoneGroup.add(pad);
+      // lot grid lines every 2 units (snap grid)
+      var lineMat = new THREE.MeshBasicMaterial({ color: 0xff5fa2, transparent: true, opacity: 0.35, depthWrite: false });
+      for (var gx = zn.x0; gx <= zn.x1; gx += 2) {
+        var lv = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.05, d), lineMat);
+        lv.position.set(gx, 0.12, (zn.z0 + zn.z1) / 2); zoneGroup.add(lv);
+      }
+      for (var gz = zn.z0; gz <= zn.z1; gz += 2) {
+        var lh = new THREE.Mesh(new THREE.BoxGeometry(w, 0.05, 0.05), lineMat);
+        lh.position.set((zn.x0 + zn.x1) / 2, 0.12, gz); zoneGroup.add(lh);
+      }
+    });
+    ghostGroup = new THREE.Group(); ghostGroup.visible = false; root.add(ghostGroup);
+  }
+
+  function ownMat(color, opts) {
+    opts = opts || {};
+    return new THREE.MeshStandardMaterial({
+      color: color, roughness: opts.rough != null ? opts.rough : 0.85,
+      metalness: opts.metal || 0,
+      emissive: opts.emissive || 0x000000, emissiveIntensity: opts.emissive ? 0.8 : 0,
+      transparent: !!opts.transparent, opacity: opts.opacity != null ? opts.opacity : 1
+    });
+  }
+  function box(parent, x, y, z, w, h, d, mat) {
+    var m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+    m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true;
+    parent.add(m); return m;
+  }
+
+  // ---------- building / marker visuals ----------
+  function buildVisual(rec) {
+    var def = BY_ID[rec.buildingId];
+    var f = footprint(def, 0); // local, unrotated; group rotation handles rot
+    var h = Math.max(2.2, def.h * SCALE);
+    var g = new THREE.Group();
+    var wallMat = ownMat(rec.color != null ? rec.color : def.color);
+    var roofMat = ownMat(def.roof);
+    var accentMat = ownMat(def.accent, { emissive: def.accent });
+    var walls = box(g, 0, h / 2, 0, f.w, h, f.d, wallMat);
+    walls.userData.creatorId = rec.id;
+    box(g, 0, h + 0.16, 0, f.w + 0.35, 0.32, f.d + 0.35, roofMat);
+    box(g, 0, h * 0.72, f.d / 2 + 0.04, f.w * 0.82, 0.5, 0.08, accentMat); // sign band
+    var winMat = ownMat(0xffd98a, { emissive: 0xcc8833 });
+    var n = Math.max(2, Math.floor(f.w / 1.4));
+    for (var i = 0; i < n; i++) {
+      var wx = -f.w / 2 + (i + 0.5) * (f.w / n);
+      box(g, wx, h * 0.45, f.d / 2 + 0.04, 0.62, 0.8, 0.07, winMat);
+      box(g, wx, h * 0.45, -f.d / 2 - 0.04, 0.62, 0.8, 0.07, winMat);
+    }
+    box(g, 0, 0.95, f.d / 2 + 0.05, 0.95, 1.9, 0.1, ownMat(0x2b2135)); // door
+    if (def.id === 'guard-post') {
+      box(g, 0, h + 0.85, 0, 1.5, 1.1, 1.5, wallMat);
+      var lamp = new THREE.Mesh(new THREE.SphereGeometry(0.3, 12, 9),
+        ownMat(0xfff2b0, { emissive: 0xffd23f }));
+      lamp.position.set(0, h + 1.7, 0); g.add(lamp); rec.lamp = lamp;
+    }
+    if (G.textSprite) {
+      var label = (rec.label || def.name).toUpperCase();
+      var s = G.textSprite(def.icon + ' ' + label, '#ffffff', 0.95);
+      s.position.set(0, h + 1.15, 0); g.add(s); rec.sign = s;
+    }
+    g.position.set(rec.x, 0, rec.z);
+    g.rotation.y = rec.rot ? Math.PI / 2 : 0;
+    rec.group = g; rec.walls = walls;
+    rec.parts = { wallMat: wallMat, roofMat: roofMat, accentMat: accentMat };
+    if (root) root.add(g);
+    // collider (world AABB, rot-aware)
+    var wf = footprint(def, rec.rot);
+    if (!rec.collider) {
+      rec.collider = { x: rec.x, z: rec.z, hw: wf.w / 2, hd: wf.d / 2, __creatorId: rec.id };
+      G.colliders.push(rec.collider);
+    } else {
+      rec.collider.x = rec.x; rec.collider.z = rec.z;
+      rec.collider.hw = wf.w / 2; rec.collider.hd = wf.d / 2;
+    }
+    return g;
+  }
+  function rebuildVisual(rec) {
+    if (rec.group && root) root.remove(rec.group);
+    buildVisual(rec);
+  }
+  function buildMarkerVisual(rec) {
+    var kind = MARKER_KINDS.filter(function (k) { return k.id === rec.markerKind; })[0] || MARKER_KINDS[0];
+    var g = new THREE.Group();
+    var pole = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 2.4, 8), ownMat(0xffffff));
+    pole.position.y = 1.2; pole.userData.creatorId = rec.id; g.add(pole);
+    var flag = box(g, 0.45, 2.15, 0, 0.9, 0.55, 0.06, ownMat(0xff2e88, { emissive: 0xff2e88 }));
+    flag.userData.creatorId = rec.id;
+    var ring = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.85, 0.07, 20),
+      new THREE.MeshBasicMaterial({ color: 0xffd23f, transparent: true, opacity: 0.55, depthWrite: false }));
+    ring.position.y = 0.09; g.add(ring); rec.ring = ring;
+    if (G.textSprite) {
+      var s = G.textSprite((rec.voice ? '🎙️' : kind.icon) + ' ' +
+        (rec.label || (rec.voice ? 'Voice note' : kind.name)), '#ffd23f', 0.85);
+      s.position.set(0, 3.0, 0); g.add(s); rec.sign = s;
+    }
+    g.position.set(rec.x, 0, rec.z);
+    rec.group = g;
+    if (root) root.add(g);
+    return g;
+  }
+
+  // ---------- persistence + shared world API (Lane E) ----------
+  function apiBase() {
+    var b = G.creatorApiBase ||
+      (typeof window !== 'undefined' && window.PCE_CREATOR_API) || 'https://pink-cloud-city.uncommonpope.workers.dev';
+    if (!b) { try { b = localStorage.getItem('pce-creator-api') || ''; } catch (e) {} }
+    return String(b || '').replace(/\/+$/, '');
+  }
+  function writeToken() {
+    try { return sessionStorage.getItem('pce-creator-token') || ''; } catch (e) { return ''; }
+  }
+  function serialize(rec) {
+    var def = BY_ID[rec.buildingId];
+    return {
+      id: rec.id, kind: 'placement', buildingId: rec.buildingId,
+      label: rec.label || '', note: rec.note || '',
+      x: rec.x, y: 0, z: rec.z, rotY: rec.rot ? Math.PI / 2 : 0, scale: SCALE,
+      color: rec.color != null ? '#' + rec.color.toString(16).padStart(6, '0') : null,
+      author: 'pope', status: rec.status || 'proposed',
+      clientMutationId: uid('mut'), updatedAt: rec.updatedAt || nowIso(),
+      meta: { source: 'creator-mode', rot: rec.rot || 0,
+        footprint: def ? { w: def.w, d: def.d, h: def.h } : null }
+    };
+  }
+  function serializeMarker(rec) {
+    var meta = { source: 'creator-mode' };
+    if (rec.voice) meta.voice = rec.voice; // Lane G meta.voice rides along
+    return {
+      id: rec.id, kind: 'marker', markerKind: rec.markerKind,
+      label: rec.label || '', note: rec.note || '',
+      x: rec.x, y: 0, z: rec.z, rotY: 0, scale: 1, color: null,
+      author: 'pope', status: rec.status || 'proposed',
+      clientMutationId: uid('mut'), updatedAt: rec.updatedAt || nowIso(),
+      meta: meta
+    };
+  }
+  function saveLocal() {
+    try {
+      localStorage.setItem(LS_KEY, JSON.stringify({
+        placements: placements.filter(function (p) { return p.status !== 'deleted'; }).map(serialize),
+        markers: markers.filter(function (m) { return m.status !== 'deleted'; }).map(serializeMarker),
+        outbox: outbox, savedAt: nowIso()
+      }));
+    } catch (e) {}
+    updateSyncChip();
+  }
+  function loadLocal() {
+    try {
+      var raw = localStorage.getItem(LS_KEY);
+      if (!raw) return;
+      var data = JSON.parse(raw);
+      (data.placements || []).forEach(function (p) { adoptPlacement(p, true); });
+      (data.markers || []).forEach(function (m) { adoptMarker(m, true); });
+      outbox = Array.isArray(data.outbox) ? data.outbox : [];
+    } catch (e) {}
+  }
+  function adoptPlacement(p, silent) {
+    if (!p || !BY_ID[p.buildingId]) return null;
+    var existing = placements.filter(function (r) { return r.id === p.id; })[0];
+    if (p.status === 'deleted') {
+      if (existing) removePlacement(existing, true);
+      return null;
+    }
+    var color = null;
+    if (typeof p.color === 'string' && /^#[0-9a-f]{6}$/i.test(p.color))
+      color = parseInt(p.color.slice(1), 16);
+    else if (typeof p.color === 'number') color = p.color;
+    var rec = existing || { id: p.id || uid('pl') };
+    rec.buildingId = p.buildingId; rec.x = +p.x || 0; rec.z = +p.z || 0;
+    rec.rot = (p.meta && p.meta.rot) || (Math.abs(p.rotY || 0) > 0.7 ? 1 : 0);
+    rec.color = color; rec.label = p.label || ''; rec.note = p.note || '';
+    rec.status = p.status || 'proposed'; rec.updatedAt = p.updatedAt || nowIso();
+    if (!existing) placements.push(rec);
+    if (THREE && scene) rebuildVisual(rec);
+    if (!silent) saveLocal();
+    return rec;
+  }
+  function adoptMarker(m, silent) {
+    if (!m) return null;
+    var existing = markers.filter(function (r) { return r.id === m.id; })[0];
+    if (m.status === 'deleted') {
+      if (existing) removeMarker(existing, true);
+      return null;
+    }
+    var rec = existing || { id: m.id || uid('mk') };
+    rec.markerKind = m.markerKind || 'note'; rec.x = +m.x || 0; rec.z = +m.z || 0;
+    rec.label = m.label || ''; rec.note = m.note || '';
+    if (m.meta && m.meta.voice) rec.voice = m.meta.voice;
+    rec.status = m.status || 'proposed'; rec.updatedAt = m.updatedAt || nowIso();
+    if (!existing) markers.push(rec);
+    if (THREE && scene) {
+      if (rec.group && root) root.remove(rec.group);
+      buildMarkerVisual(rec);
+    }
+    if (!silent) saveLocal();
+    return rec;
+  }
+  function postEdit(path, body) {
+    outbox.push({ path: path, body: body });
+    saveLocal();
+    flushOutbox();
+  }
+  var flushing = false;
+  function flushOutbox() {
+    var base = apiBase(), token = writeToken();
+    if (!base || !token || flushing || !outbox.length || typeof fetch === 'undefined') {
+      syncState = (!base || !token) ? 'local' : syncState;
+      updateSyncChip();
+      // Marker queue empty but audio still queued (e.g. token just added).
+      if (base && token && !outbox.length) uploadPendingVoice();
+      return Promise.resolve(false);
+    }
+    flushing = true; syncState = 'syncing'; updateSyncChip();
+    var item = outbox[0];
+    return fetch(base + item.path, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+      body: JSON.stringify(item.body)
+    }).then(function (r) {
+      flushing = false;
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      outbox.shift();
+      syncState = outbox.length ? 'syncing' : 'synced';
+      saveLocal();
+      if (outbox.length) return flushOutbox();
+      toast('☁️ Creator edit synced — Betty sees it');
+      uploadPendingVoice(); // voice audio follows its marker
+      return true;
+    }).catch(function (err) {
+      flushing = false; syncState = 'offline'; updateSyncChip();
+      if (typeof console !== 'undefined') console.warn('creator-mode sync', err);
+      return false;
+    });
+  }
+  function pullRemote() {
+    var base = apiBase();
+    if (!base || typeof fetch === 'undefined') return Promise.resolve(false);
+    var headers = {};
+    var token = writeToken();
+    if (token) headers['Authorization'] = 'Bearer ' + token;
+    return fetch(base + '/state', { headers: headers })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (data) {
+        var list = data.placements || data.items || [];
+        list.forEach(function (p) {
+          if (p.kind === 'marker') adoptMarker(p, true); else adoptPlacement(p, true);
+        });
+        (data.markers || []).forEach(function (m) { adoptMarker(m, true); });
+        if (syncState !== 'offline') syncState = outbox.length ? 'syncing' : 'synced';
+        saveLocal();
+        return true;
+      }).catch(function () { syncState = 'offline'; updateSyncChip(); return false; });
+  }
+  function commitPlacement(rec) {
+    rec.updatedAt = nowIso();
+    postEdit('/placements', serialize(rec));
+  }
+  function commitMarker(rec) {
+    rec.updatedAt = nowIso();
+    postEdit('/markers', serializeMarker(rec));
+  }
+
+  // ---------- edits ----------
+  function placeBuilding(def, x, z, rot) {
+    var reason = validateSpot(def, x, z, rot, placements, G.colliders, null);
+    if (reason) { toast('🚧 ' + reason); return null; }
+    var rec = { id: uid('pl'), buildingId: def.id, x: x, z: z, rot: rot || 0,
+      color: null, label: '', note: def.desc, status: 'proposed', updatedAt: nowIso() };
+    placements.push(rec);
+    if (THREE && scene) buildVisual(rec);
+    if (G.spawnParticles && THREE)
+      G.spawnParticles(new THREE.Vector3(x, 1.2, z), 0xff5fa2, 26, 3, 0.9, 0.15, 3);
+    if (G.playCash) G.playCash();
+    commitPlacement(rec);
+    toast(def.icon + ' ' + def.name + ' placed — Betty sees it in the shared world');
+    select(rec);
+    return rec;
+  }
+  function removePlacement(rec, silent) {
+    var i = placements.indexOf(rec);
+    if (i >= 0) placements.splice(i, 1);
+    if (rec.group && root) root.remove(rec.group);
+    if (rec.collider) {
+      var ci = G.colliders.indexOf(rec.collider);
+      if (ci >= 0) G.colliders.splice(ci, 1);
+    }
+    if (selected === rec) select(null);
+    if (!silent) {
+      rec.status = 'deleted';
+      commitPlacement(rec);
+      toast('🗑️ Removed — tombstone synced for Betty');
+    }
+  }
+  function addMarker(kindId, x, z, label, note, voice) {
+    if (x < BOUNDS.minX || x > BOUNDS.maxX || z < BOUNDS.minZ || z > BOUNDS.maxZ) {
+      toast('🚧 Outside the city'); return null;
+    }
+    var rec = { id: uid('mk'), markerKind: kindId || 'note', x: x, z: z,
+      label: label || '', note: note || '', status: 'proposed', updatedAt: nowIso() };
+    if (voice) rec.voice = voice;
+    markers.push(rec);
+    if (THREE && scene) buildMarkerVisual(rec);
+    commitMarker(rec);
+    select(rec);
+    return rec;
+  }
+  function removeMarker(rec, silent) {
+    var i = markers.indexOf(rec);
+    if (i >= 0) markers.splice(i, 1);
+    if (rec.group && root) root.remove(rec.group);
+    delete pendingVoice[rec.id];
+    if (voicePlaying && voicePlaying.id === rec.id) stopVoicePlayback();
+    if (selected === rec) select(null);
+    if (!silent) { rec.status = 'deleted'; commitMarker(rec); toast('🗑️ Marker removed'); }
+  }
+
+  // ---------- voice markers (Lane G, minimal self-contained port) ----------
+  var VOICE_WORLD = 'pink-cloud-main'; // flat /markers default world
+  var pendingVoice = {};   // markerId -> {blob,mime,durationMs} awaiting upload
+  var voiceFlushing = false;
+  var voicePlaying = null; // {id, audio, url}
+  var composer = null;     // {x,z,recorder,stream,chunks,startedAt,timer,speech,recording}
+  function voiceAudioPath(id) {
+    return '/api/worlds/' + VOICE_WORLD + '/markers/' +
+      encodeURIComponent(id) + '/audio';
+  }
+  function fmtDur(ms) {
+    var s = Math.max(0, Math.round((ms || 0) / 1000));
+    return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  }
+  function uploadPendingVoice() {
+    var base = apiBase(), token = writeToken();
+    var ids = Object.keys(pendingVoice);
+    if (!base || !token || voiceFlushing || !ids.length ||
+        typeof fetch === 'undefined') return Promise.resolve(false);
+    voiceFlushing = true;
+    var id = ids[0], item = pendingVoice[id];
+    return fetch(base + voiceAudioPath(id) + '?durationMs=' +
+        Math.round(item.durationMs || 0), {
+      method: 'POST',
+      headers: { 'Content-Type': item.mime || 'audio/webm',
+        'Authorization': 'Bearer ' + token },
+      body: item.blob
+    }).then(function (r) {
+      voiceFlushing = false;
+      if (!r.ok) throw new Error('HTTP ' + r.status); // 404 = marker not synced yet; keep queued
+      delete pendingVoice[id];
+      var rec = markers.filter(function (m) { return m.id === id; })[0];
+      if (rec && rec.voice) {
+        rec.voice.hasAudio = true; rec.voice.localAudio = false;
+        rec.voice.audioUrl = voiceAudioPath(id);
+        saveLocal(); refreshSheet();
+      }
+      toast('🎙️ Voice note uploaded — Betty can listen');
+      if (Object.keys(pendingVoice).length) return uploadPendingVoice();
+      return true;
+    }).catch(function (err) {
+      voiceFlushing = false;
+      if (typeof console !== 'undefined') console.warn('creator-mode voice upload', err);
+      return false; // stays queued; retried on next sync / online
+    });
+  }
+  function stopVoicePlayback() {
+    if (!voicePlaying) return;
+    try { voicePlaying.audio.pause(); } catch (e) {}
+    if (voicePlaying.url) { try { URL.revokeObjectURL(voicePlaying.url); } catch (e) {} }
+    voicePlaying = null;
+    refreshSheet();
+  }
+  function toggleVoicePlayback(rec) {
+    if (!rec || !rec.voice) return Promise.resolve(false);
+    if (voicePlaying && voicePlaying.id === rec.id) {
+      stopVoicePlayback(); return Promise.resolve(false);
+    }
+    stopVoicePlayback();
+    var local = pendingVoice[rec.id];
+    var srcP;
+    if (local && local.blob) {
+      srcP = Promise.resolve(URL.createObjectURL(local.blob));
+    } else if (rec.voice.hasAudio || rec.voice.audioUrl) {
+      var headers = {}, token = writeToken();
+      if (token) headers['Authorization'] = 'Bearer ' + token;
+      srcP = fetch(apiBase() + (rec.voice.audioUrl || voiceAudioPath(rec.id)),
+        { headers: headers }).then(function (r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.blob();
+        }).then(function (b) { return URL.createObjectURL(b); });
+    } else {
+      toast('🎙️ ' + (rec.voice.transcript || rec.note || 'Text-only note'));
+      return Promise.resolve(false);
+    }
+    return srcP.then(function (url) {
+      var audio = new Audio(url);
+      var p = playerPos();
+      var d = Math.hypot(p.x - rec.x, p.z - rec.z);
+      audio.volume = d <= 6 ? 1 : clamp(Math.pow(1 - (d - 6) / 84, 1.6), 0.05, 1);
+      voicePlaying = { id: rec.id, audio: audio, url: url };
+      audio.onended = stopVoicePlayback;
+      audio.onerror = function () { toast('🎙️ Could not play that note'); stopVoicePlayback(); };
+      refreshSheet();
+      return audio.play().then(function () { return true; });
+    }).catch(function () {
+      toast('🎙️ Voice note not reachable yet — transcript: ' +
+        (rec.voice.transcript || rec.note || ''));
+      return false;
+    });
+  }
+  function closeVoiceComposer() {
+    if (!composer) return;
+    if (composer.timer) clearInterval(composer.timer);
+    try { if (composer.speech) composer.speech.stop(); } catch (e) {}
+    if (composer.stream) composer.stream.getTracks().forEach(function (t) { t.stop(); });
+    composer = null;
+    if (els.voicePanel) els.voicePanel.style.display = 'none';
+  }
+  function openVoiceComposer(x, z) {
+    if (!hasDom) return;
+    buildDom();
+    closeVoiceComposer();
+    if (!els.voicePanel) {
+      var panel = el('div', 'position:absolute;left:50%;transform:translateX(-50%);' +
+        'bottom:calc(150px + env(safe-area-inset-bottom));width:min(440px,94vw);' +
+        'pointer-events:auto;background:rgba(20,8,24,.96);border:3px solid #ff5fa2;' +
+        'border-radius:18px;padding:14px;color:#fff;z-index:6;' +
+        'font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif');
+      panel.innerHTML =
+        '<div style="font-size:19px;font-weight:900">🎙️ Mark this spot</div>' +
+        '<div data-v="msg" style="font-size:14px;font-weight:700;color:#ffd7ea;' +
+        'min-height:20px;margin:6px 0"></div>' +
+        '<textarea data-v="text" placeholder="…or type what Betty should do here" ' +
+        'style="width:100%;min-height:76px;box-sizing:border-box;border-radius:12px;' +
+        'border:2px solid #7a4a63;background:#160a1c;color:#fff;font-size:17px;' +
+        'font-weight:600;padding:10px"></textarea>' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">' +
+        '<button data-v="mic"></button><span data-v="timer" ' +
+        'style="align-self:center;font-size:20px;font-weight:900">0:00</span>' +
+        '<button data-v="save" style="margin-left:auto">📌 Save marker</button>' +
+        '<button data-v="cancel">Cancel</button></div>';
+      els.voicePanel = panel;
+      els.chrome.appendChild(panel);
+      panel.querySelector('[data-v=mic]').style.cssText = BTN + ';font-size:16px;padding:13px';
+      panel.querySelector('[data-v=save]').style.cssText = BTN + ';font-size:16px;padding:13px';
+      panel.querySelector('[data-v=cancel]').style.cssText = BTN + ';font-size:15px';
+      panel.querySelector('[data-v=mic]').addEventListener('click', voiceMicTap);
+      panel.querySelector('[data-v=save]').addEventListener('click', voiceSaveTap);
+      panel.querySelector('[data-v=cancel]').addEventListener('click', function () {
+        closeVoiceComposer(); refreshSheet();
+      });
+    }
+    composer = { x: x, z: z, recording: null, chunks: [], stream: null,
+      recorder: null, speech: null, timer: null, startedAt: 0, finalText: '' };
+    var canRecord = !!(window.isSecureContext && navigator.mediaDevices &&
+      navigator.mediaDevices.getUserMedia && typeof MediaRecorder !== 'undefined');
+    els.voicePanel.style.display = 'block';
+    voiceMsg(canRecord
+      ? 'Tap ● Record and talk, or type below — either way the pin lands here.'
+      : 'Mic unavailable here (needs the secure game link). Type the note — Betty reads it the same way.');
+    els.voicePanel.querySelector('[data-v=text]').value = '';
+    els.voicePanel.querySelector('[data-v=timer]').textContent = '0:00';
+    var micBtn = els.voicePanel.querySelector('[data-v=mic]');
+    micBtn.disabled = !canRecord;
+    micBtn.textContent = '● Record';
+    if (!canRecord) els.voicePanel.querySelector('[data-v=text]').focus();
+  }
+  function voiceMsg(m) {
+    if (els.voicePanel) els.voicePanel.querySelector('[data-v=msg]').textContent = m;
+  }
+  function voiceMicTap() {
+    if (!composer) return;
+    if (composer.recorder && composer.recorder.state === 'recording') {
+      composer.recorder.stop(); // onstop fills composer.recording
+      return;
+    }
+    voiceMsg('Allow mic…');
+    navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true,
+      noiseSuppression: true, autoGainControl: true } }).then(function (stream) {
+      if (!composer) { stream.getTracks().forEach(function (t) { t.stop(); }); return; }
+      composer.stream = stream; composer.chunks = []; composer.finalText = '';
+      var candidates = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4',
+        'audio/ogg;codecs=opus', 'audio/ogg'];
+      var mime = candidates.filter(function (m) {
+        try { return MediaRecorder.isTypeSupported(m); } catch (e) { return false; }
+      })[0] || '';
+      var rec = new MediaRecorder(stream,
+        mime ? { mimeType: mime, audioBitsPerSecond: 64000 }
+             : { audioBitsPerSecond: 64000 });
+      composer.recorder = rec;
+      composer.mime = (rec.mimeType || mime || 'audio/webm').split(';')[0];
+      rec.ondataavailable = function (e) { if (e.data && e.data.size) composer.chunks.push(e.data); };
+      rec.onstop = function () {
+        var durationMs = Math.min(120000, Date.now() - composer.startedAt);
+        composer.recording = { blob: new Blob(composer.chunks, { type: composer.mime }),
+          mime: composer.mime, durationMs: durationMs };
+        if (composer.timer) clearInterval(composer.timer);
+        try { if (composer.speech) composer.speech.stop(); } catch (e) {}
+        if (composer.stream) composer.stream.getTracks().forEach(function (t) { t.stop(); });
+        composer.stream = null; composer.recorder = null;
+        els.voicePanel.querySelector('[data-v=mic]').textContent = '● Record again';
+        els.voicePanel.querySelector('[data-v=timer]').textContent = fmtDur(durationMs);
+        voiceMsg('Got it. Fix the words if needed, then Save marker.');
+      };
+      composer.startedAt = Date.now();
+      rec.start(250);
+      els.voicePanel.querySelector('[data-v=mic]').textContent = '■ Stop';
+      voiceMsg('Recording… talk to Betty.');
+      composer.timer = setInterval(function () {
+        var ms = Date.now() - composer.startedAt;
+        els.voicePanel.querySelector('[data-v=timer]').textContent = fmtDur(ms);
+        if (ms >= 120000 && composer.recorder) composer.recorder.stop();
+      }, 250);
+      var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (SR) { // live transcript where available (not iOS Safari)
+        try {
+          var speech = new SR();
+          speech.continuous = true; speech.interimResults = true; speech.lang = 'en-US';
+          speech.onresult = function (e) {
+            var interim = '';
+            for (var i = e.resultIndex; i < e.results.length; i++) {
+              if (e.results[i].isFinal) composer.finalText += e.results[i][0].transcript + ' ';
+              else interim += e.results[i][0].transcript;
+            }
+            els.voicePanel.querySelector('[data-v=text]').value =
+              (composer.finalText + interim).trim();
+          };
+          speech.onend = function () {
+            if (composer && composer.recorder) { try { speech.start(); } catch (e) {} }
+          };
+          speech.start();
+          composer.speech = speech;
+        } catch (e) { composer.speech = null; }
+      }
+    }).catch(function (e) {
+      voiceMsg(e && e.name === 'NotAllowedError'
+        ? 'Mic permission is off. Allow Microphone for this site, or just type the note below.'
+        : 'Recording failed — type the note below, nothing is lost.');
+      els.voicePanel.querySelector('[data-v=text]').focus();
+    });
+  }
+  function voiceSaveTap() {
+    if (!composer) return;
+    if (composer.recorder && composer.recorder.state === 'recording') {
+      voiceMsg('Tap ■ Stop first, then Save.');
+      return;
+    }
+    var typed = els.voicePanel.querySelector('[data-v=text]').value.trim();
+    var rec = composer.recording;
+    if (!rec && !typed) { voiceMsg('Record something or type a line first.'); return; }
+    if (rec && rec.blob.size > 8 * 1024 * 1024) {
+      voiceMsg('That note is over 8 MB — record a shorter one.'); return;
+    }
+    var voice = { v: 1, durationMs: rec ? rec.durationMs : 0,
+      mime: rec ? rec.mime : '', bytes: rec ? rec.blob.size : 0, waveform: [],
+      transcript: typed.slice(0, 4000),
+      transcriptSource: typed ? (composer.finalText && typed === composer.finalText.trim()
+        ? 'webspeech' : 'keyboard') : 'none',
+      transcriptStatus: typed ? 'done' : 'none',
+      hasAudio: false, localAudio: !!rec, audioUrl: null };
+    var marker = addMarker('note', composer.x, composer.z,
+      rec ? 'Voice note ' + fmtDur(rec.durationMs) : 'Note',
+      typed.slice(0, 1000), voice);
+    if (marker && rec) {
+      pendingVoice[marker.id] = { blob: rec.blob, mime: rec.mime,
+        durationMs: rec.durationMs };
+      uploadPendingVoice(); // 404s harmlessly until the marker POST lands
+    }
+    closeVoiceComposer();
+    refreshSheet();
+    toast(marker ? '🎙️ Voice marker dropped — Betty sees it' : '🚧 Marker not dropped');
+  }
+  function armVoice() {
+    armedVoice = true; armed = null; armedMarker = null; select(null);
+    if (ghostGroup) ghostGroup.visible = false;
+    refreshSheet();
+    toast('🎙️ Tap anywhere on the ground to drop a voice marker');
+  }
+
+  // ---------- Pope NPC: avatar keeps playing while Pope builds ----------
+  var npc = { mode: 'patrol', target: null, t: 0, fireT: 0, burst: 0,
+    stuckT: 0, lastX: 0, lastZ: 0, cashAtStart: 0, status: 'on patrol' };
+  var WAYPOINTS = [
+    { x: -6.4, z: 7.55, mode: 'collect', label: 'collecting plushie cash 💰' },
+    { x: 0, z: 18, mode: 'patrol', label: 'walking the war block' },
+    { x: 6.5, z: 13, mode: 'train', label: 'checking the barracks 🪖' },
+    { x: 0, z: -6, mode: 'patrol', label: 'pushing north' },
+    { x: -4, z: -18, mode: 'patrol', label: 'watching rival turf' },
+    { x: 0, z: 10, mode: 'patrol', label: 'walking it back' }
+  ];
+  var wpIdx = 0;
+  function nearestEnemy(p, range) {
+    var best = null, bd = range;
+    G.enemies.forEach(function (e) {
+      if (!e || !e.alive || !e.group) return;
+      var d = Math.hypot(e.group.position.x - p.x, e.group.position.z - p.z);
+      if (d < bd) { bd = d; best = e; }
+    });
+    return best ? { e: best, d: bd } : null;
+  }
+  function npcTick(dt) {
+    if (!G.started || !G.player || !G.input) return;
+    var p = playerPos();
+    var health = (G.state.health != null) ? G.state.health : 100;
+    npc.t += dt;
+    var dest = null, fight = null;
+
+    if (health < 38 && !G.inSafeZone) {
+      npc.mode = 'heal'; dest = { x: 0, z: 37 };
+      npc.status = 'hurt — heading home to heal 🏠';
+    } else {
+      var near = nearestEnemy(p, 15);
+      if (near && health > 45 && !G.inSafeZone && npc.burst < 4) {
+        fight = near; npc.mode = 'fight';
+        npc.status = 'fighting light 🔫 (' + Math.round(near.d) + 'm)';
+      } else {
+        if (npc.mode === 'fight' || npc.mode === 'heal') { npc.mode = 'patrol'; npc.burst = 0; }
+        var wp = WAYPOINTS[wpIdx % WAYPOINTS.length];
+        dest = wp; npc.status = 'Pope NPC: ' + wp.label;
+        if (Math.hypot(wp.x - p.x, wp.z - p.z) < 1.6) {
+          if (wp.mode === 'train' && G.state.cash >= 240 &&
+              (G.soldiers || []).filter(function (s) { return s.alive; }).length < 4 &&
+              typeof G.trainSoldier === 'function') {
+            try { G.trainSoldier(); } catch (e) {}
+          }
+          wpIdx++;
+          npc.burst = 0;
+        }
+      }
+    }
+
+    var yaw = G.player.yaw || 0;
+    if (fight) {
+      var ep = fight.e.group.position;
+      var dx = ep.x - p.x, dz = ep.z - p.z;
+      yaw = Math.atan2(-dx, -dz);
+      G.player.yaw = yaw;
+      G.player.pitch = 0.02;
+      G.player.aiming = true;
+      // light fire: short bursts, then disengage (burst cap above)
+      npc.fireT -= dt;
+      G.input.mx = Math.sin(npc.t * 1.7) * 0.45;   // strafe
+      G.input.mz = fight.d < 7 ? -0.35 : 0.15;     // keep distance
+      G.input.sprint = false;
+      if (npc.fireT <= 0 && typeof G.fireGun === 'function') {
+        npc.fireT = 0.85;
+        npc.burst++;
+        try { G.fireGun(); } catch (e) {}
+        if (G.state.ammo <= 1 && typeof G.reloadGun === 'function') {
+          try { G.reloadGun(); } catch (e) {}
+        }
+      }
+    } else if (dest) {
+      G.player.aiming = false;
+      var ddx = dest.x - p.x, ddz = dest.z - p.z;
+      var dist = Math.hypot(ddx, ddz);
+      // stuck check: barely moved while trying -> sidestep via street center
+      npc.stuckT += dt;
+      if (npc.stuckT > 1.6) {
+        var moved = Math.hypot(p.x - npc.lastX, p.z - npc.lastZ);
+        if (moved < 0.35 && dist > 2.2) {
+          WAYPOINTS.splice(wpIdx % WAYPOINTS.length, 0,
+            { x: 0, z: clamp(p.z, -30, 38), mode: 'patrol', label: 'cutting through the street' });
+        }
+        npc.stuckT = 0; npc.lastX = p.x; npc.lastZ = p.z;
+      }
+      yaw = Math.atan2(-ddx, -ddz);
+      // ease yaw toward heading (shortest arc)
+      var dy = yaw - (G.player.yaw || 0);
+      while (dy > Math.PI) dy -= Math.PI * 2;
+      while (dy < -Math.PI) dy += Math.PI * 2;
+      G.player.yaw = (G.player.yaw || 0) + clamp(dy, -3.2 * dt, 3.2 * dt);
+      G.input.mx = 0;
+      G.input.mz = dist > 0.7 ? 0.85 : 0;
+      G.input.sprint = npc.mode === 'heal';
+    }
+    G.firing = false; // fireGun() called directly; never hold the trigger
+  }
+
+  // ---------- camera (ticker runs last: overrides camera2/builder) ----------
+  var keys = {};
+  function cameraTick(dt) {
+    if (!G.camera || !THREE) return;
+    var pan = (view === 'walk' ? 0 : clamp(cam.dist * 0.55, 10, 42)) * dt;
+    var fwdX = -Math.sin(cam.yaw), fwdZ = -Math.cos(cam.yaw);
+    var rightX = Math.cos(cam.yaw), rightZ = -Math.sin(cam.yaw);
+    if (keys.KeyW || keys.ArrowUp) { cam.cx += fwdX * pan; cam.cz += fwdZ * pan; }
+    if (keys.KeyS || keys.ArrowDown) { cam.cx -= fwdX * pan; cam.cz -= fwdZ * pan; }
+    if (keys.KeyA || keys.ArrowLeft) { cam.cx -= rightX * pan; cam.cz -= rightZ * pan; }
+    if (keys.KeyD || keys.ArrowRight) { cam.cx += rightX * pan; cam.cz += rightZ * pan; }
+    cam.cx = clamp(cam.cx, BOUNDS.minX, BOUNDS.maxX);
+    cam.cz = clamp(cam.cz, BOUNDS.minZ, BOUNDS.maxZ);
+
+    var tx, ty, tz, dist, pitch;
+    if (view === 'walk') {
+      var p = playerPos();
+      tx = p.x; ty = 1.7; tz = p.z;
+      dist = clamp(cam.dist, 5, 22); pitch = clamp(cam.pitch, 0.12, 1.25);
+    } else if (view === 'overhead') {
+      tx = cam.cx; ty = 0; tz = cam.cz;
+      dist = clamp(cam.dist, 14, 130); pitch = 1.52; // near top-down
+    } else { // aerial
+      tx = cam.cx; ty = 0; tz = cam.cz;
+      dist = clamp(cam.dist, 12, 120); pitch = clamp(cam.pitch, 0.35, 1.35);
+    }
+    var cp = Math.cos(pitch), sp = Math.sin(pitch);
+    G.camera.position.set(
+      tx + Math.sin(cam.yaw) * cp * dist,
+      ty + sp * dist,
+      tz + Math.cos(cam.yaw) * cp * dist);
+    G.camera.lookAt(tx, ty, tz);
+    if (G.camera.fov !== 58) { G.camera.fov = 58; G.camera.updateProjectionMatrix(); }
+    if (G.sun) {
+      G.sun.position.set(tx + 28, 42, tz + 18);
+      G.sun.target.position.set(tx, 0, tz);
+      G.sun.target.updateMatrixWorld();
+    }
+    // ghost pulse + marker rings + guard lamps
+    var t = performance.now() / 1000;
+    ghostMats.forEach(function (m) { m.opacity = 0.28 + 0.14 * Math.sin(t * 5); });
+    markers.forEach(function (m) {
+      if (m.ring) m.ring.scale.setScalar(1 + 0.18 * Math.sin(t * 3.4 + m.x));
+    });
+    placements.forEach(function (r) {
+      if (r.lamp) r.lamp.scale.setScalar(1 + 0.2 * Math.sin(t * 4));
+    });
+    if (els.status && (cameraTick._ui = (cameraTick._ui || 0) + dt) > 0.4) {
+      cameraTick._ui = 0;
+      var earned = Math.round((G.state.cash || 0) - npc.cashAtStart);
+      els.status.textContent = '🎨 CREATOR · ' + view.toUpperCase() + ' · ' + npc.status +
+        ' · 💵 $' + Math.floor(G.state.cash || 0) +
+        (earned ? ' (' + (earned > 0 ? '+' : '') + earned + ' while building)' : '') +
+        ' · world keeps running';
+    }
+  }
+
+  // ---------- ghost ----------
+  function refreshGhost() {
+    if (!ghostGroup) return;
+    if (!armed) { ghostGroup.visible = false; return; }
+    ghost.x = clamp(Math.round(ghost.x), BOUNDS.minX, BOUNDS.maxX);
+    ghost.z = clamp(Math.round(ghost.z), BOUNDS.minZ, BOUNDS.maxZ);
+    ghost.reason = validateSpot(armed, ghost.x, ghost.z, ghost.rot,
+      placements, G.colliders, null) || '';
+    ghost.valid = !ghost.reason;
+    while (ghostGroup.children.length) ghostGroup.remove(ghostGroup.children[0]);
+    ghostMats = [];
+    var f = footprint(armed, ghost.rot);
+    var h = Math.max(2.2, armed.h * SCALE);
+    var col = ghost.valid ? 0x2ee6c8 : 0xff3344;
+    var padMat = new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.35, depthWrite: false });
+    var volMat = new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.22, depthWrite: false });
+    ghostMats.push(padMat, volMat);
+    var pad = new THREE.Mesh(new THREE.BoxGeometry(f.w + 0.5, 0.1, f.d + 0.5), padMat);
+    pad.position.y = 0.14; ghostGroup.add(pad);
+    var vol = new THREE.Mesh(new THREE.BoxGeometry(f.w, h, f.d), volMat);
+    vol.position.y = h / 2; ghostGroup.add(vol);
+    ghostGroup.position.set(ghost.x, 0, ghost.z);
+    ghostGroup.visible = true;
+    if (els.placeBtn) {
+      els.placeBtn.disabled = !ghost.valid;
+      els.placeBtn.textContent = ghost.valid
+        ? '✅ PLACE ' + armed.name.toUpperCase()
+        : '🚧 ' + ghost.reason;
+    }
+  }
+
+  // ---------- DOM ----------
+  var els = {};
+  var hasDom = typeof document !== 'undefined' && document.body;
+  function el(tag, css, text) {
+    var e = document.createElement(tag);
+    if (css) e.style.cssText = css;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  var BTN = 'pointer-events:auto;cursor:pointer;border:2px solid #2ee6c8;' +
+    'background:rgba(20,8,26,.88);color:#fff;font-weight:900;border-radius:14px;' +
+    'padding:9px 11px;font-size:14px;line-height:1.15;touch-action:none;' +
+    'font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif';
+  function buildDom() {
+    if (!hasDom || els.root) return;
+    var old = document.getElementById('pce-creator-root');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var rootEl = el('div', 'position:fixed;inset:0;z-index:10001;pointer-events:none;' +
+      'font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;' +
+      '-webkit-user-select:none;user-select:none;touch-action:none');
+    rootEl.id = 'pce-creator-root';
+    els.root = rootEl;
+
+    // toggle: right edge under minimap (92x128 at top:86), clear of dock/joystick/fire
+    els.toggle = el('button', BTN + ';position:absolute;right:calc(10px + env(safe-area-inset-right));' +
+      'top:calc(224px + env(safe-area-inset-top));width:92px;padding:10px 4px;' +
+      'background:radial-gradient(circle at 35% 30%,rgba(255,183,220,.95),rgba(255,47,140,.85) 72%);' +
+      'border-color:#fff;font-size:13px', '🎨 CREATOR');
+    els.toggle.addEventListener('click', function () { toggle(); });
+    rootEl.appendChild(els.toggle);
+
+    // creator chrome (hidden until on)
+    els.chrome = el('div', 'position:absolute;inset:0;display:none;pointer-events:none');
+    rootEl.appendChild(els.chrome);
+
+    els.status = el('div', 'position:absolute;left:50%;transform:translateX(-50%);' +
+      'top:calc(6px + env(safe-area-inset-top));max-width:94vw;text-align:center;' +
+      'background:rgba(20,8,26,.85);border:2px solid #ff5fa2;border-radius:14px;' +
+      'color:#fff;font-weight:800;font-size:13px;padding:6px 12px;pointer-events:none');
+    els.chrome.appendChild(els.status);
+
+    // view + sync row, top-left under HUD pill
+    var row = el('div', 'position:absolute;left:calc(10px + env(safe-area-inset-left));' +
+      'top:calc(96px + env(safe-area-inset-top));display:flex;flex-direction:column;gap:7px');
+    els.viewBtns = {};
+    [['walk', '🚶 WALK'], ['aerial', '🦅 AERIAL'], ['overhead', '🗺️ TOP']].forEach(function (v) {
+      var b = el('button', BTN + ';min-width:104px;text-align:left', v[1]);
+      b.addEventListener('click', function () { setView(v[0]); });
+      els.viewBtns[v[0]] = b; row.appendChild(b);
+    });
+    els.syncChip = el('button', BTN + ';min-width:104px;text-align:left;font-size:12px', '📴 on phone');
+    els.syncChip.title = 'Shared world sync — tap to set API + token';
+    els.syncChip.addEventListener('click', configureSync);
+    row.appendChild(els.syncChip);
+    els.exitBtn = el('button', BTN + ';min-width:104px;text-align:left;border-color:#ff5fa2', '▶ PLAY');
+    els.exitBtn.addEventListener('click', function () { exit(); });
+    row.appendChild(els.exitBtn);
+    els.chrome.appendChild(row);
+
+    // bottom sheet: scroll catalog + markers + place/rotate + selection editor
+    var sheet = el('div', 'position:absolute;left:0;right:0;bottom:0;pointer-events:auto;' +
+      'background:linear-gradient(180deg,rgba(42,10,42,.94),rgba(20,8,26,.97));' +
+      'border-top:3px solid #ff5fa2;border-radius:18px 18px 0 0;color:#fff;' +
+      'padding:8px 10px calc(8px + env(safe-area-inset-bottom))');
+    els.sheet = sheet;
+    els.hint = el('div', 'font-size:13px;font-weight:700;color:#ffd7ea;margin:0 2px 6px',
+      'Tap a building, drag it on a glowing empty block, PLACE IT. Tap anything you placed to move / recolor / change it. Pope NPC keeps playing — nothing pauses.');
+    sheet.appendChild(els.hint);
+
+    els.catalog = el('div', 'display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;' +
+      'padding:2px 2px 8px;touch-action:pan-x;-webkit-overflow-scrolling:touch');
+    CATALOG.forEach(function (def) {
+      var card = el('button', BTN + ';flex:0 0 auto;width:104px;text-align:center;padding:9px 5px');
+      card.innerHTML = '<div style="font-size:26px">' + def.icon + '</div>' +
+        '<div style="font-size:13px">' + def.name + '</div>' +
+        '<div style="font-size:11px;font-weight:600;color:#ffd7ea">' + def.desc + '</div>';
+      card.addEventListener('click', function () { armBuilding(def); });
+      def._card = card;
+      els.catalog.appendChild(card);
+    });
+    MARKER_KINDS.forEach(function (k) {
+      var card = el('button', BTN + ';flex:0 0 auto;width:92px;text-align:center;padding:9px 5px;border-color:#ffd23f');
+      card.innerHTML = '<div style="font-size:26px">' + k.icon + '</div>' +
+        '<div style="font-size:13px">' + k.name + '</div>' +
+        '<div style="font-size:11px;font-weight:600;color:#ffe9a8">marker + note</div>';
+      card.addEventListener('click', function () { armMarker(k); });
+      k._card = card;
+      els.catalog.appendChild(card);
+    });
+    els.voiceCard = el('button', BTN + ';flex:0 0 auto;width:92px;text-align:center;padding:9px 5px;border-color:#ff5fa2');
+    els.voiceCard.innerHTML = '<div style="font-size:26px">🎙️</div>' +
+      '<div style="font-size:13px">Voice</div>' +
+      '<div style="font-size:11px;font-weight:600;color:#ffd7ea">talk or type</div>';
+    els.voiceCard.addEventListener('click', function () { armVoice(); });
+    els.catalog.appendChild(els.voiceCard);
+    sheet.appendChild(els.catalog);
+
+    var actions = el('div', 'display:flex;gap:8px;flex-wrap:wrap;align-items:stretch');
+    els.placeBtn = el('button', BTN + ';flex:1 1 200px;font-size:16px;padding:13px;' +
+      'background:radial-gradient(circle at 35% 30%,#7df0e8,#0e8f7d 75%)', 'Pick a building above');
+    els.placeBtn.disabled = true;
+    els.placeBtn.addEventListener('click', confirmPlace);
+    actions.appendChild(els.placeBtn);
+    els.rotateBtn = el('button', BTN + ';font-size:15px', '⟳ ROTATE');
+    els.rotateBtn.addEventListener('click', function () {
+      if (armed) { ghost.rot = ghost.rot ? 0 : 1; refreshGhost(); }
+      else if (selected && selected.buildingId) rotateSelected();
+    });
+    actions.appendChild(els.rotateBtn);
+    els.cancelBtn = el('button', BTN + ';font-size:15px;border-color:#ff5fa2', '✕');
+    els.cancelBtn.addEventListener('click', function () {
+      armed = null; armedMarker = null; armedVoice = false; closeVoiceComposer(); select(null); refreshGhost(); refreshSheet();
+    });
+    actions.appendChild(els.cancelBtn);
+    sheet.appendChild(actions);
+
+    // selection editor (move hint, recolor swatches, rename/note, delete)
+    els.editor = el('div', 'display:none;margin-top:8px;border-top:2px solid #2ee6c866;padding-top:8px');
+    els.editorTitle = el('div', 'font-weight:900;font-size:15px;margin-bottom:6px');
+    els.editor.appendChild(els.editorTitle);
+    els.swatches = el('div', 'display:flex;gap:7px;flex-wrap:wrap;margin-bottom:8px');
+    SWATCHES.forEach(function (c) {
+      var sw = el('button', 'pointer-events:auto;cursor:pointer;width:38px;height:38px;' +
+        'border-radius:12px;border:3px solid #fff;touch-action:none;background:#' +
+        c.toString(16).padStart(6, '0'));
+      sw.addEventListener('click', function () { recolorSelected(c); });
+      els.swatches.appendChild(sw);
+    });
+    els.editor.appendChild(els.swatches);
+    var edRow = el('div', 'display:flex;gap:8px;flex-wrap:wrap');
+    els.renameBtn = el('button', BTN, '✏️ Name + note');
+    els.renameBtn.addEventListener('click', renameSelected);
+    edRow.appendChild(els.renameBtn);
+    els.voicePlayBtn = el('button', BTN + ';border-color:#ff5fa2;display:none', '▶ Play voice');
+    els.voicePlayBtn.addEventListener('click', function () {
+      if (selected) toggleVoicePlayback(selected);
+    });
+    edRow.appendChild(els.voicePlayBtn);
+    els.moveHint = el('div', 'align-self:center;font-size:13px;font-weight:700;color:#aef2e8',
+      'Drag it on the ground to move · tap catalog to change type');
+    edRow.appendChild(els.moveHint);
+    els.deleteBtn = el('button', BTN + ';border-color:#ff3344;margin-left:auto', '🗑️ DELETE');
+    els.deleteBtn.addEventListener('click', function () {
+      if (!selected) return;
+      if (selected.buildingId) removePlacement(selected); else removeMarker(selected);
+      refreshSheet();
+    });
+    edRow.appendChild(els.deleteBtn);
+    els.editor.appendChild(edRow);
+    sheet.appendChild(els.editor);
+    els.chrome.appendChild(sheet);
+
+    // landscape fullscreen prompt (dismissible, never blocks building)
+    els.land = el('div', 'position:absolute;inset:0;display:none;align-items:center;' +
+      'justify-content:center;padding:16px;background:rgba(20,8,26,.66);pointer-events:auto;z-index:5');
+    var card = el('div', 'max-width:480px;width:100%;background:linear-gradient(180deg,#2a0a2a,#14081a);' +
+      'border:3px solid #ff5fa2;border-radius:20px;padding:20px 18px;text-align:center;color:#fff');
+    card.appendChild(el('div', 'font-size:42px', '📱↔️'));
+    card.appendChild(el('div', 'font-size:24px;font-weight:900;color:#ff8fbf;margin:6px 0',
+      'Creator Mode is best sideways'));
+    card.appendChild(el('div', 'font-size:16px;line-height:1.45;color:#ffe3f0',
+      'Turn your phone sideways for the full city view. The world keeps running either way — Pope NPC is out there playing right now.'));
+    var go = el('button', BTN + ';display:block;width:100%;margin-top:14px;font-size:17px;padding:14px;' +
+      'background:radial-gradient(circle at 35% 30%,rgba(255,183,220,.95),rgba(255,47,140,.85) 72%)',
+      '⛶ FULLSCREEN SIDEWAYS');
+    go.addEventListener('click', function () {
+      hideLandscape();
+      try {
+        var p = document.documentElement.requestFullscreen &&
+          document.documentElement.requestFullscreen();
+        if (p && p.then) p.then(function () {
+          if (screen.orientation && screen.orientation.lock)
+            screen.orientation.lock('landscape').catch(function () {});
+        }).catch(function () {});
+      } catch (e) {}
+    });
+    card.appendChild(go);
+    var stay = el('button', BTN + ';display:block;width:100%;margin-top:9px;font-size:15px;padding:12px',
+      'Keep upright — start building');
+    stay.addEventListener('click', hideLandscape);
+    card.appendChild(stay);
+    els.land.appendChild(card);
+    els.chrome.appendChild(els.land);
+
+    document.body.appendChild(rootEl);
+    updateSyncChip();
+    refreshSheet();
+  }
+  function hideLandscape() { if (els.land) els.land.style.display = 'none'; }
+  function maybeLandscapePrompt() {
+    if (!els.land || typeof window === 'undefined') return;
+    var portrait = window.innerHeight > window.innerWidth;
+    var coarse = false;
+    try { coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches; } catch (e) {}
+    els.land.style.display = (portrait && (coarse || window.innerWidth < 820)) ? 'flex' : 'none';
+  }
+  function updateSyncChip() {
+    if (!els.syncChip) return;
+    var base = apiBase(), token = writeToken();
+    var label;
+    if (!base) label = '📴 saved on phone';
+    else if (!token) label = '🔑 tap: add token';
+    else if (syncState === 'synced') label = '☁️ synced · Betty sees it';
+    else if (syncState === 'syncing') label = '☁️ syncing…';
+    else if (syncState === 'offline') label = '📴 offline · ' + outbox.length + ' queued';
+    else label = '☁️ shared world ready';
+    if (outbox.length && base && token && syncState !== 'offline')
+      label += ' (' + outbox.length + ')';
+    els.syncChip.textContent = label;
+  }
+  function configureSync() {
+    if (typeof prompt === 'undefined') return;
+    var base = prompt('Shared world API base URL (Lane E Worker), blank = save on phone only:',
+      apiBase());
+    if (base == null) return;
+    try {
+      if (base.trim()) localStorage.setItem('pce-creator-api', base.trim().replace(/\/+$/, ''));
+      else localStorage.removeItem('pce-creator-api');
+    } catch (e) {}
+    if (base.trim()) {
+      var token = prompt('Write token (held for this session only, never saved in code):',
+        writeToken() ? '••••••' : '');
+      if (token && token !== '••••••') {
+        try { sessionStorage.setItem('pce-creator-token', token.trim()); } catch (e) {}
+      }
+    }
+    updateSyncChip();
+    pullRemote().then(flushOutbox);
+    toast(apiBase() ? '☁️ Shared world connected — edits POST to Betty' :
+      '📴 Saving on this phone until the API is connected');
+  }
+
+  // ---------- selection / arming ----------
+  function select(rec) {
+    selected = rec || null;
+    refreshSheet();
+  }
+  function refreshSheet() {
+    if (!els.placeBtn) return;
+    CATALOG.forEach(function (d) {
+      if (d._card) d._card.style.borderColor = (armed === d) ? '#ffd23f' : '#2ee6c8';
+    });
+    MARKER_KINDS.forEach(function (k) {
+      if (k._card) k._card.style.borderColor = (armedMarker === k) ? '#fff' : '#ffd23f';
+    });
+    if (els.voiceCard) els.voiceCard.style.borderColor = armedVoice ? '#fff' : '#ff5fa2';
+    if (armed) refreshGhost();
+    else if (armedVoice) {
+      els.placeBtn.disabled = false;
+      els.placeBtn.textContent = '🎙️ TAP THE GROUND TO DROP A VOICE MARKER';
+    } else if (armedMarker) {
+      els.placeBtn.disabled = false;
+      els.placeBtn.textContent = armedMarker.icon + ' TAP THE GROUND TO DROP ' +
+        armedMarker.name.toUpperCase() + ' MARKER';
+    } else if (selected && selected.buildingId) {
+      els.placeBtn.disabled = true;
+      els.placeBtn.textContent = '✏️ Editing ' + (selected.label || BY_ID[selected.buildingId].name) +
+        ' — drag to move, swatch to recolor, catalog to change';
+    } else if (selected) {
+      els.placeBtn.disabled = true;
+      els.placeBtn.textContent = '✏️ Editing marker — drag to move it';
+    } else {
+      els.placeBtn.disabled = true;
+      els.placeBtn.textContent = 'Pick a building or marker above';
+      if (ghostGroup) ghostGroup.visible = false;
+    }
+    if (els.editor) {
+      if (selected) {
+        els.editor.style.display = 'block';
+        var name = selected.buildingId
+          ? (BY_ID[selected.buildingId].icon + ' ' + (selected.label || BY_ID[selected.buildingId].name))
+          : ((selected.voice ? '🎙️ ' : '📌 ') + (selected.label || selected.markerKind));
+        els.editorTitle.textContent = name +
+          (selected.note ? ' — ' + selected.note : '') +
+          '  ·  (' + Math.round(selected.x) + ', ' + Math.round(selected.z) + ')';
+        els.swatches.style.display = selected.buildingId ? 'flex' : 'none';
+        if (els.voicePlayBtn) {
+          els.voicePlayBtn.style.display = selected.voice ? '' : 'none';
+          els.voicePlayBtn.textContent = voicePlaying && voicePlaying.id === selected.id
+            ? '⏸ Stop voice' : '▶ Play voice' +
+              (selected.voice && selected.voice.durationMs
+                ? ' ' + fmtDur(selected.voice.durationMs) : '');
+        }
+      } else els.editor.style.display = 'none';
+    }
+  }
+  function armBuilding(def) {
+    if (selected && selected.buildingId && !armed) {
+      // change type in place, keep id/pos/color/label
+      var old = selected.buildingId;
+      var reason = validateSpot(def, selected.x, selected.z, selected.rot,
+        placements, G.colliders, selected.id);
+      if (reason) { toast('🚧 Can\'t change to ' + def.name + ': ' + reason); return; }
+      selected.buildingId = def.id;
+      rebuildVisual(selected);
+      commitPlacement(selected);
+      toast('🔄 ' + (BY_ID[old] || {}).name + ' → ' + def.name + ' — synced for Betty');
+      refreshSheet();
+      return;
+    }
+    armed = def; armedMarker = null; armedVoice = false; select(null);
+    // ghost starts at view center, nudged into the nearest empty block
+    ghost.x = clamp(Math.round(cam.cx), -19, 19);
+    if (Math.abs(ghost.x) < 11) ghost.x = ghost.x < 0 ? -14 : 14;
+    ghost.z = clamp(Math.round(cam.cz), -38, 40);
+    ghost.rot = 0;
+    refreshGhost(); refreshSheet();
+    toast(def.icon + ' ' + def.name + ' — drag it on a glowing block, then PLACE IT');
+  }
+  function armMarker(kind) {
+    armedMarker = kind; armed = null; armedVoice = false; select(null);
+    if (ghostGroup) ghostGroup.visible = false;
+    refreshSheet();
+    toast(kind.icon + ' Tap anywhere on the ground to drop the ' + kind.name + ' marker');
+  }
+  function confirmPlace() {
+    if (!armed) return;
+    refreshGhost();
+    if (!ghost.valid) { toast('🚧 ' + ghost.reason); return; }
+    var rec = placeBuilding(armed, ghost.x, ghost.z, ghost.rot);
+    if (rec) { armed = null; if (ghostGroup) ghostGroup.visible = false; refreshSheet(); }
+  }
+  function rotateSelected() {
+    if (!selected || !selected.buildingId) return;
+    var def = BY_ID[selected.buildingId];
+    var rot = selected.rot ? 0 : 1;
+    var reason = validateSpot(def, selected.x, selected.z, rot,
+      placements, G.colliders, selected.id);
+    if (reason) { toast('🚧 ' + reason); return; }
+    selected.rot = rot;
+    rebuildVisual(selected);
+    commitPlacement(selected);
+    refreshSheet();
+  }
+  function recolorSelected(color) {
+    if (!selected || !selected.buildingId) return;
+    selected.color = color;
+    if (selected.parts) selected.parts.wallMat.color.setHex(color);
+    commitPlacement(selected);
+    toast('🎨 Recolored — synced for Betty');
+  }
+  function renameSelected() {
+    if (!selected || typeof prompt === 'undefined') return;
+    var label = prompt('Name / label:', selected.label || '');
+    if (label == null) return;
+    var note = prompt('Description for Betty (what should this be/do?):', selected.note || '');
+    if (note == null) return;
+    selected.label = label.trim().slice(0, 60);
+    selected.note = note.trim().slice(0, 280);
+    if (selected.buildingId) { rebuildVisual(selected); commitPlacement(selected); }
+    else {
+      if (selected.group && root) root.remove(selected.group);
+      buildMarkerVisual(selected); commitMarker(selected);
+    }
+    refreshSheet();
+    toast('✏️ Saved — Betty reads the note');
+  }
+
+  // ---------- pointer: pan / orbit / zoom / ghost drag / pick / move ----------
+  var pointers = {};   // id -> {x,y}
+  var drag = null;     // {mode:'pan'|'orbit'|'ghost'|'move', lx, ly, moved, rec}
+  var pinchDist = 0;
+  function groundPoint(clientX, clientY) {
+    if (!THREE || !G.camera) return null;
+    var v = new THREE.Vector3(
+      (clientX / window.innerWidth) * 2 - 1,
+      -(clientY / window.innerHeight) * 2 + 1, 0.5).unproject(G.camera);
+    var dir = v.sub(G.camera.position).normalize();
+    if (Math.abs(dir.y) < 1e-5) return null;
+    var t = -G.camera.position.y / dir.y;
+    if (t < 0) return null;
+    return { x: G.camera.position.x + dir.x * t, z: G.camera.position.z + dir.z * t };
+  }
+  function pickAt(clientX, clientY) {
+    if (!THREE || !G.camera) return null;
+    var ray = new THREE.Raycaster();
+    ray.setFromCamera(new THREE.Vector2(
+      (clientX / window.innerWidth) * 2 - 1,
+      -(clientY / window.innerHeight) * 2 + 1), G.camera);
+    var targets = [];
+    placements.forEach(function (r) { if (r.walls) targets.push(r.walls); });
+    markers.forEach(function (r) {
+      if (r.group) r.group.children.forEach(function (c) {
+        if (c.userData && c.userData.creatorId) targets.push(c);
+      });
+    });
+    var hits = ray.intersectObjects(targets, false);
+    if (hits.length) {
+      var id = hits[0].object.userData.creatorId;
+      return placements.filter(function (r) { return r.id === id; })[0] ||
+             markers.filter(function (r) { return r.id === id; })[0] || null;
+    }
+    // forgiving tap: nearest placed thing within 3.5u of ground point
+    var gp = groundPoint(clientX, clientY);
+    if (!gp) return null;
+    var best = null, bd = 3.5;
+    placements.concat(markers).forEach(function (r) {
+      var d = Math.hypot(r.x - gp.x, r.z - gp.z);
+      if (d < bd) { bd = d; best = r; }
+    });
+    return best;
+  }
+  function isUiTarget(e) {
+    return !!(e.target && e.target.closest && e.target.closest('#pce-creator-root'));
+  }
+  function onPointerDown(e) {
+    if (!on || isUiTarget(e)) return;
+    pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+    var ids = Object.keys(pointers);
+    if (ids.length === 2) {
+      var a = pointers[ids[0]], b = pointers[ids[1]];
+      pinchDist = Math.hypot(a.x - b.x, a.y - b.y);
+      drag = { mode: 'pinch', lx: (a.x + b.x) / 2, ly: (a.y + b.y) / 2, moved: true };
+      e.stopPropagation(); e.preventDefault();
+      return;
+    }
+    var gp = groundPoint(e.clientX, e.clientY);
+    if (armedVoice && gp) {
+      armedVoice = false; refreshSheet();
+      openVoiceComposer(Math.round(gp.x), Math.round(gp.z));
+      e.stopPropagation(); e.preventDefault();
+      return;
+    }
+    if (armedMarker && gp) {
+      var label = '', note = '';
+      if (typeof prompt !== 'undefined') {
+        label = prompt(armedMarker.icon + ' ' + armedMarker.name + ' marker — short label:', '') || '';
+        note = prompt('Description for Betty:', '') || '';
+      }
+      var rec = addMarker(armedMarker.id, Math.round(gp.x), Math.round(gp.z),
+        label.trim().slice(0, 60), note.trim().slice(0, 280));
+      if (rec) toast(armedMarker.icon + ' Marker dropped — Betty sees it');
+      armedMarker = null; refreshSheet();
+      e.stopPropagation(); e.preventDefault();
+      return;
+    }
+    if (armed && gp) {
+      ghost.x = gp.x; ghost.z = gp.z; refreshGhost();
+      drag = { mode: 'ghost', lx: e.clientX, ly: e.clientY, moved: false };
+    } else {
+      var hit = pickAt(e.clientX, e.clientY);
+      if (hit) {
+        select(hit);
+        drag = { mode: 'move', lx: e.clientX, ly: e.clientY, moved: false, rec: hit,
+          startX: hit.x, startZ: hit.z };
+      } else {
+        drag = { mode: view === 'walk' ? 'orbit' : 'pan',
+          lx: e.clientX, ly: e.clientY, moved: false };
+      }
+    }
+    e.stopPropagation(); e.preventDefault();
+  }
+  function onPointerMove(e) {
+    if (!on || !pointers[e.pointerId]) return;
+    pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+    var ids = Object.keys(pointers);
+    if (ids.length === 2 && drag && drag.mode === 'pinch') {
+      var a = pointers[ids[0]], b = pointers[ids[1]];
+      var nd = Math.hypot(a.x - b.x, a.y - b.y);
+      if (pinchDist > 0 && nd > 0)
+        cam.dist = clamp(cam.dist * pinchDist / nd, view === 'walk' ? 5 : 12, 130);
+      pinchDist = nd;
+      var mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+      panBy(mx - drag.lx, my - drag.ly);
+      drag.lx = mx; drag.ly = my;
+      e.stopPropagation(); e.preventDefault();
+      return;
+    }
+    if (!drag) return;
+    var dx = e.clientX - drag.lx, dy = e.clientY - drag.ly;
+    if (Math.abs(dx) + Math.abs(dy) > 2) drag.moved = true;
+    drag.lx = e.clientX; drag.ly = e.clientY;
+    if (drag.mode === 'ghost') {
+      var gp = groundPoint(e.clientX, e.clientY);
+      if (gp) { ghost.x = gp.x; ghost.z = gp.z; refreshGhost(); }
+    } else if (drag.mode === 'move' && drag.rec) {
+      var gp2 = groundPoint(e.clientX, e.clientY);
+      if (gp2) moveRecTo(drag.rec, Math.round(gp2.x), Math.round(gp2.z), false);
+    } else if (drag.mode === 'orbit') {
+      cam.yaw -= dx * 0.008;
+      cam.pitch = clamp(cam.pitch + dy * 0.006, 0.12, 1.25);
+    } else if (drag.mode === 'pan') {
+      if (e.shiftKey || e.buttons === 2) { // desktop right/shift drag orbits
+        cam.yaw -= dx * 0.008;
+        cam.pitch = clamp(cam.pitch + dy * 0.006, 0.35, 1.35);
+      } else panBy(dx, dy);
+    }
+    e.stopPropagation(); e.preventDefault();
+  }
+  function panBy(dx, dy) {
+    var scale = cam.dist * 0.0016;
+    var rightX = Math.cos(cam.yaw), rightZ = -Math.sin(cam.yaw);
+    var fwdX = -Math.sin(cam.yaw), fwdZ = -Math.cos(cam.yaw);
+    cam.cx = clamp(cam.cx - rightX * dx * scale + fwdX * dy * scale, BOUNDS.minX, BOUNDS.maxX);
+    cam.cz = clamp(cam.cz - rightZ * dx * scale + fwdZ * dy * scale, BOUNDS.minZ, BOUNDS.maxZ);
+  }
+  function moveRecTo(rec, x, z, commit) {
+    if (rec.buildingId) {
+      var def = BY_ID[rec.buildingId];
+      var reason = validateSpot(def, x, z, rec.rot, placements, G.colliders, rec.id);
+      if (reason) return false;
+    } else if (x < BOUNDS.minX || x > BOUNDS.maxX || z < BOUNDS.minZ || z > BOUNDS.maxZ) {
+      return false;
+    }
+    rec.x = x; rec.z = z;
+    if (rec.group) rec.group.position.set(x, 0, z);
+    if (rec.collider) { rec.collider.x = x; rec.collider.z = z; }
+    if (commit) {
+      if (rec.buildingId) commitPlacement(rec); else commitMarker(rec);
+      refreshSheet();
+    }
+    return true;
+  }
+  function onPointerUp(e) {
+    if (!on) return;
+    delete pointers[e.pointerId];
+    if (drag && drag.mode === 'move' && drag.rec && drag.moved) {
+      if (drag.rec.x !== drag.startX || drag.rec.z !== drag.startZ) {
+        if (drag.rec.buildingId) commitPlacement(drag.rec);
+        else commitMarker(drag.rec);
+        toast('📍 Moved — synced for Betty');
+        refreshSheet();
+      }
+    } else if (drag && drag.mode === 'move' && drag.rec && !drag.moved &&
+        drag.rec.voice) {
+      toggleVoicePlayback(drag.rec); // tap a voice pin = play/stop
+    } else if (drag && !drag.moved && (drag.mode === 'pan' || drag.mode === 'orbit')) {
+      select(null); // plain tap on empty ground deselects
+    }
+    if (!Object.keys(pointers).length) { drag = null; pinchDist = 0; }
+    if (!isUiTarget(e)) { e.stopPropagation(); }
+  }
+  function onWheel(e) {
+    if (!on || isUiTarget(e)) return;
+    cam.dist = clamp(cam.dist * (e.deltaY > 0 ? 1.12 : 0.89),
+      view === 'walk' ? 5 : 12, 130);
+    e.stopPropagation(); e.preventDefault();
+  }
+  function onKey(down) {
+    return function (e) {
+      if (!on) return;
+      keys[e.code] = down;
+      if (down && e.code === 'Escape') {
+        if (armed || armedMarker || armedVoice || composer || selected) {
+          armed = null; armedMarker = null; armedVoice = false; closeVoiceComposer(); select(null); refreshGhost(); refreshSheet();
+        } else exit();
+      }
+      if (down && e.code === 'KeyV') {
+        setView(view === 'walk' ? 'aerial' : view === 'aerial' ? 'overhead' : 'walk');
+      }
+      if (down && e.code === 'KeyR' && armed) { ghost.rot = ghost.rot ? 0 : 1; refreshGhost(); }
+      // keep game controls from also driving Pope while creator keys pan
+      if (/^(KeyW|KeyA|KeyS|KeyD|Arrow)/.test(e.code)) e.stopPropagation();
+    };
+  }
+  var keyDown = onKey(true), keyUp = onKey(false);
+
+  // ---------- enter / exit / view ----------
+  function setView(v) {
+    if (['walk', 'aerial', 'overhead'].indexOf(v) < 0) return;
+    view = v;
+    if (v === 'walk') { cam.dist = clamp(cam.dist, 7, 16); cam.pitch = 0.55; }
+    if (v === 'aerial') { cam.dist = clamp(cam.dist, 26, 70); cam.pitch = 0.85; }
+    if (v === 'overhead') { cam.dist = clamp(cam.dist, 34, 90); }
+    if (els.viewBtns) Object.keys(els.viewBtns).forEach(function (k) {
+      els.viewBtns[k].style.background = k === v
+        ? 'radial-gradient(circle at 35% 30%,rgba(255,183,220,.95),rgba(255,47,140,.85) 72%)'
+        : 'rgba(20,8,26,.88)';
+    });
+    if (on) toast(v === 'walk' ? '🚶 Walk view — orbiting Pope NPC' :
+      v === 'aerial' ? '🦅 Aerial — drag pan, pinch zoom' :
+      '🗺️ Overhead — whole city grid');
+  }
+  function enter() {
+    if (on) return;
+    if (!G.started) { toast('🎨 Pick your character first — Creator Mode is in the live game'); return; }
+    on = true;
+    G.creatorModeOn = true;
+    // builder.js RTS/ghost must not fight creator camera/input
+    if (G.builder && G.builder.close) { try { G.builder.close(); } catch (e) {} }
+    G.rtsCamera = false;
+    if (G.player) G.player.aiming = false;
+    G.firing = false;
+    npc.cashAtStart = G.state.cash || 0;
+    npc.mode = 'patrol'; npc.burst = 0;
+    var p = playerPos();
+    cam.cx = clamp(p.x, -20, 20); cam.cz = clamp(p.z, -30, 38);
+    if (zoneGroup) zoneGroup.visible = true;
+    buildDom();
+    if (els.chrome) els.chrome.style.display = 'block';
+    if (els.toggle) els.toggle.textContent = '▶ PLAY';
+    setView(view);
+    refreshSheet();
+    maybeLandscapePrompt();
+    pullRemote().then(flushOutbox);
+    toast('🎨 CREATOR MODE — same live game, nothing paused. Pope NPC keeps playing.');
+  }
+  function exit() {
+    if (!on) return;
+    on = false;
+    G.creatorModeOn = false;
+    armed = null; armedMarker = null; armedVoice = false;
+    closeVoiceComposer(); stopVoicePlayback(); select(null);
+    if (ghostGroup) ghostGroup.visible = false;
+    if (zoneGroup) zoneGroup.visible = false;
+    if (els.chrome) els.chrome.style.display = 'none';
+    if (els.toggle) els.toggle.textContent = '🎨 CREATOR';
+    hideLandscape();
+    if (G.input) { G.input.mx = 0; G.input.mz = 0; G.input.sprint = false; }
+    if (G.player) G.player.aiming = false;
+    G.firing = false;
+    if (G.camera && G.camera.fov !== 66) {
+      G.camera.fov = 66; G.camera.updateProjectionMatrix(); // camera2 re-blends
+    }
+    var cross = typeof document !== 'undefined' && document.getElementById('cross');
+    if (cross) cross.style.display = G.started ? 'block' : 'none';
+    toast('▶ Back in your body — your creator edits stay in the world');
+  }
+  function toggle() { if (on) exit(); else enter(); }
+
+  // ---------- ticker: NPC + camera last, sim untouched ----------
+  function tick(dt) {
+    if (els.toggle) els.toggle.style.display = G.started ? '' : 'none';
+    if (!on) return;
+    dt = clamp(typeof dt === 'number' && dt > 0 ? dt : 0.016, 0, 0.05);
+    // builder.js 'B'/'C' keys can reopen its panel/RTS mid-creator
+    // (its capture listener registered first) — re-close, creator owns it.
+    if ((G.buildMode || G.rtsCamera) && G.builder && G.builder.close) {
+      try { G.builder.close(); } catch (e) {}
+      G.rtsCamera = false;
+    }
+    npcTick(dt);       // writes G.input/yaw for core's next-frame move
+    cameraTick(dt);    // final camera write before core renders
+  }
+  G.tickers.push(tick);
+
+  if (hasDom) {
+    buildDom();
+    if (els.toggle) els.toggle.style.display = 'none';
+    window.addEventListener('pointerdown', onPointerDown, true);
+    window.addEventListener('pointermove', onPointerMove, true);
+    window.addEventListener('pointerup', onPointerUp, true);
+    window.addEventListener('pointercancel', onPointerUp, true);
+    window.addEventListener('wheel', onWheel, { capture: true, passive: false });
+    window.addEventListener('keydown', keyDown, true);
+    window.addEventListener('keyup', keyUp, true);
+    window.addEventListener('online', function () { flushOutbox(); uploadPendingVoice(); });
+    window.addEventListener('resize', function () { if (on) maybeLandscapePrompt(); });
+  }
+
+  loadLocal();
+  updateSyncChip();
+
+  var api = {
+    toggle: toggle, enter: enter, exit: exit,
+    isOn: function () { return on; },
+    setView: setView,
+    view: function () { return view; },
+    place: function (id, x, z, rot) {
+      return BY_ID[id] ? placeBuilding(BY_ID[id], x, z, rot || 0) : null;
+    },
+    addMarker: addMarker,
+    armVoice: armVoice, openVoiceComposer: openVoiceComposer,
+    playVoiceMarker: toggleVoicePlayback,
+    pendingVoiceCount: function () { return Object.keys(pendingVoice).length; },
+    placements: placements, markers: markers,
+    selected: function () { return selected; },
+    catalog: CATALOG, zones: ZONES,
+    syncNow: function () { return pullRemote().then(flushOutbox); },
+    apiBase: apiBase,
+    npc: npc,
+    _validateSpot: validateSpot
+  };
+  G.creatorMode = api;
+  return api;
+}
+
+if (typeof window !== 'undefined') window.initCreatorMode = initCreatorMode;
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { initCreatorMode: initCreatorMode };
+}
+
+
 // init world systems
 try{initWorld(G)}catch(e){console.error('world',e)}
 try{initEconomy(G)}catch(e){console.error('economy',e)}
@@ -17294,6 +18916,7 @@ try{initControls(G)}catch(e){console.error('controls',e)}
 try{initHud2(G)}catch(e){console.error('hud2',e)}
 try{initPerf(G)}catch(e){console.error('perf',e)}
 try{initPerf2(G)}catch(e){console.error('perf2',e)}
+try{initCreatorMode(G)}catch(e){console.error('creator-mode',e)}
 if(!G.fireGun)G.fireGun=()=>{};
 if(!G.reloadGun)G.reloadGun=()=>{};
 if(!G.trainSoldier)G.trainSoldier=()=>G.toast('Barracks east side');
