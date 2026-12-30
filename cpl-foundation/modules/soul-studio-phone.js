@@ -37,6 +37,10 @@ export function installSoulStudioPhone(){
     '<div class="pce-ph-sec">🧬 SOUL STUDIO — explode the main 8, mix your soul</div>'+
     '<div style="font:700 14px system-ui;color:#ffd7ea;margin:6px 0">'+data.pieces.length+
     ' real exploded pieces · 8 characters · 7 slots · piece bodies load on demand (lazy)</div>'+
+    '<img src="'+new URL('../assets/creator/contact-sheet-exploded-8.jpg',import.meta.url).href+
+    '" alt="Main 8 exploded into modular pieces" style="width:100%;border-radius:12px;border:2px solid #ff2e9a;margin:6px 0">'+
+    '<img src="'+new URL('../assets/creator/contact-sheet-mix-match.jpg',import.meta.url).href+
+    '" alt="Mix and match souls from exploded pieces" style="width:100%;border-radius:12px;border:2px solid #2ee6c8;margin:6px 0">'+
     '<div style="border:2px solid #ffd23f;border-radius:12px;padding:10px;margin:8px 0;'+
     'background:rgba(255,210,63,.12);color:#fff;font:700 13px system-ui"><b style="font-size:16px">'+
     esc(recipe.name)+'</b> · '+comp.filledCount+'/'+comp.totalSlots+' slots · '+
