@@ -4400,4 +4400,259 @@ window.__pinkHood={THEMES,ADDR,neighbors,applyHouse,get curHouse(){return curHou
 })();
 </script>
 
+<!-- Pink Cloud people houses 240-254 additive layer (Betty, Pope order Dec 29 2026):
+     8 rigged neighbors, framed product pictures, tap picture to buy exact piece.
+     Extends both ends of the block; workforce/theater/Papa untouched. -->
+<script>
+(function(){
+ if(!window.THREE||!THREE.GLTFLoader||typeof out==='undefined')return;
+ var T=THREE;
+ var ASSET_BASE=window.__PINK_PEOPLE_ASSET_BASE||'../assets/';
+ var RAW_BASE='https://raw.githubusercontent.com/uncommonpope-png/soul-economy/main/assets/';
+ var HOUSES=[{"house": 240, "name": "Mendie", "desc": "Split-Pigtails Doll", "slug": "1-split-pigtails-doll", "height": 1.35, "color": "#f7a8cf", "roof": "#8e6fd8", "x": -13.5, "z": -34, "north": 0, "products": [{"piece": "Keychain", "price": 100, "name": "Betty Plush \u2014 Mendie Keychain", "buy": "https://buy.stripe.com/6oUaEX4pqboTfzzga9fnP2B?client_reference_id=BP-240-MENDIE-KEYCHAIN", "sku": "BP-240-MENDIE-KEYCHAIN", "img": "mendie-keychain.jpg", "collectionPhoto": false}, {"piece": "Plushie", "price": 400, "name": "Betty Plush \u2014 Mendie Plushie", "buy": "https://buy.stripe.com/dRm4gz7BCeB5bjj4rrfnP2C?client_reference_id=BP-240-MENDIE-PLUSHIE", "sku": "BP-240-MENDIE-PLUSHIE", "img": "mendie-plushie.jpg", "collectionPhoto": false}, {"piece": "Purse", "price": 800, "name": "Betty Plush \u2014 Mendie Purse", "buy": "https://buy.stripe.com/7sY14n09a2Sn8778HHfnP2D?client_reference_id=BP-240-MENDIE-PURSE", "sku": "BP-240-MENDIE-PURSE", "img": "mendie-purse.jpg", "collectionPhoto": false}, {"piece": "Book Bag", "price": 650, "name": "Betty Plush \u2014 Mendie Book bag", "buy": "https://buy.stripe.com/5kQaEX9JK1Ojaff6zzfnO1Z?client_reference_id=BP-240-MENDIE-BOOKBAG", "sku": "BP-240-MENDIE-BOOKBAG", "img": "mendie-book-bag.jpg", "collectionPhoto": false}, {"piece": "Full Soul Collection Set", "price": 1950, "name": "Betty Plush \u2014 Mendie Full Soul Collection Set", "buy": "https://buy.stripe.com/fZuaEXaNO3Wrdrr8HHfnP2E?client_reference_id=BP-240-MENDIE-SET", "sku": "BP-240-MENDIE-SET", "img": "mendie-set.jpg", "collectionPhoto": false}]}, {"house": 242, "name": "Honey Blossom", "desc": "Blonde Bob Doll", "slug": "2-blonde-bob-doll", "height": 1.45, "color": "#ffe3a8", "roof": "#f088bd", "x": -4.5, "z": -34, "north": 0, "products": [{"piece": "Keychain", "price": 100, "name": "Betty Plush \u2014 Honey Blossom Keychain", "buy": "https://buy.stripe.com/9B68wPe003Wrbjj0bbfnQ0l?client_reference_id=BP-242-HONEYBLOSSOM-KEYCHAIN", "sku": "BP-242-HONEYBLOSSOM-KEYCHAIN", "img": "honey-blossom-keychain.jpg", "collectionPhoto": false}, {"piece": "Plushie", "price": 400, "name": "Betty Plush \u2014 Honey Blossom Plushie", "buy": "https://buy.stripe.com/00w9AT4pqeB5877aPPfnQ0m?client_reference_id=BP-242-HONEYBLOSSOM-PLUSHIE", "sku": "BP-242-HONEYBLOSSOM-PLUSHIE", "img": "honey-blossom-plushie.jpg", "collectionPhoto": false}, {"piece": "Purse", "price": 800, "name": "Betty Plush \u2014 Honey Blossom Purse", "buy": "https://buy.stripe.com/3cIcN54pqgJd4UVaPPfnQ0n?client_reference_id=BP-242-HONEYBLOSSOM-PURSE", "sku": "BP-242-HONEYBLOSSOM-PURSE", "img": "honey-blossom-purse.jpg", "collectionPhoto": false}, {"piece": "Book Bag", "price": 650, "name": "Betty Plush \u2014 Honey Blossom Book Bag", "buy": "https://buy.stripe.com/8x27sL7BC0Kf877e21fnQ0o?client_reference_id=BP-242-HONEYBLOSSOM-BOOKBAG", "sku": "BP-242-HONEYBLOSSOM-BOOKBAG", "img": "honey-blossom-book-bag.jpg", "collectionPhoto": false}, {"piece": "Full Soul Collection Set", "price": 1950, "name": "Betty Plush \u2014 Honey Blossom Full Soul Collection Set", "buy": "https://buy.stripe.com/aFa28raNOdx19bbbTTfnQ0p?client_reference_id=BP-242-HONEYBLOSSOM-SET", "sku": "BP-242-HONEYBLOSSOM-SET", "img": "honey-blossom-set.jpg", "collectionPhoto": false}]}, {"house": 244, "name": "Blackbunny", "desc": "Black Hood Bunny", "slug": "3-black-hood-bunny", "height": 1.6, "color": "#b9a8d8", "roof": "#3b2a4d", "x": 4.5, "z": -34, "north": 0, "products": [{"piece": "Keychain", "price": 100, "name": "Betty Plush \u2014 Black Bunny Keychain", "buy": "https://buy.stripe.com/14AdR93lm0KfgDD8HHfnP36?client_reference_id=BP-244-BLACKBUNNY-KEYCHAIN", "sku": "BP-244-BLACKBUNNY-KEYCHAIN", "img": "collection-blackbunny.jpg", "collectionPhoto": true}, {"piece": "Plushie", "price": 400, "name": "Betty Plush \u2014 Black Bunny Plushie", "buy": "https://buy.stripe.com/28EdR909a64z733cXXfnP37?client_reference_id=BP-244-BLACKBUNNY-PLUSHIE", "sku": "BP-244-BLACKBUNNY-PLUSHIE", "img": "collection-blackbunny.jpg", "collectionPhoto": true}, {"piece": "Purse", "price": 800, "name": "Betty Plush \u2014 Black Bunny Purse", "buy": "https://buy.stripe.com/bJefZh4pq78Dcnn8HHfnP38?client_reference_id=BP-244-BLACKBUNNY-PURSE", "sku": "BP-244-BLACKBUNNY-PURSE", "img": "collection-blackbunny.jpg", "collectionPhoto": true}, {"piece": "Book Bag", "price": 650, "name": "Betty Plush \u2014 Black Bunny Book Bag", "buy": "https://buy.stripe.com/14A3cvcVWakP9bb3nnfnP39?client_reference_id=BP-244-BLACKBUNNY-BOOKBAG", "sku": "BP-244-BLACKBUNNY-BOOKBAG", "img": "collection-blackbunny.jpg", "collectionPhoto": true}, {"piece": "Full Soul Collection Set", "price": 1950, "name": "Betty Plush \u2014 Black Bunny Full Soul Collection Set", "buy": "https://buy.stripe.com/aFa8wP9JK2SnfzzbTTfnP3a?client_reference_id=BP-244-BLACKBUNNY-SET", "sku": "BP-244-BLACKBUNNY-SET", "img": "collection-blackbunny.jpg", "collectionPhoto": true}]}, {"house": 246, "name": "Drippy", "desc": "Pink Tentacle Eye", "slug": "4-pink-tentacle-eye", "height": 1.8, "color": "#ffb8de", "roof": "#5fc9b8", "x": 13.5, "z": -34, "north": 0, "products": [{"piece": "Keychain", "price": 100, "name": "Betty Plush \u2014 Drippy Keychain", "buy": "https://buy.stripe.com/7sY6oH1de0Kf5YZ8HHfnP2y?client_reference_id=BP-246-DRIPPY-KEYCHAIN", "sku": "BP-246-DRIPPY-KEYCHAIN", "img": "drippy-keychain.jpg", "collectionPhoto": false}, {"piece": "Plushie", "price": 400, "name": "Betty Plush \u2014 Drippy Plushie", "buy": "https://buy.stripe.com/00w8wP1de8cH5YZ3nnfnP2z?client_reference_id=BP-246-DRIPPY-PLUSHIE", "sku": "BP-246-DRIPPY-PLUSHIE", "img": "drippy-plushie.jpg", "collectionPhoto": false}, {"piece": "Purse", "price": 800, "name": "Betty Plush \u2014 Drippy Purse", "buy": "https://buy.stripe.com/3cIfZh8FGgJdbjj3nnfnO1Q?client_reference_id=BP-246-DRIPPY-PURSE", "sku": "BP-246-DRIPPY-PURSE", "img": "drippy-purse.jpg", "collectionPhoto": false}, {"piece": "Book Bag", "price": 650, "name": "Betty Plush \u2014 Drippy Book bag", "buy": "https://buy.stripe.com/dRm3cvf449gL0EF6zzfnO1V?client_reference_id=BP-246-DRIPPY-BOOKBAG", "sku": "BP-246-DRIPPY-BOOKBAG", "img": "drippy-book-bag.jpg", "collectionPhoto": false}, {"piece": "Full Soul Collection Set", "price": 1950, "name": "Betty Plush \u2014 Drippy Full Soul Collection Set", "buy": "https://buy.stripe.com/7sY7sL8FGcsX4UV0bbfnP2A?client_reference_id=BP-246-DRIPPY-SET", "sku": "BP-246-DRIPPY-SET", "img": "drippy-set.jpg", "collectionPhoto": false}]}, {"house": 248, "name": "Spike Pink Poison", "desc": "Pink Liberty", "slug": "5-pink-liberty", "height": 1.75, "color": "#ff9fce", "roof": "#e84a7a", "x": -13.5, "z": 15, "north": 1, "products": [{"piece": "Keychain", "price": 100, "name": "Betty Plush \u2014 Spike Pink Poison Keychain", "buy": "https://buy.stripe.com/dRm4gz1decsXfzze21fnP2M?client_reference_id=BP-248-SPIKE-KEYCHAIN", "sku": "BP-248-SPIKE-KEYCHAIN", "img": "collection-spike.jpg", "collectionPhoto": true}, {"piece": "Plushie", "price": 400, "name": "Betty Plush \u2014 Spike Pink Poison Plushie", "buy": "https://buy.stripe.com/bJebJ13lmgJdevv8HHfnP2N?client_reference_id=BP-248-SPIKE-PLUSHIE", "sku": "BP-248-SPIKE-PLUSHIE", "img": "collection-spike.jpg", "collectionPhoto": true}, {"piece": "Purse", "price": 800, "name": "Betty Plush \u2014 Spike Pink Poison Purse", "buy": "https://buy.stripe.com/4gMdR909aeB5fzz0bbfnP2O?client_reference_id=BP-248-SPIKE-PURSE", "sku": "BP-248-SPIKE-PURSE", "img": "collection-spike.jpg", "collectionPhoto": true}, {"piece": "Book Bag", "price": 650, "name": "Betty Plush \u2014 Spike Pink Poison Book Bag", "buy": "https://buy.stripe.com/fZu14n5tu1Oj877e21fnP2P?client_reference_id=BP-248-SPIKE-BOOKBAG", "sku": "BP-248-SPIKE-BOOKBAG", "img": "collection-spike.jpg", "collectionPhoto": true}, {"piece": "Full Soul Collection Set", "price": 1950, "name": "Betty Plush \u2014 Spike Pink Poison Full Soul Collection Set", "buy": "https://buy.stripe.com/eVq5kDf4478D1IJ8HHfnP2Q?client_reference_id=BP-248-SPIKE-SET", "sku": "BP-248-SPIKE-SET", "img": "collection-spike.jpg", "collectionPhoto": true}]}, {"house": 250, "name": "Jester", "desc": "Screaming Buns", "slug": "6-screaming-buns", "height": 1.65, "color": "#ffc2dd", "roof": "#7db4f0", "x": -4.5, "z": 15, "north": 1, "products": [{"piece": "Keychain", "price": 100, "name": "Betty Plush \u2014 Red - Blue Jester Keychain", "buy": "https://buy.stripe.com/6oUdR91de2Sn5YZe21fnP2W?client_reference_id=BP-250-JESTER-KEYCHAIN", "sku": "BP-250-JESTER-KEYCHAIN", "img": "collection-jester.jpg", "collectionPhoto": true}, {"piece": "Plushie", "price": 400, "name": "Betty Plush \u2014 Red - Blue Jester Plushie", "buy": "https://buy.stripe.com/dRm9ATg88fF9bjje21fnP2X?client_reference_id=BP-250-JESTER-PLUSHIE", "sku": "BP-250-JESTER-PLUSHIE", "img": "collection-jester.jpg", "collectionPhoto": true}, {"piece": "Purse", "price": 800, "name": "Betty Plush \u2014 Red - Blue Jester Purse", "buy": "https://buy.stripe.com/fZudR92hiboT9bb1fffnP2Y?client_reference_id=BP-250-JESTER-PURSE", "sku": "BP-250-JESTER-PURSE", "img": "collection-jester.jpg", "collectionPhoto": true}, {"piece": "Book Bag", "price": 650, "name": "Betty Plush \u2014 Red - Blue Jester Book Bag", "buy": "https://buy.stripe.com/3cI3cv3lmcsX4UV8HHfnP2Z?client_reference_id=BP-250-JESTER-BOOKBAG", "sku": "BP-250-JESTER-BOOKBAG", "img": "collection-jester.jpg", "collectionPhoto": true}, {"piece": "Full Soul Collection Set", "price": 1950, "name": "Betty Plush \u2014 Red - Blue Jester Full Soul Collection Set", "buy": "https://buy.stripe.com/5kQ8wPbRS8cH7334rrfnP30?client_reference_id=BP-250-JESTER-SET", "sku": "BP-250-JESTER-SET", "img": "collection-jester.jpg", "collectionPhoto": true}]}, {"house": 252, "name": "Listen", "desc": "Afro Puffs Headphones", "slug": "7-afro-puffs-headphones", "height": 1.7, "color": "#d9bdf5", "roof": "#ff8fc7", "x": 4.5, "z": 15, "north": 1, "products": [{"piece": "Keychain", "price": 100, "name": "Betty Plush \u2014 Listen Keychain", "buy": "https://buy.stripe.com/eVq9ATaNOakP4UV6zzfnP2H?client_reference_id=BP-252-LISTEN-KEYCHAIN", "sku": "BP-252-LISTEN-KEYCHAIN", "img": "listen-keychain.jpg", "collectionPhoto": false}, {"piece": "Plushie", "price": 400, "name": "Betty Plush \u2014 Listen Plushie", "buy": "https://buy.stripe.com/9B69AT9JKgJdcnn2jjfnP2I?client_reference_id=BP-252-LISTEN-PLUSHIE", "sku": "BP-252-LISTEN-PLUSHIE", "img": "listen-plushie.jpg", "collectionPhoto": false}, {"piece": "Purse", "price": 800, "name": "Betty Plush \u2014 Listen Purse", "buy": "https://buy.stripe.com/dRmfZh6xygJd8775vvfnO3y?client_reference_id=BP-252-LISTEN-PURSE", "sku": "BP-252-LISTEN-PURSE", "img": "listen-purse.jpg", "collectionPhoto": false}, {"piece": "Book Bag", "price": 650, "name": "Betty Plush \u2014 Listen Book Bag", "buy": "https://buy.stripe.com/cNi14n1de78D0EF3nnfnP2J?client_reference_id=BP-252-LISTEN-BOOKBAG", "sku": "BP-252-LISTEN-BOOKBAG", "img": "listen-book-bag.jpg", "collectionPhoto": false}, {"piece": "Full Soul Collection Set", "price": 1950, "name": "Betty Plush \u2014 Listen Full Soul Collection Set", "buy": "https://buy.stripe.com/9B614n5tuboTgDDaPPfnP2K?client_reference_id=BP-252-LISTEN-SET", "sku": "BP-252-LISTEN-SET", "img": "listen-set.jpg", "collectionPhoto": false}]}, {"house": 254, "name": "Tag", "desc": "Graffiti Girl", "slug": "8-graffiti-girl", "height": 1.7, "color": "#b9d8fb", "roof": "#c8aaf5", "x": 13.5, "z": 15, "north": 1, "products": [{"piece": "Keychain", "price": 100, "name": "Betty Plush \u2014 Tag Keychain", "buy": "https://buy.stripe.com/3cIfZh7BCeB5evv5vvfnQ2h?client_reference_id=BP-254-TAG-KEYCHAIN", "sku": "BP-254-TAG-KEYCHAIN", "img": "tag-keychain.jpg", "collectionPhoto": false}, {"piece": "Plushie", "price": 400, "name": "Betty Plush \u2014 Tag Plushie", "buy": "https://buy.stripe.com/aFaeVdf44akP4UV7DDfnQ2i?client_reference_id=BP-254-TAG-PLUSHIE", "sku": "BP-254-TAG-PLUSHIE", "img": "tag-plushie.jpg", "collectionPhoto": false}, {"piece": "Purse", "price": 800, "name": "Betty Plush \u2014 Tag Purse", "buy": "https://buy.stripe.com/14AdR9f44csX9bb0bbfnQ2j?client_reference_id=BP-254-TAG-PURSE", "sku": "BP-254-TAG-PURSE", "img": "tag-purse.jpg", "collectionPhoto": false}, {"piece": "Book Bag", "price": 650, "name": "Betty Plush \u2014 Tag Book Bag", "buy": "https://buy.stripe.com/6oU5kD7BC3Wr2MN5vvfnQ2k?client_reference_id=BP-254-TAG-BOOKBAG", "sku": "BP-254-TAG-BOOKBAG", "img": "tag-book-bag.jpg", "collectionPhoto": false}, {"piece": "Full Soul Collection Set", "price": 1950, "name": "Betty Plush \u2014 Tag Full Soul Collection Set", "buy": "https://buy.stripe.com/bJe9AT6xyeB5cnne21fnQ2l?client_reference_id=BP-254-TAG-SET", "sku": "BP-254-TAG-SET", "img": "tag-set.jpg", "collectionPhoto": false}]}];
+ var group=new T.Group();group.name='PinkPeopleHouses';out.add(group);
+ var rayTargets=[],characters=[];
+
+ function canvasTex(w,h,draw){var c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);
+  var t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;return t;}
+ function signTex(lines,bg,fg){return canvasTex(512,128,function(g,w,h){
+  g.fillStyle=bg;g.fillRect(0,0,w,h);g.strokeStyle='#e86fb4';g.lineWidth=10;g.strokeRect(5,5,w-10,h-10);
+  g.fillStyle=fg;g.textAlign='center';
+  if(lines.length===1){g.font='bold 54px system-ui';g.fillText(lines[0],w/2,84);}
+  else{g.font='bold 46px system-ui';g.fillText(lines[0],w/2,56);g.font='bold 34px system-ui';g.fillText(lines[1],w/2,102);}
+ });}
+ function labelTex(text){return canvasTex(384,96,function(g,w,h){
+  g.fillStyle='#fff3fb';g.fillRect(0,0,w,h);g.strokeStyle='#e86fb4';g.lineWidth=6;g.strokeRect(3,3,w-6,h-6);
+  g.fillStyle='#6b3f70';g.font='bold 40px system-ui';g.textAlign='center';g.fillText(text,w/2,63);});}
+ function mesh(geo,mat,x,y,z,parent){var m=new T.Mesh(geo,mat);m.position.set(x,y,z);(parent||group).add(m);return m;}
+ var lam=function(c){return new T.MeshLambertMaterial({color:c,emissive:new T.Color(c).multiplyScalar(.16)});};
+ var basic=function(c){return new T.MeshBasicMaterial({color:c});};
+
+ // sidewalks + street ends (additive dressing so new rows sit on the block)
+ mesh(new T.BoxGeometry(33,.12,2.6),lam('#fff0f8'),0,.03,-30.4);
+ mesh(new T.BoxGeometry(33,.12,2.6),lam('#fff0f8'),0,.03,11.4);
+ mesh(new T.BoxGeometry(9,.1,3),lam('#f5b4d5'),0,.02,-32);
+ mesh(new T.BoxGeometry(33,.1,1.6),lam('#c5ecc9'),0,.01,-37.6);
+ mesh(new T.BoxGeometry(33,.1,1.6),lam('#c5ecc9'),0,.01,18.6);
+
+ var texLoader=new T.TextureLoader();texLoader.setCrossOrigin('anonymous');
+ var PIC_POS=[[-2.7,1.6],[-1.35,1.6],[1.35,1.6],[2.7,1.6],[0,2.88]]; // keychain plushie purse bookbag set(top)
+
+ HOUSES.forEach(function(H,hi){
+  var hg=new T.Group();hg.position.set(H.x,0,H.z);hg.rotation.y=H.north?Math.PI:0;hg.name='House'+H.house;group.add(hg);
+  mesh(new T.BoxGeometry(7.2,3.8,4.6),lam(H.color),0,1.9,0,hg);                       // body
+  var roof=mesh(new T.ConeGeometry(3.9,2.2,24),lam(H.roof),0,4.9,0,hg);roof.scale.set(1,1,.68);
+  mesh(new T.BoxGeometry(7.5,.28,4.9),basic('#fff3fb'),0,3.85,0,hg);                  // trim
+  mesh(new T.BoxGeometry(.98,2.05,.14),basic('#fff0f8'),0,1.03,2.34,hg);              // door
+  mesh(new T.SphereGeometry(.09,10,8),basic('#e86fb4'),.34,1.05,2.46,hg);             // knob
+  var num=mesh(new T.PlaneGeometry(.8,.4),new T.MeshBasicMaterial({map:labelTex(String(H.house))}),0,1.62,2.42,hg);
+  [-3.15,3.15].forEach(function(wx){                                                  // windows
+   mesh(new T.CircleGeometry(.42,24),basic('#cfe8ff'),wx,2.72,2.32,hg);
+   mesh(new T.TorusGeometry(.46,.07,8,24),basic('#fff'),wx,2.72,2.34,hg);});
+  var sign=mesh(new T.PlaneGeometry(4.7,.46),new T.MeshBasicMaterial({map:signTex([H.house+' \u2022 '+H.name.toUpperCase()],'#fff3fb','#6b3f70')}),0,3.56,2.36,hg);
+  mesh(new T.BoxGeometry(1.25,.07,2.6),lam('#ffd6ec'),0,.05,3.6,hg);                  // path
+  // mailbox + name sign in the front yard, clear of the door
+  var mb=new T.Group();mb.position.set(3.35,0,4.3);hg.add(mb);
+  mesh(new T.CylinderGeometry(.06,.06,1.05,8),basic('#8a6a4a'),0,.52,0,mb);
+  mesh(new T.BoxGeometry(.72,.42,.5),basic('#e86fb4'),0,1.22,0,mb);
+  mesh(new T.BoxGeometry(.76,.1,.54),basic('#fff3fb'),0,1.47,0,mb);
+  mesh(new T.PlaneGeometry(1.95,.48),new T.MeshBasicMaterial({map:signTex([H.house+' '+H.name,H.desc],'#fff3fb','#6b3f70'),side:T.DoubleSide}),0,1.98,0,mb);
+  [-4.0,4.0].forEach(function(tx){                                                    // side puffs, clear of pictures
+   mesh(new T.CylinderGeometry(.09,.13,1.1,8),lam('#d9a7c0'),tx,.55,.4,hg);
+   mesh(new T.SphereGeometry(.58,16,12),lam(hi%2?'#c8aaf5':'#ffa6d5'),tx,1.45,.4,hg);});
+  // framed product pictures on the house front
+  H.products.forEach(function(P,pi){
+   var px=PIC_POS[pi][0],py=PIC_POS[pi][1],top=pi===4;
+   var pw=top?1.02:1.16,ph=top?1.02:1.32;
+   var frame=mesh(new T.BoxGeometry(pw+.14,ph+.14,.08),basic(pi%2?'#e86fb4':'#d4a017'),px,py,2.34,hg);
+   var pic=mesh(new T.PlaneGeometry(pw,ph),new T.MeshBasicMaterial({color:'#ffd6ec'}),px,py,2.4,hg);
+   (function(picMesh,imgName){
+    var apply=function(t){t.encoding=T.sRGBEncoding;picMesh.material.map=t;picMesh.material.color.set('#fff');picMesh.material.needsUpdate=true;};
+    texLoader.load(ASSET_BASE+'people-products/'+imgName,apply,undefined,function(){
+     texLoader.load(RAW_BASE+'people-products/'+imgName,apply);});
+   })(pic,P.img);
+   var lab=mesh(new T.PlaneGeometry(1.18,.3),new T.MeshBasicMaterial({map:labelTex(P.piece==='Full Soul Collection Set'?'Full Set $'+P.price:P.piece+' $'+P.price)}),px,py-ph/2-.24,2.4,hg);
+   var data={house:H.house,character:H.name,desc:H.desc,piece:P.piece,price:P.price,name:P.name,
+             buy:P.buy,sku:P.sku,img:ASSET_BASE+'people-products/'+P.img,rawImg:RAW_BASE+'people-products/'+P.img,collectionPhoto:P.collectionPhoto};
+   [frame,pic,lab].forEach(function(m){m.userData.buyData=data;rayTargets.push(m);});
+  });
+ });
+
+ // ---- buy card (DOM) ----
+ var card=document.createElement('div');card.id='pink-people-buy';
+ card.style.cssText='position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(92vw,420px);background:#fff3fbee;color:#6b3f70;border:3px solid #e86fb4;border-radius:22px;padding:14px;z-index:40;display:none;box-shadow:0 10px 34px #6b3f7055;font:600 15px ui-rounded,system-ui,sans-serif';
+ card.innerHTML='<button id="pp-close" aria-label="Close" style="position:absolute;top:8px;right:8px;border:2px solid #f4a8d4;background:#fff;border-radius:99px;width:36px;height:36px;font-size:18px;color:#6b3f70">\u00d7</button>'+
+  '<div style="display:flex;gap:12px;align-items:flex-start"><img id="pp-img" alt="" style="width:118px;height:118px;object-fit:cover;border-radius:16px;border:3px solid #f4a8d4;background:#ffd6ec">'+
+  '<div style="flex:1;min-width:0;padding-right:26px"><div id="pp-house" style="font-size:12px;letter-spacing:.1em;color:#e86fb4;font-weight:800"></div>'+
+  '<div id="pp-name" style="font-size:19px;font-weight:900;line-height:1.15;margin:3px 0"></div>'+
+  '<div id="pp-piece"></div><div id="pp-price" style="font-size:24px;font-weight:900;margin-top:4px"></div></div></div>'+
+  '<div id="pp-note" style="font-size:13px;margin-top:9px"></div>'+
+  '<a id="pp-buy" target="_blank" rel="noopener" style="display:block;text-align:center;background:#e86fb4;color:#fff;font-weight:900;font-size:18px;border-radius:99px;padding:14px;margin-top:11px;text-decoration:none">Buy</a>'+
+  '<div style="font-size:12px;text-align:center;margin-top:8px">Preorder \u2014 ships after March 25, 2027. Full refund if your piece never ships.</div>';
+ document.body.appendChild(card);
+ function openCard(d){
+  var ppImg=card.querySelector('#pp-img');ppImg.onerror=function(){ppImg.onerror=null;ppImg.src=d.rawImg;};ppImg.src=d.img;
+  card.querySelector('#pp-img').alt=d.name;
+  card.querySelector('#pp-house').textContent=('HOUSE '+d.house+' \u2022 '+d.character+' \u2014 '+d.desc).toUpperCase();
+  card.querySelector('#pp-name').textContent=d.name;
+  card.querySelector('#pp-piece').textContent='Piece: '+d.piece;
+  card.querySelector('#pp-price').textContent='$'+Number(d.price).toLocaleString('en-US');
+  card.querySelector('#pp-note').textContent=d.collectionPhoto
+    ? 'Collection photo shown \u2014 you are buying the '+d.piece+' piece.'
+    : 'This is the exact '+d.piece+' piece in the picture.';
+  var buy=card.querySelector('#pp-buy');buy.href=d.buy;buy.textContent='Buy the '+d.piece+' \u2014 $'+Number(d.price).toLocaleString('en-US');
+  card.style.display='block';card.dataset.sku=d.sku;
+ }
+ card.querySelector('#pp-close').onclick=function(){card.style.display='none';};
+
+ // tap / click a framed picture (ignore drags used for looking around)
+ var ray=new T.Raycaster(),downAt=null;
+ addEventListener('pointerdown',function(e){downAt=[e.clientX,e.clientY,Date.now()];},true);
+ addEventListener('pointerup',function(e){
+  if(!downAt)return;
+  var moved=Math.hypot(e.clientX-downAt[0],e.clientY-downAt[1]),dt=Date.now()-downAt[2];downAt=null;
+  if(moved>9||dt>600)return;
+  if(e.target&&e.target.closest&&e.target.closest('#pink-people-buy,button,#joy,#cinema'))return;
+  try{if(inside)return;}catch(err){}
+  var ndc=new T.Vector2((e.clientX/innerWidth)*2-1,-(e.clientY/innerHeight)*2+1);
+  ray.setFromCamera(ndc,cam);
+  var hits=ray.intersectObjects(rayTargets.concat(characters.filter(function(c){return c.group;}).map(function(c){return c.group;})),true);
+  if(!hits.length)return;
+  var o=hits[0].object;
+  while(o&&!o.userData.buyData&&!o.userData.characterRef)o=o.parent;
+  if(!o)return;
+  if(o.userData.buyData)openCard(o.userData.buyData);
+  else if(o.userData.characterRef)talk(o.userData.characterRef,true);
+ },true);
+
+ // ---- neighbors: spawn home, walk the block, talk, wave, return ----
+ var pill=document.createElement('div');pill.id='pink-people-loading';
+ pill.style.cssText='position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#fff3fbee;color:#6b3f70;border:2px solid #f4a8d4;border-radius:99px;padding:8px 16px;z-index:25;font:700 14px ui-rounded,system-ui,sans-serif;pointer-events:none;white-space:nowrap';
+ pill.textContent='Neighbors coming home\u2026';document.body.appendChild(pill);
+
+ var LANES=[-3.5,-2.6,-1.7,-0.8,0.1,2.7,3.5,-3.05];
+ HOUSES.forEach(function(H,hi){
+  var frontZ=H.north?11.1:-30.1, farZ=H.north?-29.5:10.5;
+  var lane=LANES[hi];
+  var lines=[
+   'I\u2019m '+H.name+' from '+H.house+'! Profit + Love \u2212 Tax = True Value.',
+   'Tap the pictures on my house, '+H.house+' \u2014 every piece is mine, exact.',
+   'My full soul collection set lives at '+H.house+'. Come see it up close.',
+   'We collect souls, now we sell souls. I\u2019m '+H.name+', house '+H.house+'.'];
+  var bub=document.createElement('div');
+  bub.style.cssText='position:fixed;left:50%;top:20%;transform:translate(-50%,-100%);max-width:70vw;background:#fff3fbee;color:#6b3f70;border:3px solid #e86fb4;border-radius:18px;padding:9px 13px;font:700 15px ui-rounded,system-ui,sans-serif;text-align:center;pointer-events:none;z-index:24;display:none;box-shadow:0 6px 24px #e86fb455';
+  bub.innerHTML='<div style="font-size:11px;letter-spacing:.12em;color:#e86fb4">'+(H.house+' \u2022 '+H.name).toUpperCase()+'</div><div class="pp-line"></div>';
+  document.body.appendChild(bub);
+  characters.push({H:H,group:null,mixer:null,actions:{},cur:null,loaded:false,error:null,
+   route:[[H.x,frontZ],[lane,frontZ],[lane,farZ],[lane,frontZ],[H.x,frontZ]],
+   wp:1,x:H.x,z:frontZ,speed:.55+hi*.045,pauseUntil:0,nextTalk:performance.now()/1000+7+hi*4,talkUntil:0,line:hi,
+   cooldownUntil:0,bub:bub,lineEl:bub.querySelector('.pp-line'),phase:hi*1.7});
+ });
+ function play(c,name){
+  if(c.cur===name||!c.actions[name])return;
+  var next=c.actions[name];next.reset();next.enabled=true;next.setEffectiveWeight(1);
+  if(c.cur&&c.actions[c.cur])next.crossFadeFrom(c.actions[c.cur],.35,false);
+  next.play();c.cur=name;
+ }
+ function talk(c,force){
+  var now=performance.now()/1000;
+  if(!c.loaded||(!force&&now<c.cooldownUntil))return;
+  c.talkUntil=now+4.4;c.cooldownUntil=now+14;c.nextTalk=now+16+Math.random()*10;
+  c.line=(c.line+1)%4;c.lineEl.textContent=c.H.lines?c.H.lines[c.line]:'';
+  c.lineEl.textContent=[
+   'I\u2019m '+c.H.name+' from '+c.H.house+'! Profit + Love \u2212 Tax = True Value.',
+   'Tap the pictures on my house, '+c.H.house+' \u2014 every piece is mine, exact.',
+   'My full soul collection set lives at '+c.H.house+'. Come see it up close.',
+   'We collect souls, now we sell souls. I\u2019m '+c.H.name+', house '+c.H.house+'.'][c.line];
+  c.bub.style.display='block';play(c,'Wave');
+ }
+ var loadedCount=0;
+ function loadNext(i){
+  if(i>=characters.length){pill.textContent='All 8 neighbors are home \u2014 houses 240\u2013254';
+   setTimeout(function(){pill.style.display='none';},5000);return;}
+  var c=characters[i];
+  pill.textContent=c.H.name+' is coming home to '+c.H.house+'\u2026 ('+loadedCount+'/8)';
+  var urls=[ASSET_BASE+'people/'+c.H.slug+'.glb',
+            'https://raw.githubusercontent.com/uncommonpope-png/soul-economy/main/assets/people/'+c.H.slug+'.glb'];
+  (function attempt(k){
+   new T.GLTFLoader().load(urls[k],function(gltf){
+    var inner=gltf.scene;
+    var box=new T.Box3().setFromObject(inner),size=new T.Vector3();box.getSize(size);
+    var s=size.y>0.01?c.H.height/size.y:0.5;
+    inner.scale.setScalar(s);
+    var box2=new T.Box3().setFromObject(inner);
+    inner.position.y=-box2.min.y;
+    var wrap=new T.Group();wrap.name=c.H.name+'-'+c.H.house;wrap.add(inner);
+    wrap.position.set(c.x,0,c.z);wrap.userData.characterRef=c;
+    /* frustum culling stays on: 8 heavy neighbors, only render who is in view */
+    group.add(wrap);c.group=wrap;c.scale=s;c.bboxY=size.y;
+    c.mixer=new T.AnimationMixer(inner);
+    gltf.animations.forEach(function(clip){c.actions[clip.name]=c.mixer.clipAction(clip);});
+    if(c.actions.Walk)c.actions.Walk.timeScale=1.1;
+    play(c,'Idle');c.loaded=true;loadedCount++;
+    pill.textContent=c.H.name+' is home at '+c.H.house+' ('+loadedCount+'/8)';
+    setTimeout(function(){loadNext(i+1);},350);
+   },undefined,function(err){
+    if(k+1<urls.length){attempt(k+1);return;}
+    c.error=String(err&&err.message||err);
+    pill.textContent=c.H.name+' is on the way to '+c.H.house+' ('+loadedCount+'/8)';
+    setTimeout(function(){loadNext(i+1);},350);
+   });
+  })(0);
+ }
+ loadNext(0);
+
+ var clock=new T.Clock(),v=new T.Vector3();
+ function face(c,tx,tz,dt){
+  var want=Math.atan2(tx-c.x,tz-c.z),d=want-c.group.rotation.y;
+  while(d>Math.PI)d-=Math.PI*2;while(d<-Math.PI)d+=Math.PI*2;
+  c.group.rotation.y+=d*Math.min(1,dt*6);
+ }
+ function tick(){
+  requestAnimationFrame(tick);
+  var dt=Math.min(clock.getDelta(),.05),now=performance.now()/1000;
+  characters.forEach(function(c){
+   if(!c.loaded||!c.group)return;
+   if(c.mixer)c.mixer.update(dt);
+   var dist=999,near=false;
+   try{dist=Math.hypot(pos.x-c.x,pos.z-c.z);near=!inside&&dist<3.3;}catch(e){}
+   if(now<c.talkUntil){
+    if(near)face(c,pos.x,pos.z,dt);
+    if(now>c.talkUntil-2.2&&c.cur==='Wave')play(c,'Idle');
+   }else{
+    if(c.bub.style.display!=='none')c.bub.style.display='none';
+    if(near||now>=c.nextTalk){talk(c,false);}
+    else if(now<c.pauseUntil){play(c,'Idle');}
+    else{
+     var target=c.route[c.wp],dx=target[0]-c.x,dz=target[1]-c.z,d=Math.hypot(dx,dz);
+     if(d<.18){
+      c.wp=(c.wp+1)%c.route.length;
+      if(c.wp===1||c.wp===3)c.pauseUntil=now+2.5+((c.H.house%5)); // pause at home / far end
+      play(c,'Idle');
+     }else{
+      play(c,'Walk');
+      c.x+=dx/d*c.speed*dt;c.z+=dz/d*c.speed*dt;
+      face(c,target[0],target[1],dt);
+     }
+    }
+   }
+   c.group.position.set(c.x,0,c.z);
+   if(c.bub.style.display!=='none'){
+    var hide=false;
+    try{if(inside)hide=true;}catch(e){}
+    v.set(c.x,c.H.height+.42,c.z).project(cam);
+    if(v.z>1||v.z<-1||dist>26)hide=true;
+    c.bub.style.visibility=hide?'hidden':'visible';
+    if(!hide){c.bub.style.left=((v.x*.5+.5)*innerWidth)+'px';
+              c.bub.style.top=((-v.y*.5+.5)*innerHeight)+'px';}
+   }
+  });
+ }
+ tick();
+ window.__pinkPeople={houses:HOUSES,characters:characters,openCard:openCard,
+  rayTargets:rayTargets,group:group,
+  get loadedCount(){return loadedCount;}};
+})();
+</script>
+
 </body></html>
