@@ -3338,6 +3338,14 @@ import('./modules/story-missions-phone.js').then(m=>{
  window.__integrator.wired.push('story-missions-phone')})
  .catch(e=>{window.__integrator.failed.push('story-missions-phone: '+e.message);console.warn('story-missions-phone',e)});
 
+// ===== SOUNDBOARD INTO PHONE (Pope Dec 30 surgeon switch: Everything
+// Building soundboard into foundation; 20 real sounds/ mp3 pads in phone
+// app, siren loops, stop-all). CPL untouched, screen clean.
+import('./modules/soundboard-phone.js').then(m=>{
+ window.__soundboardApp=m.installSoundboardPhone();
+ window.__integrator.wired.push('soundboard-phone')})
+ .catch(e=>{window.__integrator.failed.push('soundboard-phone: '+e.message);console.warn('soundboard-phone',e)});
+
 // integrator ticker: sky v3/v4 + laneD update(time,dt,camera.position) + pink update/sync
 __wire('integrator-ticker',()=>{
  let last=performance.now();
