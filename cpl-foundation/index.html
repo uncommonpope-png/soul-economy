@@ -3984,6 +3984,20 @@ import('./modules/npc-death-caller-foundation.js').then(m=>{
  window.__integrator.wired.push('npc-death-caller-foundation')})
  .catch(e=>{window.__integrator.failed.push('npc-death-caller-foundation: '+e.message);console.warn('npc-death-caller-foundation',e)});
 
+// Eye wardrobe-ledger WIRED (surgeon 13:13 CST, foundation only):
+// what you wear is who the street reads — buy clothes/jewelry at
+// Market Row store tiers with real cash (counterfeits swap-meet/
+// discount only, fit-for-the-eight), try-on reverts unpaid, worn
+// color signal vs nearest gang void-city home (own colors respect,
+// rival colors provoke), mask-before-crime conceals + outfit
+// change clears recognition heat, counterfeit check, pawn once,
+// flash = robbery attraction. Exact modules/eye/wardrobe-ledger.js.
+// CPL untouched, Pope grade owed.
+import('./modules/wardrobe-foundation.js').then(m=>{
+ window.__wardrobeApp=m.installWardrobeFoundation({player});
+ window.__integrator.wired.push('wardrobe-foundation')})
+ .catch(e=>{window.__integrator.failed.push('wardrobe-foundation: '+e.message);console.warn('wardrobe-foundation',e)});
+
 // integrator ticker: sky v3/v4 + laneD update(time,dt,camera.position) + pink update/sync
 __wire('integrator-ticker',()=>{
  let last=performance.now();
