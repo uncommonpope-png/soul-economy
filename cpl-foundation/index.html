@@ -3787,11 +3787,11 @@ import('./modules/cover-foundation.js').then(m=>{
 // sentry starts 6s witness call at LKP, dropping below alert interrupts
 // it, completed call dispatches car from that gang's own void-city home
 // with distance ETA, occupants suppress/flank around LKP, search ring
-// expands unseen, give up+retire; sim positions only, car/occupant rigs
-// not rendering yet, Pope grade owed). Exact byte-copy
-// modules/eye/faction-responders.js. CPL untouched.
+// expands unseen, give up+retire; car/occupant renderer wired 11:38
+// traffic-pattern cars + gang-outfit bodies from sim snapshot, Pope
+// grade owed). modules/eye/faction-responders.js. CPL untouched.
 import('./modules/responders-foundation.js').then(m=>{
- window.__respondersApp=m.installRespondersFoundation({player});
+ window.__respondersApp=m.installRespondersFoundation({THREE,scene,player});
  window.__integrator.wired.push('responders-foundation')})
  .catch(e=>{window.__integrator.failed.push('responders-foundation: '+e.message);console.warn('responders-foundation',e)});
 

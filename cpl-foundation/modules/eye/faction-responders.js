@@ -20,6 +20,8 @@
 // 1 repath/tick), deterministic, Node-testable. Renderer contract:
 // events {type:'call'|'dispatch'|'arrive'|'search'|'retire', ...} drive
 // car/occupant rigs; occupant.pos/vel are sim truth like squad-nav.
+// Surgeon tick 2026-12-30 11:38 CST: + read-only snapshot() accessor
+// (renderer seam) — sim logic unchanged, this copy is the only source.
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
 export const CALL_WINDOW=6;          // s witness needs to finish the call
 export const CAR_SPEED=14;           // m/s dispatch transit
@@ -124,6 +126,15 @@ export function createFactionResponders({router=null,onEvent=null}={}){
       }
       return events.splice(0);
     },
+    // Read-only renderer view: live cars + occupants (copies, no refs
+    // into sim state a renderer could mutate).
+    snapshot(){return [...factions.entries()].flatMap(([id,f])=>
+      f.cars.map(c=>({id:c.id,faction:id,arrived:c.arrived,
+        pos:{...c.pos},eta:+c.eta.toFixed(2),
+        lastKnown:f.lastKnown&&{...f.lastKnown},
+        occupants:c.occupants.map(o=>({id:o.id,role:o.role,
+          pos:{...o.pos},vel:{...o.vel},
+          slot:o.slot&&{...o.slot}}))})));},
     state(id){const f=F(id);return{cars:f.cars.length,
       occupants:f.cars.reduce((n,c)=>n+c.occupants.length,0),
       pendingCall:!!f.pendingCall,lastKnown:f.lastKnown&&{...f.lastKnown}};},
