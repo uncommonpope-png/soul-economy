@@ -1307,7 +1307,7 @@ window.__voidCosmos=__voidCosmos;window.__voidCosmosGroup=__voidBag._voidCosmosG
         // transfer state exist. Legacy heaven groups stay exactly where they were.
 // WALKABLE: CPL WASD/shift/space/drag-look/scroll-zoom, player = simple capsule marker (character stripped)
 const player=new THREE.Mesh(new THREE.CapsuleGeometry(.35,1,6,12),new THREE.MeshStandardMaterial({color:0xff77cc,emissive:0x661144}));player.position.set(0,.9,14);scene.add(player);
-let yaw=0,pitch=.35,camDist=14,vy=0,grounded=true,mode='walk';const keys={};
+let yaw=0,pitch=.35,camDist=6.5,vy=0,grounded=true,mode='walk';const keys={};
 addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='KeyC')mode=mode==='walk'?'orbit':'walk';if(e.code==='Space')e.preventDefault()});addEventListener('keyup',e=>keys[e.code]=false);
 let drag=false;renderer.domElement.addEventListener('pointerdown',()=>drag=true);addEventListener('pointerup',()=>drag=false);
 addEventListener('pointermove',e=>{if(!drag||mode!=='walk')return;yaw-=e.movementX*.005;pitch=Math.max(-1.2,Math.min(1.2,pitch+e.movementY*.004))});
@@ -1358,11 +1358,11 @@ function tick(){requestAnimationFrame(tick);if(window.__bp&&window.__bp.active){
   const joyMag=Math.min(1,Math.hypot(joy.x,joy.y));const sp=((keys.ShiftLeft||keys.ShiftRight)||joyMag>.92)?16:8;const yawCpl=yaw+Math.PI;const f=new THREE.Vector3(Math.sin(yawCpl),0,Math.cos(yawCpl)),r=new THREE.Vector3(-Math.cos(yawCpl),0,Math.sin(yawCpl)) /* CPL right=(cos,-sin) is screen-LEFT under its own camera (verified numerically vs foundation r); sign flipped in adapter so D/joystick-right strafe screen-right, not inverted */;const mv=new THREE.Vector3();
   const moveZ=(keys.KeyW?1:0)-(keys.KeyS?1:0)+(joyMag>.08?-joy.y:0),moveX=(keys.KeyD?1:0)-(keys.KeyA?1:0)+(joyMag>.08?joy.x:0);
   if(moveZ)mv.addScaledVector(f,moveZ);if(moveX)mv.addScaledVector(r,moveX);
-  if(mv.length()){const analog=(keys.KeyW||keys.KeyS||keys.KeyA||keys.KeyD)?1:Math.max(.35,joyMag);mv.normalize().multiplyScalar(sp*analog*dt);player.position.add(mv);player.rotation.y=Math.atan2(mv.x,mv.z)}
+  const analog=(keys.KeyW||keys.KeyS||keys.KeyA||keys.KeyD)?1:(joyMag*joyMag*(3-2*joyMag));if(mv.length())mv.normalize().multiplyScalar(sp*analog*(window.__popeSpeed||1));window.__vel=window.__vel||new THREE.Vector3();const _acc=mv.length()?9:12;window.__vel.lerp(mv,1-Math.exp(-dt*_acc));if(window.__vel.lengthSq()>0.0004){player.position.addScaledVector(window.__vel,dt);player.rotation.y=Math.atan2(window.__vel.x,window.__vel.z)}
   if(keys.Space&&grounded){vy=9;grounded=false}vy-=22*dt;player.position.y+=vy*dt;if(player.position.y<=.9){player.position.y=.9;vy=0;grounded=true}
   player.position.x=THREE.MathUtils.clamp(player.position.x,-290,290);player.position.z=THREE.MathUtils.clamp(player.position.z,-290,290);
   if(player.position.y<5.9)for(const b of colliders){const hw=(b.w||4)/2+0.7,hd=(b.d||4)/2+0.7;const dx=player.position.x-b.x,dz=player.position.z-b.z;if(Math.abs(dx)<hw&&Math.abs(dz)<hd){const px=hw-Math.abs(dx),pz=hd-Math.abs(dz);if(px<pz)player.position.x+=dx>=0?px:-px;else player.position.z+=dz>=0?pz:-pz}} /* exact CPL footprint push-out 9328-9356; y<5.9 guard = pillar/block top 5, god-fly over stays free */
-  const eye=player.position.clone().add(new THREE.Vector3(0,1.6,0));const look=new THREE.Vector3(Math.sin(yawCpl)*Math.cos(-pitch),Math.sin(-pitch),Math.cos(yawCpl)*Math.cos(-pitch));const camPos=eye.clone().addScaledVector(look,-camDist);const minAbove=camDist>20?(camDist-20)*0.5:0;camPos.y=Math.max(camPos.y,eye.y+minAbove,1.5);camera.position.lerp(camPos,1-Math.pow(0.0001,dt));camera.lookAt(eye);
+  const eye=player.position.clone().add(new THREE.Vector3(0,1.6,0));const look=new THREE.Vector3(Math.sin(yawCpl)*Math.cos(-pitch),Math.sin(-pitch),Math.cos(yawCpl)*Math.cos(-pitch));const _right=new THREE.Vector3(look.z,0,-look.x).normalize();const _sh=(window.__shoulder?0.95:0);const camPos=eye.clone().addScaledVector(look,-camDist).addScaledVector(_right,_sh);const minAbove=camDist>20?(camDist-20)*0.5:0;camPos.y=Math.max(camPos.y,eye.y+minAbove,1.5);camera.position.lerp(camPos,1-Math.pow(0.0001,dt));camera.lookAt(eye.clone().addScaledVector(_right,_sh));
  }else{controls.enabled=true;controls.target.copy(player.position);controls.update()}
  try{effectComposer.render()}catch(e){renderer.render(scene,camera)}}tick(); /* exact CPL animate render slice: composer, plain fallback */
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);effectComposer.setSize(innerWidth,innerHeight)});
@@ -2897,8 +2897,8 @@ import('three/addons/loaders/GLTFLoader.js').then(({GLTFLoader})=>{
  names.forEach((n,i)=>loader.load('https://raw.githubusercontent.com/uncommonpope-png/soul-economy/main/assets/people/'+n+'.glb',g=>{
   const m=g.scene;const box=new THREE.Box3().setFromObject(m);const h=box.max.y-box.min.y||1;m.scale.setScalar(1.8/h);
   m.position.set((i%2?4:-4),0,-30+i*8);scene.add(m);
-  const mixer=new THREE.AnimationMixer(m);g.animations.forEach(a=>mixer.clipAction(a).play());
-  window.__walkers.push({m,mixer,dir:i%2?1:-1,speed:1.2+Math.random(),name:n,idx:i});
+  const mixer=new THREE.AnimationMixer(m);const _idle=g.animations.find(a=>a.name==='Idle')||g.animations[0];if(_idle)mixer.clipAction(_idle).play();
+  window.__walkers.push({m,mixer,clips:g.animations,dir:i%2?1:-1,speed:1.2+Math.random(),name:n,idx:i});
  },undefined,e=>console.warn(n,e)));
  const clk=new THREE.Clock();(function walk(){requestAnimationFrame(walk);const dt=Math.min(clk.getDelta(),.05);
   (window.__walkers||[]).forEach(w=>{w.mixer.update(dt);if(w.asPlayer)return;w.m.position.z+=w.dir*w.speed*dt;w.m.rotation.y=w.dir>0?0:Math.PI;
@@ -2942,7 +2942,7 @@ for(let i=0;i<40;i++){const sp=new THREE.Sprite(new THREE.SpriteMaterial({color:
 let ammo=30;const cross=document.createElement('div');cross.textContent='+';cross.style.cssText='position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);color:#00ffcc;font:900 34px system-ui;z-index:25;text-shadow:0 0 8px #000';document.body.appendChild(cross);
 const fireBtn=document.createElement('button');fireBtn.id='fireBtn';fireBtn.textContent='🔥 FIRE 30';fireBtn.style.cssText='position:fixed;right:118px;bottom:36px;width:96px;height:96px;border-radius:50%;background:#ff3355;color:#fff;font:900 17px system-ui;border:3px solid #ffd700;z-index:30;touch-action:none';document.body.appendChild(fireBtn);
 const muzzle=new THREE.PointLight(0xffaa33,0,30);scene.add(muzzle);
-function shoot(){if(window.__ammoGate){const g=window.__ammoGate();ammo=g.mag;fireBtn.textContent=g.label;if(!g.ok)return}else{if(ammo<=0){ammo=30;fireBtn.textContent='🔥 FIRE 30';return}ammo--;fireBtn.textContent='🔥 FIRE '+ammo}
+function shoot(){if(window.__playable)return; /* playable-game = ONE shooting authority */ if(window.__ammoGate){const g=window.__ammoGate();ammo=g.mag;fireBtn.textContent=g.label;if(!g.ok)return}else{if(ammo<=0){ammo=30;fireBtn.textContent='🔥 FIRE 30';return}ammo--;fireBtn.textContent='🔥 FIRE '+ammo}
  const dir=new THREE.Vector3();camera.getWorldDirection(dir);const from=camera.position.clone();
  const end=from.clone().addScaledVector(dir,220);const geo=new THREE.BufferGeometry().setFromPoints([from.clone().add(new THREE.Vector3(0,-.4,0)),end]);
  const line=new THREE.Line(geo,new THREE.LineBasicMaterial({color:0xffdd55}));scene.add(line);setTimeout(()=>scene.remove(line),90);

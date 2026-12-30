@@ -56,12 +56,12 @@ export function installGunStorePhone(){
     '<div style="font:900 14px system-ui;color:#ffd23f;margin-top:10px">'+msg+'</div>';
     page.querySelectorAll('[data-gun]').forEach(b=>b.onclick=()=>{
       const id=b.dataset.gun;
-      if(store.owned(id)){ store.equip(id); msg='In hand: '+id; }
+      if(store.owned(id)){ store.equip(id); if(window.__equipGun)window.__equipGun(id); msg='In hand: '+id; }
       else { const ok=store.buy(id);
         msg=ok?('Bought '+id+' — cash $'+G.state.cash):('Cannot buy '+id+' (cash $'+G.state.cash+')'); }
       render(); });
     page.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{
-      if(b.dataset.act==='swap'){ store.swapSlot(); msg='In hand: '+store.loadout().activeId; }
+      if(b.dataset.act==='swap'){ store.swapSlot(); if(window.__equipGun)window.__equipGun(store.loadout().activeId); msg='In hand: '+store.loadout().activeId; }
       if(b.dataset.act==='ammo'){ const id=store.loadout().activeId;
         const ok=store.buyAmmo(id);
         msg=ok?('Ammo bought for '+id+' — reserve '+G.state.reserve+', cash $'+G.state.cash)

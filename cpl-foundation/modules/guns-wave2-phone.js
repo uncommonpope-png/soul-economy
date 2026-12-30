@@ -40,8 +40,8 @@ export function installGunsWave2Phone(){
     '<div style="font:900 14px system-ui;color:#ffd23f;margin-top:10px">'+msg+'</div>';
     page.querySelectorAll('[data-w2]').forEach(b=>b.onclick=()=>{
       const g=guns.find(x=>x.id===b.dataset.w2);
-      if(owned.has(g.id)){ equipped=g.id; msg='In hand: '+g.name; }
-      else if(cash()>=g.price){ spend(g.price); owned.add(g.id); equipped=g.id;
+      if(owned.has(g.id)){ equipped=g.id; if(window.__equipGun)window.__equipGun(g.id); msg='In hand: '+g.name; }
+      else if(cash()>=g.price){ spend(g.price); owned.add(g.id); equipped=g.id; if(window.__equipGun)window.__equipGun(g.id);
         reserve[g.id]=g.mag; msg='Bought '+g.name+' — cash $'+cash(); }
       else msg='Cannot buy '+g.name+' ($'+g.price+', cash $'+cash()+')';
       render(); });

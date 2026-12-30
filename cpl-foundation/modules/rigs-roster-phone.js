@@ -50,7 +50,7 @@ export function installRigsRosterPhone(){
     page.querySelectorAll('[data-pack]').forEach(b=>b.onclick=()=>{ filter=b.dataset.pack; render(); });
     page.querySelectorAll('[data-rig]').forEach(b=>b.onclick=()=>{
       picked=rigs.find(r=>r.name===b.dataset.rig);
-      msg='Picked '+picked.name+' — body loads on demand at its faction city.'; render(); });
+      if(window.__spawnRig)window.__spawnRig(picked.name); msg='Picked '+picked.name+' — real rig body spawning in front of you.'; render(); });
   }
 
   fetch(new URL('./rigs-roster-data.json', import.meta.url).href)

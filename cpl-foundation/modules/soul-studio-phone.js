@@ -50,7 +50,7 @@ export function installSoulStudioPhone(){
     C.SLOTS.map(s=>{const sel=recipe.slots[s.id];
       return esc(s.label)+': <b>'+(sel?esc(sel.character)+' / '+esc(sel.piece):'—')+'</b>';}).join('<br>')+
     '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">'+
-    btn('data-act','random','🎲 Randomize',false)+btn('data-act','clear','Clear',false)+
+    btn('data-act','assemble','🧬 ASSEMBLE & PLAY AS THIS SOUL',true)+btn('data-act','random','🎲 Randomize',false)+btn('data-act','clear','Clear',false)+
     data.chars.map(c=>btn('data-base',c,'Base: '+c,false)).join('')+'</div></div>'+
     '<div style="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0">'+
     C.SLOTS.map(s=>btn('data-slot',s.id,s.label+(recipe.slots[s.id]?' ✓':''),slot===s.id)).join('')+'</div>'+
@@ -83,7 +83,10 @@ export function installSoulStudioPhone(){
       recipe=C.recipeFromCharacter(catalog,b.dataset.base,b.dataset.base+' Soul');
       msg='Base soul: '+b.dataset.base+' — now swap any slot.'; render(); });
     page.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{
-      if(b.dataset.act==='random'){ recipe=C.randomize(catalog,{name:'Random Soul'});
+      if(b.dataset.act==='assemble'){ if(window.__assembleSoul){ window.__assembleSoul(recipe);
+        const ph=document.getElementById('pce-phone'); if(ph)ph.classList.remove('pce-open');
+        msg='Assembling your soul in the world…'; } else msg='Assembler not loaded yet.'; render(); }
+      else if(b.dataset.act==='random'){ recipe=C.randomize(catalog,{name:'Random Soul'});
         msg='Random soul rolled — every slot a real piece.'; }
       else { recipe=C.createRecipe('My Soul'); msg='Cleared. Pick pieces slot by slot.'; }
       render(); });

@@ -191,8 +191,9 @@ export function initRifles(ctx = {}) {
       statusEl.textContent = `🔫 ${r ? r.name : id} not loaded yet…`;
       return false;
     }
-    RIFLES.forEach((x) => { if (equipped[x.id]) equipped[x.id].visible = x.id === id; });
+    RIFLES.forEach((x) => { if (equipped[x.id]) equipped[x.id].visible = false; }); // no camera-float: gun goes in hand bone
     state.equippedId = id;
+    if (window.__equipGun) window.__equipGun(id);
     drawHud();
     window.dispatchEvent(new CustomEvent('rifles:equip', { detail: { id } }));
     return true;
@@ -249,12 +250,12 @@ export function initRifles(ctx = {}) {
       if (n >= 1 && n <= RIFLES.length) equip(RIFLES[n - 1].id);
       else if (n === 0) holster();
     } else if (e.code === 'KeyR') reload();
-    else if (e.code === 'KeyX') onFire();
+    /* KeyX retired: playable-game shooting authority */
   };
   addEventListener('keydown', onKey);
   const onPointer = (e) => {
     const t = e.target;
-    if (t && t.tagName === 'BUTTON' && /FIRE/.test(t.textContent || '')) onFire();
+    /* FIRE retired here: playable-game gunfx + damage authority */
   };
   addEventListener('pointerdown', onPointer, true);
 

@@ -467,7 +467,7 @@ export function initMechanicsStreet(ctx = {}) {
   }
   const onKey = (e) => {
     if (window.__bp && window.__bp.active) return; // in void city: other street pauses
-    if (e.code === 'KeyX') onPlayerShoot();
+    /* KeyX retired: playable-game is ONE shooting authority */
     if (e.code === 'KeyE') interact();
   };
   addEventListener('keydown', onKey);
@@ -475,7 +475,7 @@ export function initMechanicsStreet(ctx = {}) {
   const fireHook = (e) => {
     if (window.__bp && window.__bp.active) return; // in void city: other street pauses
     const t = e.target;
-    if (t && t.tagName === 'BUTTON' && /FIRE/.test(t.textContent || '')) onPlayerShoot();
+    /* FIRE retired here: playable-game is ONE shooting authority */
   };
   document.addEventListener('pointerdown', fireHook, true);
 
