@@ -3823,6 +3823,18 @@ import('./modules/ammo-foundation.js').then(m=>{
  window.__integrator.wired.push('ammo-foundation')})
  .catch(e=>{window.__integrator.failed.push('ammo-foundation: '+e.message);console.warn('ammo-foundation',e)});
 
+// Eye turf-ledger WIRED (surgeon 11:58 CST, foundation only): take/add
+// streets, make money first (Pope) — each gang void-city home is owned
+// turf, neutral border streets between homes are claimable for cash
+// (adjacency-gated, anti-snowball cost), takeover = hold the countdown
+// standing in zone (player = Pink presence), contested pays nothing,
+// hourly income net of land tax, respect feeds recruit cap. Exact
+// module modules/eye/turf-ledger.js. CPL untouched, Pope grade owed.
+import('./modules/turf-foundation.js').then(m=>{
+ window.__turfApp=m.installTurfFoundation({player});
+ window.__integrator.wired.push('turf-foundation')})
+ .catch(e=>{window.__integrator.failed.push('turf-foundation: '+e.message);console.warn('turf-foundation',e)});
+
 // integrator ticker: sky v3/v4 + laneD update(time,dt,camera.position) + pink update/sync
 __wire('integrator-ticker',()=>{
  let last=performance.now();
