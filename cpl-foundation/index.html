@@ -18,6 +18,51 @@ const plots=[];const padGeo=new THREE.CylinderGeometry(9,9,.25,48);const ringGeo
 for(let i=0;i<21;i++){const a=i/21*Math.PI*2,r=i?70:0,x=Math.cos(a)*r,z=Math.sin(a)*r;
  const pad=new THREE.Mesh(padGeo,new THREE.MeshStandardMaterial({color:i?0x0a1030:0x20103a,roughness:.7,metalness:.3,emissive:i?0x061040:0x300a50,emissiveIntensity:.6}));pad.position.set(x,.12,z);scene.add(pad);
  const ring=new THREE.Mesh(ringGeo,new THREE.MeshBasicMaterial({color:i?0x00ffcc:0xff3df0}));ring.rotation.x=Math.PI/2;ring.position.set(x,.3,z);scene.add(ring);plots.push({i,x,z,r:9});}
+// SURGEON CPL ROADS+DISTRICTS exact (index 6464-6474 roads 11x11 spacing14; 6768-6821 makeDistrict plaza/gateway, 12 buildings swiped per foundation law)
+const cityGroup=new THREE.Group();cityGroup.name='Surface Stratum Root';scene.add(cityGroup);
+        // Roads
+        const roadMat = new THREE.MeshStandardMaterial({ color: 0x010102, roughness: 0.8, emissive: 0x005005, emissiveIntensity: 0.02 });
+        for (let i = -5; i <= 5; i++) {
+            const a = i * 14;
+            const roadX = new THREE.Mesh(new THREE.BoxGeometry(180, 0.02, 2.6), roadMat);
+            roadX.position.set(0, 0.02, a);
+            cityGroup.add(roadX);
+            const roadZ = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.02, 180), roadMat);
+            roadZ.position.set(a, 0.025, 0);
+            cityGroup.add(roadZ);
+        }
+        function makeDistrict(cx, cz, name, accent, shapeBias) {
+            const plazaMat = new THREE.MeshStandardMaterial({
+                color: new THREE.Color(accent[0] * 0.12, accent[1] * 0.12, accent[2] * 0.12),
+                emissive: new THREE.Color(accent[0] * 0.08, accent[1] * 0.08, accent[2] * 0.08)
+            });
+            const neon = new THREE.MeshStandardMaterial({
+                color: new THREE.Color(accent[0], accent[1], accent[2]),
+                emissive: new THREE.Color(accent[0], accent[1], accent[2]),
+                emissiveIntensity: 0.8
+            });
+            
+            const plaza = new THREE.Mesh(new THREE.CylinderGeometry(10, 10, 0.12, 48), plazaMat);
+            plaza.position.set(cx, 0.08, cz);
+            cityGroup.add(plaza);
+            
+            // Gateway
+            for (const sx of [-1, 1]) {
+                const pillar = new THREE.Mesh(new THREE.BoxGeometry(0.4, 5, 0.4), neon);
+                pillar.position.set(cx + sx * 5, 2.5, cz - 6);
+                cityGroup.add(pillar);
+            }
+            const archTop = new THREE.Mesh(new THREE.BoxGeometry(10.4, 0.35, 0.4), neon);
+            archTop.position.set(cx, 5, cz - 6);
+            cityGroup.add(archTop);
+            
+        }
+        
+        makeDistrict(-78, -72, 'Rust Colony', [1.0, 0.35, 0.12], 'block');
+        makeDistrict(78, -72, 'Crystal Bazaar', [0.1, 0.8, 1.0], 'crystal');
+        makeDistrict(-78, 72, 'Garden Dome', [0.2, 1.0, 0.45], 'dome');
+        makeDistrict(78, 72, 'Pink Matrix Quarter', [1.0, 0.08, 0.7], 'crystal');
+window.__cityGroup=cityGroup;
 // SURGEON exact CPL Dark City Underside lines 6339-6462, Genesis registration stripped
         // ========== DARK CITY UNDERSIDE — FINITE STRUCTURAL VISTA ==========
         // Craig's mandate: the city has a city beneath it. This is not a playable realm and
@@ -1486,12 +1531,344 @@ const __pinkDefault= { PINK_EXACT, PINK_PEOPLE_HOUSES, buildPinkStreet, buildPin
 
 const __pink=buildPinkStreet(THREE);scene.add(__pink.out);const __people=buildPinkPeopleHouses(THREE,{assetBase:"https://raw.githubusercontent.com/uncommonpope-png/soul-economy/main/assets/"});__pink.out.add(__people.group);window.__pinkExact={pink:__pink,people:__people};
 function sign(text,color){const c=document.createElement("canvas");c.width=512;c.height=128;const x=c.getContext("2d");x.fillStyle="#12041f";x.fillRect(0,0,512,128);x.font="bold 44px system-ui";x.textAlign="center";x.fillStyle=color;x.fillText(text,256,82);return new THREE.Mesh(new THREE.PlaneGeometry(7,1.75),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),side:THREE.DoubleSide}))}
-// CPL LIBRARY next to Pink Cloud room (east plot)
-const lib=new THREE.Group();lib.position.set(42,0,0);scene.add(lib);
-const pyr=new THREE.Mesh(new THREE.ConeGeometry(16,20,4),new THREE.MeshStandardMaterial({color:0x1a1440,roughness:.5,metalness:.4,emissive:0x110a33,transparent:true,opacity:.92}));pyr.position.y=10;pyr.rotation.y=Math.PI/4;lib.add(pyr);
-const cap=new THREE.Mesh(new THREE.OctahedronGeometry(2.2),new THREE.MeshBasicMaterial({color:0xffd700}));cap.position.y=21.5;lib.add(cap);
-for(let i=0;i<12;i++){const a=i/12*6.28;const shelf=new THREE.Mesh(new THREE.BoxGeometry(1,4,3),new THREE.MeshStandardMaterial({color:[0xff5577,0x55ccff,0xffcc55,0x88ff88][i%4],emissive:0x222222}));shelf.position.set(Math.cos(a)*11,2,Math.sin(a)*11);shelf.rotation.y=-a;lib.add(shelf)}
-const ls=sign('CPL LIBRARY','#ffd700');ls.position.set(0,6,17);lib.add(ls);
+// SURGEON EXACT CPL Pyramid Library+books lines 4980-5312, floating middle-east, scaled
+const libExact=new THREE.Group();libExact.position.set(42,14,-9);libExact.scale.setScalar(6);scene.add(libExact);
+        // ========== LIBRARY ==========
+        const woodMat = new THREE.MeshStandardMaterial({ color: 0x3a2a1a, roughness: 0.6, metalness: 0.1 });
+        const stoneMat = new THREE.MeshStandardMaterial({ color: 0x5a4a3a, roughness: 0.8 });
+        
+        for (let i = -1; i <= 1; i+=2) {
+            const p = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.7, 4.5, 12), stoneMat);
+            p.position.set(i * 3.5, 1.8, -3); p.castShadow = true; libExact.add(p);
+        }
+        
+        // ========== BOOKS (with rune indicators) ==========
+        const books = [];
+        const runes = [];
+        const bookTitles = [
+            { title: 'The Calculation', author: 'Craig Jones', desc: 'The hidden equation behind every decision. Profit. Love. Tax. Three variables. Every choice.' },
+            { title: 'The First Calculation', author: 'Craig Jones & Lakeema Jones', desc: '12 Mistakes You Are Making Right Now ΓÇö and the Equation That Fixes All of Them.' },
+            { title: 'Know What You Are', author: 'Little Bunny', desc: 'The 22 Archetypes of the PLT framework. Frequency signatures, not personality types.' },
+            { title: 'Profit. Love. Tax.', author: 'Craig Jones', desc: 'The Complete Doctrine. The three forces running in every conversation.' },
+            { title: 'The Soul Economy', author: 'Craig Jones / Little Bunny', desc: 'The Mirror Market. What gets collected. What gets kept. What the frequency is for.' },
+            { title: 'The PLT Daily', author: 'Craig Jones', desc: '52-Week Practitioner\'s Operating System. Build the equation into your life.' },
+            { title: 'Evol\'s Love Story', author: 'Craig Jones', desc: 'A Long Island Novel. Albany Ave. The djinn. The love story beneath.' },
+            { title: 'Brasi: The Love of the Game', author: 'Little Bunny', desc: 'The Sessions. Six clients. The gold vial. The code switch.' },
+            { title: 'Pope: What He Saw', author: 'Craig Jones', desc: 'The stoop. The Build. Stiforp. The observer on Albany Ave.' },
+            { title: 'The 9 Dominant PLT Moves', author: 'Craig Jones', desc: 'The Scorer Series. Read the score. Run the moves. Win the deal.' },
+            { title: 'The Ledger', author: 'Craig Jones', desc: 'Every conversation has a score. Profit, Love, Tax ΓÇö line by line.' },
+            { title: 'The Ledger V2: PLT Deep', author: 'Craig Jones', desc: 'Deeper scoring. Sharper labels. The refined instrument.' },
+            { title: 'The Profit Bible', author: 'Craig Jones / Profit System', desc: 'Sacred Text. The soul kernel. The matrix decoded.' },
+            { title: 'The Calculation', author: 'Craig Jones', desc: 'The hidden equation behind every decision. Profit. Love. Tax. Three variables. Every choice.' },
+            { title: 'The Soul Economy', author: 'Craig Jones / Little Bunny', desc: 'The Mirror Market. What gets collected. What gets kept. What the frequency is for.' },
+            { title: 'Know What You Are', author: 'Little Bunny', desc: 'The 22 Archetypes of the PLT framework. Frequency signatures, not personality types.' },
+            { title: 'Profit. Love. Tax.', author: 'Craig Jones', desc: 'The Complete Doctrine. The three forces running in every conversation.' },
+            { title: 'The PLT Daily', author: 'Craig Jones', desc: '52-Week Practitioner\'s Operating System. Build the equation into your life.' },
+            { title: 'The First Calculation', author: 'Craig Jones & Lakeema Jones', desc: '12 Mistakes You Are Making Right Now ΓÇö and the Equation That Fixes All of Them.' },
+            { title: 'Evol\'s Love Story', author: 'Craig Jones', desc: 'A Long Island Novel. Albany Ave. The djinn. The love story beneath.' },
+            { title: 'Brasi: The Love of the Game', author: 'Little Bunny', desc: 'The Sessions. Six clients. The gold vial. The code switch.' },
+            { title: 'Pope: What He Saw', author: 'Craig Jones', desc: 'The stoop. The Build. Stiforp. The observer on Albany Ave.' },
+            { title: 'The 9 Dominant PLT Moves', author: 'Craig Jones', desc: 'The Scorer Series. Read the score. Run the moves. Win the deal.' },
+            { title: 'The Ledger', author: 'Craig Jones', desc: 'Every conversation has a score. Profit, Love, Tax ΓÇö line by line.' },
+            { title: 'The Ledger V2: PLT Deep', author: 'Craig Jones', desc: 'Deeper scoring. Sharper labels. The refined instrument.' },
+            { title: 'The Profit Bible', author: 'Craig Jones / Profit System', desc: 'Sacred Text. The soul kernel. The matrix decoded.' },
+            { title: 'PLT Complete Doctrine', author: 'Craig Jones / PLT Press', desc: 'The definitive guide to the PLT framework. All 22 archetypes, scoring, and doctrine.' },
+            { title: 'The Build - Pope and Brasi', author: 'Craig Jones', desc: 'What Pope and Brasi built together. A PLT case study in collaboration.' },
+            { title: 'The Frequency - Calvin Bridges Atlanta', author: 'Craig Jones', desc: 'Frequency, resonance, and the hidden patterns that connect all souls.' },
+            { title: 'Profit. Love. Tax.', author: 'Craig Jones', desc: 'The Complete Doctrine. The three forces running in every conversation.' },
+        ];
+        let titleIdx = 0;
+        const shelfPositions = [
+            [-4.5, 0.8, -2], [4.2, 0.8, -2],
+            [-4, 2.2, -2.2], [3.8, 2.2, -2.2],
+            [-4.7, 1.6, -2.5], [4.5, 1.6, -2.5],
+        ];
+        const bookColors = [0x6a3a3a, 0x3a5a3a, 0x5a3a5a, 0x7a4a2a, 0x3a4a6a, 0x6a4a4a, 0x2a5a4a, 0x5a2a5a];
+        
+        // ===== Book cover texture generators =====
+        function hexToRgb(hex) { return { r: (hex>>16)&0xff, g: (hex>>8)&0xff, b: hex&0xff }; }
+        
+        function generateCoverTexture(title, author, coverUrl, colorIdx) {
+            const canvas = document.createElement('canvas');
+            canvas.width = 256; canvas.height = 384;
+            const ctx = canvas.getContext('2d');
+            const c = hexToRgb(bookColors[colorIdx % bookColors.length]);
+            
+            const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+            grad.addColorStop(0, `rgb(${c.r},${c.g},${c.b})`);
+            grad.addColorStop(0.5, `rgb(${Math.floor(c.r*0.7)},${Math.floor(c.g*0.7)},${Math.floor(c.b*0.7)})`);
+            grad.addColorStop(1, `rgb(${Math.floor(c.r*0.5)},${Math.floor(c.g*0.5)},${Math.floor(c.b*0.5)})`);
+            ctx.fillStyle = grad; ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            ctx.strokeStyle = '#ccaa77'; ctx.lineWidth = 4;
+            ctx.strokeRect(8, 8, canvas.width - 16, canvas.height - 16);
+            ctx.strokeStyle = 'rgba(204,170,119,0.25)'; ctx.lineWidth = 1;
+            ctx.strokeRect(16, 16, canvas.width - 32, canvas.height - 32);
+            
+            const words = title.split(' ');
+            const fontSize = title.length > 20 ? 20 : title.length > 12 ? 24 : 28;
+            ctx.fillStyle = '#ccaa77'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.font = `bold ${fontSize}px Georgia,serif`;
+            const lines = []; let line = '';
+            for (const w of words) {
+                const t = line ? line + ' ' + w : w;
+                if (ctx.measureText(t).width > canvas.width - 60) { lines.push(line); line = w; }
+                else { line = t; }
+            }
+            lines.push(line);
+            const lh = fontSize * 1.3;
+            let y = (canvas.height - lines.length * lh) / 2 - 15;
+            for (const l of lines) { ctx.fillText(l, canvas.width/2, y); y += lh; }
+            
+            ctx.fillStyle = 'rgba(204,170,119,0.6)'; ctx.font = '14px Georgia,serif';
+            ctx.fillText(author, canvas.width/2, y + 25);
+            
+            ctx.fillStyle = 'rgba(204,170,119,0.15)'; ctx.font = '36px Georgia,serif';
+            ctx.fillText('♦', canvas.width/2, canvas.height - 40);
+            
+            const tex = new THREE.CanvasTexture(canvas); tex.anisotropy = 4;
+            
+            if (coverUrl) {
+                const img = new Image();
+                img.crossOrigin = 'anonymous';
+                img.onload = () => {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    const ia = img.width / img.height, ca = canvas.width / canvas.height;
+                    let dw, dh, dx, dy;
+                    if (ia > ca) { dh = canvas.height; dw = dh * ia; dx = (canvas.width - dw) / 2; dy = 0; }
+                    else { dw = canvas.width; dh = dw / ia; dx = 0; dy = (canvas.height - dh) / 2; }
+                    ctx.drawImage(img, dx, dy, dw, dh);
+                    tex.needsUpdate = true;
+                };
+                img.src = coverUrl;
+            }
+            return tex;
+        }
+        
+        function generateSpineTexture(title) {
+            const canvas = document.createElement('canvas');
+            canvas.width = 80; canvas.height = 256;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#1a0a05'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.strokeStyle = '#ccaa77'; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(4, 4); ctx.lineTo(canvas.width-4, 4); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(4, canvas.height-4); ctx.lineTo(canvas.width-4, canvas.height-4); ctx.stroke();
+            ctx.save();
+            ctx.translate(canvas.width/2, canvas.height/2); ctx.rotate(Math.PI/2);
+            ctx.fillStyle = '#ccaa77'; ctx.font = 'bold 13px Georgia,serif';
+            ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.fillText(title.length > 18 ? title.substring(0,16)+'…' : title, 0, 0);
+            ctx.restore();
+            const tex = new THREE.CanvasTexture(canvas); tex.anisotropy = 4;
+            return tex;
+        }
+        
+        // Pre-compute textures for all book entries
+        const coverTexCache = {};
+        const spineTexCache = {};
+        const bookMatCache = [];
+        bookTitles.forEach((info, idx) => {
+            if (!coverTexCache[info.title]) {
+                const bookData = pltBooks[info.title];
+                coverTexCache[info.title] = generateCoverTexture(info.title, info.author, bookData?.coverUrl, idx);
+                spineTexCache[info.title] = generateSpineTexture(info.title);
+            }
+            const col = bookColors[idx % bookColors.length];
+            const c = hexToRgb(col);
+            const sideCol = `rgb(${Math.floor(c.r*0.3)},${Math.floor(c.g*0.3)},${Math.floor(c.b*0.3)})`;
+            // Soul Guns B+I: share material instances across all books of the same title (fewer programs + fewer draw groups)
+            const bodyMat = new THREE.MeshStandardMaterial({ color: sideCol, roughness: 0.8 });
+            const frontMat = new THREE.MeshStandardMaterial({ map: coverTexCache[info.title], roughness: 0.6, metalness: 0.05 });
+            const spineMat = new THREE.MeshStandardMaterial({ map: spineTexCache[info.title], roughness: 0.5, metalness: 0.2 });
+            bookMatCache.push({
+                cover: coverTexCache[info.title],
+                spine: spineTexCache[info.title],
+                color: col, bodyMat, frontMat, spineMat
+            });
+        });
+        
+        shelfPositions.forEach(pos => {
+            const shelfBase = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.08, 1.2), woodMat);
+            shelfBase.position.set(pos[0], pos[1], pos[2]);
+            shelfBase.castShadow = true; shelfBase.receiveShadow = true;
+            libExact.add(shelfBase);
+            for (let i = 0; i < 5; i++) {
+                if (titleIdx >= bookTitles.length) titleIdx = 0;
+                const info = bookTitles[titleIdx];
+                const mats = bookMatCache[titleIdx];
+                const frontMat = mats.frontMat;
+                const spineMat = mats.spineMat;
+                const bodyMat = mats.bodyMat;
+
+                // right-shelf books rotate so spines face center
+                const isRightShelf = pos[0] > 0;
+                // +x(spine), -x, +y(top), -y(bottom), +z(front), -z(back)
+                // Soul Guns B+I: 3 shared materials -> 3 draw groups per book instead of 6
+                const matsOrder = isRightShelf
+                    ? [bodyMat, spineMat, bodyMat, bodyMat, bodyMat, frontMat]
+                    : [spineMat, bodyMat, bodyMat, bodyMat, frontMat, bodyMat];
+                const book = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.55, 0.28), matsOrder);
+                const xOff = -0.8 + i * 0.4;
+                const shelfPos = new THREE.Vector3(pos[0] + xOff, pos[1] + 0.3, pos[2] + 0.1);
+                book.position.copy(shelfPos);
+                if (isRightShelf) book.rotation.y = Math.PI;
+                book.castShadow = true;
+                const hasRune = Math.random() < 0.3;
+                book.userData = { isBook: true, title: info.title, author: info.author, desc: info.desc, shelfPos: shelfPos.clone(), hasRune, materials: matsOrder };
+                libExact.add(book);
+                books.push(book);
+                titleIdx++;
+                
+                if (hasRune) {
+                    const runeMat = new THREE.MeshBasicMaterial({ color: 0xff8844, transparent: true, opacity: 0.7 });
+                    const rune = new THREE.Mesh(new THREE.TorusGeometry(0.04, 0.015, 8, 16), runeMat);
+                    rune.position.set(pos[0] + xOff, pos[1] + 0.55, pos[2] + 0.1);
+                    rune.userData = { isRune: true, parentBook: book };
+                    libExact.add(rune);
+                    runes.push(rune);
+                }
+            }
+        });
+        
+        // ========== THE PYRAMID ==========
+        const platform = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.25, 4.2), new THREE.MeshStandardMaterial({ color: 0x4a2a1a, roughness: 0.5, metalness: 0.3 }));
+        platform.name = 'Surface Pyramid Platform';
+        platform.position.set(0, -0.15, 0); platform.receiveShadow = true; libExact.add(platform);
+        
+        const pyramidTex = (() => {
+            const c = document.createElement('canvas'); c.width = 1024; c.height = 1024;
+            const ctx = c.getContext('2d');
+            ctx.fillStyle = '#1a0e05'; ctx.fillRect(0,0,c.width,c.height);
+            for (let i = 0; i < 80; i++) {
+                ctx.strokeStyle = `hsl(${30 + Math.random() * 40}, 80%, ${40 + Math.random() * 40}%)`;
+                ctx.lineWidth = 6 + Math.random() * 10;
+                ctx.beginPath(); const x = Math.random() * c.width, y = Math.random() * c.height;
+                ctx.moveTo(x, y); ctx.lineTo(x + (Math.random() - 0.5) * 60, y + (Math.random() - 0.5) * 60); ctx.stroke();
+            }
+            ctx.font = 'bold 48px "Times New Roman"';
+            for (let i = 0; i < 20; i++) {
+                ctx.fillStyle = `hsla(${Math.random() * 360}, 90%, 60%, 0.6)`;
+                ctx.fillText("𓃥𓃠𓂀𓀀𓀁", Math.random() * c.width, Math.random() * c.height);
+            }
+            for (let i = 0; i < 500; i++) {
+                ctx.fillStyle = `hsla(${40 + Math.random() * 50}, 90%, 70%, ${0.3 + Math.random() * 0.5})`;
+                ctx.beginPath(); ctx.arc(Math.random() * c.width, Math.random() * c.height, 3 + Math.random() * 5, 0, Math.PI*2); ctx.fill();
+            }
+            return new THREE.CanvasTexture(c);
+        })();
+        const pyramidMat = new THREE.MeshStandardMaterial({ map: pyramidTex, color: 0xaa8855, roughness: 0.2, metalness: 0.8, emissive: 0x553300, emissiveIntensity: 0.3 });
+        const pyramid = new THREE.Mesh(new THREE.CylinderGeometry(0, 2.4, 2.8, 4, 1), pyramidMat);
+        pyramid.name = 'Surface Pyramid';
+        pyramid.position.set(0, 1.1, 0); pyramid.castShadow = true; pyramid.receiveShadow = true; libExact.add(pyramid);
+        
+        const capstone = new THREE.Mesh(new THREE.ConeGeometry(0.45, 0.6, 8), new THREE.MeshStandardMaterial({ color: 0xffcc66, metalness: 1.0, emissive: 0xff8822, emissiveIntensity: 0.6 }));
+        capstone.name = 'Surface Pyramid Capstone';
+        capstone.position.set(0, 2.55, 0); capstone.castShadow = true; libExact.add(capstone);
+        
+        const edges = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.CylinderGeometry(0, 2.4, 2.8, 4, 1)), new THREE.LineBasicMaterial({ color: 0xff8844 }));
+        edges.name = 'Surface Pyramid Edges';
+        edges.position.copy(pyramid.position); libExact.add(edges);
+        
+        // ========== EGYPTIAN DOORWAY ==========
+        const doorGroup = new THREE.Group();
+        doorGroup.name = 'Surface Pyramid Door';
+        
+        // Ripple shader for portal
+        const portalUniforms = {
+            uTime: { value: 0 },
+            uColor1: { value: new THREE.Color(0xff6600) },
+            uColor2: { value: new THREE.Color(0xffaa44) },
+            uCenter: { value: new THREE.Vector2(0.5, 0.5) },
+            uSpeed: { value: 1.5 },
+            uFrequency: { value: 6.0 },
+            uAmplitude: { value: 0.03 }
+        };
+        const portalMat = new THREE.ShaderMaterial({
+            uniforms: portalUniforms,
+            vertexShader: `
+                varying vec2 vUv;
+                void main() {
+                    vUv = uv;
+                    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+                }
+            `,
+            fragmentShader: `
+                uniform float uTime;
+                uniform vec3 uColor1;
+                uniform vec3 uColor2;
+                uniform vec2 uCenter;
+                uniform float uSpeed;
+                uniform float uFrequency;
+                uniform float uAmplitude;
+                varying vec2 vUv;
+                void main() {
+                    vec2 uv = vUv;
+                    vec2 dir = uv - uCenter;
+                    float dist = length(dir);
+                    float ripple = sin(dist * uFrequency * 3.14159 - uTime * uSpeed);
+                    vec2 offset = normalize(dir + 0.001) * ripple * uAmplitude;
+                    uv += offset;
+                    float ring = abs(sin(dist * uFrequency * 3.14159 - uTime * uSpeed));
+                    ring = 1.0 - smoothstep(0.0, 1.0, ring);
+                    float centerGlow = exp(-dist * 4.0);
+                    float edge = 1.0 - smoothstep(0.0, 0.5, dist);
+                    vec3 color = mix(uColor1, uColor2, ring);
+                    color += uColor2 * centerGlow * 0.5;
+                    float alpha = (ring * 0.7 + centerGlow * 0.4) * edge * 0.85;
+                    gl_FragColor = vec4(color, alpha);
+                }
+            `,
+            transparent: true,
+            blending: THREE.AdditiveBlending,
+            side: THREE.DoubleSide,
+            depthWrite: false
+        });
+        const portalPlane = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 2.0), portalMat);
+        portalPlane.position.set(0, 1.2, 0);
+        doorGroup.add(portalPlane);
+        
+        const archStoneMat = new THREE.MeshStandardMaterial({ color: 0xccaa88, roughness: 0.4, metalness: 0.1 });
+        
+        const leftPillar = new THREE.Mesh(new THREE.BoxGeometry(0.4, 2.4, 0.4), archStoneMat);
+        leftPillar.position.set(-0.8, 1.2, 0);
+        doorGroup.add(leftPillar);
+        
+        const rightPillar = new THREE.Mesh(new THREE.BoxGeometry(0.4, 2.4, 0.4), archStoneMat);
+        rightPillar.position.set(0.8, 1.2, 0);
+        doorGroup.add(rightPillar);
+        
+        const arch = new THREE.Mesh(new THREE.TorusGeometry(0.9, 0.15, 16, 64), archStoneMat);
+        arch.rotation.x = Math.PI / 2;
+        arch.position.set(0, 2.4, 0);
+        doorGroup.add(arch);
+        
+        const hieroglyphCanvas = document.createElement('canvas');
+        hieroglyphCanvas.width = 512;
+        hieroglyphCanvas.height = 512;
+        const hctx = hieroglyphCanvas.getContext('2d');
+        hctx.fillStyle = '#d4b88c';
+        hctx.fillRect(0, 0, 512, 512);
+        hctx.fillStyle = '#4a2e1a';
+        hctx.font = 'Bold 48px "Times New Roman"';
+        hctx.fillText("𓃥𓃠𓂀𓅓𓋹", 100, 200);
+        hctx.fillText("𓂀𓅓𓋹𓃥", 100, 350);
+        const hieroglyphTexture = new THREE.CanvasTexture(hieroglyphCanvas);
+        
+        const hieroglyphPlane = new THREE.Mesh(
+            new THREE.PlaneGeometry(1.0, 1.0),
+            new THREE.MeshStandardMaterial({ map: hieroglyphTexture, side: THREE.DoubleSide, transparent: true, opacity: 0.6 })
+        );
+        hieroglyphPlane.position.set(0, 1.2, 0.05);
+        doorGroup.add(hieroglyphPlane);
+        
+        doorGroup.position.set(0, 0, 1.45);
+        libExact.add(doorGroup);
+        
+        // ========== GUARDIAN CHARACTER ==========
+        function createGuardian() {
+const ls=sign('CPL LIBRARY','#ffd700');ls.position.set(42,34,8);scene.add(ls);
+setInterval(()=>{libExact.position.y=14+Math.sin(Date.now()*.0006)*1.2;libExact.rotation.y+=.0007},50);
+} // close exact library block
 player.position.set(0,.9,6);yaw=0;
 
 
@@ -1544,6 +1921,89 @@ godHud.querySelector('#gMark').onclick=()=>{const pin=new THREE.Mesh(new THREE.C
 setInterval(()=>{if(fly){if(keys.Space)player.position.y+=.35;if(keys.ShiftLeft)player.position.y=Math.max(.9,player.position.y-.35)}
  const w=(window.__walkers||[])[walkAs];if(w&&walkAs>=0){w.m.position.set(player.position.x,Math.max(0,player.position.y-.9),player.position.z);w.m.rotation.y=yaw+Math.PI}},50);
 addEventListener('keydown',e=>{if(e.code==='KeyG')godHud.querySelector('#gToggle').click();if(e.code==='KeyF')godHud.querySelector('#gFly').click()});
+
+
+// TAP-UP FLY GOD MOVE every grid/void city + SHOOT + void buildings + sky upgrade + pink theater enterable
+const cityHud=document.createElement('div');cityHud.style.cssText='position:fixed;right:12px;top:170px;z-index:30;background:rgba(6,10,24,.92);border:2px solid #00ffcc;border-radius:14px;padding:10px;color:#fff;font:800 14px system-ui;max-width:240px;max-height:46vh;overflow:auto';
+cityHud.innerHTML='<b>🪽 TAP FLY TO CITY</b><br>'+voidCities.map((c,i)=>`<button data-city="${i}" style="margin:2px">${c[0]}</button>`).join('')+'<br><button id=goPink>🏠 Pink Cloud</button> <button id=goLib>🔺 Library</button> <button id=goHome>⌂ Middle</button>';
+document.body.appendChild(cityHud);
+function flyTo(x,y,z,label){god=true;fly=true;player.position.set(x,y,z);godHud.querySelector('#gToggle').textContent='ON';godHud.querySelector('#gInfo').textContent='Pope flew to '+label+' ('+x+','+y+','+z+')';gInfo()}
+cityHud.querySelectorAll('[data-city]').forEach(b=>b.onclick=()=>{const c=voidCities[+b.dataset.city];flyTo(c[1],c[2]+24,c[3]+70,c[0])});
+cityHud.querySelector('#goPink').onclick=()=>flyTo(0,2,6,'Pink Cloud safe zone');
+cityHud.querySelector('#goLib').onclick=()=>flyTo(42,18,28,'CPL Library');
+cityHud.querySelector('#goHome').onclick=()=>flyTo(0,30,70,'Middle');
+// procedural CPL buildings into void cities (where they go: on void plates)
+for(const [name,x,y,z,c] of voidCities){for(let i=0;i<26;i++){const a=i/26*6.28,r=18+(i%5)*13,bh=10+((i*37)%46);
+ const b=new THREE.Mesh(new THREE.BoxGeometry(7+(i%3)*3,bh,7+(i%4)*2),new THREE.MeshStandardMaterial({color:0x11162e,emissive:c,emissiveIntensity:.18,roughness:.35,metalness:.65}));
+ b.position.set(x+Math.cos(a)*r,y+bh/2,z+Math.sin(a)*r);b.rotation.y=a;scene.add(b);
+ const tip=new THREE.Mesh(new THREE.ConeGeometry(3,7,4),new THREE.MeshBasicMaterial({color:c}));tip.position.set(b.position.x,y+bh+3.5,b.position.z);scene.add(tip)}}
+// sky upgrade: extra nebula sprites + star shell, positions of planets untouched
+for(let i=0;i<40;i++){const sp=new THREE.Sprite(new THREE.SpriteMaterial({color:[0xff77cc,0x66ccff,0xffcc66,0x99ffcc][i%4],transparent:true,opacity:.10,depthWrite:false,fog:false}));const a=i/40*6.28;sp.position.set(Math.cos(a)*900,180+(i%7)*70,Math.sin(a)*900);sp.scale.setScalar(260+(i%5)*70);scene.add(sp)}
+// SHOOT in CPL foundation
+let ammo=30;const cross=document.createElement('div');cross.textContent='+';cross.style.cssText='position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);color:#00ffcc;font:900 34px system-ui;z-index:25;text-shadow:0 0 8px #000';document.body.appendChild(cross);
+const fireBtn=document.createElement('button');fireBtn.textContent='🔥 FIRE 30';fireBtn.style.cssText='position:fixed;right:118px;bottom:36px;width:96px;height:96px;border-radius:50%;background:#ff3355;color:#fff;font:900 17px system-ui;border:3px solid #ffd700;z-index:30;touch-action:none';document.body.appendChild(fireBtn);
+const muzzle=new THREE.PointLight(0xffaa33,0,30);scene.add(muzzle);
+function shoot(){if(ammo<=0){ammo=30;fireBtn.textContent='🔥 FIRE 30';return}ammo--;fireBtn.textContent='🔥 FIRE '+ammo;
+ const dir=new THREE.Vector3();camera.getWorldDirection(dir);const from=camera.position.clone();
+ const end=from.clone().addScaledVector(dir,220);const geo=new THREE.BufferGeometry().setFromPoints([from.clone().add(new THREE.Vector3(0,-.4,0)),end]);
+ const line=new THREE.Line(geo,new THREE.LineBasicMaterial({color:0xffdd55}));scene.add(line);setTimeout(()=>scene.remove(line),90);
+ muzzle.position.copy(from).addScaledVector(dir,3);muzzle.intensity=90;setTimeout(()=>muzzle.intensity=0,70);
+ const ray=new THREE.Raycaster(from,dir,0,240);const hits=ray.intersectObjects(scene.children,true).filter(x=>x.object!==player);
+ if(hits[0]){const s=new THREE.Mesh(new THREE.SphereGeometry(.5,12,10),new THREE.MeshBasicMaterial({color:0xff5533}));s.position.copy(hits[0].point);scene.add(s);setTimeout(()=>scene.remove(s),260);
+  godHud.querySelector('#gInfo').textContent='💥 HIT '+(hits[0].object.name||'world')+' at '+hits[0].distance.toFixed(1)+'m'}}
+fireBtn.addEventListener('pointerdown',e=>{e.preventDefault();shoot()});addEventListener('keydown',e=>{if(e.code==='KeyX')shoot()});
+// ALL exact Pink Cloud enterable: doors/theater/safe zone links to exact live code
+const pinkHud=document.createElement('div');pinkHud.style.cssText='position:fixed;left:12px;top:64px;z-index:30;background:rgba(60,8,44,.92);border:2px solid #ff77cc;border-radius:14px;padding:10px;color:#fff;font:800 15px system-ui';
+pinkHud.innerHTML='<b>🏠 PINK CLOUD SAFE ZONE</b><br><button id=enterPink>🚪 Enter exact Pink Cloud / Theater</button>';
+document.body.appendChild(pinkHud);
+pinkHud.querySelector('#enterPink').onclick=()=>{window.open('https://uncommonpope-png.github.io/soul-economy/pink-cloud-room/','_blank')};
+setInterval(()=>{const inPink=Math.abs(player.position.x)<16&&player.position.z>-38&&player.position.z<20;pinkHud.style.borderColor=inPink?'#00ffcc':'#ff77cc';window.__safeZone=inPink},600);
+
+
+// SHIPS old CPL exact lines 7749-7773, same route: forward speed/lane/phase, wrap
+        // Flying ships
+        const ships = [];
+        const shipMat = new THREE.MeshStandardMaterial({ color: 0x050612, emissive: 0x030818, emissiveIntensity: 0.2 });
+        const shipGlowMat = new THREE.MeshStandardMaterial({ color: 0x20ccff, emissive: 0x20ccff, emissiveIntensity: 0.6 });
+        for (let i = 0; i < 12; i++) {
+            const shipGroup = new THREE.Group();
+            const body = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.28, 0.55), shipMat);
+            shipGroup.add(body);
+            const wingL = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.08, 0.18), shipMat);
+            wingL.position.set(-0.55, -0.04, 0.34);
+            wingL.rotation.z = -0.25;
+            shipGroup.add(wingL);
+            const wingR = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.08, 0.18), shipMat);
+            wingR.position.set(0.55, -0.04, 0.34);
+            wingR.rotation.z = 0.25;
+            shipGroup.add(wingR);
+            const engine = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.12, 0.08), shipGlowMat);
+            engine.position.set(0, 0, 0.35);
+            shipGroup.add(engine);
+            
+            shipGroup.position.set(-120 + Math.random() * 240, 36 + Math.random() * 55, -80 - Math.random() * 150);
+            shipGroup.rotation.y = Math.random() * Math.PI * 2;
+            scene.add(shipGroup);
+            ships.push({ group: shipGroup, speed: 7 + Math.random() * 9, lane: i % 3, phase: Math.random() * 100 });
+        }
+setInterval(()=>{const t=Date.now()/1000;for(const s of ships){s.group.position.x+=Math.sin(s.group.rotation.y)*s.speed*.05;s.group.position.z+=Math.cos(s.group.rotation.y)*s.speed*.05;s.group.position.y+=Math.sin(t+s.phase)*.02;
+ if(Math.abs(s.group.position.x)>260||s.group.position.z<-320||s.group.position.z>120){s.group.position.set(-120+Math.random()*240,36+Math.random()*55,-80-Math.random()*150)}}},50);
+// SKY V2 pulse texture clouds
+const pulseClouds=[];for(let i=0;i<60;i++){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');const g=x.createRadialGradient(64,64,4,64,64,62);g.addColorStop(0,'rgba(255,200,240,.9)');g.addColorStop(.55,'rgba(160,120,255,.35)');g.addColorStop(1,'rgba(0,200,255,0)');x.fillStyle=g;x.fillRect(0,0,128,128);
+ const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,opacity:.5,depthWrite:false,fog:false}));const a=i/60*6.28;sp.position.set(Math.cos(a)*(240+(i%6)*90),90+(i%9)*36,Math.sin(a)*(240+(i%6)*90));sp.scale.setScalar(90+(i%5)*36);scene.add(sp);pulseClouds.push({sp,base:sp.scale.x,ph:i})}
+setInterval(()=>{const t=Date.now()/1000;for(const c of pulseClouds){const s=c.base*(1+Math.sin(t*1.4+c.ph)*.14);c.sp.scale.set(s,s,1);c.sp.material.opacity=.38+Math.sin(t+c.ph)*.16}},50);
+// SIMPLE UP/DOWN + MOVABLE DIRECTIONAL PAD every square diagonal all way to skybox
+const dpad=document.createElement('div');dpad.style.cssText='position:fixed;right:14px;bottom:150px;z-index:40;background:rgba(8,8,28,.92);border:2px solid #ffd700;border-radius:16px;padding:8px;color:#fff;font:900 18px system-ui;text-align:center;touch-action:none';
+dpad.innerHTML='<div id=dDrag style="cursor:move;font-size:13px">✥ MOVE PAD</div><button data-d="up">⬆ UP</button><div><button data-d="nw">↖</button><button data-d="n">⬆</button><button data-d="ne">↗</button></div><div><button data-d="w">⬅</button><button data-d="c">●</button><button data-d="e">➡</button></div><div><button data-d="sw">↙</button><button data-d="s">⬇</button><button data-d="se">↘</button></div><button data-d="down">⬇ DOWN</button>';
+document.body.appendChild(dpad);dpad.querySelectorAll('button').forEach(b=>b.style.cssText='width:52px;height:52px;margin:2px;font-size:22px;border-radius:12px');
+let dDir=null,dTimer=null;const DIRS={n:[0,-1],s:[0,1],w:[-1,0],e:[1,0],nw:[-.7,-.7],ne:[.7,-.7],sw:[-.7,.7],se:[.7,.7]};
+function dStep(){if(!dDir)return;god=true;fly=true;if(dDir==='up')player.position.y=Math.min(900,player.position.y+3);else if(dDir==='down')player.position.y=Math.max(.9,player.position.y-3);
+ else if(DIRS[dDir]){const f=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw)),r=new THREE.Vector3(-f.z,0,f.x);player.position.addScaledVector(f,-DIRS[dDir][1]*3);player.position.addScaledVector(r,DIRS[dDir][0]*3)}gInfo()}
+dpad.querySelectorAll('[data-d]').forEach(b=>{b.addEventListener('pointerdown',e=>{e.preventDefault();dDir=b.dataset.d;dStep();clearInterval(dTimer);dTimer=setInterval(dStep,90)});
+ const end=()=>{dDir=null;clearInterval(dTimer)};b.addEventListener('pointerup',end);b.addEventListener('pointercancel',end);b.addEventListener('pointerleave',end)});
+let dDrag=null;dpad.querySelector('#dDrag').addEventListener('pointerdown',e=>{dDrag={x:e.clientX-dpad.offsetLeft,y:e.clientY-dpad.offsetTop}});
+addEventListener('pointermove',e=>{if(dDrag){dpad.style.left=(e.clientX-dDrag.x)+'px';dpad.style.top=(e.clientY-dDrag.y)+'px';dpad.style.right='auto';dpad.style.bottom='auto'}});
+addEventListener('pointerup',()=>dDrag=null);
 
 window.CPL_FOUNDATION={scene,camera,renderer,player,plots};
 </script></body></html>
