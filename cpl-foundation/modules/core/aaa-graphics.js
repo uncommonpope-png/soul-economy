@@ -33,6 +33,9 @@ import { createRigContactValidator } from './rig-contact-validator.js';
 import { createSoulNotesWorld } from './soul-notes-world.js';
 import { createStructuralPhysics } from './structural-physics.js';
 import { createCrimeKit } from './crime-kit.js';
+import { createCutsceneDirector } from './cutscene-director.js';
+import { createWorldEventsDirector } from './world-events-director.js';
+import { createTacticalAI } from './tactical-ai.js';
 
 const PREF_KEY = 'cpl-aaa-gfx-v1';
 
@@ -712,6 +715,12 @@ export function installAAAGraphics({ THREE, scene, renderer, sun, hemi, composer
   window.__structuralPhysics = structuralPhysics;
   const crimeKit = createCrimeKit({});
   window.__crimeKit = crimeKit;
+  const cutsceneDirector = createCutsceneDirector({ camera });
+  window.__cutsceneDirector = cutsceneDirector;
+  const worldEvents = createWorldEventsDirector({ THREE, scene, player });
+  window.__worldEvents = worldEvents;
+  const tacticalAI = createTacticalAI();
+  window.__tacticalAI = tacticalAI;
 
   let _lastPX = player.position.x, _lastPZ = player.position.z;
   let scanTimer = 0;
@@ -732,6 +741,8 @@ export function installAAAGraphics({ THREE, scene, renderer, sun, hemi, composer
     soulNotesWorld.step(dt, pgState);
     structuralPhysics.step(dt);
     crimeKit.step(dt, player.position, !!window.__safeZone);
+    cutsceneDirector.step(dt);
+    worldEvents.step(dt, pgState);
     const pspd = Math.hypot(player.position.x - _lastPX, player.position.z - _lastPZ) / Math.max(dt, 0.001);
     _lastPX = player.position.x; _lastPZ = player.position.z;
     citySound.step(dt, player.position, pspd, 1.0);

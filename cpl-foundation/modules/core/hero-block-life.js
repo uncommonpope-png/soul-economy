@@ -7,13 +7,13 @@
 // Zero external downloads; staged locally for the Hero Block polish pass.
 
 export const HERO_LOCALS = [
-  { id: 'rosa', name: 'Rosa', role: 'sweeper', x: -5.5, z: 24.5, coat: 0x7b3e5c, accent: 0xf4a7c8, line: 'Sweeping brass into the 222 tin before dawn.' },
-  { id: 'mira', name: 'Mira', role: 'bench',   x: -10.5, z: -16.0, rotY: Math.PI / 2, coat: 0x3b4d6e, accent: 0xf2c98a, line: 'Pink lantern never goes out. Keep your piece down here.' },
-  { id: 'dev',  name: 'Dev',  role: 'bench',   x: 10.5,  z: -1.0,  rotY: -Math.PI / 2, coat: 0x4b5d44, accent: 0xd9a77e, line: 'Shade under these blossoms beats every block in the city.' },
-  { id: 'saya', name: 'Saya', role: 'shopper', x: -4.2, z: -10.0, pat: [[-4.2, -10], [-4.2, 8]], coat: 0x8e4c68, bag: 0xe8b95c, line: 'Market Row chalk changed prices at sunrise.' },
-  { id: 'kofi', name: 'Kofi', role: 'shopper', x: 4.8,  z: 6.0,   pat: [[4.8, 6], [4.8, -14]], coat: 0x2d5c62, bag: 0xff8ec4, line: 'Heard someone flipped War Row and tore the receipt nails.' },
-  { id: 'lin',  name: 'Lin',  role: 'chat',    x: -6.8, z: -4.5,  rotY: 0.6, coat: 0x5c3e6b, accent: 0x8be2ff, line: 'You hear the chimes scream over at Crystal Bazaar?' },
-  { id: 'tomas',name: 'Tomas',role: 'chat',    x: -5.6, z: -3.6,  rotY: -2.4, coat: 0x4e463c, accent: 0xffcc88, line: 'Yeah — whole block remembers who started that.' },
+  { id: 'rosa', name: 'Rosa', role: 'sweeper', x: -5.5, z: 24.5, coat: 0x7b3e5c, accent: 0xf4a7c8, glb: 'assets/rigs/team_boss_rosa.glb', line: 'Sweeping brass into the 222 tin before dawn.' },
+  { id: 'mira', name: 'Mira', role: 'bench',   x: -10.5, z: -16.0, rotY: Math.PI / 2, coat: 0x3b4d6e, accent: 0xf2c98a, glb: 'assets/rigs/mentor_zelia.glb', line: 'Pink lantern never goes out. Keep your piece down here.' },
+  { id: 'dev',  name: 'Dev',  role: 'bench',   x: 10.5,  z: -1.0,  rotY: -Math.PI / 2, coat: 0x4b5d44, accent: 0xd9a77e, glb: 'assets/rigs/farmer_bento.glb', line: 'Shade under these blossoms beats every block in the city.' },
+  { id: 'saya', name: 'Saya', role: 'shopper', x: -4.2, z: -10.0, pat: [[-4.2, -10], [-4.2, 8]], coat: 0x8e4c68, bag: 0xe8b95c, glb: 'assets/rigs/crowd_spectator_woman_pink_tshirt.glb', line: 'Market Row chalk changed prices at sunrise.' },
+  { id: 'kofi', name: 'Kofi', role: 'shopper', x: 4.8,  z: 6.0,   pat: [[4.8, 6], [4.8, -14]], coat: 0x2d5c62, bag: 0xff8ec4, glb: 'assets/rigs/crowd_spectator_man_blue_tshirt.glb', line: 'Heard someone flipped War Row and tore the receipt nails.' },
+  { id: 'lin',  name: 'Lin',  role: 'chat',    x: -6.8, z: -4.5,  rotY: 0.6, coat: 0x5c3e6b, accent: 0x8be2ff, glb: 'assets/rigs/radio_host_lu.glb', line: 'You hear the chimes scream over at Crystal Bazaar?' },
+  { id: 'tomas',name: 'Tomas',role: 'chat',    x: -5.6, z: -3.6,  rotY: -2.4, coat: 0x4e463c, accent: 0xffcc88, glb: 'assets/rigs/crowd_worker_man_light_blue_shirt.glb', line: 'Yeah — whole block remembers who started that.' },
 ];
 
 export function createHeroBlockLife(ctx) {
