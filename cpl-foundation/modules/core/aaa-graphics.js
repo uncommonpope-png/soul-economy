@@ -16,6 +16,10 @@
 import { pickBuildingCraft } from './world-craft.js';
 import { createCityAtmosphere } from './city-atmosphere.js';
 import { createPinkCloudHeroBlock } from './pink-cloud-hero.js';
+import { createHeroBlockLife } from './hero-block-life.js';
+import { createHeroInteriors } from './hero-interiors.js';
+import { createCitySoundscape } from './city-soundscape.js';
+import { createBlockMemory } from './block-memory.js';
 
 const PREF_KEY = 'cpl-aaa-gfx-v1';
 
@@ -658,13 +662,27 @@ export function installAAAGraphics({ THREE, scene, renderer, sun, hemi, composer
   window.__cityAtmosphere = atmosphere;
   const heroBlock = createPinkCloudHeroBlock({ THREE, scene });
   window.__pinkCloudHero = heroBlock;
+  const heroLife = createHeroBlockLife({ THREE, scene });
+  window.__heroBlockLife = heroLife;
+  const heroInteriors = createHeroInteriors({ THREE, scene });
+  window.__heroInteriors = heroInteriors;
+  const citySound = createCitySoundscape({});
+  window.__citySound = citySound;
+  const blockMemory = createBlockMemory({ THREE, scene });
+  window.__blockMemory = blockMemory;
 
+  let _lastPX = player.position.x, _lastPZ = player.position.z;
   let scanTimer = 0;
   function tick(dt) {
     if (!enabled) return;
     if (window.__bp && window.__bp.active) return;
     atmosphere.step(dt);
     heroBlock.step(dt);
+    heroLife.step(dt);
+    blockMemory.step(dt);
+    const pspd = Math.hypot(player.position.x - _lastPX, player.position.z - _lastPZ) / Math.max(dt, 0.001);
+    _lastPX = player.position.x; _lastPZ = player.position.z;
+    citySound.step(dt, player.position, pspd, 1.0);
 
     // Player-following tight shadow frustum for razor-sharp shadows everywhere!
     const px = player.position.x, pz = player.position.z;

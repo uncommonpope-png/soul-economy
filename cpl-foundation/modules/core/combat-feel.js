@@ -105,33 +105,44 @@ export function createRecoilSpring() {
 }
 
 /**
- * Apply distinct per-weapon pose, additive spine aim, weapon recoil kick,
- * and analytical left-hand 2-bone reach toward the weapon's Foregrip socket.
+ * Restore-first, strict-order two-hand weapon pose pipeline (MengTo character-rig):
+ *   1. Restore uncorrected spine rotation (prevents additive drift across frames)
+ *   2. Solve Torso / Spine -> updateMatrixWorld
+ *   3. Solve Weapon Hand (Right Arm) -> updateMatrixWorld
+ *   4. Solve Supporting Hand (Left Arm) with analytical 2-bone reach onto Foregrip
+ *   5. Apply physical weapon recoil kickback
  */
 export function applyWeaponPoseAndIK(THREE, bones, cls, amount, aimPitch = 0, gunWrap = null, recoilBack = 0, recoilLift = 0, flinch = 0) {
   if (!bones || amount <= 0.001) return;
   const pose = WEAPON_POSES[cls] || WEAPON_POSES.rifle;
   const a = Math.max(0, Math.min(1, amount));
 
-  // Spine additive aim pitch + hit flinch
+  // 1. Restore uncorrected animated spine pose (never accumulate += drift!)
   if (bones.spine) {
+    if (bones._baseSpineX === undefined) {
+      bones._baseSpineX = bones.spine.rotation.x || 0;
+      bones._baseSpineY = bones.spine.rotation.y || 0;
+    }
     const pitchClamped = Math.max(-0.45, Math.min(0.45, aimPitch));
-    bones.spine.rotation.x += (pose.spineX + pitchClamped * 0.55 - flinch * 0.35) * a;
-    bones.spine.rotation.y += (pose.spineY + flinch * 0.2) * a;
+    bones.spine.rotation.x = bones._baseSpineX + (pose.spineX + pitchClamped * 0.55 - flinch * 0.35) * a;
+    bones.spine.rotation.y = bones._baseSpineY + (pose.spineY + flinch * 0.2) * a;
+    if (bones.spine.updateMatrixWorld) bones.spine.updateMatrixWorld(true);
   }
 
-  // Right arm (trigger hand)
+  // 2. Solve Weapon Hand (Right Arm)
   if (bones.uaR) {
     bones.uaR.rotation.x = (pose.uaR[0] - recoilLift * 0.7) * a;
     bones.uaR.rotation.y = pose.uaR[1] * a;
     bones.uaR.rotation.z = pose.uaR[2] * a;
+    if (bones.uaR.updateMatrixWorld) bones.uaR.updateMatrixWorld(true);
   }
   if (bones.faR) {
     bones.faR.rotation.x = (pose.faR[0] - recoilLift * 0.5) * a;
+    if (bones.faR.updateMatrixWorld) bones.faR.updateMatrixWorld(true);
   }
 
-  // Left arm (support hand — refined toward Foregrip socket when available)
-  let ikBiasX = 0, ikBiasZ = 0;
+  // 3. Solve Supporting Hand (Left Arm) with analytical 2-bone elbow bend onto Foregrip
+  let ikBiasX = 0, ikBiasZ = 0, ikElbow = 0;
   if (gunWrap && bones.uaL && bones.uaL.getWorldPosition) {
     let grip = null;
     gunWrap.traverse(o => { if (!grip && /foregrip|grip_l|support/i.test(o.name)) grip = o; });
@@ -140,10 +151,15 @@ export function applyWeaponPoseAndIK(THREE, bones, cls, amount, aimPitch = 0, gu
       const gp = new THREE.Vector3();
       bones.uaL.getWorldPosition(sh);
       grip.getWorldPosition(gp);
-      const dist = sh.distanceTo(gp);
+      const dist = Math.max(0.05, Math.min(0.76, sh.distanceTo(gp)));
       const dy = gp.y - sh.y;
-      ikBiasX = Math.max(-0.35, Math.min(0.35, -dy * 0.9));
-      ikBiasZ = Math.max(-0.22, Math.min(0.22, (0.55 - dist) * 0.6));
+      // Law-of-cosines 2-bone IK bend for upper/forearm segments (~0.34m + 0.34m)
+      const L1 = 0.34, L2 = 0.34;
+      const cosElbow = Math.max(-1, Math.min(1, (dist * dist - L1 * L1 - L2 * L2) / (2 * L1 * L2)));
+      const elbowAngle = Math.acos(cosElbow);
+      ikElbow = -(Math.PI - elbowAngle) * 0.45;
+      ikBiasX = Math.max(-0.42, Math.min(0.42, -dy * 1.1));
+      ikBiasZ = Math.max(-0.28, Math.min(0.28, (0.58 - dist) * 0.72));
     }
   }
   if (bones.uaL) {
@@ -152,10 +168,10 @@ export function applyWeaponPoseAndIK(THREE, bones, cls, amount, aimPitch = 0, gu
     bones.uaL.rotation.z = (pose.uaL[2] + ikBiasZ) * a;
   }
   if (bones.faL) {
-    bones.faL.rotation.x = pose.faL[0] * a;
+    bones.faL.rotation.x = (ikElbow !== 0 ? ikElbow : pose.faL[0]) * a;
   }
 
-  // Physical gun recoil kickback in hand
+  // 4. Physical gun recoil kickback in hand
   if (gunWrap && gunWrap.userData && gunWrap.userData.gunObj) {
     const go = gunWrap.userData.gunObj;
     if (!go.userData.__baseZ) go.userData.__baseZ = go.position.z || 0;

@@ -1462,6 +1462,7 @@ export function installPlayableGame(ctx){
     if(streetProps) streetProps.applyExplosionShockwave(blastPos,4.2,state.fighters,drops,applyFighterImpulse);
     try{ if(window.__plushieDrop) window.__plushieDrop.killAt({x:f.x,y:f.y,z:f.z},f.faction.css); }catch(e){ logErr('plushieDrop.killAt',e); }
     try{ if(window.__cplDirector&&window.__cplDirector.onKill) window.__cplDirector.onKill(f,byPlayer); }catch(e){ logErr('director.onKill',e); }
+    try{ if(window.__blockMemory&&window.__blockMemory.recordFall) window.__blockMemory.recordFall(f.x,f.z,f.faction?f.faction.color:0xff77cc,f.archetype==='captain'); }catch(e){}
     if(byPlayer){
       state.kills++; state.money+=35; state.heat=Math.min(5,state.heat+1); saveProg();
       showBanner('☠ KILL CONFIRMED  +$35');
@@ -1528,6 +1529,7 @@ export function installPlayableGame(ctx){
     updateFireLabel();
     if(now-(playerShoot._savedAt||0)>2500){ playerShoot._savedAt=now; saveProg(); }
     gunSound(gun,1,0); // real mp3 + crack/body/tail, LOUD, limited
+    try{ if(window.__citySound&&window.__citySound.playGunEcho) window.__citySound.playGunEcho(0); }catch(e){}
     const from=camera.position.clone();
     const camDir=new THREE.Vector3(); camera.getWorldDirection(camDir);
     const muzzlePos=muzzleWorldOf(playerGun,
