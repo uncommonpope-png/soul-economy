@@ -26,6 +26,7 @@ import { getPortraitCards } from './portrait-cards.js';
 import { createHarborWater } from './harbor-water.js';
 import { createProceduralPlanets } from './procedural-planets.js';
 import { installMatrixSuitcaseLoader } from './matrix-suitcase-loader.js';
+import { createCityRolloutVoid } from './city-rollout-void.js';
 
 const PREF_KEY = 'cpl-aaa-gfx-v1';
 
@@ -686,6 +687,8 @@ export function installAAAGraphics({ THREE, scene, renderer, sun, hemi, composer
   const proceduralPlanets = createProceduralPlanets({ THREE, scene });
   window.__proceduralPlanets = proceduralPlanets;
   installMatrixSuitcaseLoader();
+  const cityRollout = createCityRolloutVoid({ THREE, scene, player });
+  window.__cityRollout = cityRollout;
 
   let _lastPX = player.position.x, _lastPZ = player.position.z;
   let scanTimer = 0;
@@ -699,6 +702,7 @@ export function installAAAGraphics({ THREE, scene, renderer, sun, hemi, composer
     drivableCars.step(dt);
     harborWater.step(dt);
     proceduralPlanets.step(dt);
+    cityRollout.step(dt);
     const pgState = window.__playable && window.__playable.getState ? window.__playable.getState() : {};
     faceRig3D.step(dt, { aiming: !!window.__aiming, heat: pgState.heat || 0 });
     const pspd = Math.hypot(player.position.x - _lastPX, player.position.z - _lastPZ) / Math.max(dt, 0.001);
