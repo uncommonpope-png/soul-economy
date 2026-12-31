@@ -27,6 +27,8 @@ import { createHarborWater } from './harbor-water.js';
 import { createProceduralPlanets } from './procedural-planets.js';
 import { installMatrixSuitcaseLoader } from './matrix-suitcase-loader.js';
 import { createCityRolloutVoid } from './city-rollout-void.js';
+import { createOpenGameCastStreamer } from './opengame-cast-stream.js';
+import { createNPCTalk } from './npc-talk.js';
 
 const PREF_KEY = 'cpl-aaa-gfx-v1';
 
@@ -689,6 +691,15 @@ export function installAAAGraphics({ THREE, scene, renderer, sun, hemi, composer
   installMatrixSuitcaseLoader();
   const cityRollout = createCityRolloutVoid({ THREE, scene, player });
   window.__cityRollout = cityRollout;
+  const openGameCast = createOpenGameCastStreamer({
+    THREE, scene, player,
+    loadGLB: url => (window.__cplLoadGLB ? window.__cplLoadGLB(url) : Promise.reject(new Error('no loader'))),
+  });
+  window.__openGameCast = openGameCast;
+  const npcTalk = createNPCTalk({
+    getWorldState: () => (window.__playable && window.__playable.getState ? window.__playable.getState() : {}),
+  });
+  window.__npcTalk = npcTalk;
 
   let _lastPX = player.position.x, _lastPZ = player.position.z;
   let scanTimer = 0;
@@ -703,6 +714,7 @@ export function installAAAGraphics({ THREE, scene, renderer, sun, hemi, composer
     harborWater.step(dt);
     proceduralPlanets.step(dt);
     cityRollout.step(dt);
+    openGameCast.step(dt);
     const pgState = window.__playable && window.__playable.getState ? window.__playable.getState() : {};
     faceRig3D.step(dt, { aiming: !!window.__aiming, heat: pgState.heat || 0 });
     const pspd = Math.hypot(player.position.x - _lastPX, player.position.z - _lastPZ) / Math.max(dt, 0.001);
