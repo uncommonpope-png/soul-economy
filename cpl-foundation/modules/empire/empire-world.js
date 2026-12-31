@@ -10,6 +10,7 @@ import {
   BUILDABLE, staffSlots, tillCap, DAY_SECONDS,
 } from './empire-core.js';
 import { createEmpireSocial, CRIME_RINGS, ROLES, TREATIES } from './empire-social.js';
+import { installEco30World, TECH_AGES, WONDER_STAGES } from './ecosystem-30.js';
 import { factionByVoidCity } from '../faction-void-cities.js';
 
 const SAVE_KEY = 'cpl-empire-sites-v1';
@@ -39,6 +40,7 @@ export function installEmpireWorld({ THREE, scene, player }) {
   });
   S = createEmpireSocial({ empire: E, heroId: 'tag' });
   window.__cplEmpireSocial = S;
+  const ECO = installEco30World({ THREE, scene, empire: E, social: S });
   try {
     const saved = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null');
     if (saved) E.load(saved);
@@ -302,7 +304,7 @@ export function installEmpireWorld({ THREE, scene, player }) {
     row.appendChild(btn('↻', () => { note$('Refreshed.'); }, '#2ee6c8'));
     top.appendChild(row);
     const tabs = el('div', 'margin-top:6px;display:flex;flex-wrap:wrap;gap:4px');
-    [['home', '🗺 Map'], ['crew', '🪖 Crew'], ['diplomacy', '🤝 Diplomacy'], ['heat', '🏛 Heat/HQ'], ['victory', '👑 Goals']].forEach(([m, lbl]) => {
+    [['home', '🗺 Map'], ['crew', '🪖 Crew'], ['diplomacy', '🤝 Diplomacy'], ['heat', '🏛 Heat/HQ'], ['eco30', '🌟 30-Phase'], ['victory', '👑 Goals']].forEach(([m, lbl]) => {
       tabs.appendChild(btn(lbl, () => { view = { ...view, mode: m }; }, view.mode === m ? '#ffd700' : '#2ee6c8'));
     });
     top.appendChild(tabs);
@@ -314,6 +316,7 @@ export function installEmpireWorld({ THREE, scene, player }) {
     else if (view.mode === 'crew') renderCrew();
     else if (view.mode === 'diplomacy') renderDiplomacy();
     else if (view.mode === 'heat') renderHeat();
+    else if (view.mode === 'eco30') renderEco30();
     else if (view.mode === 'victory') renderVictory();
     else renderSite();
 
@@ -419,6 +422,45 @@ export function installEmpireWorld({ THREE, scene, player }) {
       rb.appendChild(el('div', active.has(r.id) ? 'color:#2ee6c8' : 'color:#9aa', (active.has(r.id) ? '✓ ' : '○ ') + r.name + ' — ' + r.bonus));
     }
     page.appendChild(rb);
+  }
+
+  function renderEco30() {
+    const c30 = ECO.core;
+    const a = c30.audit();
+    const age = c30.currentAge();
+    const nextAge = TECH_AGES[c30.state.ageIdx + 1];
+    const nextW = c30.nextWonderStage();
+
+    const tb = card('#2ee6c8');
+    tb.appendChild(el('div', 'font:900 14px system-ui', '🌟 ' + age.name + ' · Soul-stuff ' + a.soulStuff + ' · Favor ' + a.favor));
+    tb.appendChild(el('div', 'color:#c8d4ff', 'Event: ' + a.event + ' · Hero Lv ' + a.heroLevel + ' (' + a.heroXp + ' XP) · Legacy #' + a.legacy));
+    tb.appendChild(el('div', 'color:#c8d4ff', 'Soul Throne 222: ' + a.wonderStage + ' · Walls: ' + (a.walls.join(', ') || 'none')));
+    tb.appendChild(btn(nextAge ? ('⬆ Advance: ' + nextAge.name + ' ($' + nextAge.cost + ' + ' + nextAge.soulCost + ' soul)') : '✓ Empire Age MAX', () => {
+      const r = c30.advanceAge(); note$(r.ok ? ('Advanced to ' + r.age.name + '!') : ('Need: ' + (r.cost || r.need || r.why))); ECO.save();
+    }, '#ffd700', !nextAge));
+    tb.appendChild(btn(nextW ? ('🏛 Build Wonder Stage ' + nextW.stage + ' ($' + nextW.cost + ')') : '👑 Wonder COMPLETE', () => {
+      const r = c30.buildWonderStage(); note$(r.ok ? ('Soul Throne Stage ' + r.stage.stage + '/5!' + (r.won ? ' VICTORY!' : '')) : ('Need: ' + (r.cost || r.need || r.why))); ECO.syncWonder(); ECO.save();
+    }, '#ff2e88', !nextW));
+    tb.appendChild(btn('🧱 Fortify Pink Cloud ($250)', () => {
+      const r = c30.buildWall('pink'); note$(r.ok ? 'Pink Cloud fortified!' : r.why); ECO.save();
+    }, '#7b88ff'));
+    page.appendChild(tb);
+
+    const lb = card('#ff9933');
+    lb.appendChild(el('div', 'font:900 13px system-ui', '🚚 Logistics, Events & Living Loop'));
+    lb.appendChild(btn('🏃 Intercept Runner (+12 soul)', () => { c30.interceptRunner(); note$('Intercepted soul runner!'); ECO.save(); }, '#2ee6c8'));
+    lb.appendChild(btn('🛡 Escort Caravan', () => { const r = c30.escortCaravan(); note$('Escorted caravan +$' + r.pay); ECO.save(); }, '#ffd700'));
+    lb.appendChild(btn('⚔ Raid Caravan (+25 soul)', () => { const r = c30.raidCaravan(); note$('Raided caravan +$' + r.loot + ' (storm!)'); ECO.save(); }, '#cc3344'));
+    lb.appendChild(btn('🌦 Roll Void Event', () => { const e = c30.rollEvent(); note$('Event: ' + e.name); ECO.save(); }, '#7b88ff'));
+    lb.appendChild(btn('⏩ Simulate 1 Week (7d)', () => { const r = c30.simulateWeek(); note$(r.summary); ECO.save(); }, '#ff77cc'));
+    lb.appendChild(btn('👑 Retire Hero (Legacy)', () => { const r = c30.retireHero(); note$('Legacy #' + r.legacyCount + ' (+' + r.legacyBonus + ' bonus)'); ECO.save(); }, '#ffd700'));
+    page.appendChild(lb);
+
+    const db = card('#667');
+    db.appendChild(el('div', 'font:900 13px system-ui', '📰 City News Digest'));
+    if (!a.digest.length) db.appendChild(el('div', 'color:#9aa', 'No events yet — play or simulate a week!'));
+    for (const ln of a.digest) db.appendChild(el('div', 'color:#c8d4ff;font:600 11px system-ui', ln));
+    page.appendChild(db);
   }
 
   function renderVictory() {
@@ -600,8 +642,8 @@ export function installEmpireWorld({ THREE, scene, player }) {
   }
 
   const api = {
-    core: E, social: S, markers, openDonView, reset, save, refreshAllMarkers,
-    audit: () => ({ ...E.audit(), social: S.audit(), view: view.mode }),
+    core: E, social: S, eco30: ECO, markers, openDonView, reset, save, refreshAllMarkers,
+    audit: () => ({ ...E.audit(), social: S.audit(), eco30: ECO.audit(), view: view.mode }),
   };
   window.__cplEmpire = api;
   save();
