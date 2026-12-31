@@ -93,11 +93,37 @@ export function createHeroBlockLife(ctx) {
     }
 
     root.add(g);
-    actors.push({ spec, group: g, head, prop, patIdx: 0, phase: Math.random() * 6.28 });
+    actors.push({ spec, group: g, head, prop, patIdx: 0, phase: Math.random() * 6.28, glbLoaded: false });
   }
 
+  // Upgrade placeholder bodies onto their real already-shipped GLBs when loader is available
+  async function hydrateGLBs(loadGLB) {
+    if (typeof loadGLB !== 'function') return 0;
+    let count = 0;
+    for (const a of actors) {
+      if (a.glbLoaded || !a.spec.glb) continue;
+      try {
+        const gltf = await loadGLB(a.spec.glb);
+        const body = gltf && gltf.scene ? gltf.scene : gltf;
+        if (body) {
+          a.group.children.forEach(ch => { if (ch !== a.prop) ch.visible = false; });
+          body.position && body.position.set && body.position.set(0, 0, 0);
+          a.group.add(body);
+          a.glbLoaded = true;
+          count++;
+        }
+      } catch (e) {}
+    }
+    return count;
+  }
+
+  let _hydrated = false;
   let tAccum = 0;
   function step(dt) {
+    if (!_hydrated && typeof window !== 'undefined' && typeof window.__cplLoadGLB === 'function') {
+      _hydrated = true;
+      hydrateGLBs(window.__cplLoadGLB);
+    }
     tAccum += dt;
     for (const a of actors) {
       const s = a.spec;
@@ -126,5 +152,5 @@ export function createHeroBlockLife(ctx) {
     }
   }
 
-  return { actors, step };
+  return { actors, hydrateGLBs, step };
 }

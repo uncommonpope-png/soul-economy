@@ -1324,6 +1324,7 @@ export function installPlayableGame(ctx){
           if(player.position.distanceTo(s.to)<300){
             showToast('⚔️ '+s.faction.name+' landed at '+s.target[0]+' — attacking the local crew!');
             sfx('soldier_bark',.9);
+            try{ if(window.__cutsceneDirector&&!window.__cutsceneDirector.active) window.__cutsceneDirector.play('raid-incoming'); }catch(e){}
           }
         }
       } else if(s.mode==='attack'){
@@ -1410,7 +1411,9 @@ export function installPlayableGame(ctx){
     explosionFX(new THREE.Vector3(f.x,f.y+1,f.z),2.6);
     try{ if(window.__plushieDrop) window.__plushieDrop.killAt({x:f.x,y:f.y,z:f.z},f.faction.css); }catch(e){ logErr('plushieDrop.killAt',e); }
     try{ if(window.__cplDirector&&window.__cplDirector.onKill) window.__cplDirector.onKill(f,byPlayer); }catch(e){ logErr('director.onKill',e); }
+    try{ if(window.__blockMemory&&window.__blockMemory.recordFall) window.__blockMemory.recordFall(f.x,f.z,f.faction?f.faction.color:0xff77cc,f.archetype==='captain'); }catch(e){}
     if(byPlayer){
+      try{ if(window.__tacticalAI) window.__tacticalAI.adjustReputation(f.faction&&f.faction.id,-12); }catch(e){}
       state.kills++; state.money+=35; state.heat=Math.min(5,state.heat+1); saveProg();
       showBanner('☠ KILL CONFIRMED  +$35');
       sfx('cash_register',1); mechSound('hit_marker',1);
@@ -1813,7 +1816,16 @@ export function installPlayableGame(ctx){
         if(f.provoked>0&&dP<52) wantPlayer=true;
         else if(f.faction.id==='police'&&state.heat>0.6&&dP<42) wantPlayer=true;
         else if(hostile&&dP<24) wantPlayer=true; // standing on their turf
-        if(wantPlayer){ tx=p.x; tz=p.z; }
+        if(wantPlayer){
+          const aiDec=window.__tacticalAI&&window.__tacticalAI.decide?window.__tacticalAI.decide(f,p):null;
+          if(aiDec){
+            tx=aiDec.tx; tz=aiDec.tz; f.aiState=aiDec.state;
+            if(aiDec.callBackup){
+              for(const o of state.fighters)
+                if(o!==f&&o.alive&&o.faction.id===f.faction.id&&Math.hypot(o.x-f.x,o.z-f.z)<46) o.provoked=Math.max(o.provoked,8);
+            }
+          } else { tx=p.x; tz=p.z; }
+        }
       }
       if(!wantPlayer&&f.kind!=='civ'&&f.kind!=='ally'){
         if(f.feud&&f.feud.alive&&!f.feud.riding&&
