@@ -6,7 +6,11 @@
 //   4. Small XSS-safe DOM/HTML escape helpers (escapeHtml)
 
 const WALLET_KEY = 'cpl-wallet-v1';
-const DEFAULT_BALANCE = 2000;
+// Pope's game money starts at $222 (playable state.money). Helium Round 2
+// shipped a $2,000 wallet default that no store/kill/loot pool agreed with;
+// Dec 31 fix: ONE wallet, default $222, every cash pool bindProperty'd to it.
+const DEFAULT_BALANCE = 222;
+const LEGACY_DEFAULT_BALANCE = 2000; // Helium default, migrated below
 const MAX_ERRORS = 60;
 
 export function escapeHtml(str) {
@@ -48,23 +52,36 @@ function createErrorLogger() {
 
 function createWallet(logger) {
   let balance = DEFAULT_BALANCE;
+  let touched = false; // any real earn/spend ever recorded in storage
+  let migratedFromLegacyDefault = false;
   const listeners = new Set();
   const history = [];
   try {
     const saved = JSON.parse(localStorage.getItem(WALLET_KEY) || 'null');
     if (saved && typeof saved.balance === 'number' && Number.isFinite(saved.balance)) {
       balance = Math.max(0, Math.round(saved.balance));
+      touched = !!saved.touched;
+      // Migration: a saved balance of EXACTLY the old $2,000 default with no
+      // earn/spend history is the untouched Helium default, not Pope's money
+      // -> reset to the $222 game start. Any other balance (or a touched
+      // $2,000) is real progress and is kept untouched.
+      if (balance === LEGACY_DEFAULT_BALANCE && !touched && saved.v !== 2) {
+        balance = DEFAULT_BALANCE;
+        migratedFromLegacyDefault = true;
+      }
     }
   } catch (e) {
     logger.log('wallet.load', e);
   }
   function persist() {
     try {
-      localStorage.setItem(WALLET_KEY, JSON.stringify({ balance, updatedAt: Date.now() }));
+      localStorage.setItem(WALLET_KEY, JSON.stringify(
+        { balance, touched, v: 2, updatedAt: Date.now() }));
     } catch (e) {
       logger.log('wallet.save', e);
     }
   }
+  if (migratedFromLegacyDefault) persist();
   function notify(delta, reason) {
     if (delta !== 0) {
       history.unshift({ delta, balance, reason: reason || 'update', at: Date.now() });
@@ -78,6 +95,7 @@ function createWallet(logger) {
     const clean = Math.max(0, Math.round(Number(next) || 0));
     const delta = clean - balance;
     balance = clean;
+    if (delta !== 0) touched = true;
     persist();
     notify(delta, reason);
     return balance;
@@ -99,6 +117,8 @@ function createWallet(logger) {
   }
   return {
     get: () => balance,
+    defaultBalance: DEFAULT_BALANCE,
+    migratedFromLegacyDefault,
     set,
     add,
     spend,

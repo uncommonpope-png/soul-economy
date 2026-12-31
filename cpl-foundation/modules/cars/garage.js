@@ -67,23 +67,25 @@ function initGarage(G, opts) {
   // ------------------------------------------------------------------
   // CATALOG — original Pink Cloud cars. dims metres (l x w x h).
   // speed/handling/armor 1..10 for driving/AI hands to read.
+  // Prices Dec 31 audit fix: entry $500, max $6,000 — every car buyable
+  // from kill/loot/Market income (was $800-$18,000, 6 of 8 unreachable).
   // ------------------------------------------------------------------
   var CATALOG = [
-    { id: 'pebble',   label: 'Pebble Hatch',   kind: 'hatch',    price: 800,
+    { id: 'pebble',   label: 'Pebble Hatch',   kind: 'hatch',    price: 500,
       speed: 4, handling: 6, armor: 2, seats: 4, dims: [3.6, 1.7, 1.45], paint: 'cloud-white' },
-    { id: 'sedan',    label: 'Cloud Sedan',    kind: 'sedan',    price: 1500,
+    { id: 'sedan',    label: 'Cloud Sedan',    kind: 'sedan',    price: 900,
       speed: 5, handling: 6, armor: 3, seats: 5, dims: [4.6, 1.8, 1.45], paint: 'soul-pink' },
-    { id: 'pickup',   label: 'Block Pickup',   kind: 'truck',    price: 2200,
+    { id: 'pickup',   label: 'Block Pickup',   kind: 'truck',    price: 1400,
       speed: 5, handling: 4, armor: 6, seats: 5, dims: [5.2, 2.0, 1.9],  paint: 'teal-222' },
-    { id: 'lowrider', label: 'Velvet Lowrider',kind: 'lowrider', price: 3500,
+    { id: 'lowrider', label: 'Velvet Lowrider',kind: 'lowrider', price: 2200,
       speed: 5, handling: 5, armor: 3, seats: 4, dims: [5.0, 1.9, 1.3],  paint: 'velvet-plum' },
-    { id: 'muscle',   label: 'Soul Muscle',    kind: 'muscle',   price: 4500,
+    { id: 'muscle',   label: 'Soul Muscle',    kind: 'muscle',   price: 3000,
       speed: 8, handling: 5, armor: 4, seats: 4, dims: [4.8, 1.9, 1.35], paint: 'blood-red' },
-    { id: 'crown',    label: 'Crown SUV',      kind: 'suv',      price: 6000,
+    { id: 'crown',    label: 'Crown SUV',      kind: 'suv',      price: 3800,
       speed: 6, handling: 5, armor: 8, seats: 7, dims: [4.9, 2.0, 1.85], paint: 'midnight' },
-    { id: 'neon',     label: 'Neon Coupe',     kind: 'sport',    price: 9000,
+    { id: 'neon',     label: 'Neon Coupe',     kind: 'sport',    price: 4800,
       speed: 9, handling: 9, armor: 3, seats: 2, dims: [4.4, 1.9, 1.25], paint: 'soul-pink' },
-    { id: 'godhand',  label: 'Godhand GT',     kind: 'super',    price: 18000,
+    { id: 'godhand',  label: 'Godhand GT',     kind: 'super',    price: 6000,
       speed: 10, handling: 8, armor: 5, seats: 2, dims: [4.6, 2.0, 1.15], paint: 'crown-gold' }
   ];
   var PAINTS = [
@@ -200,7 +202,7 @@ function initGarage(G, opts) {
                            neon: ['none'], tint: ['clear'] } };
     S.cars[uid] = c; S.order.push(uid);
     if (!S.activeUid) retrieve(uid); else persist();
-    toast(m.label + ' is yours — stored in the garage');
+    toast(m.label + ' is yours — delivered to the Market Row lot, walk up and DRIVE');
     refreshPanel();
     return c;
   }

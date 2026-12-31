@@ -9,7 +9,7 @@
 // GLB bodies stay lazy on demand, never bulk-pushed. Screen clean.
 export function installGlbBoardPhone(){
   let rows=null,page=null,msg='Loading GLB board…',filter='all',q='',picked=null;
-  const picks={};
+  let picks={}; try{picks=JSON.parse(localStorage.getItem('glb-board-picks')||'{}')}catch(e){}
   const api={ get rows(){return rows;}, picks,
     audit:()=>({count:rows?rows.length:0,
       cats:rows?Object.fromEntries([...new Set(rows.map(r=>r.cat))]
@@ -64,7 +64,8 @@ export function installGlbBoardPhone(){
       msg='Picked '+picked.name+' — choose where it goes.'; render(); });
     page.querySelectorAll('[data-dest]').forEach(b=>b.onclick=()=>{
       picks[picked.path]=b.dataset.dest;
-      msg=picked.name+' → '+b.dataset.dest+' (recorded for surgeon placement).'; render(); });
+      try{localStorage.setItem('glb-board-picks',JSON.stringify(picks))}catch(e){}
+      msg=picked.name+' → '+b.dataset.dest+' (pick saved on this device — not placed in the world yet).'; render(); });
   }
 
   fetch(new URL('./glb-board-data.json', import.meta.url).href)

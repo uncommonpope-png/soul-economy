@@ -1,3 +1,12 @@
+// playable-game.js v3 — Pope Dec 31 2026 combat pass (helper 3/4, no push):
+// shooting feel (bloom/recoil/hitmarker/dmg numbers/tracer-from-muzzle),
+// real MP3 gunshots layered over crack/body/tail synth through a loud
+// compressor+limiter master, Pink safe zone enforced (no enemy entry/
+// target/damage inside), faction fights with causes (turf/money/robbery/
+// revenge) instead of instant player aggro, buy/equip/ammo API for phone
+// (window.__playableApp + cpl:* events), 900+ combinatorial NPC lines,
+// desktop mouse: click ground=walk, click enemy=attack, hold=fire at
+// point, crosshair follows mouse, R/E/1-9/Esc. Zoom/scroll UNTOUCHED.
 // playable-game.js v2 — Pope Dec 30 2026 ~2:41 PM CST: BUILD THE GAME FIRST.
 // No phone-grade gating, no shrinking world/graphics/mechanics for phone.
 // All the missing stuff built INTO the foundation city, additive only:
@@ -32,36 +41,47 @@ window.__popeSpeed=K.speed;
 
 // ---- 23 made guns: real GLBs, barrel +X in file, Muzzle node in file ----
 const GUNS=[
- {id:'glock',name:'Glock',file:'guns/glock.glb',dmg:34,rate:170,pellets:1,snd:'glock_shot'},
- {id:'beretta',name:'Beretta',file:'guns/beretta.glb',dmg:30,rate:160,pellets:1,snd:'glock_shot'},
- {id:'revolver',name:'Revolver',file:'guns/revolver.glb',dmg:55,rate:340,pellets:1,snd:'ar_shot'},
- {id:'gold-1911',name:'Gold 1911',file:'guns/gold-1911.glb',dmg:55,rate:300,pellets:1,snd:'ar_shot'},
- {id:'tec9',name:'Tec-9',file:'guns/tec9.glb',dmg:16,rate:80,pellets:1,snd:'glock_shot'},
- {id:'vector',name:'Vector',file:'guns/vector.glb',dmg:18,rate:72,pellets:1,snd:'glock_shot'},
- {id:'mp5',name:'MP5',file:'guns/mp5.glb',dmg:20,rate:90,pellets:1,snd:'ar_shot'},
- {id:'shotgun',name:'Shotgun',file:'guns/shotgun.glb',dmg:11,rate:850,pellets:6,snd:'explosion'},
- {id:'scar',name:'SCAR',file:'guns/scar.glb',dmg:38,rate:130,pellets:1,snd:'ar_shot'},
- {id:'fal',name:'FAL',file:'guns/fal.glb',dmg:42,rate:150,pellets:1,snd:'ar_shot'},
- {id:'lmg',name:'LMG',file:'guns/lmg.glb',dmg:22,rate:85,pellets:1,snd:'ar_shot'},
- {id:'ak47',name:'AK-47',file:'rifles/ak47.glb',dmg:36,rate:110,pellets:1,snd:'ar_shot'},
- {id:'m4',name:'M4',file:'rifles/m4.glb',dmg:32,rate:95,pellets:1,snd:'ar_shot'},
- {id:'hk416',name:'HK416',file:'rifles/hk416.glb',dmg:34,rate:95,pellets:1,snd:'ar_shot'},
- {id:'svd',name:'Dragunov SVD',file:'rifles/svd.glb',dmg:80,rate:700,pellets:1,snd:'ar_shot'},
- {id:'uzi',name:'Uzi',file:'guns/uzi.glb',dmg:17,rate:70,pellets:1,snd:'glock_shot'},
- {id:'p90',name:'P90',file:'guns/p90.glb',dmg:19,rate:80,pellets:1,snd:'glock_shot'},
- {id:'mp7',name:'MP7',file:'guns/mp7.glb',dmg:18,rate:75,pellets:1,snd:'glock_shot'},
- {id:'thompson',name:'Thompson',file:'guns/thompson.glb',dmg:24,rate:100,pellets:1,snd:'ar_shot'},
- {id:'barrett-50',name:'Barrett .50',file:'guns/barrett-50.glb',dmg:120,rate:1100,pellets:1,snd:'explosion'},
- {id:'aa12',name:'AA-12',file:'guns/aa12.glb',dmg:14,rate:350,pellets:5,snd:'explosion'},
- {id:'rpg7',name:'RPG-7',file:'guns/rpg7.glb',dmg:150,rate:1400,pellets:1,snd:'explosion',boom:6},
- {id:'minigun',name:'Minigun',file:'guns/minigun.glb',dmg:14,rate:45,pellets:1,snd:'ar_shot'},
+ {id:'glock',name:'Glock',file:'guns/glock.glb',dmg:34,rate:170,pellets:1,snd:'glock_shot',cls:'pistol',mag:17,price:0,spread:.012,kick:.5,auto:false,reloadMs:900},
+ {id:'beretta',name:'Beretta',file:'guns/beretta.glb',dmg:30,rate:150,pellets:1,snd:'glock_shot',cls:'pistol',mag:15,price:250,spread:.011,kick:.45,auto:false,reloadMs:900},
+ {id:'revolver',name:'Revolver',file:'guns/revolver.glb',dmg:58,rate:340,pellets:1,snd:'gold1911_shot',cls:'pistol',mag:6,price:600,spread:.007,kick:1.1,auto:false,reloadMs:1500},
+ {id:'gold-1911',name:'Gold 1911',file:'guns/gold-1911.glb',dmg:55,rate:280,pellets:1,snd:'gold1911_shot',cls:'pistol',mag:7,price:900,spread:.008,kick:1.0,auto:false,reloadMs:1000},
+ {id:'tec9',name:'Tec-9',file:'guns/tec9.glb',dmg:16,rate:80,pellets:1,snd:'glock_shot',cls:'smg',mag:32,price:700,spread:.032,kick:.35,auto:true,reloadMs:1100},
+ {id:'vector',name:'Vector',file:'guns/vector.glb',dmg:18,rate:72,pellets:1,snd:'vector_suppressed_shot',cls:'smg',mag:33,price:1100,spread:.024,kick:.28,auto:true,reloadMs:1100},
+ {id:'mp5',name:'MP5',file:'guns/mp5.glb',dmg:20,rate:90,pellets:1,snd:'glock_shot',cls:'smg',mag:30,price:1000,spread:.02,kick:.32,auto:true,reloadMs:1200},
+ {id:'shotgun',name:'Shotgun',file:'guns/shotgun.glb',dmg:11,rate:850,pellets:7,snd:'shotgun_shot',cls:'shotgun',mag:6,price:800,spread:.06,kick:1.8,auto:false,reloadMs:1900},
+ {id:'scar',name:'SCAR',file:'guns/scar.glb',dmg:38,rate:130,pellets:1,snd:'scar_shot',cls:'rifle',mag:20,price:1800,spread:.009,kick:.8,auto:true,reloadMs:1400},
+ {id:'fal',name:'FAL',file:'guns/fal.glb',dmg:44,rate:160,pellets:1,snd:'fal_shot',cls:'rifle',mag:20,price:1600,spread:.008,kick:1.0,auto:true,reloadMs:1400},
+ {id:'lmg',name:'LMG',file:'guns/lmg.glb',dmg:22,rate:85,pellets:1,snd:'lmg_shot',cls:'lmg',mag:100,price:2400,spread:.034,kick:.55,auto:true,reloadMs:2800},
+ {id:'ak47',name:'AK-47',file:'rifles/ak47.glb',dmg:37,rate:110,pellets:1,snd:'ar_shot',cls:'rifle',mag:30,price:1400,spread:.013,kick:.85,auto:true,reloadMs:1400},
+ {id:'m4',name:'M4',file:'rifles/m4.glb',dmg:32,rate:95,pellets:1,snd:'ar_shot',cls:'rifle',mag:30,price:1500,spread:.01,kick:.65,auto:true,reloadMs:1300},
+ {id:'hk416',name:'HK416',file:'rifles/hk416.glb',dmg:34,rate:95,pellets:1,snd:'scar_shot',cls:'rifle',mag:30,price:1700,spread:.009,kick:.62,auto:true,reloadMs:1300},
+ {id:'svd',name:'Dragunov SVD',file:'rifles/svd.glb',dmg:85,rate:700,pellets:1,snd:'fal_shot',cls:'sniper',mag:10,price:2600,spread:.0025,kick:1.7,auto:false,reloadMs:1800},
+ {id:'uzi',name:'Uzi',file:'guns/uzi.glb',dmg:17,rate:70,pellets:1,snd:'glock_shot',cls:'smg',mag:32,price:650,spread:.036,kick:.34,auto:true,reloadMs:1100},
+ {id:'p90',name:'P90',file:'guns/p90.glb',dmg:19,rate:80,pellets:1,snd:'vector_suppressed_shot',cls:'smg',mag:50,price:1200,spread:.026,kick:.3,auto:true,reloadMs:1500},
+ {id:'mp7',name:'MP7',file:'guns/mp7.glb',dmg:18,rate:75,pellets:1,snd:'vector_suppressed_shot',cls:'smg',mag:40,price:1050,spread:.025,kick:.3,auto:true,reloadMs:1150},
+ {id:'thompson',name:'Thompson',file:'guns/thompson.glb',dmg:24,rate:100,pellets:1,snd:'ar_shot',cls:'smg',mag:30,price:1300,spread:.028,kick:.5,auto:true,reloadMs:1400},
+ {id:'barrett-50',name:'Barrett .50',file:'guns/barrett-50.glb',dmg:130,rate:1150,pellets:1,snd:'explosion',cls:'sniper',mag:5,price:4500,spread:.0015,kick:2.6,auto:false,reloadMs:2200},
+ {id:'aa12',name:'AA-12',file:'guns/aa12.glb',dmg:13,rate:340,pellets:6,snd:'shotgun_shot',cls:'shotgun',mag:20,price:2200,spread:.055,kick:1.3,auto:true,reloadMs:2100},
+ {id:'rpg7',name:'RPG-7',file:'guns/rpg7.glb',dmg:160,rate:1450,pellets:1,snd:'explosion',cls:'rpg',mag:1,price:5000,spread:.006,kick:2.2,auto:false,reloadMs:2600,boom:6.5},
+ {id:'minigun',name:'Minigun',file:'guns/minigun.glb',dmg:14,rate:45,pellets:1,snd:'lmg_shot',cls:'lmg',mag:200,price:6000,spread:.045,kick:.3,auto:true,reloadMs:3400},
 ];
 // ---- cloned CC0 rigs USED as population (curated shipped set) ----
 const RIGS_ELITE=['barbarian','knight','rogue','skeleton_minion','skeleton_warrior'];
 const RIGS_HERO=['heroes/mage','heroes/archer-rogue-hooded','heroes/skeleton-mage','heroes/skeleton-archer'];
 const RIGS_MINION=['minion-a01','minion-a02','minion-b01','minion-b02','minion-c01','minion-c02','minion-d01','minion-d02'];
 const RIGS_CIV=['crowd_spectator_man_blue_tshirt','crowd_spectator_woman_pink_tshirt','crowd_spectator_man_red_shirt_cap','crowd_spectator_woman_purple_jacket','crowd_spectator_old_man_straw_hat','crowd_spectator_old_woman_headscarf','crowd_worker_man_light_blue_shirt','crowd_marshal_man_orange_vest','crowd_mechanic_woman_orange_overalls','crowd_spectator_man_navy_suit_tie','crowd_spectator_woman_green_polo','crowd_spectator_man_white_tshirt_beard','farmer_bento','mentor_zelia','radio_host_lu','team_boss_rosa'];
-const HAND_NAMES=['handslot.r','hand.R','HandR','hand_R','hand.r','RightArm','Mao_D','R_Hand','hand_r'];
+// Hand-bone priority (verified in GLB node lists Dec 31): main eight =
+// hand.R (Mendie/Honey/Drippy/Spike/Tag files), HandR (Blackbunny),
+// hand_R (Jester/Listen); KayKit elites/heroes = handslot.r (socket child
+// of hand.r); gobkit minions = RightArm (whole arm, no hand bone);
+// low-poly civs = Mao_D (Portuguese right hand). Priority order matters:
+// handslot.r must win over hand.r, hand.R over decoy hand_-1/hand_1 nodes.
+const HAND_NAMES=['handslot.r','hand.R','HandR','hand_R','hand.r','R_Hand','hand_r','Mao_D','RightArm'];
+const HAND_NAMES_L=['handslot.l','hand.L','HandL','hand_L','hand.l','L_Hand','hand_l','Mao_E','LeftArm'];
+const ARM_R=['upper_arm.R','UpperArmR','upper_arm_R','upperarm.r','RightArm'];
+const FORE_R=['forearm.R','ForearmR','forearm_R','lowerarm.r'];
+const ARM_L=['upper_arm.L','UpperArmL','upper_arm_L','upperarm.l','LeftArm'];
+const FORE_L=['forearm.L','ForearmL','forearm_L','lowerarm.l'];
 const CLIPMAP={ // state -> clip name candidates across packs
  idle:['Idle','parado','2H_Ranged_Aiming','movement'],
  walk:['Walking_A','Walking_B','andar','Walk','movement'],
@@ -76,6 +96,52 @@ const CLIPMAP={ // state -> clip name candidates across packs
 };
 const DONOR_DIR={'Mendie':'mendie','Honey Blossom':'honey-blossom','Blackbunny':'blackbunny','Drippy':'drippy','Spike Pink Poison':'spike-pink-poison','Jester':'jester','Listen':'listen','Tag':'tag'};
 
+// NPC-LINES-BEGIN — combinatorial bark lines: opener x core x closer per
+// situation. {F}=speaker faction, {D}=district, {C}=fight cause. Unique
+// count is computed exactly at load (NPC_LINES.total) and exposed on the
+// API; per-NPC no-repeat + cooldown enforced in bark() below.
+function buildNpcLines(){
+  const SIT={
+  idle:{o:['Yo, ','Listen, ','Real talk, ','Man, ','Hey, '],
+    c:['{F} runs {D}, everybody knows it','we just holding {D} down today','money slow but the block still ours','keep your eyes open around {D}','nobody eats in {D} without checking in','word travels fast when {F} is outside'],
+    t:['.',' — remember that.','. No lie.','. That is law.']},
+  market:{o:['Fresh prices, ','Step up, ','Look here, ','Come see, ','Good deal, '],
+    c:['best goods on Market Row, no contest','{F} tax is paid, so shop in peace','plushies, cash, supplies — we got it all','buy something before the crews start tripping','Market Row money spends everywhere','haggle with me, not with {F}'],
+    t:['!',' — today only.','! Tell your people.','! Cash talks.']},
+  safe:{o:['Breathe easy, ','You good here, ','Pink Cloud rules, ','Relax, ','Safe ground, '],
+    c:['nobody shoots inside the Pink block','guns down, money up, that is the law here','{F} respects the safe zone, always','step outside and it is a different story','eat, trade, heal — then handle business','the Pink block is the only peace in this city'],
+    t:['.',' — enjoy it.','. For now.','. Spread the word.']},
+  combat:{o:['Get down! ','Contact! ','There they go! ','Light em up! ','Move, move! '],
+    c:['{F} is fighting over {C} in {D}','this is about {C}, and {F} does not lose','cover me, {D} is ours to take','they crossed {F}, now they pay for {C}','watch the corners, {D} is hot','nobody takes {D} from {F}'],
+    t:['!','! Stay sharp!','! No mercy!','! Hold the line!']},
+  hurt:{o:['Ahh! ','I am hit! ','Medic! ','Damn it! ','Cover me! '],
+    c:['{F} needs backup in {D} right now','that shot came out of nowhere','I am still standing, keep pushing','tell {F} I did not fold','blood on my vest, but I am not done','whoever shot me just bought a war over {C}'],
+    t:['!','! Hurry!','! I can still fight!','! Do not leave me!']},
+  kill:{o:['Down! ','Got one! ','That is ours! ','Clean! ','Sleep tight! '],
+    c:['{F} collects, that is the {C} settled','{D} just learned who runs it','one less mouth eating off {F} turf','tell their crew {F} sent the message','money and respect, both collected','that is what crossing {F} costs'],
+    t:['!','! Next!','! Who else wants it?','! Count it!']},
+  flee:{o:['Run! ','Fall back! ','Too hot! ','Not today! ','Scatter! '],
+    c:['{F} will be back for {D}, count on it','live to collect another day','this {C} fight is not worth dying for','get to the Pink block, nobody shoots there','they got numbers, we need a new plan','retreat now, revenge later'],
+    t:['!','! Move it!','! Go, go, go!','! Do not look back!']},
+  recruit:{o:['Ride with us, ','You look solid, ','{F} could use you, ','Join up, ','Hear me out, '],
+    c:['{F} pays in cash, plushies and respect','we hold {D} together or fall alone','your gun plus {F} colors equals money','press E and ride with {F} for a while','loyalty to {F} is the best armor in {D}','we watch your back, you watch ours'],
+    t:['.',' — what do you say?','. Think fast.','. Doors do not stay open.']},
+  };
+  const bySit={}; const all=new Set();
+  for(const sit of Object.keys(SIT)){
+    const {o,c,t}=SIT[sit]; const lines=[];
+    for(const a of o) for(const b of c) for(const d of t){
+      const line=a+b+d; lines.push(line); all.add(line);
+    }
+    bySit[sit]=lines;
+  }
+  return {bySit,total:all.size,perSit:Object.fromEntries(
+    Object.entries(bySit).map(([k,v])=>[k,new Set(v).size]))};
+}
+const NPC_LINES=buildNpcLines();
+const CAUSES=['turf','money','robbery','revenge'];
+// NPC-LINES-END
+
 export function installPlayableGame(ctx){
   const {THREE,scene,camera,renderer,player}=ctx;
   if(window.__playable) return window.__playable;
@@ -85,9 +151,14 @@ export function installPlayableGame(ctx){
   const wallet=window.__cplWallet||null;
   let savedProg={};
   try{ savedProg=JSON.parse(localStorage.getItem('cpl-progress-v1')||'{}')||{}; }catch(e){ logErr('progress.load',e); }
-  const saveProg=()=>{ try{ localStorage.setItem('cpl-progress-v1',JSON.stringify({kills:state.kills,gun:state.gun,supply,updatedAt:Date.now()})); }catch(e){ logErr('progress.save',e); } };
+  const saveProg=()=>{ try{ localStorage.setItem('cpl-progress-v1',JSON.stringify({kills:state.kills,gun:state.gun,owned:state.owned,ammo:state.ammo,supply,updatedAt:Date.now()})); }catch(e){ logErr('progress.save',e); } };
   const state={picked:-1,kills:savedProg.kills||0,health:100,money:wallet?wallet.get():222,started:false,fighters:[],ships:[],cars:[],raids:0,spawn:SPAWN,built:0,
-    gun:(GUNS.some(g=>g.id===savedProg.gun)?savedProg.gun:'glock'),gunsLoaded:[],rigsLoaded:[],customBody:null,shots:0};
+    gun:(GUNS.some(g=>g.id===savedProg.gun)?savedProg.gun:'glock'),gunsLoaded:[],rigsLoaded:[],customBody:null,shots:0,
+    owned:[],ammo:(savedProg.ammo&&typeof savedProg.ammo==='object')?savedProg.ammo:{},heat:0,reloadingUntil:0};
+  state.owned=[...new Set(['glock',state.gun,...(Array.isArray(savedProg.owned)?savedProg.owned:[])])]
+    .filter(id=>GUNS.some(g=>g.id===id));
+  function ammoOf(g){ if(!state.ammo[g.id]) state.ammo[g.id]={mag:g.mag,reserve:g.mag*3};
+    return state.ammo[g.id]; }
   if(wallet) wallet.bindProperty(state,'money','playable');
   player.position.set(SPAWN[0],SPAWN[1],SPAWN[2]);
   const assetBase=new URL('../assets/',import.meta.url).href;
@@ -101,7 +172,7 @@ export function installPlayableGame(ctx){
       c.play().catch(()=>{}); }catch(e){}
   }
   let ambient=null;
-  function unlockAudio(){ sfx('cash_register',.5);
+  function unlockAudio(){ sfx('cash_register',.5); ensureAudio(); loadSamples();
     if(!ambient){ ambient=new Audio(sndBase+'papa_plt.mp3'); ambient.loop=true; ambient.volume=K.volume*.18; ambient.play().catch(()=>{}); } }
 
   // ---------- DOM ----------
@@ -125,6 +196,64 @@ export function installPlayableGame(ctx){
   hitmark.textContent='✕';
   hitmark.style.cssText='position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:10020;color:#fff;font:900 30px system-ui;text-shadow:0 0 10px #f00;pointer-events:none;opacity:0';
   html.appendChild(hitmark);
+  // crosshair: 4 ticks + dot; gap blooms while firing, recovers after.
+  // Desktop: follows the mouse. Touch: center screen (FIRE aiming).
+  const cross=document.createElement('div');
+  cross.style.cssText='position:fixed;left:50%;top:50%;width:0;height:0;z-index:10020;pointer-events:none;filter:drop-shadow(0 0 3px #000)';
+  cross.innerHTML=['top','bottom','left','right'].map(d=>
+    '<span data-tick="'+d+'" style="position:absolute;background:#fff;border-radius:2px"></span>').join('')+
+    '<span style="position:absolute;left:-2px;top:-2px;width:4px;height:4px;border-radius:50%;background:#ff2e88"></span>';
+  html.appendChild(cross);
+  const crossTicks={};
+  cross.querySelectorAll('[data-tick]').forEach(el=>crossTicks[el.dataset.tick]=el);
+  let crossGap=-1;
+  function setCrosshair(x,y,gap,hot){
+    cross.style.left=x+'px'; cross.style.top=y+'px';
+    if(Math.abs(gap-crossGap)<.5&&cross.dataset.hot===String(!!hot)) return;
+    crossGap=gap; cross.dataset.hot=String(!!hot);
+    const col=hot?'#ff3344':'#ffffff', L=11,T=3;
+    const put=(el,left,top,w,h)=>{ el.style.left=left+'px'; el.style.top=top+'px';
+      el.style.width=w+'px'; el.style.height=h+'px'; el.style.background=col; };
+    put(crossTicks.top,-T/2,-gap-L,T,L); put(crossTicks.bottom,-T/2,gap,T,L);
+    put(crossTicks.left,-gap-L,-T/2,L,T); put(crossTicks.right,gap,-T/2,L,T);
+  }
+  setCrosshair(innerWidth/2,innerHeight/2,7,false);
+  // damage numbers: pooled floating divs projected from the hit point
+  const dmgPool=[];
+  for(let i=0;i<24;i++){
+    const d=document.createElement('div');
+    d.style.cssText='position:fixed;z-index:10021;pointer-events:none;color:#ffd700;font:900 20px system-ui;text-shadow:0 2px 6px #000;opacity:0;transform:translate(-50%,-50%)';
+    html.appendChild(d); dmgPool.push(d);
+  }
+  let dmgIdx=0;
+  function damageNumber(worldPos,amount,crit,kill){
+    const v=worldPos.clone().project(camera);
+    if(v.z>1) return;
+    const d=dmgPool[dmgIdx++%dmgPool.length];
+    d.textContent=(crit?'💥':'')+Math.round(amount)+(kill?' ☠':'');
+    d.style.color=kill?'#ff3344':crit?'#ff8c1a':'#ffd700';
+    d.style.fontSize=kill?'28px':crit?'24px':'19px';
+    d.style.left=((v.x*.5+.5)*innerWidth+(Math.random()-.5)*36)+'px';
+    d.style.top=((-v.y*.5+.5)*innerHeight-14)+'px';
+    d.style.transition='none'; d.style.opacity=1;
+    d.style.transform='translate(-50%,-50%) scale(1.25)';
+    requestAnimationFrame(()=>{ d.style.transition='all .75s ease-out';
+      d.style.opacity=0; d.style.transform='translate(-50%,-190%) scale(1)'; });
+  }
+  // NPC bark bubble (speaker + line), one at a time, above the FIRE button
+  const barkUI=document.createElement('div');
+  barkUI.style.cssText='position:fixed;left:50%;bottom:150px;transform:translateX(-50%);z-index:10020;background:rgba(8,2,20,.88);border:2px solid #2ee6c8;border-radius:14px;padding:8px 14px;color:#fff;font:800 15px system-ui;pointer-events:none;opacity:0;transition:opacity .2s;max-width:88vw;text-align:center';
+  html.appendChild(barkUI);
+  let barkUIT=null;
+  function showBark(speaker,css,line){
+    barkUI.innerHTML='<span style="color:'+(css||'#2ee6c8')+'">'+speaker+':</span> '+line;
+    barkUI.style.opacity=1;
+    clearTimeout(barkUIT); barkUIT=setTimeout(()=>barkUI.style.opacity=0,2600);
+  }
+  const safeBadge=document.createElement('div');
+  safeBadge.textContent='🏠 SAFE — Pink Cloud (no shooting here)';
+  safeBadge.style.cssText='position:fixed;left:50%;top:118px;transform:translateX(-50%);z-index:10020;background:rgba(0,60,44,.9);border:2px solid #00ffcc;border-radius:999px;padding:6px 14px;color:#d8fff4;font:900 14px system-ui;pointer-events:none;opacity:0;transition:opacity .25s';
+  html.appendChild(safeBadge);
 
   // ---------- character pick with loading state ----------
   const pickUI=document.createElement('div');
@@ -158,9 +287,9 @@ export function installPlayableGame(ctx){
     unlockAudio();
     player.visible=false;
     if(first&&!keepPos) player.position.set(SPAWN[0],SPAWN[1],SPAWN[2]);
-    showToast('👑 You are '+NAMES[i]+' — outside the city, looking north at it. Walk in: Market Row, then Pink Cloud (only safe block). Factions hold turf all over the city.');
+    showToast('👑 You are '+NAMES[i]+' — outside the city, looking north at it. Walk in: Market Row, then Pink Cloud (only safe block). Factions hold turf all over the city. Desktop: click ground to walk, click enemy to attack, R reload, E talk/recruit, 1-9 guns.');
     sfx('character_bark',.8);
-    attachPlayerGun();
+    attachPlayerGun(); updateFireLabel();
   }
 
   // ---------- asset templates: made guns + cloned rigs, real loader ------
@@ -197,11 +326,13 @@ export function installPlayableGame(ctx){
   }
   pumpLoads();
 
-  function findHand(obj){
-    let found=null;
-    obj.traverse(o=>{ if(!found&&HAND_NAMES.includes(o.name)) found=o; });
-    return found;
+  function findBone(obj,names){
+    for(const name of names){ let found=null;
+      obj.traverse(o=>{ if(!found&&o.name===name) found=o; });
+      if(found) return found; }
+    return null;
   }
+  function findHand(obj){ return findBone(obj,HAND_NAMES); }
   function disposeObj(obj){
     obj.traverse(o=>{
       if(o.geometry) o.geometry.dispose();
@@ -236,15 +367,26 @@ export function installPlayableGame(ctx){
     const ws=new THREE.Vector3(); hand.getWorldScale(ws);
     const inv=1/Math.max(.0001,(Math.abs(ws.x)+Math.abs(ws.y)+Math.abs(ws.z))/3);
     wrap.scale.setScalar(inv);
-    let gunObj,real=false;
+    let gunObj,real=false,socketName=null;
     if(gunTemplates[gunId]){ gunObj=gunTemplates[gunId].clone(true); real=true;
-      gunObj.rotation.y=-Math.PI/2; // +X barrel -> +Z forward
-      // grip socket at origin-ish in file; nudge so grip sits in palm
+      gunObj.rotation.y=-Math.PI/2; // +X barrel (Muzzle at +X in file) -> +Z forward
       gunObj.position.set(0,-.02,-.02);
     } else { gunObj=proceduralGun(factionColor||0xff2e88); }
     wrap.add(gunObj);
     hand.add(wrap);
+    if(real){ // seat the file's own GripSocket/GripPoint exactly in the palm
+      let sock=null;
+      gunObj.traverse(o=>{ if(!sock&&(o.name==='GripSocket'||o.name==='GripPoint')) sock=o; });
+      if(sock){ socketName=sock.name;
+        wrap.updateWorldMatrix(true,true);
+        const sw=new THREE.Vector3(); sock.getWorldPosition(sw);
+        const local=wrap.worldToLocal(sw.clone());
+        gunObj.position.sub(local); // socket now at hand origin, barrel +Z
+      }
+    }
     wrap.userData.gunObj=gunObj; wrap.userData.real=real; wrap.userData.gunId=gunId;
+    wrap.userData.handName=hand.name||'(mount)'; wrap.userData.socketName=socketName;
+    wrap.userData.basePos=wrap.position.clone();
     return wrap;
   }
   function muzzleWorldOf(wrap,fallback){
@@ -271,16 +413,94 @@ export function installPlayableGame(ctx){
     playerGun=attachGunToHand(hand,state.gun,0xff2e88);
   }
   setInterval(()=>{ if(state.started&&state.picked>=0&&!state.customBody&&(!playerGun||!playerGun.userData.real)) attachPlayerGun(); },900);
-  function equipGun(idOrName){
-    const g=GUNS.find(x=>x.id===idOrName||x.name.toLowerCase()===String(idOrName).toLowerCase());
-    if(!g) return null;
-    state.gun=g.id;
-    saveProg();
-    attachPlayerGun();
-    showToast('🔫 In hand: '+g.name+(gunTemplates[g.id]?'':' (loading real GLB…)'),2200);
-    return g;
+  function findGun(idOrName){
+    return GUNS.find(x=>x.id===idOrName||
+      x.name.toLowerCase()===String(idOrName||'').toLowerCase())||null;
+  }
+  function updateFireLabel(){
+    const btn=document.getElementById('fireBtn'); if(!btn) return;
+    const g=currentGun(), a=ammoOf(g);
+    btn.textContent=performance.now()<state.reloadingUntil?'🔄 RELOADING'
+      :(a.mag<=0&&a.reserve<=0?'🔥 DRY — buy ammo 📱':'🔥 FIRE '+a.mag+'/'+a.reserve);
+  }
+  function equipGun(idOrName,opts={}){
+    const g=findGun(idOrName);
+    if(!g) return {ok:false,reason:'unknown-gun',id:idOrName};
+    // sync ownership from the phone gun store if it sold this gun there
+    try{ const st=window.__gunStore&&window.__gunStore.store;
+      if(st&&st.owned&&st.owned(g.id)&&!state.owned.includes(g.id)) state.owned.push(g.id);
+    }catch(e){ logErr('equipGun.storeSync',e); }
+    if(!state.owned.includes(g.id)&&!opts.force){
+      showToast('🔫 '+g.name+' is $'+g.price+' — buy it first (phone Gun Store / Debug)',2600);
+      return {ok:false,reason:'not-owned',gun:g.id,price:g.price,money:state.money};
+    }
+    if(!state.owned.includes(g.id)) state.owned.push(g.id);
+    state.gun=g.id; state.reloadingUntil=0;
+    saveProg(); attachPlayerGun(); updateFireLabel();
+    showToast('🔫 In hand: '+g.name+' · '+ammoOf(g).mag+'/'+ammoOf(g).reserve+
+      (gunTemplates[g.id]?'':' (loading real GLB…)'),2200);
+    try{ dispatchEvent(new CustomEvent('cpl:gun-equipped',{detail:getState()})); }catch(e){}
+    return {ok:true,gun:g.id,name:g.name,...ammoOf(g)};
+  }
+  function buyGun(idOrName){
+    const g=findGun(idOrName);
+    if(!g) return {ok:false,reason:'unknown-gun',id:idOrName};
+    if(state.owned.includes(g.id)){ const r=equipGun(g.id);
+      return {...r,alreadyOwned:true}; }
+    let paid=false;
+    if(wallet) paid=wallet.spend(g.price,'playable.buyGun.'+g.id);
+    else if(state.money>=g.price){ state.money-=g.price; paid=true; }
+    if(!paid){ showToast('💸 '+g.name+' is $'+g.price+' — you have $'+state.money+
+        '. Earn it: kills, loot, Market Row.',3200); sfx('empty_click',.8);
+      return {ok:false,reason:'cash',gun:g.id,price:g.price,money:state.money}; }
+    state.owned.push(g.id);
+    const a=ammoOf(g); a.mag=g.mag; a.reserve+=g.mag*2; // bought loaded + 2 mags
+    saveProg(); sfx('cash_register',1);
+    showToast('🛒 BOUGHT '+g.name+' for $'+g.price+' — in your hand, loaded.',3000);
+    const r=equipGun(g.id);
+    try{ dispatchEvent(new CustomEvent('cpl:gun-bought',{detail:getState()})); }catch(e){}
+    return {...r,bought:true,price:g.price,money:state.money};
+  }
+  function addAmmo(n,gunId){
+    const g=gunId?findGun(gunId):currentGun(); if(!g) return null;
+    const a=ammoOf(g); a.reserve=Math.max(0,a.reserve+Math.round(+n||0));
+    saveProg(); updateFireLabel();
+    try{ dispatchEvent(new CustomEvent('cpl:ammo-added',{detail:getState()})); }catch(e){}
+    return {ok:true,gun:g.id,mag:a.mag,reserve:a.reserve};
+  }
+  function startReload(){
+    const g=currentGun(), a=ammoOf(g);
+    if(performance.now()<state.reloadingUntil) return false;
+    if(a.mag>=g.mag||a.reserve<=0) return false;
+    state.reloadingUntil=performance.now()+g.reloadMs;
+    mechSound('reload',.95); updateFireLabel();
+    return true;
+  }
+  function finishReloadIfDue(now){
+    if(!state.reloadingUntil||now<state.reloadingUntil) return;
+    state.reloadingUntil=0;
+    const g=currentGun(), a=ammoOf(g);
+    const take=Math.min(g.mag-a.mag,a.reserve);
+    a.mag+=take; a.reserve-=take; saveProg(); updateFireLabel();
+    showToast('🔄 '+g.name+' reloaded · '+a.mag+'/'+a.reserve,1100);
+  }
+  function getState(){
+    const g=currentGun(), a=ammoOf(g);
+    return {money:state.money,health:Math.round(state.health),kills:state.kills,
+      gun:g.id,gunName:g.name,mag:a.mag,reserve:a.reserve,owned:[...state.owned],
+      heat:+state.heat.toFixed(2),inSafe:inSafePos(player.position.x,player.position.z),
+      pos:{x:+player.position.x.toFixed(1),y:+player.position.y.toFixed(1),
+        z:+player.position.z.toFixed(1)},
+      reloading:performance.now()<state.reloadingUntil,shots:state.shots,
+      picked:state.picked>=0?NAMES[state.picked]:(state.customBody?'custom soul':null)};
   }
   window.__equipGun=equipGun;
+  window.__buyGun=buyGun;
+  // phone / world-life event seams
+  addEventListener('cpl:equip-gun',e=>equipGun(e.detail&&(e.detail.id||e.detail)));
+  addEventListener('cpl:buy-gun',e=>buyGun(e.detail&&(e.detail.id||e.detail)));
+  addEventListener('cpl:add-ammo',e=>{ const d=e.detail||{};
+    addAmmo(typeof d==='number'?d:d.n,d.gun||d.id); });
 
   // ---------- blueprint gunfx transplanted: flash/smoke/brass/sparks -----
   const fx={flashes:[],smokes:[],brass:[],sparks:[],booms:[],tracers:[]};
@@ -300,15 +520,16 @@ export function installPlayableGame(ctx){
   }
   for(let i=0;i<6;i++) fx.flashes.push(makeFlash());
   let flashIdx=0;
-  function muzzleFlash(pos,dir){
+  function muzzleFlash(pos,dir,cls){
     const f=fx.flashes[flashIdx++%fx.flashes.length];
     f.g.position.copy(pos);
     f.g.lookAt(pos.clone().add(dir));
     f.g.rotation.z=Math.random()*Math.PI;
-    const s=.8+Math.random()*.7; f.g.scale.set(s,s,s);
+    const big={shotgun:1.9,sniper:2.2,rpg:2.6,lmg:1.35,rifle:1.25,smg:.95,pistol:1}[cls]||1;
+    const s=(.8+Math.random()*.7)*big; f.g.scale.set(s,s,s);
     f.g.visible=true; f.until=performance.now()+55;
-    flashLight.position.copy(pos); flashLight.intensity=60;
-    spawnSmoke(pos,dir); ejectBrass(pos,dir);
+    flashLight.position.copy(pos); flashLight.intensity=55*big;
+    spawnSmoke(pos,dir); if(cls!=='rpg') ejectBrass(pos,dir);
   }
   let smokeTex=null;
   try{ const cv=document.createElement('canvas'); cv.width=cv.height=64;
@@ -365,10 +586,24 @@ export function installPlayableGame(ctx){
     for(let i=0;i<5;i++) spawnSmoke(pos,new THREE.Vector3((Math.random()-.5),.6,(Math.random()-.5)));
     flashLight.position.copy(pos); flashLight.intensity=160;
   }
+  const tracerPool=[];
+  for(let i=0;i<36;i++){
+    const m=new THREE.Mesh(new THREE.CylinderGeometry(.016,.016,1,5,1,true),
+      new THREE.MeshBasicMaterial({color:0xffdd55,transparent:true,opacity:0,
+        blending:THREE.AdditiveBlending,depthWrite:false}));
+    m.visible=false; root.add(m); tracerPool.push({m,until:0});
+  }
+  let tracerIdx=0;
+  const _tDir=new THREE.Vector3(), _tMid=new THREE.Vector3(), _tUp=new THREE.Vector3(0,1,0);
   function tracer(from,to,color){
-    const geo=new THREE.BufferGeometry().setFromPoints([from.clone(),to.clone()]);
-    const line=new THREE.Line(geo,new THREE.LineBasicMaterial({color,transparent:true,opacity:.95}));
-    root.add(line); fx.tracers.push({line,until:performance.now()+90});
+    const tr=tracerPool[tracerIdx++%tracerPool.length];
+    _tDir.copy(to).sub(from); const len=Math.max(.1,_tDir.length());
+    _tMid.copy(from).addScaledVector(_tDir,.5);
+    tr.m.position.copy(_tMid);
+    tr.m.scale.set(1,len,1);
+    tr.m.quaternion.setFromUnitVectors(_tUp,_tDir.normalize());
+    tr.m.material.color.setHex(color); tr.m.material.opacity=.95;
+    tr.m.visible=true; tr.until=performance.now()+80;
   }
   function fxTick(dt,now){
     for(const f of fx.flashes) if(f.g.visible&&now>f.until) f.g.visible=false;
@@ -394,76 +629,125 @@ export function installPlayableGame(ctx){
       b.ring.scale.setScalar(.6+b.t*b.radius*1.5);
       b.ring.material.opacity=Math.max(0,.9-b.t);
       if(b.t>=1){ root.remove(b.core); root.remove(b.ring); disposeObj(b.core); disposeObj(b.ring); fx.booms.splice(i,1); } }
-    for(let i=fx.tracers.length-1;i>=0;i--)
-      if(now>fx.tracers[i].until){ root.remove(fx.tracers[i].line); disposeObj(fx.tracers[i].line); fx.tracers.splice(i,1); }
+    for(const tr of tracerPool) if(tr.m.visible){
+      tr.m.material.opacity*=Math.pow(.000001,dt*4);
+      if(now>tr.until||tr.m.material.opacity<.03) tr.m.visible=false; }
   }
 
-  // ---------- way better gun sounds: layered crack/body/tail per class ---
-  // Pope: "way better gun sounds. They need to be louder." WebAudio synth
-  // layers (no file dependency): transient crack (filtered noise burst),
-  // body thump (sine drop), tail (decaying noise echo), per gun class.
-  // Master gain boosted; phone volume slider still controls it.
-  let audioCtx=null, masterGain=null;
+  // ---------- GUN SOUNDS: real MP3 shot layered over synth crack/body --
+  // Pope: "sounds like drums not gunshots" + louder. Fix: (1) the real
+  // recorded shot from sounds/*.mp3 (glock/ar/scar/fal/lmg/shotgun/
+  // gold1911/vector_suppressed/explosion) decoded once and played as the
+  // top layer, capped+ faded so auto fire does not mush; (2) synth layers
+  // UNDER it with a true gunshot envelope — <3ms attack noise crack
+  // (highpass), sine body thump dropping 2.2x, lowpassed noise tail;
+  // (3) master gain 2.2 into compressor -> limiter so it is WAY louder
+  // without clipping; (4) distance gain + lowpass darkening for enemy
+  // shots. Pre-generated noise buffer reused (old code allocated two
+  // buffers per shot). Pope grade owed — not claimed "real" until heard.
+  let audioCtx=null, masterGain=null, noiseBuf=null;
+  const sampleBufs={}, sampleLoading={};
   function ensureAudio(){
-    if(audioCtx) { if(audioCtx.state==='suspended') audioCtx.resume().catch(()=>{}); return true; }
+    if(audioCtx){ if(audioCtx.state==='suspended') audioCtx.resume().catch(()=>{}); return true; }
     try{ audioCtx=new (window.AudioContext||window.webkitAudioContext)();
       const comp=audioCtx.createDynamicsCompressor();
-      comp.threshold.value=-14; comp.ratio.value=5;
-      masterGain=audioCtx.createGain(); masterGain.gain.value=1.7; // LOUDER
-      masterGain.connect(comp); comp.connect(audioCtx.destination);
+      comp.threshold.value=-14; comp.knee.value=16; comp.ratio.value=8;
+      comp.attack.value=.002; comp.release.value=.16;
+      const limiter=audioCtx.createDynamicsCompressor();
+      limiter.threshold.value=-3; limiter.knee.value=0; limiter.ratio.value=20;
+      limiter.attack.value=.001; limiter.release.value=.08;
+      masterGain=audioCtx.createGain(); masterGain.gain.value=2.2; // LOUD
+      masterGain.connect(comp); comp.connect(limiter); limiter.connect(audioCtx.destination);
+      noiseBuf=audioCtx.createBuffer(1,audioCtx.sampleRate,audioCtx.sampleRate);
+      const ch=noiseBuf.getChannelData(0);
+      for(let i=0;i<ch.length;i++) ch[i]=Math.random()*2-1;
+      loadSamples();
       return true;
     }catch(e){ return false; }
   }
-  const GUN_SOUND={ // crack Hz, body Hz, tail sec, gain
-    pistol:{crack:3200,body:150,tail:.16,gain:1.0},
-    smg:{crack:3800,body:170,tail:.11,gain:.92},
-    rifle:{crack:2600,body:110,tail:.3,gain:1.25},
-    shotgun:{crack:1500,body:75,tail:.5,gain:1.6},
-    heavy:{crack:1100,body:55,tail:.85,gain:1.9},
-  };
-  function gunClass(g){
-    if(['glock','beretta','revolver','gold-1911'].includes(g.id)) return 'pistol';
-    if(['tec9','vector','mp5','uzi','p90','mp7','thompson'].includes(g.id)) return 'smg';
-    if(['shotgun','aa12'].includes(g.id)) return 'shotgun';
-    if(['barrett-50','rpg7','minigun','lmg'].includes(g.id)) return 'heavy';
-    return 'rifle';
+  function loadSamples(){
+    if(!audioCtx) return;
+    const names=[...new Set([...GUNS.map(g=>g.snd),'reload','empty_click','hit_marker'])];
+    for(const name of names){
+      if(sampleBufs[name]||sampleLoading[name]) continue;
+      sampleLoading[name]=true;
+      fetch(sndBase+name+'.mp3').then(r=>r.arrayBuffer())
+        .then(ab=>audioCtx.decodeAudioData(ab))
+        .then(buf=>{ sampleBufs[name]=buf; })
+        .catch(()=>{ /* synth layers still carry the shot */ });
+    }
   }
+  // per class: crackHP Hz, bodyHz, bodyGain, tailSec, gain, sampleGain,
+  // sampleCapSec, sampleRate. Distinct pistol/SMG/rifle/shotgun/sniper/RPG.
+  const GUN_SOUND={
+    pistol: {crack:1700,body:150,bodyGain:.85,tail:.16,gain:1.05,sample:1.15,cap:.5, rate:1.0},
+    smg:    {crack:2000,body:175,bodyGain:.7, tail:.10,gain:.95, sample:1.0, cap:.34,rate:1.06},
+    rifle:  {crack:1300,body:108,bodyGain:1.15,tail:.30,gain:1.3, sample:1.25,cap:.6, rate:.98},
+    lmg:    {crack:1200,body:95, bodyGain:1.1,tail:.26,gain:1.25,sample:1.2, cap:.5, rate:.94},
+    shotgun:{crack:720, body:72, bodyGain:1.7,tail:.5, gain:1.65,sample:1.45,cap:.85,rate:.92},
+    sniper: {crack:950, body:58, bodyGain:1.6,tail:.85,gain:1.8, sample:1.5, cap:1.05,rate:.86},
+    rpg:    {crack:480, body:44, bodyGain:2.0,tail:1.15,gain:1.95,sample:1.6,cap:1.3,rate:.8},
+  };
+  function gunClass(g){ return g.cls||'rifle'; }
   function gunSound(g,vol=1,dist=0){
     if(!ensureAudio()){ sfx(g.snd,vol); return; }
-    const t=audioCtx.currentTime, spec=GUN_SOUND[gunClass(g)];
-    const distGain=1/(1+dist*.045);
-    const out=audioCtx.createGain();
-    out.gain.value=spec.gain*vol*distGain*Math.max(.05,K.volume);
-    out.connect(masterGain);
-    // crack: short highpassed noise transient
-    const dur=.09, buf=audioCtx.createBuffer(1,audioCtx.sampleRate*dur,audioCtx.sampleRate);
-    const ch=buf.getChannelData(0);
-    for(let i=0;i<ch.length;i++) ch[i]=(Math.random()*2-1)*Math.pow(1-i/ch.length,1.6);
-    const crack=audioCtx.createBufferSource(); crack.buffer=buf;
-    const hp=audioCtx.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=spec.crack*.45;
-    const cg=audioCtx.createGain(); cg.gain.setValueAtTime(1.5,t); cg.gain.exponentialRampToValueAtTime(.001,t+dur);
-    crack.connect(hp); hp.connect(cg); cg.connect(out); crack.start(t);
-    // body: low sine thump dropping fast
+    const t=audioCtx.currentTime, spec=GUN_SOUND[gunClass(g)]||GUN_SOUND.rifle;
+    const distGain=1/(1+dist*.055);                    // distance falloff
+    const bus=audioCtx.createGain();
+    bus.gain.value=spec.gain*vol*distGain*Math.max(.05,K.volume);
+    const lp=audioCtx.createBiquadFilter(); lp.type='lowpass'; // far = darker
+    lp.frequency.value=Math.max(650,Math.min(17000,17000/(1+dist*.32)));
+    bus.connect(lp); lp.connect(masterGain);
+    // 1) REAL recorded shot (top layer), capped + fade-out envelope
+    const buf=sampleBufs[g.snd];
+    if(buf){
+      const src=audioCtx.createBufferSource(); src.buffer=buf;
+      src.playbackRate.value=spec.rate*(0.97+Math.random()*.06);
+      const sg=audioCtx.createGain();
+      const cap=Math.min(buf.duration,spec.cap);
+      sg.gain.setValueAtTime(spec.sample,t);
+      sg.gain.setValueAtTime(spec.sample,t+Math.max(0,cap-.09));
+      sg.gain.exponentialRampToValueAtTime(.001,t+cap);
+      src.connect(sg); sg.connect(bus); src.start(t); src.stop(t+cap+.02);
+    }
+    // 2) crack: noise burst, <3ms attack, highpass, 55ms decay
+    const crack=audioCtx.createBufferSource(); crack.buffer=noiseBuf;
+    crack.playbackRate.value=.9+Math.random()*.25;
+    const hp=audioCtx.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=spec.crack;
+    const cg=audioCtx.createGain();
+    cg.gain.setValueAtTime(0,t);
+    cg.gain.linearRampToValueAtTime(buf?0.85:1.6,t+.0025);
+    cg.gain.exponentialRampToValueAtTime(.001,t+.055);
+    crack.connect(hp); hp.connect(cg); cg.connect(bus);
+    crack.start(t,Math.random()*.5); crack.stop(t+.07);
+    // 3) body thump: sine drop 2.2x -> .5x, fast decay (chest hit)
     const osc=audioCtx.createOscillator(); osc.type='sine';
-    osc.frequency.setValueAtTime(spec.body*2.1,t);
-    osc.frequency.exponentialRampToValueAtTime(Math.max(34,spec.body*.55),t+.14);
-    const og=audioCtx.createGain(); og.gain.setValueAtTime(1.35,t);
-    og.gain.exponentialRampToValueAtTime(.001,t+.22);
-    osc.connect(og); og.connect(out); osc.start(t); osc.stop(t+.26);
-    // tail: lowpassed noise decay (room/world echo)
-    const tdur=spec.tail, tbuf=audioCtx.createBuffer(1,audioCtx.sampleRate*tdur,audioCtx.sampleRate);
-    const tch=tbuf.getChannelData(0);
-    for(let i=0;i<tch.length;i++) tch[i]=(Math.random()*2-1)*Math.pow(1-i/tch.length,2.2);
-    const tail=audioCtx.createBufferSource(); tail.buffer=tbuf;
-    const lp=audioCtx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=spec.crack*.8;
-    const tg=audioCtx.createGain(); tg.gain.setValueAtTime(.55,t+.012);
-    tg.gain.exponentialRampToValueAtTime(.001,t+tdur);
-    tail.connect(lp); lp.connect(tg); tg.connect(out); tail.start(t+.012);
-    // mechanical click
-    const clk=audioCtx.createOscillator(); clk.type='square'; clk.frequency.value=2400;
-    const kg=audioCtx.createGain(); kg.gain.setValueAtTime(.12,t+.03);
-    kg.gain.exponentialRampToValueAtTime(.001,t+.06);
-    clk.connect(kg); kg.connect(out); clk.start(t+.03); clk.stop(t+.07);
+    osc.frequency.setValueAtTime(spec.body*2.2,t);
+    osc.frequency.exponentialRampToValueAtTime(Math.max(30,spec.body*.5),t+.11);
+    const og=audioCtx.createGain();
+    og.gain.setValueAtTime(spec.bodyGain,t);
+    og.gain.exponentialRampToValueAtTime(.001,t+.16+spec.tail*.35);
+    osc.connect(og); og.connect(bus); osc.start(t); osc.stop(t+.2+spec.tail*.4);
+    // 4) tail: lowpassed noise decay (world echo off the buildings)
+    const tail=audioCtx.createBufferSource(); tail.buffer=noiseBuf;
+    tail.playbackRate.value=.7;
+    const tlp=audioCtx.createBiquadFilter(); tlp.type='lowpass';
+    tlp.frequency.value=spec.crack*1.1;
+    const tg=audioCtx.createGain();
+    tg.gain.setValueAtTime(.0001,t);
+    tg.gain.exponentialRampToValueAtTime(buf?0.3:0.55,t+.012);
+    tg.gain.exponentialRampToValueAtTime(.001,t+spec.tail);
+    tail.connect(tlp); tlp.connect(tg); tg.connect(bus);
+    tail.start(t+.008,Math.random()*.4); tail.stop(t+spec.tail+.02);
+  }
+  function mechSound(name,vol=.9){ // reload / dry click: real mp3 + synth tick
+    if(!ensureAudio()){ sfx(name,vol); return; }
+    const t=audioCtx.currentTime, buf=sampleBufs[name];
+    if(buf){ const src=audioCtx.createBufferSource(); src.buffer=buf;
+      const g=audioCtx.createGain(); g.gain.value=vol*1.3*Math.max(.05,K.volume);
+      src.connect(g); g.connect(masterGain); src.start(t);
+      src.stop(t+Math.min(buf.duration,1.1)); return; }
+    sfx(name,vol);
   }
   function pickupSound(kind){
     if(!ensureAudio()){ sfx(kind==='heart'?'hit_marker':'cash_register',.8); return; }
@@ -645,13 +929,58 @@ export function installPlayableGame(ctx){
   }
   // procedural aim pose for main-eight (Idle/Walk/Wave only — labeled):
   // rotate right upper arm + forearm forward so the held gun points at aim.
+  // ADS pose: both arms up, gun shouldered. Bone spellings verified per
+  // GLB (upper_arm.R/UpperArmR/upper_arm_R/upperarm.r...). Applied AFTER
+  // mixer.update in frame() so animation does not overwrite it that frame.
+  const _aimCache=new WeakMap();
   function aimPose(body,amount){
-    if(!body) return;
-    body.traverse(o=>{
-      if(o.name==='upper_arm.R'||o.name==='UpperArmR'||o.name==='upper_arm_R'){ o.rotation.x=-1.25*amount; }
-      if(o.name==='forearm.R'||o.name==='ForearmR'||o.name==='forearm_R'){ o.rotation.x=-.25*amount; }
-      if(o.name==='upper_arm.L'||o.name==='UpperArmL'||o.name==='upper_arm_L'){ o.rotation.x=-.95*amount; o.rotation.z=.35*amount; }
-    });
+    if(!body||amount<=0.001) return;
+    let bones=_aimCache.get(body);
+    if(!bones){ bones={uaR:findBone(body,ARM_R),faR:findBone(body,FORE_R),
+      uaL:findBone(body,ARM_L),faL:findBone(body,FORE_L)};
+      _aimCache.set(body,bones); }
+    if(bones.uaR) bones.uaR.rotation.x=-1.32*amount;
+    if(bones.faR) bones.faR.rotation.x=-.18*amount;
+    if(bones.uaL){ bones.uaL.rotation.x=-1.05*amount; bones.uaL.rotation.z=.38*amount; }
+    if(bones.faL) bones.faL.rotation.x=-.55*amount;
+  }
+
+  // ---------- SAFE ZONE: Pink Cloud block, the ONLY safe space ----------
+  // Rect matches index pinkHud/__safeZone: |x|<16, -38<z<20. Enforced
+  // here: enemies never enter, never target/fire into it, no damage to
+  // anyone inside, player spawns/respawns outside-and-safe from aggro.
+  const SAFE={x:16,zMin:-38,zMax:20};
+  window.__safeZoneRect={...SAFE};
+  function inSafePos(x,z){ return Math.abs(x)<SAFE.x&&z>SAFE.zMin&&z<SAFE.zMax; }
+  function inSafe(){ return inSafePos(player.position.x,player.position.z); }
+
+  // ---------- NPC BARKS: 960 lines, no-repeat per NPC, director-gated ---
+  let lastBarkAt=0;
+  function bark(f,situation,priority=1){
+    if(!f||!state.started) return false;
+    const now=performance.now();
+    if(priority<3&&now-lastBarkAt<1900) return false;      // chill spacing
+    if(f._barkUntil&&now<f._barkUntil&&priority<3) return false; // per-NPC cooldown
+    const dP=Math.hypot(player.position.x-f.x,player.position.z-f.z);
+    if(dP>46) return false;                                 // earshot
+    const pool=NPC_LINES.bySit[situation]||NPC_LINES.bySit.idle;
+    let line=pool[Math.floor(Math.random()*pool.length)];
+    for(let i=0;i<6&&line===f._lastLine;i++)
+      line=pool[Math.floor(Math.random()*pool.length)];     // no-repeat per NPC
+    // existing bark-director gate (speaker/line cooldowns, cap, spacing)
+    try{ const dir=window.__bark&&window.__bark.director;
+      if(dir){ const dec=dir.request({speaker:f.faction.id+'-'+f.seq,
+        lineId:situation+'-'+Math.abs([...line].reduce((a,c)=>a*31+c.charCodeAt(0)|0,7))%997,
+        priority,dist:dP,dur:2.2});
+        if(!dec.play&&priority<3) return false; }
+    }catch(e){ logErr('bark.director',e); }
+    f._lastLine=line; f._barkUntil=now+16000+Math.random()*14000;
+    lastBarkAt=now;
+    const text=line.replaceAll('{F}',f.faction.name)
+      .replaceAll('{D}',f.district||'the city')
+      .replaceAll('{C}',f.cause||'turf');
+    showBark(f.faction.name+(f.kind==='civ'?' (civilian)':''),f.faction.css,text);
+    return true;
   }
 
   // ---------- fighters: rigs + main eight, guns in hands ------------------
@@ -673,10 +1002,14 @@ export function installPlayableGame(ctx){
     else if(seq%3===0) rigId=RIGS_ELITE[seq%RIGS_ELITE.length];
     else if(seq%5===0) rigId=RIGS_MINION[seq%RIGS_MINION.length];
     const gunPool=GUNS.filter(g=>!['rpg7','barrett-50'].includes(g.id));
+    // enemies never spawn inside the Pink safe block (civs/showcase exempt)
+    if(kind!=='civ'&&district!=='Rig showcase'&&inSafePos(x,z)) x=x>=0?SAFE.x+2:-SAFE.x-2;
     const f={faction,group:null,mixer:null,actions:null,animState:'',currentAction:null,hpBar:null,
       x,y,z,home:[x,y,z],hp:K.enemyHp,alive:true,fireT:Math.random()*1.4,provoked:0,respawnT:0,
       phase:Math.random()*9,riding:null,walkerIdx,kind,district,active:false,queued:false,animTimer:0,hideTimer:0,
-      fallback:false,rigId,rigReal:false,gunId:gunPool[seq%gunPool.length].id,gunWrap:null,gunReal:false,seq};
+      fallback:false,rigId,rigReal:false,gunId:gunPool[seq%gunPool.length].id,gunWrap:null,gunReal:false,seq,
+      cause:CAUSES[seq%CAUSES.length],aimAmt:0,gunKick:0,barkT:4+Math.random()*22,
+      followerUntil:0,feud:null,fleeUntil:0,_lastLine:'',_barkUntil:0,_fightToastAt:0};
     state.fighters.push(f);
     return f;
   }
@@ -812,10 +1145,24 @@ export function installPlayableGame(ctx){
       const k=f.district+' · '+f.faction.name+' · '+f.kind;
       by[k]=(by[k]||0)+1;
     }
+    const byDistrict={},byFaction={};
+    let cityFighters=0,voidFighters=0,civs=0,inSafeCount=0;
+    for(const f of state.fighters){
+      byDistrict[f.district]=(byDistrict[f.district]||0)+1;
+      byFaction[f.faction.name]=(byFaction[f.faction.name]||0)+1;
+      if(f.kind==='civ') civs++;
+      else if(Math.abs(f.home[0])<200&&Math.abs(f.home[2])<200) cityFighters++;
+      else voidFighters++;
+      if(f.kind!=='civ'&&inSafePos(f.x,f.z)) inSafeCount++;
+    }
     return {total:state.fighters.length,active:state.fighters.filter(f=>f.active).length,
-      built:state.built,ships:state.ships.length,cars:state.cars.length,by,
+      built:state.built,ships:state.ships.length,cars:state.cars.length,by,byDistrict,byFaction,
+      cityFighters,voidFighters,civs,voidCities:(window.__voidCities||[]).length,
+      enemiesInSafe:inSafeCount,npcLines:NPC_LINES.total,
       gunsLoaded:state.gunsLoaded.length,rigsLoaded:state.rigsLoaded.length,
-      gunInHand:state.gun,gunReal:!!(playerGun&&playerGun.userData.real),supply,drops:drops.length};
+      gunInHand:state.gun,gunReal:!!(playerGun&&playerGun.userData.real),
+      handName:playerGun?playerGun.userData.handName:null,
+      socketName:playerGun?playerGun.userData.socketName:null,supply,drops:drops.length};
   }
   // SPRINKLED THROUGHOUT (Pope): factions hold turf all over the huge city
   // + every void city; civilians ambient everywhere; only Pink block safe.
@@ -1026,8 +1373,15 @@ export function installPlayableGame(ctx){
 
 
   // ---------- combat: ONE shooting system / damage authority -------------
+  // Feel state: crosshair bloom (spread grows while firing, recovers),
+  // recoil (aim kick + gun kick + body yaw kick; window.__recoil published
+  // for the camera owner), ADS (right-mouse / firing) tightens spread.
+  let bloom=0, gunKick=0, recoilYaw=0, recoilPitch=0, adsHeld=false;
+  let lastGunfireAt=0, lastGunfirePos=null, dryToastAt=0;
+  window.__recoil={pitch:0,yaw:0,bloom:0};
+  const FRIENDLY=new Set(['pink','facets','rig']);
   function killFighter(f,byPlayer){
-    f.alive=false; f.respawnT=14; f.animTimer=0;
+    f.alive=false; f.respawnT=14; f.animTimer=0; f.provoked=0; f.feud=null;
     if(f.group){ setAnim(f,'death',{once:true,force:true});
       if(!f.actions||!f.actions['Death_A']){ f.group.visible=false; f.hideTimer=0; }
       else f.hideTimer=1.4; }
@@ -1036,85 +1390,126 @@ export function installPlayableGame(ctx){
     try{ if(window.__plushieDrop) window.__plushieDrop.killAt({x:f.x,y:f.y,z:f.z},f.faction.css); }catch(e){ logErr('plushieDrop.killAt',e); }
     try{ if(window.__cplDirector&&window.__cplDirector.onKill) window.__cplDirector.onKill(f,byPlayer); }catch(e){ logErr('director.onKill',e); }
     if(byPlayer){
-      state.kills++; state.money+=35; saveProg();
+      state.kills++; state.money+=35; state.heat=Math.min(5,state.heat+1); saveProg();
       showBanner('☠ KILL CONFIRMED  +$35');
-      sfx('cash_register',1); sfx('hit_marker',1,1.3);
-      setTimeout(()=>sfx('soldier_bark',.7),180);
-    }
+      sfx('cash_register',1); mechSound('hit_marker',1);
+      // his crew saw it: revenge cause, nearby same-faction provoked
+      for(const o of state.fighters)
+        if(o.alive&&o.faction.id===f.faction.id&&o.kind!=='civ'&&
+           Math.hypot(o.x-f.x,o.z-f.z)<42){ o.provoked=Math.max(o.provoked,9); o.cause='revenge'; }
+      const witness=state.fighters.find(o=>o.alive&&o.active&&o.faction.id===f.faction.id&&o.kind!=='civ');
+      if(witness&&Math.random()<.7) bark(witness,'kill',3);
+    } else if(Math.random()<.5) bark(f,'kill',2);
   }
   let hitmarkTimer=null;
-  function damageFighter(f,dmg,byPlayer){
-    if(!f.alive) return;
+  function damageFighter(f,dmg,byPlayer,hitPt,crit){
+    if(!f.alive||f.kind==='civ') return false;
+    if(inSafePos(f.x,f.z)) return false; // SAFE: nobody takes damage inside Pink
+    const wasAlive=f.alive;
     f.hp-=dmg;
     if(f.hpBar) f.hpBar.scale.x=Math.max(0,f.hp/K.enemyHp);
-    if(byPlayer){ f.provoked=10;
-      hitmark.style.opacity=1; clearTimeout(hitmarkTimer); hitmarkTimer=setTimeout(()=>hitmark.style.opacity=0,120);
-      sfx('hit_marker',.8);
+    if(byPlayer){ f.provoked=10; f.cause='revenge';
+      hitmark.style.opacity=1; hitmark.style.color=f.hp<=0?'#ff3344':crit?'#ff8c1a':'#fff';
+      hitmark.style.fontSize=f.hp<=0?'40px':'30px';
+      clearTimeout(hitmarkTimer); hitmarkTimer=setTimeout(()=>hitmark.style.opacity=0,130);
+      mechSound('hit_marker',.75);
+      if(hitPt) damageNumber(hitPt,dmg,crit,f.hp<=0);
+      if(f.hp>0&&Math.random()<.45) bark(f,'hurt',3);
     }
-    if(f.hp<=0) killFighter(f,byPlayer);
+    if(f.hp<=0&&wasAlive) killFighter(f,byPlayer);
     else if(f.group&&f.actions&&(f.actions['Hit_A']||f.actions['Hit_B'])){
       setAnim(f,'hit',{once:true,force:true});
       f.animTimer=0.35;
     }
+    return true;
   }
   function currentGun(){ return GUNS.find(g=>g.id===state.gun)||GUNS[0]; }
-  function playerShoot(){
-    if(!state.started||window.__bp&&window.__bp.active) return;
-    // ammo honored: the one gate every pull goes through
-    if(window.__ammoGate){
-      const gate=window.__ammoGate();
-      const btn=document.getElementById('fireBtn');
-      if(btn&&gate.label) btn.textContent=gate.label;
-      if(!gate.ok){ if(gate.dry) showToast('🔫 Dry — buy ammo in your phone gun store',1800);
-        else if(gate.reloaded) showToast('🔄 Reloaded',1100); return; }
+  // opts: {dir, point, targetF, heldRepeat, force} — desktop click/hold
+  // passes point/targetF (shoot where pointed); touch FIRE / X pass none
+  // (camera-forward + auto-aim cone). One authority either way.
+  function playerShoot(opts={}){
+    if(!state.started||window.__bp&&window.__bp.active) return false;
+    const gun=currentGun(), now=performance.now();
+    const rateMs=Math.max(40,gun.rate*(K.fireMs/170));
+    if(!opts.force&&now-lastShotAt<rateMs-9) return false;      // real fire rate
+    if(!gun.auto&&opts.heldRepeat) return false;              // semi: re-click
+    if(now<state.reloadingUntil) return false;
+    const a=ammoOf(gun);
+    if(a.mag<=0){
+      if(a.reserve>0){ startReload(); showToast('🔄 Reloading '+gun.name+'…',1100); }
+      else { mechSound('empty_click',.9);
+        if(now-dryToastAt>2400){ dryToastAt=now;
+          showToast('🔫 DRY — buy ammo in your phone Gun Store, or addAmmo()',2400); } }
+      return false;
     }
-    const gun=currentGun();
-    state.shots++; lastShotAt=performance.now();
-    window.__aiming=1;
-    gunSound(gun,1,0); // layered crack/body/tail, LOUD
-    const dir=new THREE.Vector3(); camera.getWorldDirection(dir);
+    a.mag--; state.shots++; lastShotAt=now; window.__aiming=1;
+    lastGunfireAt=now; lastGunfirePos=player.position.clone();
+    updateFireLabel();
+    if(now-(playerShoot._savedAt||0)>2500){ playerShoot._savedAt=now; saveProg(); }
+    gunSound(gun,1,0); // real mp3 + crack/body/tail, LOUD, limited
     const from=camera.position.clone();
-    const muzzlePos=muzzleWorldOf(playerGun,from.clone().addScaledVector(dir,1.2).add(new THREE.Vector3(0,-.3,0)));
-    muzzleFlash(muzzlePos,dir);
-    // auto-aim assist: closest visible enemy inside cone AND not blocked by a wall
-    let best=null,bestAng=K.autoAim*Math.PI/180,bestDist=90;
-    for(const f of state.fighters){
-      if(!f.alive||f.riding||!f.active||!f.group||f.kind==='civ'||f.kind==='ally') continue;
-      const targetPt=new THREE.Vector3(f.x,f.y+1.25,f.z);
-      const to=targetPt.clone().sub(from);
-      const d=to.length(); if(d>90) continue;
-      const ang=dir.angleTo(to.normalize());
-      if(ang<bestAng&&!lineBlockedByCollider(muzzlePos,targetPt)){
-        bestAng=ang; best=f; bestDist=d;
+    const camDir=new THREE.Vector3(); camera.getWorldDirection(camDir);
+    const muzzlePos=muzzleWorldOf(playerGun,
+      from.clone().addScaledVector(camDir,1.2).add(new THREE.Vector3(0,-.3,0)));
+    // aim direction: explicit desktop point/target beats camera-forward
+    let baseDir=camDir.clone(), best=opts.targetF&&opts.targetF.alive?opts.targetF:null;
+    if(best) baseDir=new THREE.Vector3(best.x,best.y+1.25,best.z).sub(muzzlePos).normalize();
+    else if(opts.point) baseDir=opts.point.clone().sub(muzzlePos).normalize();
+    else if(opts.dir) baseDir=opts.dir.clone().normalize();
+    else { // touch/keyboard: auto-aim assist, closest in cone, wall-checked
+      let bestAng=K.autoAim*Math.PI/180;
+      for(const f of state.fighters){
+        if(!f.alive||f.riding||!f.active||!f.group||f.kind==='civ'||f.kind==='ally') continue;
+        if(inSafePos(f.x,f.z)) continue;
+        const targetPt=new THREE.Vector3(f.x,f.y+1.25,f.z);
+        const to=targetPt.clone().sub(from), d=to.length(); if(d>95) continue;
+        const ang=camDir.angleTo(to.normalize());
+        if(ang<bestAng&&!lineBlockedByCollider(muzzlePos,targetPt)){
+          bestAng=ang; best=f; }
       }
+      if(best) baseDir=new THREE.Vector3(best.x,best.y+1.25,best.z).sub(muzzlePos).normalize();
     }
-    const dmg=gun.dmg*(K.damage/34);
+    muzzleFlash(muzzlePos,baseDir,gun.cls); // flash+light+smoke+brass AT GUN TIP
+    // recoil + bloom: aim climbs, crosshair opens, gun kicks in hand
+    const ads=adsHeld||!!opts.point||!!opts.targetF;
+    bloom=Math.min(1,bloom+(gun.cls==='shotgun'||gun.cls==='sniper'||gun.cls==='rpg'?.34:
+      gun.cls==='smg'||gun.cls==='lmg'?.09:.15)*(ads?.55:1));
+    recoilPitch=Math.min(.09,recoilPitch+.011*gun.kick);
+    recoilYaw+=(Math.random()-.5)*.012*gun.kick;
+    gunKick=Math.min(1,gunKick+.55*gun.kick);
+    window.__recoil={pitch:recoilPitch,yaw:recoilYaw,bloom};
+    const dmgBase=gun.dmg*(K.damage/34);
+    const spreadEff=gun.spread*(ads?.45:.8)*(1+bloom*5)+bloom*.016;
+    const right=new THREE.Vector3().crossVectors(baseDir,new THREE.Vector3(0,1,0)).normalize();
+    const up=new THREE.Vector3().crossVectors(right,baseDir).normalize();
     if(gun.boom){
-      const rawEnd=best?new THREE.Vector3(best.x,best.y+1,best.z):from.clone().addScaledVector(dir,60);
+      const rawEnd=best?new THREE.Vector3(best.x,best.y+1,best.z)
+        :muzzlePos.clone().addScaledVector(baseDir,70);
       const wallHit=lineBlockedByCollider(muzzlePos,rawEnd);
       const end=wallHit||rawEnd;
       tracer(muzzlePos,end,0xffaa33);
       explosionFX(end,gun.boom);
       sfx('explosion',1,.9);
       for(const f of state.fighters){
-        if(!f.alive||f.kind==='civ'||f.kind==='ally') continue;
+        if(!f.alive||f.kind==='civ'||f.kind==='ally'||inSafePos(f.x,f.z)) continue;
         const d=Math.hypot(f.x-end.x,f.z-end.z);
-        if(d<gun.boom) damageFighter(f,dmg*(1-d/(gun.boom*1.6)),true);
+        if(d<gun.boom) damageFighter(f,dmgBase*(1-d/(gun.boom*1.6)),true,
+          new THREE.Vector3(f.x,f.y+1.4,f.z),false);
       }
-      return;
+      return true;
     }
-    let hits=0;
+    let hits=0,totalDmg=0;
     for(let p=0;p<gun.pellets;p++){
-      const spread=gun.pellets>1?.055:.004;
-      const aimDir=best?new THREE.Vector3(best.x,best.y+1.25,best.z).sub(muzzlePos).normalize():dir.clone();
-      aimDir.x+=(Math.random()-.5)*spread*2; aimDir.y+=(Math.random()-.5)*spread*2; aimDir.z+=(Math.random()-.5)*spread*2;
-      aimDir.normalize();
-      const rawEnd=muzzlePos.clone().addScaledVector(aimDir,90);
+      const aimDir=baseDir.clone()
+        .addScaledVector(right,(Math.random()-.5)*2*spreadEff)
+        .addScaledVector(up,(Math.random()-.5)*2*spreadEff).normalize();
+      const rawEnd=muzzlePos.clone().addScaledVector(aimDir,110);
       const wallHit=lineBlockedByCollider(muzzlePos,rawEnd);
-      const maxD=wallHit?muzzlePos.distanceTo(wallHit):90;
-      let hitF=null, hitDist=maxD, hitPt=wallHit||rawEnd;
+      const maxD=wallHit?muzzlePos.distanceTo(wallHit):110;
+      let hitF=null,hitDist=maxD,hitPt=wallHit||rawEnd;
       for(const f of state.fighters){
-        if(!f.alive||f.riding||!f.active||!f.group||f.kind==='civ'||f.kind==='ally') continue;
+        if(!f.alive||f.riding||!f.active||!f.group||f.kind==='civ') continue;
+        if(inSafePos(f.x,f.z)) continue; // cannot shoot into the safe block
         const center=new THREE.Vector3(f.x,f.y+1.15,f.z);
         const rel=center.clone().sub(muzzlePos);
         const proj=rel.dot(aimDir);
@@ -1126,29 +1521,42 @@ export function installPlayableGame(ctx){
           hitPt=muzzlePos.clone().addScaledVector(aimDir,proj);
         }
       }
-      tracer(muzzlePos,hitPt,0xffdd55);
+      tracer(muzzlePos,hitPt,0xffdd55); // tracer FROM THE MUZZLE TIP
       if(hitF){
         hits++;
-        spawnSparks(hitPt,0xffcc55,6,2.6);
-        damageFighter(hitF,dmg,true);
-      } else {
-        spawnSparks(hitPt,0xffe9a8,3,1.8);
-      }
+        const crit=hitPt.y>hitF.y+1.52; // headshot band
+        let dmg=dmgBase*(crit?1.8:1);
+        dmg*=gun.cls==='shotgun'?Math.max(.22,1-hitDist/48)
+          :hitDist<20?1:Math.max(.45,1-(hitDist-20)/150); // range falloff
+        totalDmg+=dmg;
+        spawnSparks(hitPt,crit?0xff8c1a:0xffcc55,6,2.6);
+        damageFighter(hitF,dmg,true,hitPt,crit);
+      } else spawnSparks(hitPt,0xffe9a8,3,1.8);
     }
-    if(hits>0&&best&&best.alive) showToast('💥 Hit '+best.faction.name+' ×'+hits+' · HP '+Math.max(0,Math.round(best.hp)),1200);
+    // gunfire provokes the victim's nearby crew + scares civilians
+    if(best&&best.alive) for(const o of state.fighters)
+      if(o.alive&&o.faction.id===best.faction.id&&o.kind!=='civ'&&
+         Math.hypot(o.x-best.x,o.z-best.z)<36) o.provoked=Math.max(o.provoked,7);
+    return true;
   }
   let firing=null;
   const stopFiring=()=>{ clearInterval(firing); firing=null; window.__aiming=0; };
+  function startHoldFire(getOpts){
+    stopFiring();
+    let first=true;
+    const pull=()=>{ playerShoot({...getOpts(),heldRepeat:!first}); first=false; };
+    pull();
+    firing=setInterval(pull,Math.max(40,currentGun().rate*(K.fireMs/170)));
+  }
   function bindFireButton(){
     const btn=document.getElementById('fireBtn');
     if(!btn||btn.dataset.pgBound) return false;
     btn.dataset.pgBound='1';
     btn.addEventListener('pointerdown',e=>{
       e.preventDefault(); e.stopPropagation();
-      playerShoot();
-      clearInterval(firing);
-      firing=setInterval(playerShoot,Math.max(40,currentGun().rate*(K.fireMs/170)));
+      startHoldFire(()=>({}));
     });
+    updateFireLabel();
     return true;
   }
   if(!bindFireButton()){
@@ -1160,12 +1568,14 @@ export function installPlayableGame(ctx){
   addEventListener('keydown',e=>{ if(e.code==='KeyX'&&!e.repeat) playerShoot(); });
 
   function hurtPlayer(dmg){
+    if(inSafe()) return; // SAFE: no damage inside the Pink block, period
     state.health-=dmg;
     hurt.style.opacity=1; setTimeout(()=>hurt.style.opacity=0,260);
     if(state.health<=0){
-      state.health=100; state.money=Math.max(0,state.money-60);
-      player.position.set(SPAWN[0],SPAWN[1],SPAWN[2]);
-      state.fighters.forEach(f=>f.provoked=0);
+      state.health=100; state.money=Math.max(0,state.money-60); state.heat=0;
+      player.position.set(SPAWN[0],SPAWN[1],SPAWN[2]); // wake outside city, un-aggroed
+      state.fighters.forEach(f=>{ f.provoked=0; f.feud=null; });
+      moveTarget=null; attackTarget=null;
       showBanner('🏠 YOU WENT DOWN — woke up outside the city (-$60)','#ff77cc');
       explosionFX(player.position.clone(),3);
       sfx('explosion',.8,.8);
@@ -1224,8 +1634,8 @@ export function installPlayableGame(ctx){
   window.__spawnRig=spawnRig;
 
   // ---------- per-frame: body, AI, fx, drops ------------------------------
-  const inSafe=()=>Math.abs(player.position.x)<16&&player.position.z>-38&&player.position.z<20;
-  let last=performance.now(), facingSmooth=0;
+  // inSafe()/inSafePos() defined with SAFE rect above (one authority)
+  let last=performance.now(), facingSmooth=0, playerAimAmt=0;
   function angleLerp(a,b,t){
     let d=(b-a)%(Math.PI*2);
     if(d>Math.PI)d-=Math.PI*2; if(d<-Math.PI)d+=Math.PI*2;
@@ -1236,12 +1646,19 @@ export function installPlayableGame(ctx){
     const dx=player.position.x-lastPos.x, dz=player.position.z-lastPos.z;
     const speed=Math.hypot(dx,dz)/Math.max(dt,.001);
     lastPos.copy(player.position);
-    const aiming=performance.now()-lastShotAt<900||window.__aiming;
+    const aiming=performance.now()-lastShotAt<900||window.__aiming||adsHeld||!!attackTarget;
     window.__shoulder=aiming?1:0;
+    playerAimAmt+=((aiming?1:0)-playerAimAmt)*Math.min(1,dt*9);
     let targetFacing=facingSmooth;
     if(aiming){
-      const dir=new THREE.Vector3(); camera.getWorldDirection(dir);
-      targetFacing=Math.atan2(dir.x,dir.z);
+      if(attackTarget&&attackTarget.alive)
+        targetFacing=Math.atan2(attackTarget.x-player.position.x,
+          attackTarget.z-player.position.z)+recoilYaw;
+      else if(desktopAimPoint)
+        targetFacing=Math.atan2(desktopAimPoint.x-player.position.x,
+          desktopAimPoint.z-player.position.z)+recoilYaw;
+      else { const dir=new THREE.Vector3(); camera.getWorldDirection(dir);
+        targetFacing=Math.atan2(dir.x,dir.z)+recoilYaw; }
     } else if(Math.hypot(dx,dz)>.004) targetFacing=Math.atan2(dx,dz);
     facingSmooth=angleLerp(facingSmooth,targetFacing,dt*10);
     facing=facingSmooth;
@@ -1252,6 +1669,8 @@ export function installPlayableGame(ctx){
       g.rotation.y=facingSmooth;
       g.rotation.z=speed>.4?Math.sin(now/140)*.045:0;
       g.rotation.x=aiming?-.06:(speed>10?.1:speed>.4?.04:0);
+      if(playerGun){ playerGun.position.set(0,gunKick*.035,-gunKick*.09);
+        playerGun.rotation.x=-gunKick*.55; }
       player.visible=false;
       return;
     }
@@ -1278,13 +1697,33 @@ export function installPlayableGame(ctx){
     else setAnim(playerAnim,'idle');
     if(playerAnim.currentAction&&speed>.5&&!airborne)
       playerAnim.currentAction.timeScale=speed>10?1.9:Math.max(.7,speed/7);
-    aimPose(w.m,aiming?1:0);
+    aimPose(w.m,playerAimAmt);
+    if(playerGun){ // gun kick + reload dip, in the hand
+      const reloading=performance.now()<state.reloadingUntil;
+      playerGun.position.set(0,gunKick*.035-(reloading?.09:0),-gunKick*.09);
+      playerGun.rotation.x=-gunKick*.55-(reloading?.7:0);
+    }
     if(!playerGun||!playerGun.userData.real) attachPlayerGun();
   }
   function frame(now){
     requestAnimationFrame(frame);
     const dt=Math.min((now-last)/1000,.05); last=now;
     if(window.__bp&&window.__bp.active) return;
+    // shooting-feel recovery: bloom opens fast, settles ~0.45s after fire
+    bloom=Math.max(0,bloom-dt*(window.__aiming?1.1:2.4));
+    recoilPitch*=Math.pow(.001,dt*2.2); recoilYaw*=Math.pow(.001,dt*2.2);
+    gunKick*=Math.pow(.0001,dt*3.2);
+    window.__recoil={pitch:recoilPitch,yaw:recoilYaw,bloom};
+    finishReloadIfDue(now);
+    { const g=currentGun(),a=ammoOf(g); // auto-reload on empty
+      if(state.started&&a.mag<=0&&a.reserve>0&&now-lastShotAt>320) startReload(); }
+    state.heat=Math.max(0,state.heat-dt*.02);
+    safeBadge.style.opacity=state.started&&inSafe()?1:0;
+    window.__safeZone=inSafe();
+    { const hot=!!(attackTarget&&attackTarget.alive);
+      if(desktopMouse.inside) setCrosshair(desktopMouse.x,desktopMouse.y,6+bloom*36,hot);
+      else setCrosshair(innerWidth/2,innerHeight/2,6+bloom*36,hot); }
+    clickMoveTick(dt,now);
     fxTick(dt,now);
     dropsTick(dt,now);
     playerBodyTick(dt,now);
@@ -1326,12 +1765,18 @@ export function installPlayableGame(ctx){
         f.group.children.forEach(ch=>{ if(ch.userData.hpPlane)
           ch.rotation.y=Math.atan2(camera.position.x-f.x,camera.position.z-f.z)-f.group.rotation.y; });
       }
+      // ---- who fights whom, and WHY (not instant player aggro) ----
+      // Friendly (Pink/Facets/showcase): never aggro unless shot.
+      // Police: only provoked or player heat (kills) up. Hostile crews:
+      // provoked, or player deep in their turf (<24). Everyone else:
+      // faction-vs-faction over f.cause (turf/money/robbery/revenge).
+      // SAFE: player inside Pink = untargetable; targets inside Pink =
+      // untargetable; enemies never enter the rect (movement clamp below).
       let tx=null,tz=null,targetF=null,wantPlayer=false;
       if(f.kind==='ally'){
-        // Allied crew: follow player and engage nearest hostile within 32m
         let bd=32;
         for(const o of state.fighters){
-          if(o===f||!o.alive||o.riding||!o.active||!o.group||o.kind==='civ'||o.kind==='ally'||o.faction.id==='pink') continue;
+          if(o===f||!o.alive||o.riding||!o.active||!o.group||o.kind==='civ'||o.kind==='ally'||o.faction.id==='pink'||inSafePos(o.x,o.z)) continue;
           const d=Math.hypot(o.x-f.x,o.z-f.z);
           if(d<bd){ bd=d; targetF=o; }
         }
@@ -1339,60 +1784,355 @@ export function installPlayableGame(ctx){
         else if(dP>6){ tx=p.x+Math.cos(f.phase)*3.5; tz=p.z+Math.sin(f.phase)*3.5; }
         else { tx=f.x; tz=f.z; }
       }
-      else if(state.started&&f.kind!=='civ'&&!inSafe()&&dP<44&&(f.provoked>0||dP<38)){ wantPlayer=true; tx=p.x; tz=p.z; }
-      else if(f.kind!=='civ'){
-        let bd=1e9;
-        for(const o of state.fighters){
-          if(o===f||!o.alive||o.riding||!o.active||!o.group||o.kind==='civ'||o.faction.id===f.faction.id) continue;
-          const d=Math.hypot(o.x-f.x,o.z-f.z);
-          if(d<bd){ bd=d; targetF=o; }
+      const playerSafe=inSafe();
+      const following=f.followerUntil>now;
+      if(f.kind!=='civ'&&f.kind!=='ally'&&state.started&&!playerSafe&&!following){
+        const hostile=!FRIENDLY.has(f.faction.id)&&f.faction.id!=='police';
+        if(f.provoked>0&&dP<52) wantPlayer=true;
+        else if(f.faction.id==='police'&&state.heat>0.6&&dP<42) wantPlayer=true;
+        else if(hostile&&dP<24) wantPlayer=true; // standing on their turf
+        if(wantPlayer){ tx=p.x; tz=p.z; }
+      }
+      if(!wantPlayer&&f.kind!=='civ'&&f.kind!=='ally'){
+        if(f.feud&&f.feud.alive&&!f.feud.riding&&
+           Math.hypot(f.feud.x-f.x,f.feud.z-f.z)<75&&!inSafePos(f.feud.x,f.feud.z))
+          targetF=f.feud;
+        else {
+          let bd=following?46:36; // rivals only engage close — no world war
+          for(const o of state.fighters){
+            if(o===f||!o.alive||o.riding||!o.active||!o.group||o.kind==='civ') continue;
+            if(o.faction.id===f.faction.id||inSafePos(o.x,o.z)) continue;
+            if(following&&FRIENDLY.has(o.faction.id)&&o.provoked<=0) continue;
+            const d=Math.hypot(o.x-f.x,o.z-f.z);
+            if(d<bd){ bd=d; targetF=o; }
+          }
         }
-        if(targetF&&bd<60){ tx=targetF.x; tz=targetF.z; }
+        if(targetF){ tx=targetF.x; tz=targetF.z;
+          // fight-start cause label, throttled, only if player can hear it
+          if(dP<70&&now-f._fightToastAt>26000&&Math.hypot(tx-f.x,tz-f.z)<34){
+            f._fightToastAt=now;
+            showToast('⚔️ '+f.faction.name+' vs '+targetF.faction.name+' — '+
+              f.cause+' fight in '+f.district,3400);
+            bark(f,'combat',2);
+          }
+        }
       }
       f.provoked=Math.max(0,f.provoked-dt);
-      if(tx===null){
+      // flee: hurt fighters + civilians near gunfire run for safety
+      const gunfireNear=lastGunfirePos&&now-lastGunfireAt<2600&&
+        Math.hypot(lastGunfirePos.x-f.x,lastGunfirePos.z-f.z)<26;
+      const fleeing=(f.kind==='civ'&&gunfireNear&&!inSafePos(f.x,f.z))||
+        (f.kind!=='civ'&&f.faction.id!=='police'&&f.hp<K.enemyHp*.26&&
+         (wantPlayer||targetF)&&f.fleeUntil>now);
+      if(f.kind!=='civ'&&f.hp<K.enemyHp*.26&&f.fleeUntil<=now&&Math.random()<dt*.25){
+        f.fleeUntil=now+5200; if(dP<40) bark(f,'flee',3);
+      }
+      if(fleeing){
+        const away=wantPlayer?p:(targetF||p);
+        tx=f.x+(f.x-away.x)*2; tz=f.z+(f.z-away.z)*2;
+        if(f.kind==='civ'&&Math.random()<dt*.3) bark(f,'flee',2);
+      } else if(following){
+        const a=f.phase, gx=p.x+Math.sin(a)*3.2, gz=p.z+Math.cos(a)*3.2;
+        if(!targetF){ tx=gx; tz=gz; }
+      } else if(tx===null){
         tx=f.home[0]+Math.sin(now/2400+f.phase)*3; tz=f.home[2]+Math.cos(now/2900+f.phase)*3;
       }
       const dx=tx-f.x,dz=tz-f.z,d=Math.hypot(dx,dz);
       const targetRot=Math.atan2(dx,dz);
       f.group.rotation.y=angleLerp(f.group.rotation.y,targetRot,dt*7);
       let moving=false;
-      if(d>11){ const sp=3.4*dt; f.x+=dx/d*sp; f.z+=dz/d*sp; moving=true; }
+      const stopD=fleeing?0:(wantPlayer||targetF)?11:1.2;
+      if(d>stopD){
+        const sp=(fleeing?5.6:following?6.4:3.4)*dt;
+        let nx=f.x+dx/d*sp, nz=f.z+dz/d*sp;
+        // SAFE clamp: enemies never enter Pink (slide along the edge)
+        if(f.kind!=='civ'&&f.district!=='Rig showcase'&&inSafePos(nx,nz)&&!inSafePos(f.x,f.z)){
+          if(!inSafePos(nx,f.z)) nz=f.z;
+          else if(!inSafePos(f.x,nz)) nx=f.x;
+          else { nx=f.x; nz=f.z; }
+        }
+        moving=Math.hypot(nx-f.x,nz-f.z)>.001;
+        f.x=nx; f.z=nz;
+      }
       f.group.position.set(f.x,f.y,f.z);
+      // ambient barks by situation (market/safe/idle/recruit), earshot only
+      f.barkT-=dt;
+      if(f.barkT<=0){ f.barkT=9+Math.random()*26;
+        if(state.started&&dP<38&&!wantPlayer&&!targetF&&Math.random()<.55){
+          const sit=inSafePos(f.x,f.z)||playerSafe?'safe'
+            :f.district==='Market Row'?'market'
+            :(f.kind!=='civ'&&FRIENDLY.has(f.faction.id)&&dP<14)?'recruit':'idle';
+          bark(f,sit,1);
+        }
+      }
       // animation states: walk / aim / shoot / idle from real clips
-      const inCombat=f.kind!=='civ'&&d<34&&(wantPlayer||targetF);
+      const inCombat=f.kind!=='civ'&&!fleeing&&d<36&&(wantPlayer||targetF);
+      f.aimAmt+=((inCombat?1:0)-f.aimAmt)*Math.min(1,dt*8);
       if(f.animState!=='hit'){
         if(inCombat&&!moving) setAnim(f,'aim');
-        else if(moving) setAnim(f,d>26?'run':'walk');
+        else if(moving) setAnim(f,(fleeing||d>26)?'run':'walk');
         else setAnim(f,'idle');
       }
-      if(f.kind!=='civ'&&!f.rigReal&&f.bodyObj) aimPose(f.bodyObj,inCombat?1:0);
+      if(f.kind!=='civ'&&!f.rigReal&&f.bodyObj) aimPose(f.bodyObj,f.aimAmt);
+      if(f.gunWrap){ f.gunKick*=Math.pow(.0001,dt*3.2);
+        f.gunWrap.position.set(0,f.gunKick*.03,-f.gunKick*.08);
+        f.gunWrap.rotation.x=-f.gunKick*.5; }
       f.fireT-=dt*K.aggression;
       const range=wantPlayer?34:30;
-      if(f.kind!=='civ'&&f.fireT<=0&&d<range&&(wantPlayer||targetF)){
-        const ty=wantPlayer?p.y+.4:(targetF?targetF.y+1.25:1.25);
-        const mz=muzzleWorldOf(f.gunWrap,new THREE.Vector3(f.x,f.y+1.3,f.z));
-        const aimEnd=new THREE.Vector3(tx+(Math.random()-.5),ty,tz+(Math.random()-.5));
-        const wallBlock=lineBlockedByCollider(mz,aimEnd);
-        f.fireT=.9+Math.random()*.9;
-        setAnim(f,'shoot',{once:true,force:true});
-        f.animTimer=0.42;
-        const fwd=new THREE.Vector3(Math.sin(f.group.rotation.y),0,Math.cos(f.group.rotation.y));
-        muzzleFlash(mz,fwd);
-        const finalEnd=wallBlock||aimEnd;
-        tracer(mz,finalEnd,f.faction.color);
-        spawnSparks(finalEnd,f.faction.color,4,2.2);
-        const fgun=GUNS.find(g=>g.id===f.gunId)||GUNS[0];
-        if(dP<85) gunSound(fgun,.75,dP);
-        if(!wallBlock){
-          const hitProb=Math.max(0.12,Math.min(0.6,0.62-d*0.012));
-          if(wantPlayer){ if(Math.random()<hitProb) hurtPlayer(K.enemyDmg); }
-          else if(targetF&&Math.random()<hitProb) damageFighter(targetF,11,false);
+      if(f.kind!=='civ'&&!fleeing&&f.fireT<=0&&d<range&&(wantPlayer||targetF)){
+        if(wantPlayer&&playerSafe){ f.fireT=.6; } // SAFE: hold fire, always
+        else if(targetF&&inSafePos(targetF.x,targetF.z)){ f.fireT=.6; }
+        else {
+          const ty=wantPlayer?p.y+.4:(targetF?targetF.y+1.25:1.25);
+          const mz=muzzleWorldOf(f.gunWrap,new THREE.Vector3(f.x,f.y+1.3,f.z));
+          const aimEnd=new THREE.Vector3(tx+(Math.random()-.5)*1.4,ty,tz+(Math.random()-.5)*1.4);
+          const wallBlock=lineBlockedByCollider(mz,aimEnd);
+          f.fireT=.9+Math.random()*.9;
+          setAnim(f,'shoot',{once:true,force:true});
+          f.animTimer=0.42; f.gunKick=Math.min(1,f.gunKick+.6);
+          const fwd=new THREE.Vector3(Math.sin(f.group.rotation.y),0,Math.cos(f.group.rotation.y));
+          const fgun=GUNS.find(g=>g.id===f.gunId)||GUNS[0];
+          muzzleFlash(mz,fwd,fgun.cls);
+          tracer(mz,wallBlock||aimEnd,f.faction.color);
+          spawnSparks(wallBlock||aimEnd,f.faction.color,4,2.2);
+          if(dP<95){ gunSound(fgun,.8,dP); // distance falloff + darkening
+            lastGunfireAt=now; lastGunfirePos=new THREE.Vector3(f.x,f.y,f.z); }
+          if(Math.random()<.16) bark(f,'combat',2);
+          if(!wallBlock){
+            const hitProb=Math.max(0.1,Math.min(0.55,0.58-d*0.012));
+            if(wantPlayer){ if(Math.random()<hitProb) hurtPlayer(K.enemyDmg); }
+            else if(targetF&&Math.random()<hitProb){
+              damageFighter(targetF,11,false);
+              if(targetF.alive&&Math.random()<.3) bark(targetF,'hurt',2);
+              if(targetF.alive){ targetF.feud=f; targetF.cause=f.cause; }
+            }
+          }
         }
       }
     }
   }
   requestAnimationFrame(frame);
+
+
+  // ---------- DESKTOP: mouse point-and-click + keys (Pope Dec 31) -------
+  // Click ground = walk there. Click enemy = attack (walk into range,
+  // then shoot). Hold on ground >350ms = fire toward the pointed spot.
+  // Drag (>7px fast) = drag-look (index owns yaw/pitch) — click cancels.
+  // Crosshair follows mouse; right-hold = ADS. WASD/arrows cancel
+  // click-move (index movement untouched: WASD/Shift-run/Space-jump and
+  // scroll zoom are EXACTLY as Pope graded them — not modified here).
+  // Touch pointers are ignored completely: joystick/FIRE/phone untouched.
+  // Clicks on UI/phone/buttons never reach here (canvas-target only).
+  let moveTarget=null, attackTarget=null, desktopAimPoint=null;
+  const desktopMouse={x:innerWidth/2,y:innerHeight/2,inside:false};
+  const moveMarker=new THREE.Mesh(new THREE.TorusGeometry(.7,.06,8,28),
+    new THREE.MeshBasicMaterial({color:0x00ffcc,transparent:true,opacity:0}));
+  moveMarker.rotation.x=Math.PI/2; moveMarker.visible=false; root.add(moveMarker);
+  let moveMarkerUntil=0, stuckT=0, lastMovePos=null;
+  function setMoveTarget(pt){
+    moveTarget={x:pt.x,z:pt.z}; stuckT=0; lastMovePos=player.position.clone();
+    moveMarker.position.set(pt.x,Math.max(.12,player.position.y-.78),pt.z);
+    moveMarker.visible=true; moveMarkerUntil=performance.now()+2600;
+  }
+  function clickMoveTick(dt,now){
+    if(moveMarker.visible){
+      moveMarker.material.opacity=Math.max(0,Math.min(.95,(moveMarkerUntil-now)/900));
+      const sc=1+Math.sin(now/160)*.12; moveMarker.scale.set(sc,sc,sc);
+      if(now>moveMarkerUntil) moveMarker.visible=false;
+    }
+    // attack target: close to shooting range, then hold position
+    if(attackTarget){
+      if(!attackTarget.alive||attackTarget.riding) attackTarget=null;
+      else {
+        const d=Math.hypot(attackTarget.x-player.position.x,attackTarget.z-player.position.z);
+        if(d>27) moveTarget={x:attackTarget.x,z:attackTarget.z};
+        else if(moveTarget&&Math.hypot(moveTarget.x-attackTarget.x,moveTarget.z-attackTarget.z)<3)
+          moveTarget=null;
+      }
+    }
+    if(!moveTarget||!state.started) return;
+    const dx=moveTarget.x-player.position.x, dz=moveTarget.z-player.position.z;
+    const d=Math.hypot(dx,dz);
+    if(d<1.15){ moveTarget=null; return; }
+    const run=keysDown.ShiftLeft||keysDown.ShiftRight;
+    const sp=(run?16:8)*(K.speed||1)*dt;
+    player.position.x+=dx/d*Math.min(sp,d);
+    player.position.z+=dz/d*Math.min(sp,d);
+    player.position.x=Math.max(-4500,Math.min(4500,player.position.x));
+    player.position.z=Math.max(-4500,Math.min(4500,player.position.z));
+    // same collider footprint push-out index applies to WASD movement
+    if(player.position.y<5.9&&Array.isArray(window.__colliders))
+      for(const b of window.__colliders){
+        const hw=(b.w||4)/2+.7, hd=(b.d||4)/2+.7;
+        const cx=player.position.x-b.x, cz=player.position.z-b.z;
+        if(Math.abs(cx)<hw&&Math.abs(cz)<hd){
+          const px=hw-Math.abs(cx), pz=hd-Math.abs(cz);
+          if(px<pz) player.position.x+=cx>=0?px:-px;
+          else player.position.z+=cz>=0?pz:-pz;
+        }
+      }
+    // stuck on a wall: give up quietly instead of grinding forever
+    if(lastMovePos&&player.position.distanceTo(lastMovePos)<dt*1.2){
+      stuckT+=dt; if(stuckT>.7){ moveTarget=null; stuckT=0; }
+    } else stuckT=0;
+    lastMovePos=player.position.clone();
+  }
+  const keysDown={};
+  const raycaster=new THREE.Raycaster();
+  function pointerRay(e){
+    const ndc=new THREE.Vector2((e.clientX/innerWidth)*2-1,-(e.clientY/innerHeight)*2+1);
+    raycaster.setFromCamera(ndc,camera);
+    return raycaster.ray;
+  }
+  function pickEnemy(e){
+    // screen-space pick: nearest active fighter within 46px of the click
+    let bestF=null,bestPx=46;
+    const v=new THREE.Vector3();
+    for(const f of state.fighters){
+      if(!f.alive||f.riding||!f.active||!f.group||f.kind==='civ') continue;
+      if(inSafePos(f.x,f.z)) continue;
+      if(Math.hypot(f.x-player.position.x,f.z-player.position.z)>130) continue;
+      v.set(f.x,f.y+1.2,f.z).project(camera);
+      if(v.z>1) continue;
+      const px=Math.hypot((v.x*.5+.5)*innerWidth-e.clientX,(-v.y*.5+.5)*innerHeight-e.clientY);
+      if(px<bestPx){ bestPx=px; bestF=f; }
+    }
+    return bestF;
+  }
+  function groundPoint(e){
+    const ray=pointerRay(e);
+    const planeY=player.position.y-.9; // ground under the player (city/void)
+    if(Math.abs(ray.direction.y)<1e-4) return null;
+    const t=(planeY-ray.origin.y)/ray.direction.y;
+    if(t<0||t>600) return null;
+    return ray.origin.clone().addScaledVector(ray.direction,t);
+  }
+  const isUIEvent=e=>{ const t=e.target;
+    return !t||t!==renderer.domElement||
+      (t.closest&&t.closest('button,#pce-phone,input,select,textarea,a')); };
+  let mouseDown=null, holdFireTimer=null;
+  renderer.domElement.addEventListener('contextmenu',e=>e.preventDefault());
+  addEventListener('pointermove',e=>{
+    if(e.pointerType==='touch') return;
+    desktopMouse.x=e.clientX; desktopMouse.y=e.clientY;
+    desktopMouse.inside=!isUIEvent(e); // crosshair hides over phone/UI
+    if(mouseDown&&!mouseDown.dragging&&
+       Math.hypot(e.clientX-mouseDown.x,e.clientY-mouseDown.y)>7&&
+       performance.now()-mouseDown.at<300){
+      mouseDown.dragging=true; // drag-look: index rotates camera, click dies
+      clearTimeout(holdFireTimer); stopFiring();
+      if(mouseDown.wasGround) moveTarget=null;
+    }
+    if(mouseDown&&mouseDown.firingGround){
+      const pt=groundPoint(e); if(pt) desktopAimPoint=pt;
+    }
+  });
+  renderer.domElement.addEventListener('pointerdown',e=>{
+    if(e.pointerType==='touch'||!state.started||isUIEvent(e)) return;
+    if(pickUI.style.display!=='none') return;
+    if(e.button===2){ adsHeld=true; return; }        // right-hold = ADS
+    if(e.button!==0) return;
+    unlockAudio();
+    const enemy=pickEnemy(e);
+    const pt=enemy?null:groundPoint(e);
+    mouseDown={x:e.clientX,y:e.clientY,at:performance.now(),dragging:false,
+      enemy,point:pt,wasGround:!!pt,firingGround:false};
+    if(enemy){ // click enemy = attack now, hold = keep shooting him
+      attackTarget=enemy; desktopAimPoint=new THREE.Vector3(enemy.x,enemy.y+1.25,enemy.z);
+      startHoldFire(()=>({targetF:attackTarget}));
+    } else if(pt){ // click ground = walk there; HOLD = fire at the spot
+      attackTarget=null; setMoveTarget(pt); desktopAimPoint=pt;
+      holdFireTimer=setTimeout(()=>{
+        if(mouseDown&&!mouseDown.dragging){
+          mouseDown.firingGround=true; moveTarget=null; // hold = shoot, not walk
+          startHoldFire(()=>({point:desktopAimPoint}));
+        }
+      },350);
+    }
+  });
+  addEventListener('pointerup',e=>{
+    if(e.pointerType==='touch') return;
+    if(e.button===2){ adsHeld=false; return; }
+    if(e.button!==0) return;
+    clearTimeout(holdFireTimer);
+    if(mouseDown&&mouseDown.enemy&&!mouseDown.dragging) stopFiring();
+    if(mouseDown&&mouseDown.firingGround) stopFiring();
+    mouseDown=null;
+  });
+  addEventListener('pointercancel',()=>{ adsHeld=false; mouseDown=null; });
+  document.addEventListener('mouseleave',()=>{ desktopMouse.inside=false; });
+  function interact(){
+    if(!state.started) return;
+    let bestF=null,bd=5;
+    for(const f of state.fighters){
+      if(!f.alive||f.riding||!f.active) continue;
+      const d=Math.hypot(f.x-player.position.x,f.z-player.position.z);
+      if(d<bd){ bd=d; bestF=f; }
+    }
+    if(!bestF){ showToast('👋 Nobody close — walk up to somebody and press E',1800); return; }
+    if(bestF.kind!=='civ'&&FRIENDLY.has(bestF.faction.id)){
+      bestF.followerUntil=performance.now()+90000; bestF.provoked=0;
+      bark(bestF,'recruit',3);
+      showToast('🤝 '+bestF.faction.name+' rides with you for 90s — they shoot your enemies',3000);
+    } else if(bestF.kind==='civ'){
+      bark(bestF,bestF.district==='Market Row'?'market':inSafe()?'safe':'idle',3);
+    } else {
+      bark(bestF,'combat',3);
+      showToast('⚠️ '+bestF.faction.name+' — '+bestF.cause+' in '+bestF.district+
+        '. Friendly crews (Pink/Facets) can be recruited with E.',3000);
+    }
+  }
+  addEventListener('keydown',e=>{
+    keysDown[e.code]=true;
+    if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+    if(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))
+      moveTarget=null; // WASD/arrows cancel click-to-move (index moves you)
+    if(e.repeat) return;
+    if(e.code==='KeyR'){ if(startReload()) showToast('🔄 Reloading…',900);
+      else if(ammoOf(currentGun()).reserve<=0) showToast('🔫 No reserve ammo — buy in phone Gun Store',2000); }
+    else if(e.code==='KeyE') interact();
+    else if(e.code==='Escape'){
+      const phone=document.getElementById('pce-phone');
+      if(phone) phone.classList.remove('pce-open');
+      moveTarget=null; attackTarget=null; adsHeld=false; stopFiring();
+    }
+    else if(/^Digit[1-9]$/.test(e.code)){
+      const owned=GUNS.filter(g=>state.owned.includes(g.id));
+      const g=owned[+e.code.slice(5)-1];
+      if(g) equipGun(g.id);
+      else showToast('🔫 No gun in slot '+e.code.slice(5)+' — owned: '+
+        owned.map(x=>x.name).join(', '),2200);
+    }
+  });
+  addEventListener('keyup',e=>{ keysDown[e.code]=false; });
+  // periodic faction feud: a cause-labeled fight starts somewhere near-ish
+  setInterval(()=>{
+    if(!state.started||document.hidden) return;
+    const cands=state.fighters.filter(f=>f.alive&&f.active&&f.kind!=='civ'&&
+      !FRIENDLY.has(f.faction.id)&&f.faction.id!=='police'&&!inSafePos(f.x,f.z));
+    if(cands.length<2) return;
+    const a=cands[Math.floor(Math.random()*cands.length)];
+    let rival=null,bd=70;
+    for(const o of cands){ if(o===a||o.faction.id===a.faction.id) continue;
+      const d=Math.hypot(o.x-a.x,o.z-a.z); if(d<bd){ bd=d; rival=o; } }
+    if(!rival) return;
+    a.cause=CAUSES[Math.floor(Math.random()*CAUSES.length)];
+    a.feud=rival; rival.feud=a; rival.cause=a.cause;
+    const dP=Math.hypot(player.position.x-a.x,player.position.z-a.z);
+    if(dP<110) showToast('⚔️ '+a.faction.name+' vs '+rival.faction.name+' — '+
+      a.cause+' fight in '+a.district,3600);
+  },26000);
+  // phone gun-store ammo purchases feed the reserve (buy flow end-to-end)
+  let lastStoreReserve=null;
+  setInterval(()=>{
+    try{ const G=window.__gunStore&&window.__gunStore.G;
+      if(!G||typeof G.state.reserve!=='number') return;
+      if(lastStoreReserve===null){ lastStoreReserve=G.state.reserve; return; }
+      const delta=G.state.reserve-lastStoreReserve;
+      lastStoreReserve=G.state.reserve;
+      if(delta>0){ addAmmo(delta); showToast('🧰 +'+delta+' ammo in reserve',1600); }
+    }catch(e){ logErr('storeAmmoFeed',e); }
+  },600);
 
   // ---------- phone DEBUG + GUNS apps -------------------------------------
   function installDebugApp(){
@@ -1448,12 +2188,29 @@ export function installPlayableGame(ctx){
       const gh=page.querySelector('#pg-guns'); gh.innerHTML='';
       GUNS.forEach(g=>{
         const b=document.createElement('button');
-        const loaded=!!gunTemplates[g.id];
-        b.textContent=(state.gun===g.id?'✓ IN HAND · ':'')+g.name+' · dmg '+g.dmg+(loaded?'':' · loading…');
-        b.style.cssText='display:block;width:100%;margin:6px 0;padding:13px;border-radius:12px;border:2px solid '+(state.gun===g.id?'#ffd700':'#2ee6c8')+';background:rgba(8,40,36,.9);color:#fff;font:900 15px system-ui;text-align:left';
-        b.onclick=()=>{ equipGun(g.id); drawGuns(); phone.classList.remove('pce-open'); };
+        const loaded=!!gunTemplates[g.id], owned=state.owned.includes(g.id);
+        const a=ammoOf(g);
+        b.textContent=(state.gun===g.id?'✓ IN HAND · ':owned?'owned · ':'🛒 $'+g.price+' · ')+
+          g.name+' · dmg '+g.dmg+' · mag '+g.mag+(owned?' · ammo '+a.mag+'/'+a.reserve:'')+
+          (loaded?'':' · loading…');
+        b.style.cssText='display:block;width:100%;margin:6px 0;padding:13px;border-radius:12px;border:2px solid '+(state.gun===g.id?'#ffd700':owned?'#2ee6c8':'#ff2e88')+';background:rgba(8,40,36,.9);color:#fff;font:900 15px system-ui;text-align:left';
+        b.onclick=()=>{ const r=owned?equipGun(g.id):buyGun(g.id);
+          drawGuns(); drawStatus();
+          if(r&&r.ok) phone.classList.remove('pce-open'); };
         gh.appendChild(b);
       });
+      const ammoBtn=document.createElement('button');
+      ammoBtn.textContent='🧰 Buy ammo +60 for '+currentGun().name+' — $90 (you have $'+state.money+')';
+      ammoBtn.style.cssText='display:block;width:100%;margin:10px 0;padding:13px;border-radius:12px;border:2px solid #ffd700;background:rgba(60,44,8,.9);color:#fff;font:900 15px system-ui;text-align:left';
+      ammoBtn.onclick=()=>{
+        let paid=false;
+        if(wallet) paid=wallet.spend(90,'playable.buyAmmo');
+        else if(state.money>=90){ state.money-=90; paid=true; }
+        if(paid){ addAmmo(60); sfx('cash_register',.9); }
+        else showToast('💸 Ammo is $90 — you have $'+state.money,2400);
+        drawGuns(); drawStatus();
+      };
+      gh.appendChild(ammoBtn);
     }
     const sw=page.querySelector('#pg-switch');
     NAMES.forEach((n,i)=>{
@@ -1472,10 +2229,8 @@ export function installPlayableGame(ctx){
     resetBtn.textContent='♻ Reset Wallet & Progress';
     resetBtn.style.cssText='display:block;width:100%;margin:8px 0;padding:12px;border-radius:12px;border:2px solid #ff5566;background:rgba(70,10,20,.9);color:#fff;font:900 14px system-ui';
     resetBtn.onclick=()=>{
-      if(wallet) wallet.reset(); else state.money=2000;
-      state.kills=0; supply=0; saveProg();
-      if(window.__cplDirector&&window.__cplDirector.reset) window.__cplDirector.reset();
-      drawStatus();
+      if(wallet) wallet.reset(); else state.money=222;
+      state.kills=0; supply=0; saveProg(); if(window.__cplDirector&&window.__cplDirector.reset)window.__cplDirector.reset(); drawStatus();
       showToast('♻ Wallet reset to $2000 & progress cleared',2000);
     };
     page.appendChild(resetBtn);
@@ -1516,10 +2271,23 @@ export function installPlayableGame(ctx){
     return f;
   }
 
-  window.__playable={state,K,pick,shoot:playerShoot,equipGun,spawnRig,assembleSoul,spawnAlly,
-    consumeSupply,addSupply,
+    window.__playable={state,K,pick,shoot:playerShoot,equipGun,buyGun,addAmmo,spawnAlly,consumeSupply,addSupply,
+    reload:startReload,getState,spawnRig,assembleSoul,
     spawnAll:()=>spawnAll(),distribution,activeCount:()=>state.fighters.filter(f=>f.active).length,
     GUNS,RIGS:{elite:RIGS_ELITE,hero:RIGS_HERO,minion:RIGS_MINION,civ:RIGS_CIV},
-    gunTemplates,rigTemplates,get supply(){return supply;},drops};
+    gunTemplates,rigTemplates,get supply(){return supply;},drops,
+    npcLines:NPC_LINES,bark,inSafe};
+  // phone / world-life API (Pope buy-weapons flow + state getter)
+  window.__playableApp={
+    version:'v3-combat',equipGun,buyGun,addAmmo,reload:startReload,
+    get state(){ return getState(); },getState,
+    owned:()=>[...state.owned],guns:GUNS.map(g=>({id:g.id,name:g.name,price:g.price,
+      dmg:g.dmg,mag:g.mag,cls:g.cls,owned:state.owned.includes(g.id)})),
+    distribution,npcLineCount:NPC_LINES.total,npcLinesPerSit:NPC_LINES.perSit,
+    setMoveTarget:(x,z)=>setMoveTarget({x,z}),
+    clearTargets:()=>{ moveTarget=null; attackTarget=null; },
+    interact,inSafe,
+  };
+  updateFireLabel();
   return window.__playable;
 }

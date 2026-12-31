@@ -9,7 +9,12 @@
 // such. GLBs stay lazy on demand, never bulk-pushed. Screen clean.
 export function installGunsWave2Phone(){
   let guns=null,page=null,msg='Loading wave-2 catalog…';
-  const owned=new Set(), reserve={}; let equipped=null, localCash=6000;
+  const owned=new Set(), reserve={}; let equipped=null, localCash=222;
+  try{ const sv=JSON.parse(localStorage.getItem('guns-wave2-owned')||'null');
+    if(sv){ (sv.owned||[]).forEach(id=>owned.add(id));
+      Object.assign(reserve,sv.reserve||{}); equipped=sv.equipped||null; } }catch(e){}
+  const saveOwned=()=>{ try{ localStorage.setItem('guns-wave2-owned',
+    JSON.stringify({owned:[...owned],reserve,equipped})); }catch(e){} };
   const cash=()=> window.__cplWallet?window.__cplWallet.get():((window.__gunStore&&window.__gunStore.G)?window.__gunStore.G.state.cash:localCash);
   const spend=n=>{ if(window.__cplWallet){window.__cplWallet.add(-n,'gunsWave2');} else if(window.__gunStore&&window.__gunStore.G){window.__gunStore.G.addCash(-n);} else localCash-=n; };
   const api={ get guns(){return guns;},
@@ -42,8 +47,9 @@ export function installGunsWave2Phone(){
       const g=guns.find(x=>x.id===b.dataset.w2);
       if(owned.has(g.id)){ equipped=g.id; if(window.__equipGun)window.__equipGun(g.id); msg='In hand: '+g.name; }
       else if(cash()>=g.price){ spend(g.price); owned.add(g.id); equipped=g.id; if(window.__equipGun)window.__equipGun(g.id);
-        reserve[g.id]=g.mag; msg='Bought '+g.name+' — cash $'+cash(); }
-      else msg='Cannot buy '+g.name+' ($'+g.price+', cash $'+cash()+')';
+        reserve[g.id]=g.mag; msg='Bought + equipped '+g.name+' — wallet $'+cash(); }
+      else msg='Cannot buy '+g.name+' ($'+g.price+', wallet $'+cash()+')';
+      saveOwned();
       render(); });
     page.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{
       const g=guns.find(x=>x.id===equipped);
@@ -51,13 +57,24 @@ export function installGunsWave2Phone(){
       else { const m=/\$(\d+)/.exec(g.ammo), x=/x(\d+)/.exec(g.ammo);
         const cost=m?+m[1]:0, rounds=x?+x[1]:g.mag;
         if(cash()>=cost){ spend(cost); reserve[g.id]=(reserve[g.id]||0)+rounds;
-          msg='Ammo '+g.ammo+' — reserve '+reserve[g.id]+', cash $'+cash(); }
+          // feed the REAL shooting reserve: ammo-foundation polls
+          // __gunStore.G.state.reserve and folds increases into the loadout
+          try{ const gs=window.__gunStore&&window.__gunStore.G;
+            if(gs&&typeof gs.state.reserve==='number') gs.state.reserve+=rounds;
+            else if(window.__ammoApp&&window.__ammoApp.loot) window.__ammoApp.loot(rounds);
+          }catch(e){}
+          saveOwned();
+          msg='Ammo '+g.ammo+' — reserve +'+rounds+' (real loadout), wallet $'+cash(); }
         else msg='Not enough cash for ammo.'; }
       render(); });
   }
 
   fetch(new URL('./guns-wave2-data.json', import.meta.url).href)
-    .then(r=>r.json()).then(d=>{ guns=d; msg='Pick a heavy or SMG.'; render(); })
+    .then(r=>r.json()).then(d=>{ // Dec 31: wave-2 prices capped $6,000
+      // (Minigun $6,000 = playable price; SMGs $500-$950 entry) so every
+      // gun is buyable from kill/loot/Market income.
+      guns=d.map(g=>({ ...g, price:Math.min(6000, g.price) }));
+      msg='Pick a heavy or SMG.'; render(); })
     .catch(e=>{ msg='Wave-2 catalog failed: '+e.message; render(); });
 
   let tries=0;

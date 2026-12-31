@@ -36,7 +36,7 @@ export function installSoulStudioPhone(){
     page.innerHTML=
     '<div class="pce-ph-sec">🧬 SOUL STUDIO — explode the main 8, mix your soul</div>'+
     '<div style="font:700 14px system-ui;color:#ffd7ea;margin:6px 0">'+data.pieces.length+
-    ' real exploded pieces · 8 characters · 7 slots · piece bodies load on demand (lazy)</div>'+
+    ' real exploded pieces · 8 characters · 7 slots · ASSEMBLE swaps your body by slot donor · price is display-only (no buy)</div>'+
     '<img src="'+new URL('../assets/creator/contact-sheet-exploded-8.jpg',import.meta.url).href+
     '" alt="Main 8 exploded into modular pieces" style="width:100%;border-radius:12px;border:2px solid #ff2e9a;margin:6px 0">'+
     '<img src="'+new URL('../assets/creator/contact-sheet-mix-match.jpg',import.meta.url).href+
@@ -61,13 +61,13 @@ export function installSoulStudioPhone(){
     'border-radius:10px;border:2px solid #2ee6c8;background:rgba(0,0,0,.4);color:#fff;'+
     'font:700 15px system-ui;padding:8px 10px;box-sizing:border-box">'+
     '<div style="font:700 12px system-ui;color:#ffd7ea;margin:6px 0">showing '+capped.length+
-    ' of '+shown.length+' '+esc(slot)+' pieces — tap to wear it</div>'+
+    ' of '+shown.length+' '+esc(slot)+' pieces — tap to put it in the recipe</div>'+
     capped.map(p=>{const ch=data.chars[p[0]],sel=recipe.slots[slot];
       const on=sel&&sel.character===ch&&sel.piece===p[2];
       return '<button data-piece="'+esc(ch+'|'+p[2])+'" style="display:block;width:100%;min-height:48px;'+
       'margin:6px 0;border-radius:12px;border:2px solid '+(on?'#ffd23f':'#ff2e9a')+
       ';background:rgba(255,46,154,.14);color:#fff;font:900 14px system-ui;cursor:pointer;text-align:left;'+
-      'padding:8px 12px">'+esc(p[2])+(on?' ✓ WORN':'')+
+      'padding:8px 12px">'+esc(p[2])+(on?' ✓ IN RECIPE':'')+
       '<br><span style="font:700 12px system-ui;color:#ffd7ea">'+esc(ch)+' · '+p[3]+' verts</span></button>';}).join('')+
     '<div style="font:900 14px system-ui;color:#ffd23f;margin-top:10px">'+esc(msg)+'</div>';
     const qi=page.querySelector('[data-q]');
@@ -78,7 +78,7 @@ export function installSoulStudioPhone(){
     page.querySelectorAll('[data-piece]').forEach(b=>b.onclick=()=>{
       const [ch,piece]=b.dataset.piece.split('|');
       recipe=C.setPiece(recipe,slot,{character:ch,piece});
-      msg='Wearing '+ch+' '+piece+' ('+slot+').'; render(); });
+      msg='Recipe: '+ch+' '+piece+' ('+slot+') — tap ASSEMBLE to play as this soul.'; render(); });
     page.querySelectorAll('[data-base]').forEach(b=>b.onclick=()=>{
       recipe=C.recipeFromCharacter(catalog,b.dataset.base,b.dataset.base+' Soul');
       msg='Base soul: '+b.dataset.base+' — now swap any slot.'; render(); });

@@ -52,7 +52,7 @@
   "name": "Minigun",
   "kind": "heavy",
   "slot": "special",
-  "price": 5000,
+  "price": 6000,
   "caliber": "7.62 belt",
   "damage": 14,
   "rpm": 1800,

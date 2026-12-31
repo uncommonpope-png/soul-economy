@@ -10,8 +10,8 @@
 // caliber. Screen stays clean; the exact module's hidden panel is never
 // opened, the phone app is the counter.
 export function installGunStorePhone(){
-  const G = {
-    state:{ cash:2000, respect:0, ammo:15, mag:15, reserve:0 },
+  const G = { // cash fallback 222; bindProperty below -> unified wallet
+    state:{ cash:222, respect:0, ammo:15, mag:15, reserve:0 },
     player:{ group:{ position:{x:0,y:0,z:26} }, yaw:0 },
     tickers:[], colliders:[], toasts:[],
   };
@@ -38,7 +38,7 @@ export function installGunStorePhone(){
     const lo=store.loadout();
     page.innerHTML=
     '<div class="pce-ph-sec">🔫 SOUL &amp; STEEL — EXACT GUN STORE</div>'+
-    '<div style="font:700 14px system-ui;color:#ffd7ea;margin:6px 0">💵 game cash $'+G.state.cash+
+    '<div style="font:700 14px system-ui;color:#ffd7ea;margin:6px 0">💵 wallet $'+G.state.cash+' (one money: kills/loot/Market) · '+
     ' · primary '+(lo.primary||'—')+' · secondary '+(lo.secondary||'—')+
     ' · in hand <b>'+lo.activeId+'</b> · mag '+G.state.ammo+'</div>'+
     store.catalog.map(d=>{
@@ -59,7 +59,10 @@ export function installGunStorePhone(){
       const id=b.dataset.gun;
       if(store.owned(id)){ store.equip(id); if(window.__equipGun)window.__equipGun(id); msg='In hand: '+id; }
       else { const ok=store.buy(id);
-        msg=ok?('Bought '+id+' — cash $'+G.state.cash):('Cannot buy '+id+' (cash $'+G.state.cash+')'); }
+        // buy = in hand NOW (exact store equips internally; also drive the
+        // playable hand so Pope sees it without a second tap)
+        if(ok){ store.equip(id); if(window.__equipGun)window.__equipGun(id); }
+        msg=ok?('Bought + equipped '+id+' — wallet $'+G.state.cash):('Cannot buy '+id+' (wallet $'+G.state.cash+')'); }
       render(); });
     page.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{
       if(b.dataset.act==='swap'){ store.swapSlot(); if(window.__equipGun)window.__equipGun(store.loadout().activeId); msg='In hand: '+store.loadout().activeId; }

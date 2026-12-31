@@ -17,7 +17,11 @@ import { BappleStore, PHONES, GOODS } from './mechanisms/bapple-store.js';
 import { PhoneHud, CROSSHAIRS } from './mechanisms/phone-hud-brain.js';
 
 export function installMechanismsPhone(){
-  const cash = { amount: 500 };
+  // ONE wallet: cash.amount is bindProperty'd to window.__cplWallet
+  // (start $222). The old private $500 pool is gone; 222 is only the
+  // no-wallet fallback. buyAmmoBox deducts cash.amount -> wallet.
+  const cash = { amount: window.__cplWallet ? window.__cplWallet.get() : 222 };
+  if (window.__cplWallet) window.__cplWallet.bindProperty(cash, 'amount', 'mechanisms');
   const shooting = new Shooting({ weapon:'glock', reserve:0 });
   shooting.registerProxy({ id:'mech-target', kind:'actor', faction:'receipts',
     center:[0,1.6,-10], radius:0.6 });
@@ -29,7 +33,9 @@ export function installMechanismsPhone(){
       mag:shooting.mag, reserve:shooting.reserve,
       ownedPhones:bapple.ownedPhones, equippedPhone:bapple.equippedPhone,
       crosshair:hud.crosshair }),
-    deserialize: d => { if(!d) return; cash.amount=d.cash??cash.amount;
+    deserialize: d => { if(!d) return;
+      // wallet is the money truth: an old mechanisms save must not clobber it
+      if(!window.__cplWallet) cash.amount=d.cash??cash.amount;
       shooting.setWeapon(d.weapon||'glock'); shooting.mag=d.mag??shooting.mag;
       shooting.reserve=d.reserve??0; bapple.ownedPhones=d.ownedPhones||['bapple'];
       bapple.equippedPhone=d.equippedPhone||'bapple';
@@ -83,7 +89,7 @@ export function installMechanismsPhone(){
     '<div style="display:flex;gap:6px;flex-wrap:wrap">'+
     CROSSHAIRS.map(c=>'<button data-cross="'+c+'" style="min-height:44px;padding:0 12px;border-radius:12px;border:2px solid '+(hud.crosshair===c?'#ffd23f':'#7b2eff')+';background:rgba(123,46,255,.25);color:#fff;font:900 13px system-ui;cursor:pointer">'+c+'</button>').join('')+
     '</div>'+
-    '<div style="font:900 14px system-ui;margin:12px 0 6px;color:#ffd7ea">📱 BAPPLE STORE (market block only)</div>'+
+    '<div style="font:900 14px system-ui;margin:12px 0 6px;color:#ffd7ea">📱 BAPPLE STORE (buy at Market Row z=49, wallet $'+cash.amount+')</div>'+
     PHONES.map(p=>'<button data-phone="'+p.id+'" style="display:block;width:100%;min-height:48px;margin:6px 0;border-radius:12px;border:2px solid '+p.frame+';background:rgba(255,255,255,.08);color:#fff;font:900 14px system-ui;cursor:pointer">'+p.name+' — $'+p.price+(bapple.equippedPhone===p.id?' ✓ equipped':'')+'</button>').join('')+
     '<div style="font:700 13px system-ui;color:#ffd7ea">'+GOODS.length+' goods on market shelves · carried $'+bapple.carried+' · rob risk '+(bapple.robRisk?'YES':'no')+'</div>'+
     '<div style="font:900 14px system-ui;margin:12px 0 6px;color:#ffd7ea">💾 SAVE v'+SAVE_VERSION+' (sealed local slot)</div>'+
@@ -97,10 +103,25 @@ export function installMechanismsPhone(){
       shooting.setWeapon(b.dataset.weapon); shooting.weaponName=b.dataset.weapon;
       msg='Weapon: '+b.dataset.weapon; render(); });
     page.querySelectorAll('[data-cross]').forEach(b=>b.onclick=()=>{
-      hud.crosshair=b.dataset.cross; msg='Crosshair: '+hud.crosshair; render(); });
+      hud.crosshair=b.dataset.cross;
+      // actually restyle the real centre crosshair element on screen
+      if(window.__setCrosshair) window.__setCrosshair(b.dataset.cross);
+      msg='Crosshair: '+hud.crosshair+' (changed on screen)'; render(); });
     page.querySelectorAll('[data-phone]').forEach(b=>b.onclick=()=>{
-      const r=bapple.buyOrSwapPhone(b.dataset.phone,{cash:cash.amount,atMarket:false});
-      msg=r.ok?'Equipped '+r.phone:(r.msg||r.why); render(); });
+      // real market gate: Market Row is z=49 south of Pink (was hardcoded
+      // atMarket:false, so Bapple phones could NEVER sell)
+      let pos=null;
+      try{ const g=window.__cleanScreenPhone&&window.__cleanScreenPhone.G;
+        pos=g&&g.playerPos&&g.playerPos(); }catch(e){}
+      const atMarket=!!(pos&&pos.z>38&&pos.z<62&&Math.abs(pos.x)<78);
+      const r=bapple.buyOrSwapPhone(b.dataset.phone,{cash:cash.amount,atMarket});
+      if(r.ok&&(r.effects||[]).length){
+        for(const fx of r.effects)
+          if(fx.type==='cash') cash.amount+=fx.delta; // bound -> unified wallet
+      }
+      msg=r.ok?('Equipped '+r.phone+' — wallet $'+cash.amount)
+        :((r.msg||r.why)+(atMarket?'':' — walk to Market Row (south of Pink, z=49)'));
+      render(); });
     page.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{
       const act=b.dataset.act;
       if(act==='ammo'){ const r=shooting.buyAmmoBox(cash);

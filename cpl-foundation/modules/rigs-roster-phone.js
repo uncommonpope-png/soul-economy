@@ -50,7 +50,18 @@ export function installRigsRosterPhone(){
     page.querySelectorAll('[data-pack]').forEach(b=>b.onclick=()=>{ filter=b.dataset.pack; render(); });
     page.querySelectorAll('[data-rig]').forEach(b=>b.onclick=()=>{
       picked=rigs.find(r=>r.name===b.dataset.rig);
-      if(window.__spawnRig)window.__spawnRig(picked.name); msg='Picked '+picked.name+' — real rig body spawning in front of you.'; render(); });
+      if(window.__spawnRig)window.__spawnRig(picked.name);
+      // honest body label: only rigs in playable's shipped lists spawn as
+      // themselves; the rest fall back to the default fighter body
+      let shipped=null;
+      try{ const R=window.__playable&&window.__playable.RIGS;
+        if(R) shipped=[...(R.elite||[]),...(R.hero||[]),...(R.minion||[]),...(R.civ||[])]
+          .some(n=>String(n).toLowerCase()===picked.name.replace(/\.glb$/i,'').toLowerCase());
+      }catch(e){}
+      msg='Picked '+picked.name+(shipped===true?' — real rig body spawning in front of you.'
+        :shipped===false?' — body not shipped yet, default fighter spawns instead (honest fallback).'
+        :' — spawning in front of you.');
+      render(); });
   }
 
   fetch(new URL('./rigs-roster-data.json', import.meta.url).href)

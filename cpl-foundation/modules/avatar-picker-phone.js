@@ -22,7 +22,7 @@ export function installAvatarPickerPhone(){
     '<div style="font:700 14px system-ui;color:#ffd7ea;margin:6px 0">'+
     '8 of 10 made · #01 and #06 never generated (labeled, not faked) · '+
     'same body, hairstyles / cat ears / dresses / earrings / grills / glasses / branding tattoos vary · '+
-    'you said you do not like them — pick one anyway or reject all, your grade rules</div>'+
+    'you said you do not like them — pick one anyway or reject all, your grade rules · pick is saved, body swap not wired yet</div>'+
     '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'+
     PICKS.map(n=>{const id=String(n).padStart(2,'0');const on=picked===id;
       return '<button data-avatar="'+id+'" style="padding:4px;border-radius:14px;cursor:pointer;'+
@@ -39,7 +39,7 @@ export function installAvatarPickerPhone(){
     '<div style="font:900 14px system-ui;color:#ffd23f;margin-top:6px">'+msg+'</div>';
     page.querySelectorAll('[data-avatar]').forEach(b=>b.onclick=()=>{
       picked=b.dataset.avatar;
-      msg='Picked #'+picked+' — variations of her come next.';
+      msg='Picked #'+picked+' — saved pick for variations (your in-game body does not change yet).';
       try{localStorage.setItem('avatar-pick',picked)}catch(e){}
       render(); });
     const rj=page.querySelector('[data-avatar-reject]');

@@ -24,7 +24,7 @@ export function installCarsFoundation(THREE, scene, camera, player) {
   };
   const G = {
     THREE, scene, camera,
-    state: { cash: 2000, respect: 0 },
+    state: { cash: 222, respect: 0 }, // fallback; bindProperty -> unified wallet
     player: { group: player, yaw: 0 },
     tickers: [], colliders: [], toasts: [], input: { mx: 0, mz: 0, sprint: false },
     worldBounds: { minX: -290, maxX: 290, minZ: -290, maxZ: 290 },
@@ -59,6 +59,8 @@ export function installCarsFoundation(THREE, scene, camera, player) {
       fleet: drive.serialize(), driving: drive.driving(),
       garageCars: garage ? garage.catalog.length : 0,
       owned: garage ? garage.ownedCars().length : 0, cash: G.state.cash,
+      deliveries: Object.values(deliveries),
+      deliveredSpawned: spawnedUids.size,
       trafficActive: traffic ? traffic.activeCount() : 0,
       trafficWorld: traffic ? traffic.cars().map(c =>
         ({ faction: c.faction, x: c.x + TRAFFIC_X, z: c.z,
@@ -75,6 +77,50 @@ export function installCarsFoundation(THREE, scene, camera, player) {
     { kind: 'suv',    x: -42, z: 0,   yaw: 0, color: 0xffd23f },
   ];
 
+  // ---- bought-car delivery (Dec 31 audit fix): a garage buy used to be
+  // an ownership record only — no car ever spawned. World-life cars listen
+  // for NO car event (checked read-only), so delivery spawns a real
+  // drivable car through drive-system spawnCar at the Market Row lot
+  // (z=40, in front of Market Row z=49), persists a delivery record, and
+  // respawns owned cars there on every load. cpl:car-bought +
+  // cpl:car-delivered are dispatched for any listener (world-life etc).
+  const DELIVERY_KEY = 'cpl-car-deliveries-v1';
+  let deliveries = {};
+  try { deliveries = JSON.parse(localStorage.getItem(DELIVERY_KEY) || '{}') || {}; } catch (e) {}
+  const spawnedUids = new Set();
+  const MODEL_DRIVE = { // garage model -> drive-system kind + paint
+    pebble:   { kind: 'coupe',  color: 0xf2f0ea }, sedan:  { kind: 'sedan', color: 0xff5fa2 },
+    pickup:   { kind: 'pickup', color: 0x14c8c0 }, lowrider:{ kind: 'coupe', color: 0x5b2a6e },
+    muscle:   { kind: 'coupe',  color: 0xb01020 }, crown:  { kind: 'suv',   color: 0x14161f },
+    neon:     { kind: 'coupe',  color: 0xff2e88 }, godhand:{ kind: 'coupe', color: 0xd8a820 },
+  };
+  const lotSpot = i => ({ x: -28 + (i % 8) * 8, z: 40, yaw: Math.PI / 2 });
+  function deliverCar(record) {
+    if (!record || !record.uid) return null;
+    const model = garage ? garage.catalog.find(m => m.id === record.modelId) : null;
+    const label = model ? model.label : record.modelId;
+    let rec = deliveries[record.uid];
+    if (!rec) {
+      const spot = lotSpot(Object.keys(deliveries).length);
+      rec = deliveries[record.uid] = { uid: record.uid, modelId: record.modelId,
+        label, x: spot.x, z: spot.z, yaw: spot.yaw, drivable: true,
+        lot: 'Market Row lot', deliveredAt: Date.now() };
+      try { localStorage.setItem(DELIVERY_KEY, JSON.stringify(deliveries)); } catch (e) {}
+    }
+    if (drive && !spawnedUids.has(record.uid)) {
+      const spec = MODEL_DRIVE[record.modelId] || { kind: 'sedan', color: 0xff5fa2 };
+      const car = drive.spawnCar({ kind: spec.kind, label: label + ' (yours)',
+        x: rec.x, z: rec.z, yaw: rec.yaw, color: spec.color });
+      car.ownedUid = record.uid; car.modelId = record.modelId; car.drivable = true;
+      spawnedUids.add(record.uid);
+      rec.spawned = true;
+    }
+    try { dispatchEvent(new CustomEvent('cpl:car-delivered', { detail: { ...rec } })); } catch (e) {}
+    return rec;
+  }
+  api.deliverCar = deliverCar;
+  api.deliveries = () => Object.values(deliveries).map(d => ({ ...d }));
+
   function render() {
     if (!page) return;
     if (!drive) { page.innerHTML = '<div class="pce-ph-sec">🚗 CARS</div>' +
@@ -82,7 +128,7 @@ export function installCarsFoundation(THREE, scene, camera, player) {
     const p = player.position;
     page.innerHTML =
     '<div class="pce-ph-sec">🚗 CARS — EXACT DRIVE + GARAGE</div>' +
-    '<div style="font:700 14px system-ui;color:#ffd7ea;margin:6px 0">💵 game cash $' + G.state.cash +
+    '<div style="font:700 14px system-ui;color:#ffd7ea;margin:6px 0">💵 wallet $' + G.state.cash + ' (one money) · ' +
     ' · walk to a car, tap DRIVE pill or press E · WASD drive, E get out</div>' +
     drive.cars.map(c => '<div style="font:900 14px system-ui;color:#fff;margin:6px 0">' +
       c.label + ' · ' + Math.round(Math.hypot(c.x - p.x, c.z - p.z)) + 'm away · health ' +
@@ -94,15 +140,28 @@ export function installCarsFoundation(THREE, scene, camera, player) {
       'text-align:left;padding:8px 12px">' + m.label + ' · $' + m.price +
       '<br><span style="font:700 12px system-ui;color:#ffd7ea">speed ' + m.speed +
       ' · handling ' + m.handling + ' · armor ' + m.armor + '</span></button>').join('') +
-    '<div style="font:700 13px system-ui;color:#ffd7ea;margin-top:10px">Owned: ' +
-    (garage.ownedCars().map(c => c.modelId).join(', ') || 'none yet') +
+    '<div style="font:700 13px system-ui;color:#ffd7ea;margin-top:10px">Owned (delivered + drivable): ' +
+    (garage.ownedCars().map(c => { const d = deliveries[c.uid];
+        return c.modelId + (d ? ' @ Market Row lot (' + d.x + ',' + d.z + ')' : ' (delivery pending)'); })
+      .join(', ') || 'none yet — buy one, it spawns at the Market Row lot') +
     ' · 🚦 traffic LIVE on East Boulevard (x=56, east of Pink): ' +
     (traffic ? traffic.activeCount() : 0) + ' faction/civilian cars driving, they stop + honk + bark · 35 CC0 GLB cars lazy</div>' +
     '<div style="font:900 14px system-ui;color:#ffd23f;margin-top:10px">' + msg + '</div>';
     page.querySelectorAll('[data-buy]').forEach(b => b.onclick = () => {
       const car = garage.buy(b.dataset.buy);
-      msg = car ? ('Bought ' + car.modelId + ' — cash $' + G.state.cash)
-                : ('Cannot buy — cash $' + G.state.cash);
+      if (car) {
+        const model = garage.catalog.find(m => m.id === car.modelId);
+        try { dispatchEvent(new CustomEvent('cpl:car-bought', { detail: {
+          uid: car.uid, modelId: car.modelId, label: model ? model.label : car.modelId,
+          price: model ? model.price : null } })); } catch (e) {}
+        const rec = deliverCar(car);
+        msg = '🚗 Bought ' + (model ? model.label : car.modelId) +
+          ' — delivered to Market Row lot (' + rec.x + ',' + rec.z +
+          '), walk up + DRIVE/E to drive it. Cash $' + G.state.cash;
+        if (window.__toast) window.__toast(msg);
+      } else {
+        msg = 'Cannot buy — cash $' + G.state.cash + ' (earn: kills, loot, Market)';
+      }
       render();
     });
   }
@@ -121,6 +180,8 @@ export function installCarsFoundation(THREE, scene, camera, player) {
       drive = window.initDriveSystem(G);
       garage = window.initGarage(G, { door: { x: 42, z: 28, r: 5 } });
       FLEET.forEach(spec => drive.spawnCar(spec));
+      // respawn every owned/bought car at its Market Row lot spot
+      garage.ownedCars().forEach(c => deliverCar(c));
       // --- East Boulevard + exact traffic (adapter, header) ---
       const blvd = new THREE.Group(); blvd.position.x = TRAFFIC_X; scene.add(blvd);
       const flat = (w, d, x, z, color, y = .03) => {

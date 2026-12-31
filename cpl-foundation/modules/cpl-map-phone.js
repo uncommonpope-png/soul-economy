@@ -65,7 +65,7 @@ export function installCplMapPhone(){
                   :'Pick cleared — surgeon verdict stands.';
       render(); });
   }
-  fetch('modules/cpl-map-data.json').then(r=>r.json()).then(d=>{
+  fetch(new URL('./cpl-map-data.json', import.meta.url).href).then(r=>r.json()).then(d=>{
     rows=d; msg=d.length+' pieces loaded. Tap one to record your pick.'; render();
   }).catch(e=>{ msg='Map data failed to load: '+e.message; render(); });
   let tries=0;

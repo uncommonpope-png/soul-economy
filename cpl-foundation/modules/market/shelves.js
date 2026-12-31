@@ -123,6 +123,13 @@ export function buyFromSlot(store, slotId, buyer, qty = 1) {
     catch { tradeIn = 0; }
   }
   const total = Math.max(1, unitPrice * qty - tradeIn);
+  // No money without delivery (Dec 31 audit fix): clothes/merch/jewelry
+  // only deliver through the host hook, so refuse BEFORE charging when
+  // no hook is wired. Phone (swap) and supply (cargo) self-deliver below.
+  const hookFn0 = buyer.hooks && buyer.hooks[item.hook.team];
+  if (['clothes', 'merch', 'jewelry'].includes(item.kind) &&
+      typeof hookFn0 !== 'function')
+    return { ok: false, reason: 'no delivery hook for ' + item.kind + ' — not charged' };
   if (wallet.get() < total) return { ok: false, reason: 'not enough cash', need: total, have: wallet.get() };
   if (!wallet.spend(total)) return { ok: false, reason: 'wallet refused' };
   slot.stock -= qty;
@@ -143,6 +150,20 @@ export function buyFromSlot(store, slotId, buyer, qty = 1) {
   if (typeof hookFn === 'function') {
     try { receipt.hookResult = hookFn(item.hook, receipt, buyer); }
     catch (e) { receipt.hookError = String(e && e.message || e); }
+    // Delivery failed -> full refund + restock, never keep the money.
+    if (receipt.hookError || (receipt.hookResult && receipt.hookResult.ok === false)) {
+      if (wallet.refund) wallet.refund(total);
+      slot.stock += qty;
+      if (item.kind === 'phone' && item.hook.phoneId)
+        buyer.currentPhoneId = receipt.swappedFrom || null;
+      if (item.kind === 'supply' && buyer.cargo) {
+        buyer.cargo.value -= total;
+        buyer.cargo.units -= item.hook.units * qty;
+        buyer.cargo.loads.pop();
+      }
+      return { ok: false, reason: 'delivery failed — refunded $' + total,
+        hookError: receipt.hookError || (receipt.hookResult && receipt.hookResult.reason) };
+    }
   }
   return receipt;
 }

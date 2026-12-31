@@ -67,7 +67,7 @@ export function installSystemsPhone() {
       const eng = window.__cplEngine ? window.__cplEngine.health() : null;
       const w = window.__cplWallet;
       page.appendChild(card('Core Engine & Wallet', [
-        'Wallet: $' + (w ? w.get() : 0) + ' (persistent unified balance)',
+        'Wallet: $' + (w ? w.get() : 0) + ' — ONE money everywhere (start $222): kills, loot, Gun Store, Market, Cars, Bapple',
         eng ? ('Single rAF ticks: ' + eng.tickCount + ' · Colliders: ' + eng.colliders + ' · Logged errors: ' + eng.errorCount) : 'Engine services unavailable',
       ], [
         { label: '↻ Refresh', fn: () => { note = 'Refreshed.'; } },
@@ -148,7 +148,7 @@ export function installSystemsPhone() {
             label: '🏦 Deposit $100',
             fn: () => {
               const r = market.deposit(100);
-              note = r && r.ok ? 'Deposited $100 into safe bank.' : ('Deposit failed: ' + (r && r.why || 'need cash'));
+              note = r && r.ok ? 'Deposited $100 from wallet into safe bank.' : ('Deposit failed: ' + (r && r.why || 'need cash'));
             },
           });
         }
@@ -157,7 +157,7 @@ export function installSystemsPhone() {
             label: '💵 Withdraw $100',
             fn: () => {
               const r = market.withdraw(100);
-              note = r && r.ok ? 'Withdrew $100 to pocket.' : ('Withdraw failed: ' + (r && r.why || 'empty'));
+              note = r && r.ok ? 'Withdrew $100 from bank to wallet.' : ('Withdraw failed: ' + (r && r.why || 'empty'));
             },
           });
         }

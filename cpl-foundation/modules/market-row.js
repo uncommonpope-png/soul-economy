@@ -18,7 +18,7 @@ const DEF_BY_KIND = { phone:'phone-store', clothes:'clothes-store',
 
 export function installMarketRow(THREE, scene){
   const market = createMarket();
-  const buyer = { cash: 2000, cargo: { value:0, units:0, loads: [] }, currentPhoneId: null };
+  const buyer = { cash: 222, cargo: { value:0, units:0, loads: [] }, currentPhoneId: null };
   try{ const s = JSON.parse(localStorage.getItem('market-row-buyer')||'null');
     if(s){ if(typeof s.cash === 'number' && !window.__cplWallet) buyer.cash = s.cash;
       buyer.cargo = s.cargo && Array.isArray(s.cargo.loads) ? {value:s.cargo.value||0,units:s.cargo.units||0,loads:s.cargo.loads} : {value:0,units:0,loads:[]};
@@ -26,6 +26,62 @@ export function installMarketRow(THREE, scene){
   if(window.__cplWallet) window.__cplWallet.bindProperty(buyer,'cash','marketRow');
   const save = ()=>{ try{ localStorage.setItem('market-row-buyer',
     JSON.stringify(buyer)); }catch(e){} };
+
+  // ---- persistent inventory (Dec 31 audit fix): clothes/merch/jewelry
+  // buys used to take money + stock and deliver nothing (hooks undefined).
+  // Every such buy now lands here, survives reload, shows in the Market
+  // page, can be worn (clothes/jewelry) and sold back at 50% of paid.
+  const INV_KEY = 'cpl-market-inventory-v1';
+  let inventory = [];
+  try{ const s = JSON.parse(localStorage.getItem(INV_KEY)||'[]');
+    if(Array.isArray(s)) inventory = s.filter(x=>x && x.itemId && x.qty>0); }catch(e){}
+  const saveInv = ()=>{ try{ localStorage.setItem(INV_KEY,
+    JSON.stringify(inventory)); }catch(e){} };
+  const toast = m=>{ try{ if(window.__toast) window.__toast(m); }catch(e){} };
+  function deliverToInventory(hook, receipt){
+    const it = receipt.item;
+    let row = inventory.find(x=>x.itemId===it.id);
+    if(!row){ row = { itemId:it.id, name:it.name, kind:it.kind, qty:0,
+      paid:receipt.unitPrice, worn:false, firstAt:Date.now() }; inventory.push(row); }
+    row.qty += receipt.qty || 1; row.paid = receipt.unitPrice; row.name = it.name;
+    saveInv();
+    toast('🎒 Delivered to your inventory: '+it.name+' ×'+row.qty);
+    try{ dispatchEvent(new CustomEvent('cpl:market-buy',
+      { detail:{ itemId:it.id, name:it.name, kind:it.kind, qty:row.qty,
+                 paid:receipt.totalPaid } })); }catch(e){}
+    return { ok:true, delivered:'inventory', itemId:it.id, qty:row.qty };
+  }
+  // hooks for every catalog team: nothing is charged without delivery
+  // (shelves.js refuses/refunds if a hook is missing or fails).
+  buyer.hooks = {
+    clothes: deliverToInventory,
+    merch: deliverToInventory,
+    jewelry: deliverToInventory,
+    phone: (hook, receipt)=> hook.phoneId
+      ? { ok:true, delivered:'phone-swap', phoneId:hook.phoneId }
+      : deliverToInventory(hook, receipt),   // case/accessory -> inventory
+    supply: (hook, receipt)=>{ toast('📦 Cargo loaded: '+receipt.item.name+
+      ' — deliver it or risk the rob roll leaving Soul Supply');
+      return { ok:true, delivered:'cargo' }; },
+  };
+  function sellBack(itemId){
+    const row = inventory.find(x=>x.itemId===itemId);
+    if(!row || row.qty<=0) return { ok:false, reason:'not in inventory' };
+    const credit = Math.max(1, Math.round((row.paid||0) * 0.5));
+    row.qty -= 1; if(row.qty<=0) inventory = inventory.filter(x=>x!==row);
+    buyer.cash += credit; saveInv(); save();
+    toast('💵 Sold back '+row.name+' for $'+credit+' — wallet $'+buyer.cash);
+    try{ dispatchEvent(new CustomEvent('cpl:market-sellback',
+      { detail:{ itemId, credit } })); }catch(e){}
+    return { ok:true, credit, cash:buyer.cash };
+  }
+  function toggleWear(itemId){
+    const row = inventory.find(x=>x.itemId===itemId);
+    if(!row) return { ok:false, reason:'not in inventory' };
+    row.worn = !row.worn; saveInv();
+    toast((row.worn?'👕 Wearing ':'👕 Took off ')+row.name);
+    return { ok:true, worn:row.worn };
+  }
 
   const root = new THREE.Group(); root.name = 'market-row';
   const slab = new THREE.Mesh(new THREE.BoxGeometry(146,.18,16),
@@ -61,10 +117,14 @@ export function installMarketRow(THREE, scene){
   const cargoValue = ()=>buyer.cargo.loads.reduce((a,l)=>a+(l.value||0),0);
   const api = {
     market, buyer, placed,
+    inventory: ()=>inventory.map(x=>({ ...x })),
+    sellBack, toggleWear,
     audit: ()=>({ stores: placed.length,
       slots: placed.reduce((a,p)=>a+market.store(p.def).slots.length,0),
       cash: buyer.cash, cargoLoads: buyer.cargo.loads.length,
-      cargoValue: cargoValue(), rowZ: ROW_Z }),
+      cargoValue: cargoValue(), rowZ: ROW_Z,
+      inventoryItems: inventory.reduce((a,x)=>a+x.qty,0),
+      inventory: inventory.map(x=>({ ...x })) }),
     buy(defId, slotId){
       const store = market.store(defId); if(!store) return {ok:false,reason:'no store'};
       const slot = store.slots.find(x=>x.id===slotId);
@@ -90,7 +150,7 @@ export function installMarketRow(THREE, scene){
     for(const sl of store.slots) if(sl.stock>0 && !seen.has(sl.itemId)) seen.set(sl.itemId, sl);
     page.innerHTML =
     '<div class="pce-ph-sec">🏬 MARKET ROW — 5 stores, 5 refs each</div>'+
-    '<div style="font:700 14px system-ui;color:#ffd7ea;margin:6px 0">Cash $'+buyer.cash+
+    '<div style="font:700 14px system-ui;color:#ffd7ea;margin:6px 0">Wallet $'+buyer.cash+' (one money) · '+
     ' · cargo '+buyer.cargo.loads.length+' loads ($'+cargoValue()+') · south of Pink z='+ROW_Z+
     ' · Pope grade owed</div>'+
     placed.map(p=>'<button data-store="'+p.def+'" style="display:inline-block;min-height:48px;'+
@@ -104,6 +164,22 @@ export function installMarketRow(THREE, scene){
       esc(it?it.name:sl.itemId)+' — $'+sl.price+
       '<br><span style="font:700 12px system-ui;color:#ffd7ea">stock '+sl.stock+' · tap to buy off shelf</span></button>';
     }).join('')+
+    '<div class="pce-ph-sec" style="margin-top:12px">🎒 YOUR INVENTORY ('+
+    inventory.reduce((a,x)=>a+x.qty,0)+' items — delivered, saved)</div>'+
+    (inventory.length ? inventory.map(x=>
+      '<div style="margin:6px 0;border-radius:12px;border:2px solid #2ee6c8;'+
+      'background:rgba(46,230,200,.08);color:#fff;font:900 14px system-ui;padding:8px 12px">'+
+      esc(x.name)+' ×'+x.qty+' <span style="font:700 12px system-ui;color:#ffd7ea">'+
+      esc(x.kind)+(x.worn?' · 👕 WEARING':'')+' · paid $'+x.paid+'</span>'+
+      '<div style="display:flex;gap:8px;margin-top:6px">'+
+      ((x.kind==='clothes'||x.kind==='jewelry')
+        ? '<button data-wear="'+esc(x.itemId)+'" style="flex:1;min-height:48px;border-radius:10px;'+
+          'border:2px solid #ffd23f;background:rgba(255,210,63,.14);color:#fff;font:900 13px system-ui;cursor:pointer">'+
+          (x.worn?'Take off':'Wear it')+'</button>' : '')+
+      '<button data-sellback="'+esc(x.itemId)+'" style="flex:1;min-height:48px;border-radius:10px;'+
+      'border:2px solid #ff2e9a;background:rgba(255,46,154,.14);color:#fff;font:900 13px system-ui;cursor:pointer">'+
+      'Sell back 1 · +$'+Math.max(1,Math.round((x.paid||0)*0.5))+'</button></div></div>').join('')
+      : '<div style="font:700 13px system-ui;color:#ffd7ea;margin:6px 0">Empty — buy clothes, merch or jewelry above and it lands here.</div>')+
     '<button data-act="exit" style="display:block;width:100%;min-height:52px;margin:6px 0;'+
     'border-radius:12px;border:2px solid #ffd23f;background:rgba(255,210,63,.12);color:#fff;'+
     'font:900 14px system-ui;cursor:pointer">Leave Soul Supply (rob risk on cargo)</button>'+
@@ -115,8 +191,22 @@ export function installMarketRow(THREE, scene){
       openDef = b.dataset.store; render(); });
     page.querySelectorAll('[data-slot]').forEach(b=>b.onclick=()=>{
       const r = api.buy(openDef, b.dataset.slot);
-      msg = r && r.ok ? 'Bought '+(r.itemId||b.dataset.slot)+' — cash $'+buyer.cash
-                      : 'No buy: '+((r&&r.reason)||'unknown');
+      msg = r && r.ok ? '✅ '+(r.item?r.item.name:b.dataset.slot)+' delivered'+
+              (r.hookResult&&r.hookResult.delivered==='inventory'?' to your inventory 🎒':
+               r.hookResult&&r.hookResult.delivered==='cargo'?' as cargo 📦':
+               r.hookResult&&r.hookResult.delivered==='phone-swap'?' — phone swapped 📱':'')+
+              ' — cash $'+buyer.cash
+                      : 'No buy (not charged): '+((r&&r.reason)||'unknown');
+      render(); });
+    page.querySelectorAll('[data-sellback]').forEach(b=>b.onclick=()=>{
+      const r = sellBack(b.dataset.sellback);
+      msg = r.ok ? '💵 Sold back for $'+r.credit+' — cash $'+buyer.cash
+                 : 'No sell-back: '+r.reason;
+      render(); });
+    page.querySelectorAll('[data-wear]').forEach(b=>b.onclick=()=>{
+      const r = toggleWear(b.dataset.wear);
+      msg = r.ok ? (r.worn?'👕 Wearing it — saved in inventory':'👕 Took it off')
+                 : 'No wear: '+r.reason;
       render(); });
     page.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{
       if(b.dataset.act==='exit'){ const e = api.exitSupply();

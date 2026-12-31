@@ -5,12 +5,18 @@
 // wired (loot burst + faction heat + bark), faction economy ticking in
 // the economy phase, loot ticking in world phase. Pauses inside the
 // blueprint void city (same gate as mechanics-street). Phone "Eye" app
-// shows the live audit and can fire a real test kill through the chain.
+// shows the live audit and can fire a SIM test kill through the chain
+// (dispatches cpl:eye-test-kill; no world NPC dies).
 import { createEyeLoop, wireKillChain, PHASES } from './eye/eye-loop-brain.js';
 import { createFactionBrain } from './eye/faction-brain.js';
 import { createLoot } from './eye/plushie-loot-brain.js';
 import { BarkDirector } from './eye/gangster-bark-brain.js';
 
+// Dec 31 audit fix: only these 4 actually run in this adapter (eye loop +
+// faction economy + loot tick + bark via the kill chain). The other 20
+// ship exact in modules/eye/ but are NOT wired/running yet — the phone
+// used to overclaim "24 RUNNING".
+export const EYE_RUNNING = ['eye-loop', 'faction', 'plushie-loot', 'gangster-bark'];
 export const EYE_BRAINS = [
   'adaptive-quality-governor','auto-aim','chill-moment','chunk-window',
   'creator-ledger','creator-session','dialogue-map','draw-call-census',
@@ -54,7 +60,11 @@ export function installEyeBrains(){
     const b = GANGS[(testKills + 1) % GANGS.length][0];
     loop.emit('kill', { victimId:'eye-test-'+testKills, shooterId:'player',
       shooterFaction:a, victimFaction:b, x:0, z:0, lootCount:10 });
-    return { shooter:a, victim:b };
+    // real cpl event for listeners — labeled sim: no world NPC dies
+    try { dispatchEvent(new CustomEvent('cpl:eye-test-kill',
+      { detail: { sim: true, shooterFaction: a, victimFaction: b,
+                  n: testKills } })); } catch (e) {}
+    return { shooter:a, victim:b, sim:true };
   }
 
   // Drive the fixed-step loop via unified engine tick (fallback to rAF standalone).
@@ -76,8 +86,10 @@ export function installEyeBrains(){
   const running = true;
 
   const api = { loop, faction, loot, bark, brains: EYE_BRAINS, phases: PHASES,
-    feed, testKill, get running(){ return running; },
-    audit: () => ({ steps: loop.audit.steps, simTime: +loop.simTime.toFixed(1),
+    runningBrains: EYE_RUNNING, feed, testKill, get running(){ return running; },
+    audit: () => ({ runningCount: EYE_RUNNING.length,
+      shippedCount: EYE_BRAINS.length, runningBrains: [...EYE_RUNNING],
+      steps: loop.audit.steps, simTime: +loop.simTime.toFixed(1),
       events: loop.audit.events, errors: loop.audit.errors.length,
       kills: loop.blackboard.kills || 0, supply: loop.blackboard.supply || 0,
       phaseRuns: { ...loop.audit.phaseRuns } }) };
@@ -96,12 +108,15 @@ export function installEyeBrains(){
     const page = document.createElement('div');
     page.className = 'pce-ph-page'; page.dataset.page = 'eye';
     page.innerHTML =
-      '<div class="pce-ph-sec">👁 EYE BRAINS — 24 RUNNING IN FOUNDATION</div>' +
+      '<div class="pce-ph-sec">👁 EYE BRAINS — ' + EYE_RUNNING.length + ' RUNNING · ' +
+        EYE_BRAINS.length + ' SHIPPED (' + (EYE_BRAINS.length - EYE_RUNNING.length) + ' not wired yet)</div>' +
       '<div data-eye-audit style="font:700 14px system-ui;color:#c8f7ff;line-height:1.5">starting…</div>' +
-      '<button data-eye-kill style="width:100%;min-height:52px;margin:12px 0;border-radius:14px;border:2px solid #ff2e9a;background:rgba(255,46,154,.25);color:#fff;font:900 15px system-ui;cursor:pointer">⚔ Test kill chain (loot + heat + bark)</button>' +
+      '<button data-eye-kill style="width:100%;min-height:52px;margin:12px 0;border-radius:14px;border:2px solid #ff2e9a;background:rgba(255,46,154,.25);color:#fff;font:900 15px system-ui;cursor:pointer">⚔ SIM test kill chain (Eye sim — loot + heat + bark, no world NPC dies)</button>' +
       '<div data-eye-feed style="font:700 13px system-ui;color:#ffd7ea;line-height:1.5"></div>' +
-      '<div style="font:900 14px system-ui;margin:12px 0 6px;color:#ffd7ea">BRAINS SHIPPED EXACT (modules/eye/)</div>' +
-      EYE_BRAINS.map(b => '<div style="font:700 13px system-ui;color:#fff;padding:3px 0">• ' + b + '</div>').join('');
+      '<div style="font:900 14px system-ui;margin:12px 0 6px;color:#ffd7ea">BRAINS (modules/eye/) — ▶ running · ○ shipped, not wired</div>' +
+      EYE_BRAINS.map(b => '<div style="font:700 13px system-ui;color:' +
+        (EYE_RUNNING.includes(b) ? '#2ee6c8' : '#9a8fb0') + ';padding:3px 0">' +
+        (EYE_RUNNING.includes(b) ? '▶ ' : '○ ') + b + '</div>').join('');
     phone.querySelector('#pce-ph-appview').appendChild(page);
     const render = () => {
       const a = api.audit();
