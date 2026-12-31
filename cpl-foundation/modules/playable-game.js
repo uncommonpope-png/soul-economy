@@ -1575,6 +1575,7 @@ export function installPlayableGame(ctx){
       tracer(muzzlePos,end,0xffaa33);
       explosionFX(end,gun.boom);
       if(streetProps) streetProps.applyExplosionShockwave(end,gun.boom*1.45,state.fighters,drops,applyFighterImpulse);
+      try{ if(window.__structuralPhysics) window.__structuralPhysics.applyDamageInRadius(end,gun.boom*1.6,90); }catch(e){}
       sfx('explosion',1,.9);
       for(const f of state.fighters){
         if(!f.alive||f.kind==='civ'||f.kind==='ally'||inSafePos(f.x,f.z)) continue;
@@ -1623,6 +1624,7 @@ export function installPlayableGame(ctx){
           streetProps.hitPropsInRadius(hitPt,0.9,dmgBase,4.8);
           if(wallHit) streetProps.addDecal(hitPt,0.2,false);
         }
+        try{ if(window.__structuralPhysics) window.__structuralPhysics.applyDamageInRadius(hitPt,1.4,dmgBase); }catch(e){}
       }
     }
     // gunfire provokes the victim's nearby crew + scares civilians
