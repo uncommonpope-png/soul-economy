@@ -34,6 +34,7 @@ import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 import { splitClipTracks, findSpineBone, createRecoilSpring, applyWeaponPoseAndIK } from './core/combat-feel.js';
 import { pickCharacterCraft, pickFactionGun, applyGunFinish, applyCharacterTone } from './core/world-craft.js';
 import { applyFighterImpulse, stepFighterPhysics, stepDropPhysics, createPlayerPhysics } from './core/physics-weight.js';
+import { createStreetPropsManager } from './core/street-props.js';
 
 const NAMES=['Mendie','Honey Blossom','Blackbunny','Drippy','Spike Pink Poison','Jester','Listen','Tag'];
 let savedK={};
@@ -1128,6 +1129,10 @@ export function installPlayableGame(ctx){
       const ring=new THREE.Mesh(new THREE.TorusGeometry(arch==='bruiser'?.98:arch==='scout'?.72:.82,.045,8,28),
         new THREE.MeshBasicMaterial({color:faction.color,transparent:true,opacity:ringOpacity,depthWrite:false}));
       ring.rotation.x=Math.PI/2; ring.position.y=.05; g.add(ring);
+      if(streetProps&&streetProps.createContactShadow){
+        const csh=streetProps.createContactShadow(arch==='bruiser'?1.05:arch==='scout'?0.72:0.86);
+        g.add(csh);
+      }
       const hpBg=new THREE.Mesh(new THREE.PlaneGeometry(arch==='captain'?1.28:1.0,.11),new THREE.MeshBasicMaterial({color:0x220011,side:THREE.DoubleSide}));
       hpBg.position.y=2.12*(f.craft?f.craft.heightMult:1); hpBg.userData.hpPlane=true; g.add(hpBg);
       const hpBar=new THREE.Mesh(new THREE.PlaneGeometry(arch==='captain'?1.22:0.94,.075),new THREE.MeshBasicMaterial({color:faction.color,side:THREE.DoubleSide}));
@@ -1436,21 +1441,25 @@ export function installPlayableGame(ctx){
   let bloom=0, gunKick=0, recoilYaw=0, recoilPitch=0, adsHeld=false;
   const recoilSpring=createRecoilSpring();
   const playerPhys=createPlayerPhysics();
+  const streetProps=createStreetPropsManager({THREE,scene});
+  window.__streetProps=streetProps;
   let _lastCamOff={p:0,y:0,r:0};
   let lastGunfireAt=0, lastGunfirePos=null, dryToastAt=0;
   window.__recoil={pitch:0,yaw:0,roll:0,bloom:0,shake:0};
   const FRIENDLY=new Set(['pink','facets','rig']);
   function killFighter(f,byPlayer){
     f.alive=false; f.respawnT=14; f.animTimer=0; f.provoked=0; f.feud=null;
-    f.flinchTimer=0; f.fallProg=0;
+    f.flinchTimer=0; f.fallProg=0; f.fallVy=2.4+Math.random()*1.4; f.fallRoll=(Math.random()-0.5)*1.2; f.fallBounce=0;
     if(f.group){
       setAnim(f,'death',{once:true,force:true});
       f.hasDeathClip=!!(f.actions&&(f.actions['Death_A']||f.actions['Death_B']));
-      f.hideTimer=f.hasDeathClip?1.4:1.15; // rigs without Death_A now collapse smoothly!
+      f.hideTimer=f.hasDeathClip?1.4:1.35; // multi-axis tumble/bounce collapse
     }
     if(byPlayer) recoilSpring.addShake(0.32,0.035);
     lootBurst(f); // money bags, cash, hearts, REAL plushies burst out
-    explosionFX(new THREE.Vector3(f.x,f.y+1,f.z),2.6);
+    const blastPos=new THREE.Vector3(f.x,f.y+1,f.z);
+    explosionFX(blastPos,2.6);
+    if(streetProps) streetProps.applyExplosionShockwave(blastPos,4.2,state.fighters,drops,applyFighterImpulse);
     try{ if(window.__plushieDrop) window.__plushieDrop.killAt({x:f.x,y:f.y,z:f.z},f.faction.css); }catch(e){ logErr('plushieDrop.killAt',e); }
     try{ if(window.__cplDirector&&window.__cplDirector.onKill) window.__cplDirector.onKill(f,byPlayer); }catch(e){ logErr('director.onKill',e); }
     if(byPlayer){
@@ -1562,6 +1571,7 @@ export function installPlayableGame(ctx){
       const end=wallHit||rawEnd;
       tracer(muzzlePos,end,0xffaa33);
       explosionFX(end,gun.boom);
+      if(streetProps) streetProps.applyExplosionShockwave(end,gun.boom*1.45,state.fighters,drops,applyFighterImpulse);
       sfx('explosion',1,.9);
       for(const f of state.fighters){
         if(!f.alive||f.kind==='civ'||f.kind==='ally'||inSafePos(f.x,f.z)) continue;
@@ -1604,7 +1614,13 @@ export function installPlayableGame(ctx){
         totalDmg+=dmg;
         spawnSparks(hitPt,crit?0xff8c1a:0xffcc55,6,2.6);
         damageFighter(hitF,dmg,true,hitPt,crit);
-      } else spawnSparks(hitPt,0xffe9a8,3,1.8);
+      } else {
+        spawnSparks(hitPt,0xffe9a8,3,1.8);
+        if(streetProps){
+          streetProps.hitPropsInRadius(hitPt,0.9,dmgBase,4.8);
+          if(wallHit) streetProps.addDecal(hitPt,0.2,false);
+        }
+      }
     }
     // gunfire provokes the victim's nearby crew + scares civilians
     if(best&&best.alive) for(const o of state.fighters)
@@ -1818,6 +1834,7 @@ export function installPlayableGame(ctx){
     clickMoveTick(dt,now);
     fxTick(dt,now);
     dropsTick(dt,now);
+    if(streetProps) streetProps.step(dt);
     playerBodyTick(dt,now);
     for(const c of state.cars){
       c.group.visible=player.position.distanceTo(c.group.position)<K.streamR+40;
@@ -1835,9 +1852,18 @@ export function installPlayableGame(ctx){
       if(!f.alive){
         f.respawnT-=dt;
         if(f.group&&!f.hasDeathClip&&f.hideTimer>0){
-          f.fallProg=Math.min(1,(f.fallProg||0)+dt*3.4);
+          // Multi-axis pseudo-ragdoll death tumble + bounce on ground
+          f.fallProg=Math.min(1,(f.fallProg||0)+dt*2.8);
+          f.fallVy=(f.fallVy||0)-13.5*dt;
+          let py=f.group.position.y+f.fallVy*dt;
+          if(py<=f.y-0.14){
+            py=f.y-0.14;
+            if((f.fallBounce||0)<2){ f.fallVy=-f.fallVy*0.32; f.fallBounce=(f.fallBounce||0)+1; }
+            else f.fallVy=0;
+          }
+          f.group.position.y=py;
           f.group.rotation.x=Math.sin(f.fallProg*Math.PI/2)*(Math.PI/2);
-          f.group.position.y=f.y-f.fallProg*0.18;
+          f.group.rotation.z=(f.fallRoll||0)*f.fallProg;
         }
         if(f.hideTimer>0){ f.hideTimer-=dt; if(f.hideTimer<=0&&f.group&&!f.alive) f.group.visible=false; }
         if(f.mixer) f.mixer.update(dt);
@@ -1846,10 +1872,10 @@ export function installPlayableGame(ctx){
           if(f.kind!=='civ'&&f.kind!=='ally'&&window.__cplDirector&&window.__cplDirector.isBlockCaptured(f.district)){
             f.respawnT=10; continue;
           }
-          f.alive=true; f.hp=f.kind==='ally'?140:(f.maxHp||K.enemyHp); f.hideTimer=0; f.animTimer=0; f.fallProg=0; f.flinchTimer=0;
+          f.alive=true; f.hp=f.kind==='ally'?140:(f.maxHp||K.enemyHp); f.hideTimer=0; f.animTimer=0; f.fallProg=0; f.flinchTimer=0; f.fallBounce=0;
           if(f.kind==='ally'){ f.x=p.x+(Math.random()-.5)*4; f.y=0; f.z=p.z+(Math.random()-.5)*4; }
           else { f.x=f.home[0]; f.y=f.home[1]; f.z=f.home[2]; }
-          if(f.group){ f.group.position.set(f.x,f.y,f.z); f.group.rotation.x=0; f.group.visible=true; }
+          if(f.group){ f.group.position.set(f.x,f.y,f.z); f.group.rotation.x=0; f.group.rotation.z=0; f.group.visible=true; }
           if(f.hpBar) f.hpBar.scale.x=1;
           f.animState=''; clearUpperAnim(f); }
         continue;
