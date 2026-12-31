@@ -20,6 +20,7 @@ import { createHeroBlockLife } from './hero-block-life.js';
 import { createHeroInteriors } from './hero-interiors.js';
 import { createCitySoundscape } from './city-soundscape.js';
 import { createBlockMemory } from './block-memory.js';
+import { createFaceRigManager } from './face-rig-3d.js';
 
 const PREF_KEY = 'cpl-aaa-gfx-v1';
 
@@ -670,6 +671,8 @@ export function installAAAGraphics({ THREE, scene, renderer, sun, hemi, composer
   window.__citySound = citySound;
   const blockMemory = createBlockMemory({ THREE, scene });
   window.__blockMemory = blockMemory;
+  const faceRig3D = createFaceRigManager();
+  window.__faceRig3D = faceRig3D;
 
   let _lastPX = player.position.x, _lastPZ = player.position.z;
   let scanTimer = 0;
@@ -680,6 +683,8 @@ export function installAAAGraphics({ THREE, scene, renderer, sun, hemi, composer
     heroBlock.step(dt);
     heroLife.step(dt);
     blockMemory.step(dt);
+    const pgState = window.__playable && window.__playable.getState ? window.__playable.getState() : {};
+    faceRig3D.step(dt, { aiming: !!window.__aiming, heat: pgState.heat || 0 });
     const pspd = Math.hypot(player.position.x - _lastPX, player.position.z - _lastPZ) / Math.max(dt, 0.001);
     _lastPX = player.position.x; _lastPZ = player.position.z;
     citySound.step(dt, player.position, pspd, 1.0);
@@ -701,7 +706,13 @@ export function installAAAGraphics({ THREE, scene, renderer, sun, hemi, composer
     scanTimer += dt;
     if (scanTimer >= 1.5) {
       scanTimer = 0;
-      (window.__walkers || []).forEach(w => { if (w && w.m) tuneCharacterHierarchy(w.m); });
+      (window.__walkers || []).forEach((w, idx) => {
+        if (w && w.m) {
+          tuneCharacterHierarchy(w.m);
+          const fid = w.asPlayer ? 'player' : 'walker-' + idx;
+          if (!faceRig3D.heads.has(fid)) faceRig3D.attachShapeKeyHead(w.m, fid);
+        }
+      });
       const pg = window.__playable;
       if (pg && pg.state && pg.state.fighters) {
         for (const f of pg.state.fighters) if (f.group) tuneCharacterHierarchy(f.group);

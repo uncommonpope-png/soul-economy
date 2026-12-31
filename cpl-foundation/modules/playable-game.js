@@ -2005,8 +2005,12 @@ export function installPlayableGame(ctx){
       else if(!inCombat&&f.animTimer<=0&&f.upperState) clearUpperAnim(f);
       const fgunObj=GUNS.find(g=>g.id===f.gunId)||GUNS[0];
       const fFlinch=f.flinchTimer>0?f.flinchTimer/0.22:0;
-      if(f.kind!=='civ'&&!f.rigReal&&f.bodyObj)
-        aimPose(f.bodyObj,f.aimAmt,fgunObj.cls,0,f.gunWrap,f.gunKick*0.07,f.gunKick*0.12,fFlinch);
+      // Expand character-rig two-hand pipeline to ALL combat bodies (main eight + rigged elites/heroes!)
+      if(f.kind!=='civ'&&f.bodyObj){
+        if(f.bodyObj.updateMatrixWorld) f.bodyObj.updateMatrixWorld(true);
+        const effAim=f.rigReal?Math.max(0.35,f.aimAmt)*0.65:f.aimAmt;
+        aimPose(f.bodyObj,effAim,fgunObj.cls,0,f.gunWrap,f.gunKick*0.07,f.gunKick*0.12,fFlinch);
+      }
       if(f.gunWrap){ f.gunKick*=Math.pow(.0001,dt*3.2);
         f.gunWrap.position.set(0,f.gunKick*.03,-f.gunKick*.08);
         f.gunWrap.rotation.x=-f.gunKick*.5; }
