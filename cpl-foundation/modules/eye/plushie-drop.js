@@ -44,6 +44,9 @@ export class PlushieDrops{
     let picked=0;
     for(let i=this.drops.length-1;i>=0;i--){
       const d=this.drops[i];
+      // Pope Dec31 perf: settled drops expire (30s) instead of sitting
+      // in the scene forever until the cap merges them.
+      if(this.time-d.born>30){ this.drops.splice(i,1); this.expired=(this.expired||0)+1; continue; }
       const dx=player.x-d.x, dy=(player.y+1)-d.y, dz=player.z-d.z;
       const dist=Math.hypot(dx,dy,dz);
       if(dist<this.pickupRadius){

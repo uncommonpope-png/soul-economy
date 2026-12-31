@@ -246,6 +246,19 @@ export function initMechanicsStreet(ctx = {}) {
   // ---- pickups: plushies (market + death drops), health (war) -----------
   const pickups = [];
   function addPickup(kind, x, z) {
+    // Pope Dec31 perf: death-drop pickups reuse taken/oldest groups
+    // (cap 24 live drops) instead of a new 5-mesh group per kill
+    // growing pickups[] forever.
+    if (kind === 'drop') {
+      const live = pickups.filter(pk => pk.kind === 'drop' && !pk.taken);
+      const reuse = pickups.find(pk => pk.kind === 'drop' && pk.taken)
+        || (live.length >= 24 ? live[0] : null);
+      if (reuse) {
+        reuse.x = x; reuse.z = z; reuse.taken = false; reuse.age = 0;
+        reuse.group.visible = true; reuse.group.position.set(x, 0.85, z);
+        return reuse;
+      }
+    }
     const c = kind === 'health' ? 0xff3355 : pick(PLUSH);
     const g = new THREE.Group(); g.position.set(x, 0.85, z); root.add(g);
     ball(g, 0.42, c, 0, 0, 0, c, 0.4);
@@ -638,6 +651,8 @@ export function initMechanicsStreet(ctx = {}) {
         if (pk.home) { pk.respawnT -= dt; if (pk.respawnT <= 0) { pk.taken = false; pk.group.visible = true; } }
         continue;
       }
+      if (pk.kind === 'drop') { pk.age = (pk.age || 0) + dt;
+        if (pk.age > 30) { pk.taken = true; pk.group.visible = false; continue; } }
       pk.group.rotation.y += dt * 2.2;
       pk.group.position.y = 0.85 + Math.sin(performance.now() * 0.003 + pk.x) * 0.14;
       if (dist2(p.x, p.z, pk.x, pk.z) < 2.1 && Math.abs(p.y - 0.9) < 3.2) {

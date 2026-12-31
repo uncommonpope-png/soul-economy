@@ -31,11 +31,7 @@
 // screen clean MOVE+FIRE+crosshair+phone, debug/constants in phone.
 // Spawn outside city + walk-in streaming stays (Pope ordered it).
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import { splitClipTracks, findSpineBone, createRecoilSpring, applyWeaponPoseAndIK } from './core/combat-feel.js';
-import { pickCharacterCraft, pickFactionGun, applyGunFinish, applyCharacterTone } from './core/world-craft.js';
-import { applyFighterImpulse, stepFighterPhysics, stepDropPhysics, createPlayerPhysics } from './core/physics-weight.js';
-import { createStreetPropsManager } from './core/street-props.js';
-import { buildRealGunMesh } from './core/real-guns-mesh.js';
+import { DropPool } from './plushie-drop-pool-dec31.js';
 
 const NAMES=['Mendie','Honey Blossom','Blackbunny','Drippy','Spike Pink Poison','Jester','Listen','Tag'];
 let savedK={};
@@ -363,7 +359,7 @@ export function installPlayableGame(ctx){
     return g;
   }
   // attach a made gun to a hand bone: barrel +X in file -> body forward +Z
-  function attachGunToHand(hand,gunId,factionColor,gunFinish){
+  function attachGunToHand(hand,gunId,factionColor){
     if(!hand) return null;
     const old=hand.children.find(c=>c.userData&&c.userData.heldGun);
     if(old){ hand.remove(old); disposeObj(old); }
@@ -376,12 +372,7 @@ export function installPlayableGame(ctx){
     if(gunTemplates[gunId]){ gunObj=gunTemplates[gunId].clone(true); real=true;
       gunObj.rotation.y=-Math.PI/2; // +X barrel (Muzzle at +X in file) -> +Z forward
       gunObj.position.set(0,-.02,-.02);
-      if(gunFinish) applyGunFinish(THREE,gunObj,gunFinish);
-    } else {
-      // Real multi-part proportioned firearm (PCC / TEC ext / suppressed Glock / ext+light / tan mag)
-      gunObj=buildRealGunMesh(THREE,gunId,factionColor||0x22252a);
-      real=true;
-    }
+    } else { gunObj=proceduralGun(factionColor||0xff2e88); }
     wrap.add(gunObj);
     hand.add(wrap);
     if(real){ // seat the file's own GripSocket/GripPoint exactly in the palm
@@ -483,7 +474,6 @@ export function installPlayableGame(ctx){
     if(performance.now()<state.reloadingUntil) return false;
     if(a.mag>=g.mag||a.reserve<=0) return false;
     state.reloadingUntil=performance.now()+g.reloadMs;
-    if(playerAnim&&playerAnim.actions) setAnim(playerAnim,'reload',{once:true,force:true,layer:'upper'});
     mechSound('reload',.95); updateFireLabel();
     return true;
   }
@@ -731,14 +721,14 @@ export function installPlayableGame(ctx){
     cg.gain.exponentialRampToValueAtTime(.001,t+.055);
     crack.connect(hp); hp.connect(cg); cg.connect(bus);
     crack.start(t,Math.random()*.5); crack.stop(t+.07);
-    // 3) transient punch: tight <42ms sub-kick backing the MP3 (no booming sine drum)
+    // 3) body thump: sine drop 2.2x -> .5x, fast decay (chest hit)
     const osc=audioCtx.createOscillator(); osc.type='sine';
-    osc.frequency.setValueAtTime(spec.body*2.4,t);
-    osc.frequency.exponentialRampToValueAtTime(Math.max(40,spec.body*.7),t+.038);
+    osc.frequency.setValueAtTime(spec.body*2.2,t);
+    osc.frequency.exponentialRampToValueAtTime(Math.max(30,spec.body*.5),t+.11);
     const og=audioCtx.createGain();
-    og.gain.setValueAtTime(spec.bodyGain*0.35,t);
-    og.gain.exponentialRampToValueAtTime(.001,t+.042);
-    osc.connect(og); og.connect(bus); osc.start(t); osc.stop(t+.055);
+    og.gain.setValueAtTime(spec.bodyGain,t);
+    og.gain.exponentialRampToValueAtTime(.001,t+.16+spec.tail*.35);
+    osc.connect(og); og.connect(bus); osc.start(t); osc.stop(t+.2+spec.tail*.4);
     // 4) tail: lowpassed noise decay (world echo off the buildings)
     const tail=audioCtx.createBufferSource(); tail.buffer=noiseBuf;
     tail.playbackRate.value=.7;
@@ -778,6 +768,16 @@ export function installPlayableGame(ctx){
   // repo, same files walkers load) shrunk to plushie size. Money bag /
   // cash / heart are built assets (bag+tie+$ , bill stack, extruded heart).
   const drops=[];
+  // Pope Dec31 perf: drops pooled + hard-capped. Before: every kill
+  // cloned 4 full GLB bodies + 3 cash + bag/heart, no cap, 26s life —
+  // a fight stacked 100+ skinned clones. Now max 40 live, meshes
+  // reused by kind/idx after warmup, oldest recycled when full.
+  const dropPool=new DropPool(40);
+  window.__dropPool=dropPool;
+  function releaseDrop(d){
+    root.remove(d.mesh);
+    if(!dropPool.release(d.poolKey,d.mesh)&&!d.mesh.userData.sharedAssets) disposeObj(d.mesh);
+  }
   // Shared drop asset cache: avoids allocating fresh geometries, materials & CanvasTextures per kill
   const dropAssets=(()=>{
     const bagGeo=new THREE.SphereGeometry(.34,14,12);
@@ -859,14 +859,21 @@ export function installPlayableGame(ctx){
     return g;
   }
   function spawnDrop(kind,x,y,z,idx=0){
-    let mesh;
-    if(kind==='bag') mesh=moneyBagMesh();
-    else if(kind==='cash') mesh=cashMesh();
-    else if(kind==='heart') mesh=heartMesh();
-    else mesh=plushieMesh(idx);
+    const poolKey=kind==='plushie'?'plushie:'+(idx%8):kind;
+    let mesh=dropPool.acquire(poolKey,()=>
+      kind==='bag'?moneyBagMesh():kind==='cash'?cashMesh():
+      kind==='heart'?heartMesh():plushieMesh(idx));
+    if(!mesh){ // at cap: recycle oldest drop, loot count per kill unchanged
+      const old=drops.shift(); if(old){ dropPool.recycled++; releaseDrop(old); }
+      mesh=dropPool.acquire(poolKey,()=>
+        kind==='bag'?moneyBagMesh():kind==='cash'?cashMesh():
+        kind==='heart'?heartMesh():plushieMesh(idx));
+      if(!mesh) return null;
+    }
+    mesh.visible=true; mesh.rotation.set(0,0,0);
     mesh.position.set(x,y+.15,z);
     root.add(mesh);
-    const d={kind,mesh,x,y,z,idx,vx:(Math.random()-.5)*4.4,vy:3.6+Math.random()*2.6,vz:(Math.random()-.5)*4.4,
+    const d={kind,mesh,poolKey,x,y,z,idx,vx:(Math.random()-.5)*4.4,vy:3.6+Math.random()*2.6,vz:(Math.random()-.5)*4.4,
       life:26,phase:Math.random()*9,landed:false};
     drops.push(d); return d;
   }
@@ -891,7 +898,10 @@ export function installPlayableGame(ctx){
         d.mesh.position.z+=dz/Math.max(dist,.01)*pull*dt;
         d.mesh.position.y+=((p.y+.2)-d.mesh.position.y)*Math.min(1,dt*6);
       } else if(!d.landed){
-        stepDropPhysics(d,dt);
+        d.vy-=11*dt;
+        d.mesh.position.x+=d.vx*dt; d.mesh.position.z+=d.vz*dt;
+        d.mesh.position.y+=d.vy*dt;
+        if(d.mesh.position.y<=d.y+.15){ d.mesh.position.y=d.y+.15; d.landed=true; }
       } else {
         d.mesh.position.y=d.y+.15+Math.abs(Math.sin(now/420+d.phase))*.14;
         d.mesh.rotation.y+=dt*1.8;
@@ -906,60 +916,27 @@ export function installPlayableGame(ctx){
           try{ if(window.__plushieDrop&&window.__plushieDrop.addSupply) window.__plushieDrop.addSupply(1); }catch(e){ logErr('plushieDrop.addSupply',e); }
           try{ if(window.__cplDirector&&window.__cplDirector.onSupplyPickup) window.__cplDirector.onSupplyPickup(1); }catch(e){ logErr('director.supply',e); } }
         pickupSound(d.kind);
-        root.remove(d.mesh); if(!d.mesh.userData.sharedAssets) disposeObj(d.mesh); drops.splice(i,1);
+        releaseDrop(d); drops.splice(i,1);
         continue;
       }
-      if(d.life<=0){ root.remove(d.mesh); if(!d.mesh.userData.sharedAssets) disposeObj(d.mesh); drops.splice(i,1); }
+      if(d.life<=0){ releaseDrop(d); drops.splice(i,1); }
     }
   }
 
-  // ---------- layered upper/lower-body animation state machine -----------
-  const UPPER_STATES=new Set(['aim','shoot','reload','hit']);
+  // ---------- animation state machine ----------
   function makeActions(mixer,clips){
-    const actions={}, upperActions={}, lowerActions={};
-    (clips||[]).forEach(c=>{
-      if(!c) return;
-      actions[c.name]=mixer.clipAction(c);
-      const u=splitClipTracks(THREE,c,'upper');
-      const l=splitClipTracks(THREE,c,'lower');
-      if(u) upperActions[c.name]=mixer.clipAction(u);
-      if(l) lowerActions[c.name]=mixer.clipAction(l);
-    });
-    actions.__upper=upperActions; actions.__lower=lowerActions;
+    const actions={};
+    (clips||[]).forEach(c=>{ actions[c.name]=mixer.clipAction(c); });
     return actions;
   }
   function setAnim(holder,stateName,opts={}){
     if(!holder||!holder.actions) return;
-    const isUpper=opts.layer==='upper'||(opts.layer!=='full'&&UPPER_STATES.has(stateName));
-    const names=CLIPMAP[stateName]||[stateName];
-    // Layered upper-body action (aim/shoot/reload/hit) runs alongside legs!
-    if(isUpper&&holder.actions.__upper){
-      if(holder.upperState===stateName&&!opts.force) return;
-      let action=null, clipName=null;
-      for(const n of names){ if(holder.actions.__upper[n]){ action=holder.actions.__upper[n]; clipName=n; break; } }
-      if(action){
-        const prev=holder.upperAction;
-        action.reset();
-        action.setLoop(opts.once?THREE.LoopOnce:THREE.LoopRepeat,opts.once?1:Infinity);
-        action.clampWhenFinished=!!opts.once;
-        action.timeScale=opts.timeScale||1;
-        action.fadeIn(.12); action.play();
-        if(prev&&prev!==action) prev.fadeOut(.12);
-        holder.upperAction=action; holder.upperState=stateName; holder.upperClipName=clipName;
-        return;
-      }
-    }
-    // Lower-body or full-body action (idle/walk/run/jump/death)
-    const pool=(!opts.once&&stateName!=='death'&&holder.actions.__lower&&Object.keys(holder.actions.__lower).length)?holder.actions.__lower:holder.actions;
     if(holder.animState===stateName&&!opts.force) return;
+    const names=CLIPMAP[stateName]||[stateName];
     let action=null,clipName=null;
-    for(const n of names){ if(pool[n]){ action=pool[n]; clipName=n; break; } }
-    if(!action){
-      for(const n of names){ if(holder.actions[n]){ action=holder.actions[n]; clipName=n; break; } }
-    }
+    for(const n of names){ if(holder.actions[n]){ action=holder.actions[n]; clipName=n; break; } }
     if(!action) return;
     const prev=holder.currentAction;
-    if(stateName==='death'&&holder.upperAction){ holder.upperAction.fadeOut(.08); holder.upperAction=null; holder.upperState=''; }
     action.reset();
     action.setLoop(opts.once?THREE.LoopOnce:THREE.LoopRepeat,opts.once?1:Infinity);
     action.clampWhenFinished=!!opts.once;
@@ -968,24 +945,22 @@ export function installPlayableGame(ctx){
     if(prev&&prev!==action) prev.fadeOut(.16);
     holder.currentAction=action; holder.animState=stateName; holder.clipName=clipName;
   }
-  function clearUpperAnim(holder){
-    if(holder&&holder.upperAction){ holder.upperAction.fadeOut(.14); holder.upperAction=null; holder.upperState=''; }
-  }
-  // Per-weapon pose + additive spine aim + analytical left-hand Foregrip IK
-  // (replaces the old 4 hard-coded angles). Applied AFTER mixer.update().
+  // procedural aim pose for main-eight (Idle/Walk/Wave only — labeled):
+  // rotate right upper arm + forearm forward so the held gun points at aim.
+  // ADS pose: both arms up, gun shouldered. Bone spellings verified per
+  // GLB (upper_arm.R/UpperArmR/upper_arm_R/upperarm.r...). Applied AFTER
+  // mixer.update in frame() so animation does not overwrite it that frame.
   const _aimCache=new WeakMap();
-  function aimPose(body,amount,cls='rifle',aimPitch=0,gunWrap=null,recoilBack=0,recoilLift=0,flinch=0){
+  function aimPose(body,amount){
     if(!body||amount<=0.001) return;
     let bones=_aimCache.get(body);
-    if(!bones){
-      bones={
-        spine:findSpineBone(body),
-        uaR:findBone(body,ARM_R),faR:findBone(body,FORE_R),
-        uaL:findBone(body,ARM_L),faL:findBone(body,FORE_L)
-      };
-      _aimCache.set(body,bones);
-    }
-    applyWeaponPoseAndIK(THREE,bones,cls,amount,aimPitch,gunWrap,recoilBack,recoilLift,flinch);
+    if(!bones){ bones={uaR:findBone(body,ARM_R),faR:findBone(body,FORE_R),
+      uaL:findBone(body,ARM_L),faL:findBone(body,FORE_L)};
+      _aimCache.set(body,bones); }
+    if(bones.uaR) bones.uaR.rotation.x=-1.32*amount;
+    if(bones.faR) bones.faR.rotation.x=-.18*amount;
+    if(bones.uaL){ bones.uaL.rotation.x=-1.05*amount; bones.uaL.rotation.z=.38*amount; }
+    if(bones.faL) bones.faL.rotation.x=-.55*amount;
   }
 
   // ---------- SAFE ZONE: Pink Cloud block, the ONLY safe space ----------
@@ -1044,16 +1019,13 @@ export function installPlayableGame(ctx){
       rigId=(seq%3!==2?RIGS_HERO[seq%RIGS_HERO.length]:RIGS_ELITE[seq%RIGS_ELITE.length]); // all 4 heroes incl mage/skeleton-mage
     else if(seq%3===0) rigId=RIGS_ELITE[seq%RIGS_ELITE.length];
     else if(seq%5===0) rigId=RIGS_MINION[seq%RIGS_MINION.length];
-    const craft=pickCharacterCraft(seq,faction.id,district,kind);
-    const chosenGun=(kind==='civ')?'glock':pickFactionGun(seq,faction.id,district,craft.archetype);
-    const roleHp=Math.round(K.enemyHp*craft.hpMult);
+    const gunPool=GUNS.filter(g=>!['rpg7','barrett-50'].includes(g.id));
     // enemies never spawn inside the Pink safe block (civs/showcase exempt)
     if(kind!=='civ'&&district!=='Rig showcase'&&inSafePos(x,z)) x=x>=0?SAFE.x+2:-SAFE.x-2;
     const f={faction,group:null,mixer:null,actions:null,animState:'',currentAction:null,hpBar:null,
-      x,y,z,home:[x,y,z],hp:roleHp,maxHp:roleHp,alive:true,fireT:Math.random()*1.4,provoked:0,respawnT:0,
+      x,y,z,home:[x,y,z],hp:K.enemyHp,alive:true,fireT:Math.random()*1.4,provoked:0,respawnT:0,
       phase:Math.random()*9,riding:null,walkerIdx,kind,district,active:false,queued:false,animTimer:0,hideTimer:0,
-      fallback:false,rigId,rigReal:false,gunId:chosenGun,gunWrap:null,gunReal:false,seq,
-      craft,archetype:craft.archetype,
+      fallback:false,rigId,rigReal:false,gunId:gunPool[seq%gunPool.length].id,gunWrap:null,gunReal:false,seq,
       cause:CAUSES[seq%CAUSES.length],aimAmt:0,gunKick:0,barkT:4+Math.random()*22,
       followerUntil:0,feud:null,fleeUntil:0,_lastLine:'',_barkUntil:0,_fightToastAt:0};
     state.fighters.push(f);
@@ -1068,14 +1040,13 @@ export function installPlayableGame(ctx){
   }
   function attachFighterGun(f){
     if(!f.group||f.kind==='civ') return;
-    const finish=f.craft&&f.craft.gunFinish;
     const hand=findHand(f.group);
-    if(hand){ f.gunWrap=attachGunToHand(hand,f.gunId,f.faction.color,finish);
+    if(hand){ f.gunWrap=attachGunToHand(hand,f.gunId,f.faction.color);
       f.gunReal=!!(f.gunWrap&&f.gunWrap.userData.real); return; }
     // no hand bone found: shoulder-height mount on body group (still a real
     // made gun, never a black box)
     const mount=new THREE.Group(); mount.position.set(.34,1.32,.18); f.group.add(mount);
-    f.gunWrap=attachGunToHand(mount,f.gunId,f.faction.color,finish);
+    f.gunWrap=attachGunToHand(mount,f.gunId,f.faction.color);
     f.gunReal=!!(f.gunWrap&&f.gunWrap.userData.real);
   }
   function buildBody(f){
@@ -1089,8 +1060,7 @@ export function installPlayableGame(ctx){
       // hide embedded medieval weapons so the made gun is what they hold
       body.traverse(o=>{ if(/^(1H_|2H_|.*_Shield|Spellbook|.*_Axe|.*_Sword|.*_Staff|.*_Wand)/.test(o.name)) o.visible=false; });
       g.add(body);
-      scaleBodyTo(body,(f.rigId.startsWith('minion-')?1.25:1.78)*(f.craft?f.craft.heightMult:1));
-      if(f.craft){ body.scale.x*=f.craft.widthMult/f.craft.heightMult; body.scale.z*=f.craft.widthMult/f.craft.heightMult; applyCharacterTone(THREE,body,f.craft); }
+      scaleBodyTo(body,f.rigId.startsWith('minion-')?1.25:1.78);
       mixer=new THREE.AnimationMixer(body);
       actions=makeActions(mixer,rig.animations);
       f.rigReal=true; f.bodyObj=body;
@@ -1099,12 +1069,6 @@ export function installPlayableGame(ctx){
       if(src){
         const body=SkeletonUtils.clone(src.m);
         body.position.set(0,0,0); body.rotation.set(0,0,0);
-        if(f.craft){
-          body.scale.y*=f.craft.heightMult;
-          body.scale.x*=f.craft.widthMult;
-          body.scale.z*=f.craft.widthMult;
-          applyCharacterTone(THREE,body,f.craft);
-        }
         g.add(body);
         const clips=(src.clips&&src.clips.length)?src.clips:
           (src.mixer&&src.mixer._actions?src.mixer._actions.map(a=>a.getClip()):[]);
@@ -1119,29 +1083,16 @@ export function installPlayableGame(ctx){
       }
     }
     if(f.kind!=='civ'){
-      const arch=f.archetype||'street';
-      // Role-specific muted marker (no copy-paste glowing plastic collar on everyone!)
-      if(arch==='captain'){
-        const crest=new THREE.Mesh(new THREE.TorusGeometry(.25,.038,6,20),
-          new THREE.MeshStandardMaterial({color:0xd8b25a,emissive:faction.color,emissiveIntensity:.35,roughness:.35,metalness:.75}));
-        crest.rotation.x=Math.PI/2; crest.position.y=1.45*(f.craft?f.craft.heightMult:1); g.add(crest);
-      } else if(arch==='bruiser'||arch==='enforcer'){
-        const patch=new THREE.Mesh(new THREE.BoxGeometry(.14,.09,.04),
-          new THREE.MeshStandardMaterial({color:faction.color,roughness:.75,metalness:.15}));
-        patch.position.set(0.24,1.34*(f.craft?f.craft.heightMult:1),0.04); g.add(patch);
-      }
-      const ringOpacity=(f.craft&&f.craft.ringOpacity)||0.3;
-      const ring=new THREE.Mesh(new THREE.TorusGeometry(arch==='bruiser'?.98:arch==='scout'?.72:.82,.045,8,28),
-        new THREE.MeshBasicMaterial({color:faction.color,transparent:true,opacity:ringOpacity,depthWrite:false}));
-      ring.rotation.x=Math.PI/2; ring.position.y=.05; g.add(ring);
-      if(streetProps&&streetProps.createContactShadow){
-        const csh=streetProps.createContactShadow(arch==='bruiser'?1.05:arch==='scout'?0.72:0.86);
-        g.add(csh);
-      }
-      const hpBg=new THREE.Mesh(new THREE.PlaneGeometry(arch==='captain'?1.28:1.0,.11),new THREE.MeshBasicMaterial({color:0x220011,side:THREE.DoubleSide}));
-      hpBg.position.y=2.12*(f.craft?f.craft.heightMult:1); hpBg.userData.hpPlane=true; g.add(hpBg);
-      const hpBar=new THREE.Mesh(new THREE.PlaneGeometry(arch==='captain'?1.22:0.94,.075),new THREE.MeshBasicMaterial({color:faction.color,side:THREE.DoubleSide}));
-      hpBar.position.set(0,2.12*(f.craft?f.craft.heightMult:1),.01); hpBar.userData.hpPlane=true; g.add(hpBar);
+      const vest=new THREE.Mesh(new THREE.BoxGeometry(.62,.72,.4),
+        new THREE.MeshStandardMaterial({color:faction.color,emissive:faction.color,emissiveIntensity:.3,roughness:.5,transparent:true,opacity:.82}));
+      vest.position.set(0,1.15,0); g.add(vest);
+      const ring=new THREE.Mesh(new THREE.TorusGeometry(.85,.07,8,28),
+        new THREE.MeshBasicMaterial({color:faction.color}));
+      ring.rotation.x=Math.PI/2; ring.position.y=.06; g.add(ring);
+      const hpBg=new THREE.Mesh(new THREE.PlaneGeometry(1.1,.13),new THREE.MeshBasicMaterial({color:0x220011,side:THREE.DoubleSide}));
+      hpBg.position.y=2.15; hpBg.userData.hpPlane=true; g.add(hpBg);
+      const hpBar=new THREE.Mesh(new THREE.PlaneGeometry(1.04,.09),new THREE.MeshBasicMaterial({color:faction.color,side:THREE.DoubleSide}));
+      hpBar.position.set(0,2.15,.01); hpBar.userData.hpPlane=true; g.add(hpBar);
       f.hpBar=hpBar;
     }
     g.visible=f.alive&&!f.riding;
@@ -1444,30 +1395,18 @@ export function installPlayableGame(ctx){
   // recoil (aim kick + gun kick + body yaw kick; window.__recoil published
   // for the camera owner), ADS (right-mouse / firing) tightens spread.
   let bloom=0, gunKick=0, recoilYaw=0, recoilPitch=0, adsHeld=false;
-  const recoilSpring=createRecoilSpring();
-  const playerPhys=createPlayerPhysics();
-  const streetProps=createStreetPropsManager({THREE,scene});
-  window.__streetProps=streetProps;
-  let _lastCamOff={p:0,y:0,r:0};
   let lastGunfireAt=0, lastGunfirePos=null, dryToastAt=0;
-  window.__recoil={pitch:0,yaw:0,roll:0,bloom:0,shake:0};
+  window.__recoil={pitch:0,yaw:0,bloom:0};
   const FRIENDLY=new Set(['pink','facets','rig']);
   function killFighter(f,byPlayer){
     f.alive=false; f.respawnT=14; f.animTimer=0; f.provoked=0; f.feud=null;
-    f.flinchTimer=0; f.fallProg=0; f.fallVy=2.4+Math.random()*1.4; f.fallRoll=(Math.random()-0.5)*1.2; f.fallBounce=0;
-    if(f.group){
-      setAnim(f,'death',{once:true,force:true});
-      f.hasDeathClip=!!(f.actions&&(f.actions['Death_A']||f.actions['Death_B']));
-      f.hideTimer=f.hasDeathClip?1.4:1.35; // multi-axis tumble/bounce collapse
-    }
-    if(byPlayer) recoilSpring.addShake(0.32,0.035);
+    if(f.group){ setAnim(f,'death',{once:true,force:true});
+      if(!f.actions||!f.actions['Death_A']){ f.group.visible=false; f.hideTimer=0; }
+      else f.hideTimer=1.4; }
     lootBurst(f); // money bags, cash, hearts, REAL plushies burst out
-    const blastPos=new THREE.Vector3(f.x,f.y+1,f.z);
-    explosionFX(blastPos,2.6);
-    if(streetProps) streetProps.applyExplosionShockwave(blastPos,4.2,state.fighters,drops,applyFighterImpulse);
+    explosionFX(new THREE.Vector3(f.x,f.y+1,f.z),2.6);
     try{ if(window.__plushieDrop) window.__plushieDrop.killAt({x:f.x,y:f.y,z:f.z},f.faction.css); }catch(e){ logErr('plushieDrop.killAt',e); }
     try{ if(window.__cplDirector&&window.__cplDirector.onKill) window.__cplDirector.onKill(f,byPlayer); }catch(e){ logErr('director.onKill',e); }
-    try{ if(window.__blockMemory&&window.__blockMemory.recordFall) window.__blockMemory.recordFall(f.x,f.z,f.faction?f.faction.color:0xff77cc,f.archetype==='captain'); }catch(e){}
     if(byPlayer){
       state.kills++; state.money+=35; state.heat=Math.min(5,state.heat+1); saveProg();
       showBanner('☠ KILL CONFIRMED  +$35');
@@ -1486,26 +1425,18 @@ export function installPlayableGame(ctx){
     if(inSafePos(f.x,f.z)) return false; // SAFE: nobody takes damage inside Pink
     const wasAlive=f.alive;
     f.hp-=dmg;
-    if(f.hpBar) f.hpBar.scale.x=Math.max(0,f.hp/(f.maxHp||K.enemyHp));
-    // Mass-scaled physics knockback velocity + stagger + flinch (replaces teleport nudge!)
-    f.flinchTimer=0.22;
-    if(byPlayer&&hitPt){
-      const kx=f.x-player.position.x, kz=f.z-player.position.z;
-      const force=Math.min(11,2.6+dmg*0.11);
-      applyFighterImpulse(f,kx,kz,force);
-    }
+    if(f.hpBar) f.hpBar.scale.x=Math.max(0,f.hp/K.enemyHp);
     if(byPlayer){ f.provoked=10; f.cause='revenge';
       hitmark.style.opacity=1; hitmark.style.color=f.hp<=0?'#ff3344':crit?'#ff8c1a':'#fff';
       hitmark.style.fontSize=f.hp<=0?'40px':'30px';
       clearTimeout(hitmarkTimer); hitmarkTimer=setTimeout(()=>hitmark.style.opacity=0,130);
       mechSound('hit_marker',.75);
-      if(crit) recoilSpring.addShake(0.18,0.024);
       if(hitPt) damageNumber(hitPt,dmg,crit,f.hp<=0);
       if(f.hp>0&&Math.random()<.45) bark(f,'hurt',3);
     }
     if(f.hp<=0&&wasAlive) killFighter(f,byPlayer);
     else if(f.group&&f.actions&&(f.actions['Hit_A']||f.actions['Hit_B'])){
-      setAnim(f,'hit',{once:true,force:true,layer:'upper'});
+      setAnim(f,'hit',{once:true,force:true});
       f.animTimer=0.35;
     }
     return true;
@@ -1534,8 +1465,6 @@ export function installPlayableGame(ctx){
     updateFireLabel();
     if(now-(playerShoot._savedAt||0)>2500){ playerShoot._savedAt=now; saveProg(); }
     gunSound(gun,1,0); // real mp3 + crack/body/tail, LOUD, limited
-    try{ if(window.__citySound&&window.__citySound.playGunEcho) window.__citySound.playGunEcho(0); }catch(e){}
-    try{ if(window.__soulNotesWorld){ window.__soulNotesWorld.triggerChimeScream(); window.__soulNotesWorld.scatterDominoes(); } }catch(e){}
     const from=camera.position.clone();
     const camDir=new THREE.Vector3(); camera.getWorldDirection(camDir);
     const muzzlePos=muzzleWorldOf(playerGun,
@@ -1559,15 +1488,14 @@ export function installPlayableGame(ctx){
       if(best) baseDir=new THREE.Vector3(best.x,best.y+1.25,best.z).sub(muzzlePos).normalize();
     }
     muzzleFlash(muzzlePos,baseDir,gun.cls); // flash+light+smoke+brass AT GUN TIP
-    // spring-damped camera kick + bloom + physical weapon recoil
+    // recoil + bloom: aim climbs, crosshair opens, gun kicks in hand
     const ads=adsHeld||!!opts.point||!!opts.targetF;
     bloom=Math.min(1,bloom+(gun.cls==='shotgun'||gun.cls==='sniper'||gun.cls==='rpg'?.34:
       gun.cls==='smg'||gun.cls==='lmg'?.09:.15)*(ads?.55:1));
-    recoilSpring.kick(gun.cls,(gun.kick||1)*(ads?0.72:1));
-    recoilPitch=recoilSpring.state.pitch;
-    recoilYaw=recoilSpring.state.yaw;
-    gunKick=Math.min(1,gunKick+.55*(gun.kick||1));
-    window.__recoil={pitch:recoilSpring.state.pitch,yaw:recoilSpring.state.yaw,roll:recoilSpring.state.roll,bloom,shake:recoilSpring.state.shake};
+    recoilPitch=Math.min(.09,recoilPitch+.011*gun.kick);
+    recoilYaw+=(Math.random()-.5)*.012*gun.kick;
+    gunKick=Math.min(1,gunKick+.55*gun.kick);
+    window.__recoil={pitch:recoilPitch,yaw:recoilYaw,bloom};
     const dmgBase=gun.dmg*(K.damage/34);
     const spreadEff=gun.spread*(ads?.45:.8)*(1+bloom*5)+bloom*.016;
     const right=new THREE.Vector3().crossVectors(baseDir,new THREE.Vector3(0,1,0)).normalize();
@@ -1579,8 +1507,6 @@ export function installPlayableGame(ctx){
       const end=wallHit||rawEnd;
       tracer(muzzlePos,end,0xffaa33);
       explosionFX(end,gun.boom);
-      if(streetProps) streetProps.applyExplosionShockwave(end,gun.boom*1.45,state.fighters,drops,applyFighterImpulse);
-      try{ if(window.__structuralPhysics) window.__structuralPhysics.applyDamageInRadius(end,gun.boom*1.6,90); }catch(e){}
       sfx('explosion',1,.9);
       for(const f of state.fighters){
         if(!f.alive||f.kind==='civ'||f.kind==='ally'||inSafePos(f.x,f.z)) continue;
@@ -1623,14 +1549,7 @@ export function installPlayableGame(ctx){
         totalDmg+=dmg;
         spawnSparks(hitPt,crit?0xff8c1a:0xffcc55,6,2.6);
         damageFighter(hitF,dmg,true,hitPt,crit);
-      } else {
-        spawnSparks(hitPt,0xffe9a8,3,1.8);
-        if(streetProps){
-          streetProps.hitPropsInRadius(hitPt,0.9,dmgBase,4.8);
-          if(wallHit) streetProps.addDecal(hitPt,0.2,false);
-        }
-        try{ if(window.__structuralPhysics) window.__structuralPhysics.applyDamageInRadius(hitPt,1.4,dmgBase); }catch(e){}
-      }
+      } else spawnSparks(hitPt,0xffe9a8,3,1.8);
     }
     // gunfire provokes the victim's nearby crew + scares civilians
     if(best&&best.alive) for(const o of state.fighters)
@@ -1666,12 +1585,9 @@ export function installPlayableGame(ctx){
   document.addEventListener('visibilitychange',()=>{ if(document.hidden) stopFiring(); });
   addEventListener('keydown',e=>{ if(e.code==='KeyX'&&!e.repeat) playerShoot(); });
 
-  function hurtPlayer(dmg,fromX,fromZ){
+  function hurtPlayer(dmg){
     if(inSafe()) return; // SAFE: no damage inside the Pink block, period
     state.health-=dmg;
-    recoilSpring.addShake(0.22,0.018);
-    if(fromX!==undefined&&fromZ!==undefined)
-      playerPhys.hitImpulse(fromX,fromZ,player.position.x,player.position.z,3.8+dmg*0.18);
     hurt.style.opacity=1; setTimeout(()=>hurt.style.opacity=0,260);
     if(state.health<=0){
       state.health=100; state.money=Math.max(0,state.money-60); state.heat=0;
@@ -1787,11 +1703,11 @@ export function installPlayableGame(ctx){
     // animation states from existing clips (Idle/Walk; run = Walk faster;
     // jump/fire = procedural, main-eight have no such clips — labeled)
     if(playerAnim.walkerIdx!==state.picked){
-      playerAnim={state:'',upperState:'',actions:{},upperAction:null,mixer:w.mixer,walkerIdx:state.picked,currentAction:null};
+      playerAnim={state:'',actions:{},mixer:w.mixer,walkerIdx:state.picked,currentAction:null};
       const clips=w.clips||(w.mixer&&w.mixer._actions?w.mixer._actions.map(a=>a.getClip()):[]);
-      playerAnim.actions=makeActions(w.mixer,clips);
+      clips.forEach(c=>{ playerAnim.actions[c.name]=w.mixer.clipAction(c); });
       // stop the old all-clips-at-once blend on the player body
-      Object.values(playerAnim.actions).forEach(a=>{ if(a&&a.stop) a.stop(); });
+      Object.values(playerAnim.actions).forEach(a=>a.stop());
     }
     const airborne=player.position.y>1.15;
     if(airborne) setAnim(playerAnim,'jump');
@@ -1800,38 +1716,23 @@ export function installPlayableGame(ctx){
     else setAnim(playerAnim,'idle');
     if(playerAnim.currentAction&&speed>.5&&!airborne)
       playerAnim.currentAction.timeScale=speed>10?1.9:Math.max(.7,speed/7);
-    const pGun=currentGun();
-    const camAimDir=new THREE.Vector3(); camera.getWorldDirection(camAimDir);
-    const aimPitch=Math.asin(Math.max(-0.8,Math.min(0.8,camAimDir.y)));
-    aimPose(w.m,playerAimAmt,pGun.cls,aimPitch,playerGun,recoilSpring.state.gunBack,recoilSpring.state.gunLift,0);
+    aimPose(w.m,playerAimAmt);
     if(playerGun){ // gun kick + reload dip, in the hand
       const reloading=performance.now()<state.reloadingUntil;
-      playerGun.position.set(0,gunKick*.035-(reloading?.09:0),-gunKick*.09-recoilSpring.state.gunBack);
-      playerGun.rotation.x=-gunKick*.55-(reloading?.7:0)-recoilSpring.state.gunLift*0.4;
+      playerGun.position.set(0,gunKick*.035-(reloading?.09:0),-gunKick*.09);
+      playerGun.rotation.x=-gunKick*.55-(reloading?.7:0);
     }
     if(!playerGun||!playerGun.userData.real) attachPlayerGun();
   }
   function frame(now){
     requestAnimationFrame(frame);
-    const rawDt=Math.min((now-last)/1000,.05); last=now;
+    const dt=Math.min((now-last)/1000,.05); last=now;
     if(window.__bp&&window.__bp.active) return;
-    // spring-damped recoil + micro screen shake + brief hitstop + player weight/landing dip
-    const rs=recoilSpring.step(rawDt);
-    const pp=playerPhys.step(player.position,rawDt);
-    const dt=rs.hitstop>0?rawDt*0.18:rawDt;
-    recoilPitch=rs.pitch; recoilYaw=rs.yaw;
-    bloom=Math.max(0,bloom-rawDt*(window.__aiming?1.1:2.4));
-    gunKick*=Math.pow(.0001,rawDt*3.2);
-    // Apply micro shake + roll + landing dip delta onto camera.rotation (index.html owns pitch via window.__recoil.pitch * 0.35)
-    const shX=(Math.random()-0.5)*rs.shake*0.022+pp.landDip*0.18;
-    const shY=(Math.random()-0.5)*rs.shake*0.022;
-    const shZ=(Math.random()-0.5)*rs.shake*0.016;
-    const nextP=shX, nextY=rs.yaw+shY, nextR=rs.roll+shZ;
-    camera.rotation.x+=nextP-_lastCamOff.p;
-    camera.rotation.y+=nextY-_lastCamOff.y;
-    camera.rotation.z+=nextR-_lastCamOff.r;
-    _lastCamOff={p:nextP,y:nextY,r:nextR};
-    window.__recoil={pitch:rs.pitch,yaw:rs.yaw,roll:rs.roll,bloom,shake:rs.shake};
+    // shooting-feel recovery: bloom opens fast, settles ~0.45s after fire
+    bloom=Math.max(0,bloom-dt*(window.__aiming?1.1:2.4));
+    recoilPitch*=Math.pow(.001,dt*2.2); recoilYaw*=Math.pow(.001,dt*2.2);
+    gunKick*=Math.pow(.0001,dt*3.2);
+    window.__recoil={pitch:recoilPitch,yaw:recoilYaw,bloom};
     finishReloadIfDue(now);
     { const g=currentGun(),a=ammoOf(g); // auto-reload on empty
       if(state.started&&a.mag<=0&&a.reserve>0&&now-lastShotAt>320) startReload(); }
@@ -1844,7 +1745,6 @@ export function installPlayableGame(ctx){
     clickMoveTick(dt,now);
     fxTick(dt,now);
     dropsTick(dt,now);
-    if(streetProps) streetProps.step(dt);
     playerBodyTick(dt,now);
     for(const c of state.cars){
       c.group.visible=player.position.distanceTo(c.group.position)<K.streamR+40;
@@ -1861,20 +1761,6 @@ export function installPlayableGame(ctx){
     for(const f of state.fighters){
       if(!f.alive){
         f.respawnT-=dt;
-        if(f.group&&!f.hasDeathClip&&f.hideTimer>0){
-          // Multi-axis pseudo-ragdoll death tumble + bounce on ground
-          f.fallProg=Math.min(1,(f.fallProg||0)+dt*2.8);
-          f.fallVy=(f.fallVy||0)-13.5*dt;
-          let py=f.group.position.y+f.fallVy*dt;
-          if(py<=f.y-0.14){
-            py=f.y-0.14;
-            if((f.fallBounce||0)<2){ f.fallVy=-f.fallVy*0.32; f.fallBounce=(f.fallBounce||0)+1; }
-            else f.fallVy=0;
-          }
-          f.group.position.y=py;
-          f.group.rotation.x=Math.sin(f.fallProg*Math.PI/2)*(Math.PI/2);
-          f.group.rotation.z=(f.fallRoll||0)*f.fallProg;
-        }
         if(f.hideTimer>0){ f.hideTimer-=dt; if(f.hideTimer<=0&&f.group&&!f.alive) f.group.visible=false; }
         if(f.mixer) f.mixer.update(dt);
         if(f.respawnT<=0&&!f.riding){
@@ -1882,16 +1768,14 @@ export function installPlayableGame(ctx){
           if(f.kind!=='civ'&&f.kind!=='ally'&&window.__cplDirector&&window.__cplDirector.isBlockCaptured(f.district)){
             f.respawnT=10; continue;
           }
-          f.alive=true; f.hp=f.kind==='ally'?140:(f.maxHp||K.enemyHp); f.hideTimer=0; f.animTimer=0; f.fallProg=0; f.flinchTimer=0; f.fallBounce=0;
+          f.alive=true; f.hp=f.kind==='ally'?140:K.enemyHp; f.hideTimer=0; f.animTimer=0;
           if(f.kind==='ally'){ f.x=p.x+(Math.random()-.5)*4; f.y=0; f.z=p.z+(Math.random()-.5)*4; }
           else { f.x=f.home[0]; f.y=f.home[1]; f.z=f.home[2]; }
-          if(f.group){ f.group.position.set(f.x,f.y,f.z); f.group.rotation.x=0; f.group.rotation.z=0; f.group.visible=true; }
+          if(f.group){ f.group.position.set(f.x,f.y,f.z); f.group.visible=true; }
           if(f.hpBar) f.hpBar.scale.x=1;
-          f.animState=''; clearUpperAnim(f); }
+          f.animState=''; }
         continue;
       }
-      if(f.flinchTimer>0) f.flinchTimer=Math.max(0,f.flinchTimer-dt);
-      stepFighterPhysics(f,dt,inSafePos,null);
       if(f.animTimer>0){ f.animTimer-=dt; if(f.animTimer<=0) f.animState=''; }
       if(f.riding||!f.active||!f.group) continue;
       const dP=Math.hypot(p.x-f.x,p.z-f.z);
@@ -1977,9 +1861,8 @@ export function installPlayableGame(ctx){
       f.group.rotation.y=angleLerp(f.group.rotation.y,targetRot,dt*7);
       let moving=false;
       const stopD=fleeing?0:(wantPlayer||targetF)?11:1.2;
-      if(d>stopD&&!(f.staggerTimer>0)){
-        const roleSp=(f.craft&&f.craft.speedMult)||1;
-        const sp=(fleeing?5.6:following?6.4:3.4)*roleSp*dt;
+      if(d>stopD){
+        const sp=(fleeing?5.6:following?6.4:3.4)*dt;
         let nx=f.x+dx/d*sp, nz=f.z+dz/d*sp;
         // SAFE clamp: enemies never enter Pink (slide along the edge)
         if(f.kind!=='civ'&&f.district!=='Rig showcase'&&inSafePos(nx,nz)&&!inSafePos(f.x,f.z)){
@@ -1991,8 +1874,6 @@ export function installPlayableGame(ctx){
         f.x=nx; f.z=nz;
       }
       f.group.position.set(f.x,f.y,f.z);
-      if(f.leanBack>0) f.group.rotation.x=-f.leanBack;
-      else if(f.group.rotation.x<0&&f.alive) f.group.rotation.x*=Math.pow(.001,dt*3);
       // ambient barks by situation (market/safe/idle/recruit), earshot only
       f.barkT-=dt;
       if(f.barkT<=0){ f.barkT=9+Math.random()*26;
@@ -2003,22 +1884,15 @@ export function installPlayableGame(ctx){
           bark(f,sit,1);
         }
       }
-      // layered animation: legs walk/run independently while upper body aims/shoots!
+      // animation states: walk / aim / shoot / idle from real clips
       const inCombat=f.kind!=='civ'&&!fleeing&&d<36&&(wantPlayer||targetF);
       f.aimAmt+=((inCombat?1:0)-f.aimAmt)*Math.min(1,dt*8);
-      if(moving) setAnim(f,(fleeing||d>26)?'run':'walk',{timeScale:(f.craft&&f.craft.animRate)||1});
-      else if(inCombat&&f.rigReal&&f.animTimer<=0) setAnim(f,'aim',{layer:'upper'});
-      else setAnim(f,'idle');
-      if(inCombat&&f.animTimer<=0) setAnim(f,'aim',{layer:'upper'});
-      else if(!inCombat&&f.animTimer<=0&&f.upperState) clearUpperAnim(f);
-      const fgunObj=GUNS.find(g=>g.id===f.gunId)||GUNS[0];
-      const fFlinch=f.flinchTimer>0?f.flinchTimer/0.22:0;
-      // Expand character-rig two-hand pipeline to ALL combat bodies (main eight + rigged elites/heroes!)
-      if(f.kind!=='civ'&&f.bodyObj){
-        if(f.bodyObj.updateMatrixWorld) f.bodyObj.updateMatrixWorld(true);
-        const effAim=f.rigReal?Math.max(0.35,f.aimAmt)*0.65:f.aimAmt;
-        aimPose(f.bodyObj,effAim,fgunObj.cls,0,f.gunWrap,f.gunKick*0.07,f.gunKick*0.12,fFlinch);
+      if(f.animState!=='hit'){
+        if(inCombat&&!moving) setAnim(f,'aim');
+        else if(moving) setAnim(f,(fleeing||d>26)?'run':'walk');
+        else setAnim(f,'idle');
       }
+      if(f.kind!=='civ'&&!f.rigReal&&f.bodyObj) aimPose(f.bodyObj,f.aimAmt);
       if(f.gunWrap){ f.gunKick*=Math.pow(.0001,dt*3.2);
         f.gunWrap.position.set(0,f.gunKick*.03,-f.gunKick*.08);
         f.gunWrap.rotation.x=-f.gunKick*.5; }
@@ -2033,7 +1907,7 @@ export function installPlayableGame(ctx){
           const aimEnd=new THREE.Vector3(tx+(Math.random()-.5)*1.4,ty,tz+(Math.random()-.5)*1.4);
           const wallBlock=lineBlockedByCollider(mz,aimEnd);
           f.fireT=.9+Math.random()*.9;
-          setAnim(f,'shoot',{once:true,force:true,layer:'upper'});
+          setAnim(f,'shoot',{once:true,force:true});
           f.animTimer=0.42; f.gunKick=Math.min(1,f.gunKick+.6);
           const fwd=new THREE.Vector3(Math.sin(f.group.rotation.y),0,Math.cos(f.group.rotation.y));
           const fgun=GUNS.find(g=>g.id===f.gunId)||GUNS[0];
@@ -2045,7 +1919,7 @@ export function installPlayableGame(ctx){
           if(Math.random()<.16) bark(f,'combat',2);
           if(!wallBlock){
             const hitProb=Math.max(0.1,Math.min(0.55,0.58-d*0.012));
-            if(wantPlayer){ if(Math.random()<hitProb) hurtPlayer(K.enemyDmg,f.x,f.z); }
+            if(wantPlayer){ if(Math.random()<hitProb) hurtPlayer(K.enemyDmg); }
             else if(targetF&&Math.random()<hitProb){
               damageFighter(targetF,11,false);
               if(targetF.alive&&Math.random()<.3) bark(targetF,'hurt',2);

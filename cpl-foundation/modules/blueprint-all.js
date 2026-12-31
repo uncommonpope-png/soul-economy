@@ -19797,9 +19797,16 @@ export function installBlueprintVoidCity(THREE, GLTFLoader, hostRenderer, opts =
    // ---- MUZZLE / $ KILL / PLUSHIE DROPS / CARS / CHILL DIALOGUE ----
    var drops=[],cars=[],lastShots=0,carT=25,dialogEl=div('pce-dialog');
    dialogEl.style.cssText='position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:10003;display:none;gap:8px;flex-wrap:wrap;justify-content:center;max-width:92vw';
+   var _dropGeo=null,_dropEarGeo=null,_dropMat=null;
    function dropPlushie(e){try{if(!window.THREE||!G.scene)return;
-    var g=new THREE.Group();var b=new THREE.Mesh(new THREE.BoxGeometry(.42,.5,.3),new THREE.MeshStandardMaterial({color:0xff5fa2,emissive:0xff2e88,emissiveIntensity:.35}));
-    b.position.y=.35;g.add(b);var ear=new THREE.Mesh(new THREE.SphereGeometry(.13,10,8),b.material);ear.position.set(.16,.68,0);g.add(ear);
+    // Pope Dec31 perf: shared geometry/material, cap 24, reuse oldest
+    // (was new Box/Sphere/Material per kill, never disposed).
+    if(drops.length>=24){var old=drops.shift();old.g.position.copy(e.group.position);
+     old.g.position.x+=(Math.random()-.5)*1.4;old.t=0;drops.push(old);return;}
+    if(!_dropGeo){_dropGeo=new THREE.BoxGeometry(.42,.5,.3);_dropEarGeo=new THREE.SphereGeometry(.13,10,8);
+     _dropMat=new THREE.MeshStandardMaterial({color:0xff5fa2,emissive:0xff2e88,emissiveIntensity:.35});}
+    var g=new THREE.Group();var b=new THREE.Mesh(_dropGeo,_dropMat);
+    b.position.y=.35;g.add(b);var ear=new THREE.Mesh(_dropEarGeo,_dropMat);ear.position.set(.16,.68,0);g.add(ear);
     var ear2=ear.clone();ear2.position.x=-.16;g.add(ear2);
     g.position.copy(e.group.position);g.position.x+= (Math.random()-.5)*1.4;G.scene.add(g);
     drops.push({g:g,t:0});}catch(err){}}

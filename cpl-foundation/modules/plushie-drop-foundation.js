@@ -24,7 +24,7 @@ import { FACTION_VOID_CITIES } from './faction-void-cities.js';
 
 const COLOR = Object.fromEntries(
   FACTION_VOID_CITIES.map(f => [f.id, f.color]));
-const MAX = 240;
+const MAX = 120; // Dec31 perf: was 240
 
 export function createPlushieDropFoundation(opts = {}) {
   const onSignal = opts.onSignal || (() => {});
