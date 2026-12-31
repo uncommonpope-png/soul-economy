@@ -20,9 +20,10 @@ export function installMarketRow(THREE, scene){
   const market = createMarket();
   const buyer = { cash: 2000, cargo: { value:0, units:0, loads: [] }, currentPhoneId: null };
   try{ const s = JSON.parse(localStorage.getItem('market-row-buyer')||'null');
-    if(s && typeof s.cash === 'number'){ buyer.cash = s.cash;
+    if(s){ if(typeof s.cash === 'number' && !window.__cplWallet) buyer.cash = s.cash;
       buyer.cargo = s.cargo && Array.isArray(s.cargo.loads) ? {value:s.cargo.value||0,units:s.cargo.units||0,loads:s.cargo.loads} : {value:0,units:0,loads:[]};
-      buyer.currentPhoneId = s.currentPhoneId || null; } }catch(e){}
+      buyer.currentPhoneId = s.currentPhoneId || null; } }catch(e){ if(window.__cplLogError) window.__cplLogError('market-row.load',e); }
+  if(window.__cplWallet) window.__cplWallet.bindProperty(buyer,'cash','marketRow');
   const save = ()=>{ try{ localStorage.setItem('market-row-buyer',
     JSON.stringify(buyer)); }catch(e){} };
 

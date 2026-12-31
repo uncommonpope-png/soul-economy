@@ -559,9 +559,10 @@ function initClearView(G) {
 
 export function initCleanScreenPhone(ctx){
   const player=ctx.player, voidCities=ctx.voidCities||[];
-  const G={started:true,state:{cash:0,health:100,ammo:30,stock:0,respect:0,heat:0,kills:0},
+  const G={started:true,state:{cash:window.__cplWallet?window.__cplWallet.get():0,health:100,ammo:30,stock:0,respect:0,heat:0,kills:0},
     weapon:{name:'FIRE'},input:{mx:0,mz:0,sprint:false},tickers:[],enemies:[],
     player:{yaw:0,aiming:false},playerPos:()=>player.position,setPrompt:()=>{}};
+  if(window.__cplWallet) window.__cplWallet.bindProperty(G.state,'cash','cleanPhone');
   initClearView(G);
   const phone=document.getElementById('pce-phone');
   const css=document.createElement('style');css.id='cpl-clean-screen';

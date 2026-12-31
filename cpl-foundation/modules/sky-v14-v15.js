@@ -22,16 +22,19 @@ export function installSkyV14V15(THREE, scene) {
     catch (e) { failed.push('v' + v + ': ' + e.message); console.warn('sky v' + v, e); }
   }
   let ticks = 0;
-  (function loop(now) {
-    requestAnimationFrame(loop);
+  const step = (dt, t) => {
     if (window.__bp && window.__bp.active) return; // pause in blueprint void city, like V3-V13
-    const t = now / 1000;
     for (const v of VERSIONS) {
       const mod = window['SkyPlanetsV' + v];
-      if (mod && mod.tick) { try { mod.tick(t); } catch (e) {} }
+      if (mod && mod.tick) { try { mod.tick(t); } catch (e) { if (window.__cplLogError) window.__cplLogError('sky-v' + v, e); } }
     }
     ticks++;
-  })(performance.now());
+  };
+  if (window.__cplRegisterTick) {
+    window.__cplRegisterTick('sky-v14-v15', step);
+  } else {
+    (function loop(now) { requestAnimationFrame(loop); step(0.016, now / 1000); })(performance.now());
+  }
   const api = {
     results, failed,
     audit() { return { versions: VERSIONS.slice(), results, failed, ticks }; }

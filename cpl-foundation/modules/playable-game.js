@@ -81,8 +81,14 @@ export function installPlayableGame(ctx){
   if(window.__playable) return window.__playable;
   const root=new THREE.Group(); scene.add(root);
   const SPAWN=[0,.9,165];
-  const state={picked:-1,kills:0,health:100,money:222,started:false,fighters:[],ships:[],cars:[],raids:0,spawn:SPAWN,built:0,
-    gun:'glock',gunsLoaded:[],rigsLoaded:[],customBody:null,shots:0};
+  const logErr=(scope,e)=>{ if(window.__cplLogError) window.__cplLogError('playable:'+scope,e); else console.warn('[playable:'+scope+']',e); };
+  const wallet=window.__cplWallet||null;
+  let savedProg={};
+  try{ savedProg=JSON.parse(localStorage.getItem('cpl-progress-v1')||'{}')||{}; }catch(e){ logErr('progress.load',e); }
+  const saveProg=()=>{ try{ localStorage.setItem('cpl-progress-v1',JSON.stringify({kills:state.kills,gun:state.gun,supply,updatedAt:Date.now()})); }catch(e){ logErr('progress.save',e); } };
+  const state={picked:-1,kills:savedProg.kills||0,health:100,money:wallet?wallet.get():222,started:false,fighters:[],ships:[],cars:[],raids:0,spawn:SPAWN,built:0,
+    gun:(GUNS.some(g=>g.id===savedProg.gun)?savedProg.gun:'glock'),gunsLoaded:[],rigsLoaded:[],customBody:null,shots:0};
+  if(wallet) wallet.bindProperty(state,'money','playable');
   player.position.set(SPAWN[0],SPAWN[1],SPAWN[2]);
   const assetBase=new URL('../assets/',import.meta.url).href;
 
@@ -269,6 +275,7 @@ export function installPlayableGame(ctx){
     const g=GUNS.find(x=>x.id===idOrName||x.name.toLowerCase()===String(idOrName).toLowerCase());
     if(!g) return null;
     state.gun=g.id;
+    saveProg();
     attachPlayerGun();
     showToast('🔫 In hand: '+g.name+(gunTemplates[g.id]?'':' (loading real GLB…)'),2200);
     return g;
@@ -476,52 +483,70 @@ export function installPlayableGame(ctx){
   // repo, same files walkers load) shrunk to plushie size. Money bag /
   // cash / heart are built assets (bag+tie+$ , bill stack, extruded heart).
   const drops=[];
-  function moneyBagMesh(){
-    const g=new THREE.Group();
-    const bag=new THREE.Mesh(new THREE.SphereGeometry(.34,14,12),
-      new THREE.MeshStandardMaterial({color:0x2e8b57,roughness:.85}));
-    bag.scale.set(1,1.15,1); bag.position.y=.36; g.add(bag);
-    const neck=new THREE.Mesh(new THREE.CylinderGeometry(.13,.2,.22,10),
-      new THREE.MeshStandardMaterial({color:0x257a4a,roughness:.85}));
-    neck.position.y=.82; g.add(neck);
-    const tie=new THREE.Mesh(new THREE.TorusGeometry(.14,.035,8,16),
-      new THREE.MeshStandardMaterial({color:0xffd700,metalness:.8,roughness:.3}));
-    tie.rotation.x=Math.PI/2; tie.position.y=.74; g.add(tie);
+  // Shared drop asset cache: avoids allocating fresh geometries, materials & CanvasTextures per kill
+  const dropAssets=(()=>{
+    const bagGeo=new THREE.SphereGeometry(.34,14,12);
+    const bagMat=new THREE.MeshStandardMaterial({color:0x2e8b57,roughness:.85});
+    const neckGeo=new THREE.CylinderGeometry(.13,.2,.22,10);
+    const neckMat=new THREE.MeshStandardMaterial({color:0x257a4a,roughness:.85});
+    const tieGeo=new THREE.TorusGeometry(.14,.035,8,16);
+    const goldMat=new THREE.MeshStandardMaterial({color:0xffd700,metalness:.8,roughness:.3});
+    const signGeo=new THREE.PlaneGeometry(.42,.42);
     const cv=document.createElement('canvas'); cv.width=cv.height=128;
     const c2=cv.getContext('2d'); c2.fillStyle='#2e8b57'; c2.fillRect(0,0,128,128);
     c2.fillStyle='#ffe98a'; c2.font='900 84px system-ui'; c2.textAlign='center';
     c2.fillText('$',64,96);
-    const sign=new THREE.Mesh(new THREE.PlaneGeometry(.42,.42),
-      new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv),transparent:true}));
+    const signTex=new THREE.CanvasTexture(cv);
+    const signMat=new THREE.MeshBasicMaterial({map:signTex,transparent:true});
+    const billGeo=new THREE.BoxGeometry(.52,.025,.26);
+    const billMats=[
+      new THREE.MeshStandardMaterial({color:0x5cb86e,roughness:.7}),
+      new THREE.MeshStandardMaterial({color:0x7fd08a,roughness:.7})
+    ];
+    const bandGeo=new THREE.BoxGeometry(.14,.17,.28);
+    const hs=new THREE.Shape();
+    hs.moveTo(0,.28);
+    hs.bezierCurveTo(.34,.62,.72,.28,.72,-.02);
+    hs.bezierCurveTo(.72,-.34,.36,-.55,0,-.82);
+    hs.bezierCurveTo(-.36,-.55,-.72,-.34,-.72,-.02);
+    hs.bezierCurveTo(-.72,.28,-.34,.62,0,.28);
+    const heartGeo=new THREE.ExtrudeGeometry(hs,{depth:.22,bevelEnabled:true,bevelSize:.05,bevelThickness:.05,bevelSegments:2,curveSegments:18});
+    heartGeo.center();
+    const heartMat=new THREE.MeshStandardMaterial({color:0xff2255,emissive:0xaa0033,emissiveIntensity:.55,roughness:.3});
+    const plushBodyGeo=new THREE.SphereGeometry(.3,14,12);
+    const plushEarGeo=new THREE.ConeGeometry(.11,.3,8);
+    const plushCols=[0xff5fa2,0xffd700,0x2ee6c8,0xff3344,0x19c8ff,0xff8c1a,0xb26bff,0x33ff73];
+    const plushMats=plushCols.map(c=>new THREE.MeshStandardMaterial({color:c,roughness:.95}));
+    return {bagGeo,bagMat,neckGeo,neckMat,tieGeo,goldMat,signGeo,signMat,billGeo,billMats,bandGeo,heartGeo,heartMat,plushBodyGeo,plushEarGeo,plushMats};
+  })();
+  function moneyBagMesh(){
+    const g=new THREE.Group(); g.userData.sharedAssets=true;
+    const bag=new THREE.Mesh(dropAssets.bagGeo,dropAssets.bagMat);
+    bag.scale.set(1,1.15,1); bag.position.y=.36; g.add(bag);
+    const neck=new THREE.Mesh(dropAssets.neckGeo,dropAssets.neckMat);
+    neck.position.y=.82; g.add(neck);
+    const tie=new THREE.Mesh(dropAssets.tieGeo,dropAssets.goldMat);
+    tie.rotation.x=Math.PI/2; tie.position.y=.74; g.add(tie);
+    const sign=new THREE.Mesh(dropAssets.signGeo,dropAssets.signMat);
     sign.position.set(0,.38,.35); g.add(sign);
     const sign2=sign.clone(); sign2.rotation.y=Math.PI; sign2.position.z=-.35; g.add(sign2);
     return g;
   }
   function cashMesh(){
-    const g=new THREE.Group();
+    const g=new THREE.Group(); g.userData.sharedAssets=true;
     for(let i=0;i<5;i++){
-      const bill=new THREE.Mesh(new THREE.BoxGeometry(.52,.025,.26),
-        new THREE.MeshStandardMaterial({color:i%2?0x7fd08a:0x5cb86e,roughness:.7}));
+      const bill=new THREE.Mesh(dropAssets.billGeo,dropAssets.billMats[i%2]);
       bill.position.set((Math.random()-.5)*.08,.04+i*.028,(Math.random()-.5)*.06);
       bill.rotation.y=(Math.random()-.5)*.5; g.add(bill);
     }
-    const band=new THREE.Mesh(new THREE.BoxGeometry(.14,.17,.28),
-      new THREE.MeshStandardMaterial({color:0xffd700,metalness:.6,roughness:.35}));
+    const band=new THREE.Mesh(dropAssets.bandGeo,dropAssets.goldMat);
     band.position.y=.09; g.add(band);
     return g;
   }
   function heartMesh(){
-    const s=new THREE.Shape();
-    s.moveTo(0,.28);
-    s.bezierCurveTo(.34,.62,.72,.28,.72,-.02);
-    s.bezierCurveTo(.72,-.34,.36,-.55,0,-.82);
-    s.bezierCurveTo(-.36,-.55,-.72,-.34,-.72,-.02);
-    s.bezierCurveTo(-.72,.28,-.34,.62,0,.28);
-    const geo=new THREE.ExtrudeGeometry(s,{depth:.22,bevelEnabled:true,bevelSize:.05,bevelThickness:.05,bevelSegments:2,curveSegments:18});
-    geo.center();
-    const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:0xff2255,emissive:0xaa0033,emissiveIntensity:.55,roughness:.3}));
+    const m=new THREE.Mesh(dropAssets.heartGeo,dropAssets.heartMat);
     m.scale.setScalar(.55);
-    const g=new THREE.Group(); g.add(m); g.position.y=.15;
+    const g=new THREE.Group(); g.userData.sharedAssets=true; g.add(m); g.position.y=.15;
     return g;
   }
   function plushieMesh(idx){
@@ -529,15 +554,12 @@ export function installPlayableGame(ctx){
     if(w){ const body=SkeletonUtils.clone(w.m);
       body.scale.multiplyScalar(.34); // real plushie asset, plushie size
       body.position.set(0,0,0); body.rotation.set(0,Math.random()*6.28,0);
-      const g=new THREE.Group(); g.add(body); g.userData.realPlushie=true; return g; }
-    // until walker GLB lands: stitched plushie stand-in, swapped by rebuild
-    const g=new THREE.Group();
-    const cols=[0xff5fa2,0xffd700,0x2ee6c8,0xff3344,0x19c8ff,0xff8c1a,0xb26bff,0x33ff73];
-    const body=new THREE.Mesh(new THREE.SphereGeometry(.3,14,12),
-      new THREE.MeshStandardMaterial({color:cols[idx%8],roughness:.95}));
+      const g=new THREE.Group(); g.add(body); g.userData.realPlushie=true; g.userData.sharedAssets=true; return g; }
+    const g=new THREE.Group(); g.userData.sharedAssets=true;
+    const mat=dropAssets.plushMats[idx%8];
+    const body=new THREE.Mesh(dropAssets.plushBodyGeo,mat);
     body.position.y=.32; body.scale.set(1,1.1,.9); g.add(body);
-    [-1,1].forEach(s2=>{ const ear=new THREE.Mesh(new THREE.ConeGeometry(.11,.3,8),
-      new THREE.MeshStandardMaterial({color:cols[idx%8],roughness:.95}));
+    [-1,1].forEach(s2=>{ const ear=new THREE.Mesh(dropAssets.plushEarGeo,mat);
       ear.position.set(s2*.18,.72,0); ear.rotation.z=-s2*.35; g.add(ear); });
     return g;
   }
@@ -561,7 +583,7 @@ export function installPlayableGame(ctx){
     if(Math.random()<.55) spawnDrop('bag',f.x,f.y,f.z);
     if(Math.random()<.4) spawnDrop('heart',f.x,f.y,f.z);
   }
-  let supply=0;
+  let supply=savedProg.supply||0;
   function dropsTick(dt,now){
     const p=player.position;
     for(let i=drops.length-1;i>=0;i--){
@@ -587,14 +609,14 @@ export function installPlayableGame(ctx){
         else if(d.kind==='cash'){ state.money+=25; showToast('💵 Cash +$25',1200); }
         else if(d.kind==='heart'){ state.health=Math.min(100,state.health+35);
           showToast('❤️ Heart +35 HP ('+Math.round(state.health)+')',1500); }
-        else { supply++; state.money+=10;
+        else { supply++; state.money+=10; saveProg();
           showToast('🧸 Plushie to supply ('+supply+') +$10',1400);
-          try{ if(window.__plushieDrop&&window.__plushieDrop.addSupply) window.__plushieDrop.addSupply(1); }catch(e){} }
+          try{ if(window.__plushieDrop&&window.__plushieDrop.addSupply) window.__plushieDrop.addSupply(1); }catch(e){ logErr('plushieDrop.addSupply',e); } }
         pickupSound(d.kind);
-        root.remove(d.mesh); disposeObj(d.mesh); drops.splice(i,1);
+        root.remove(d.mesh); if(!d.mesh.userData.sharedAssets) disposeObj(d.mesh); drops.splice(i,1);
         continue;
       }
-      if(d.life<=0){ root.remove(d.mesh); disposeObj(d.mesh); drops.splice(i,1); }
+      if(d.life<=0){ root.remove(d.mesh); if(!d.mesh.userData.sharedAssets) disposeObj(d.mesh); drops.splice(i,1); }
     }
   }
 
@@ -652,7 +674,7 @@ export function installPlayableGame(ctx){
     const gunPool=GUNS.filter(g=>!['rpg7','barrett-50'].includes(g.id));
     const f={faction,group:null,mixer:null,actions:null,animState:'',currentAction:null,hpBar:null,
       x,y,z,home:[x,y,z],hp:K.enemyHp,alive:true,fireT:Math.random()*1.4,provoked:0,respawnT:0,
-      phase:Math.random()*9,riding:null,walkerIdx,kind,district,active:false,queued:false,
+      phase:Math.random()*9,riding:null,walkerIdx,kind,district,active:false,queued:false,animTimer:0,hideTimer:0,
       fallback:false,rigId,rigReal:false,gunId:gunPool[seq%gunPool.length].id,gunWrap:null,gunReal:false,seq};
     state.fighters.push(f);
     return f;
@@ -961,44 +983,76 @@ export function installPlayableGame(ctx){
     }
   }
 
-  // ---------- tracers ------------------------------------------------------
-  const tracers=[];
-  function tracer(x1,y1,z1,x2,y2,z2,color){
-    const geo=new THREE.BufferGeometry().setFromPoints(
-      [new THREE.Vector3(x1,y1,z1),new THREE.Vector3(x2,y2,z2)]);
-    const line=new THREE.Line(geo,new THREE.LineBasicMaterial({color}));
-    root.add(line); tracers.push({line,until:performance.now()+90});
+  // ---------- line-of-sight AABB raycast (stops shooting through walls) ---
+  // NOTE: duplicate shadowed 7-arg tracer() removed — all shots now use the
+  // pooled/disposed tracer(from, to, color) above (fixes NaN geometry + leak).
+  function lineBlockedByCollider(a,b){
+    const cols=window.__colliders;
+    if(!Array.isArray(cols)||!cols.length) return null;
+    const dx=b.x-a.x, dz=b.z-a.z;
+    let bestT=1, hitPt=null;
+    for(const c of cols){
+      const h=(c.kind==='gateway-pillar'||c.kind==='god-placed')?5.2:4.5;
+      const hw=(c.w||4)/2, hd=(c.d||4)/2;
+      const minX=c.x-hw, maxX=c.x+hw, minZ=c.z-hd, maxZ=c.z+hd;
+      let tmin=0, tmax=bestT;
+      if(Math.abs(dx)<1e-6){ if(a.x<minX||a.x>maxX) continue; }
+      else {
+        const inv=1/dx;
+        let t1=(minX-a.x)*inv, t2=(maxX-a.x)*inv;
+        if(t1>t2){ const tmp=t1; t1=t2; t2=tmp; }
+        tmin=Math.max(tmin,t1); tmax=Math.min(tmax,t2);
+        if(tmin>tmax) continue;
+      }
+      if(Math.abs(dz)<1e-6){ if(a.z<minZ||a.z>maxZ) continue; }
+      else {
+        const inv=1/dz;
+        let t1=(minZ-a.z)*inv, t2=(maxZ-a.z)*inv;
+        if(t1>t2){ const tmp=t1; t1=t2; t2=tmp; }
+        tmin=Math.max(tmin,t1); tmax=Math.min(tmax,t2);
+        if(tmin>tmax) continue;
+      }
+      if(tmin>0.01&&tmin<bestT){
+        const hy=a.y+(b.y-a.y)*tmin;
+        if(hy>=0&&hy<=h){
+          bestT=tmin;
+          hitPt=new THREE.Vector3(a.x+dx*tmin,hy,a.z+dz*tmin);
+        }
+      }
+    }
+    return hitPt;
   }
 
 
   // ---------- combat: ONE shooting system / damage authority -------------
   function killFighter(f,byPlayer){
-    f.alive=false; f.respawnT=14;
+    f.alive=false; f.respawnT=14; f.animTimer=0;
     if(f.group){ setAnim(f,'death',{once:true,force:true});
-      if(!f.actions||!f.actions['Death_A']) f.group.visible=false;
-      else setTimeout(()=>{ if(f.group&&!f.alive) f.group.visible=false; },1400); }
+      if(!f.actions||!f.actions['Death_A']){ f.group.visible=false; f.hideTimer=0; }
+      else f.hideTimer=1.4; }
     lootBurst(f); // money bags, cash, hearts, REAL plushies burst out
     explosionFX(new THREE.Vector3(f.x,f.y+1,f.z),2.6);
-    try{ if(window.__plushieDrop) window.__plushieDrop.killAt({x:f.x,y:f.y,z:f.z},f.faction.css); }catch(e){}
+    try{ if(window.__plushieDrop) window.__plushieDrop.killAt({x:f.x,y:f.y,z:f.z},f.faction.css); }catch(e){ logErr('plushieDrop.killAt',e); }
     if(byPlayer){
-      state.kills++; state.money+=35;
+      state.kills++; state.money+=35; saveProg();
       showBanner('☠ KILL CONFIRMED  +$35');
       sfx('cash_register',1); sfx('hit_marker',1,1.3);
       setTimeout(()=>sfx('soldier_bark',.7),180);
     }
   }
+  let hitmarkTimer=null;
   function damageFighter(f,dmg,byPlayer){
     if(!f.alive) return;
     f.hp-=dmg;
     if(f.hpBar) f.hpBar.scale.x=Math.max(0,f.hp/K.enemyHp);
     if(byPlayer){ f.provoked=10;
-      hitmark.style.opacity=1; setTimeout(()=>hitmark.style.opacity=0,120);
+      hitmark.style.opacity=1; clearTimeout(hitmarkTimer); hitmarkTimer=setTimeout(()=>hitmark.style.opacity=0,120);
       sfx('hit_marker',.8);
     }
     if(f.hp<=0) killFighter(f,byPlayer);
     else if(f.group&&f.actions&&(f.actions['Hit_A']||f.actions['Hit_B'])){
       setAnim(f,'hit',{once:true,force:true});
-      setTimeout(()=>{ if(f.alive) f.animState=''; },350);
+      f.animTimer=0.35;
     }
   }
   function currentGun(){ return GUNS.find(g=>g.id===state.gun)||GUNS[0]; }
@@ -1020,18 +1074,23 @@ export function installPlayableGame(ctx){
     const from=camera.position.clone();
     const muzzlePos=muzzleWorldOf(playerGun,from.clone().addScaledVector(dir,1.2).add(new THREE.Vector3(0,-.3,0)));
     muzzleFlash(muzzlePos,dir);
-    // auto-aim: best enemy inside cone, visible bodies only
-    let best=null,bestAng=K.autoAim*Math.PI/180;
+    // auto-aim assist: closest visible enemy inside cone AND not blocked by a wall
+    let best=null,bestAng=K.autoAim*Math.PI/180,bestDist=90;
     for(const f of state.fighters){
       if(!f.alive||f.riding||!f.active||!f.group||f.kind==='civ') continue;
-      const to=new THREE.Vector3(f.x,f.y+1.25,f.z).sub(from);
+      const targetPt=new THREE.Vector3(f.x,f.y+1.25,f.z);
+      const to=targetPt.clone().sub(from);
       const d=to.length(); if(d>90) continue;
       const ang=dir.angleTo(to.normalize());
-      if(ang<bestAng){ bestAng=ang; best=f; }
+      if(ang<bestAng&&!lineBlockedByCollider(muzzlePos,targetPt)){
+        bestAng=ang; best=f; bestDist=d;
+      }
     }
     const dmg=gun.dmg*(K.damage/34);
     if(gun.boom){
-      const end=best?new THREE.Vector3(best.x,best.y+1,best.z):from.clone().addScaledVector(dir,60);
+      const rawEnd=best?new THREE.Vector3(best.x,best.y+1,best.z):from.clone().addScaledVector(dir,60);
+      const wallHit=lineBlockedByCollider(muzzlePos,rawEnd);
+      const end=wallHit||rawEnd;
       tracer(muzzlePos,end,0xffaa33);
       explosionFX(end,gun.boom);
       sfx('explosion',1,.9);
@@ -1042,36 +1101,61 @@ export function installPlayableGame(ctx){
       }
       return;
     }
+    let hits=0;
     for(let p=0;p<gun.pellets;p++){
-      const spread=gun.pellets>1?.035:.004;
-      const d2=dir.clone();
-      d2.x+=(Math.random()-.5)*spread*2; d2.y+=(Math.random()-.5)*spread*2; d2.z+=(Math.random()-.5)*spread*2;
-      d2.normalize();
-      if(best){
-        const hit=new THREE.Vector3(best.x+(Math.random()-.5)*.5,best.y+1.25+(Math.random()-.5)*.6,best.z+(Math.random()-.5)*.5);
-        tracer(muzzlePos,hit,0xffdd55);
-        spawnSparks(hit,0xffcc55,6,2.6);
-        damageFighter(best,dmg,true);
+      const spread=gun.pellets>1?.055:.004;
+      const aimDir=best?new THREE.Vector3(best.x,best.y+1.25,best.z).sub(muzzlePos).normalize():dir.clone();
+      aimDir.x+=(Math.random()-.5)*spread*2; aimDir.y+=(Math.random()-.5)*spread*2; aimDir.z+=(Math.random()-.5)*spread*2;
+      aimDir.normalize();
+      const rawEnd=muzzlePos.clone().addScaledVector(aimDir,90);
+      const wallHit=lineBlockedByCollider(muzzlePos,rawEnd);
+      const maxD=wallHit?muzzlePos.distanceTo(wallHit):90;
+      let hitF=null, hitDist=maxD, hitPt=wallHit||rawEnd;
+      for(const f of state.fighters){
+        if(!f.alive||f.riding||!f.active||!f.group||f.kind==='civ') continue;
+        const center=new THREE.Vector3(f.x,f.y+1.15,f.z);
+        const rel=center.clone().sub(muzzlePos);
+        const proj=rel.dot(aimDir);
+        if(proj<=0||proj>hitDist) continue;
+        const perpSq=rel.lengthSq()-proj*proj;
+        const hitRadius=gun.pellets>1?0.95:0.75;
+        if(perpSq<=hitRadius*hitRadius){
+          hitDist=proj; hitF=f;
+          hitPt=muzzlePos.clone().addScaledVector(aimDir,proj);
+        }
+      }
+      tracer(muzzlePos,hitPt,0xffdd55);
+      if(hitF){
+        hits++;
+        spawnSparks(hitPt,0xffcc55,6,2.6);
+        damageFighter(hitF,dmg,true);
       } else {
-        const end=from.clone().addScaledVector(d2,90);
-        tracer(muzzlePos,end,0xffdd55);
-        spawnSparks(end,0xffe9a8,3,1.8);
+        spawnSparks(hitPt,0xffe9a8,3,1.8);
       }
     }
-    if(best&&best.alive) showToast('💥 Hit '+best.faction.name+' · HP '+Math.max(0,Math.round(best.hp)),1200);
+    if(hits>0&&best&&best.alive) showToast('💥 Hit '+best.faction.name+' ×'+hits+' · HP '+Math.max(0,Math.round(best.hp)),1200);
   }
   let firing=null;
-  document.addEventListener('pointerdown',e=>{
-    const t=e.target;
-    if(t&&t.tagName==='BUTTON'&&/FIRE/.test(t.textContent||'')){
+  const stopFiring=()=>{ clearInterval(firing); firing=null; window.__aiming=0; };
+  function bindFireButton(){
+    const btn=document.getElementById('fireBtn');
+    if(!btn||btn.dataset.pgBound) return false;
+    btn.dataset.pgBound='1';
+    btn.addEventListener('pointerdown',e=>{
+      e.preventDefault(); e.stopPropagation();
       playerShoot();
       clearInterval(firing);
       firing=setInterval(playerShoot,Math.max(40,currentGun().rate*(K.fireMs/170)));
-    }
-  },true);
-  ['pointerup','pointercancel'].forEach(ev=>
-    document.addEventListener(ev,()=>{ clearInterval(firing); window.__aiming=0; },true));
-  addEventListener('keydown',e=>{ if(e.code==='KeyX') playerShoot(); });
+    });
+    return true;
+  }
+  if(!bindFireButton()){
+    const fbPoll=setInterval(()=>{ if(bindFireButton()) clearInterval(fbPoll); },250);
+  }
+  ['pointerup','pointercancel'].forEach(ev=>document.addEventListener(ev,stopFiring,true));
+  addEventListener('blur',stopFiring);
+  document.addEventListener('visibilitychange',()=>{ if(document.hidden) stopFiring(); });
+  addEventListener('keydown',e=>{ if(e.code==='KeyX'&&!e.repeat) playerShoot(); });
 
   function hurtPlayer(dmg){
     state.health-=dmg;
@@ -1217,14 +1301,16 @@ export function installPlayableGame(ctx){
     for(const f of state.fighters){
       if(!f.alive){
         f.respawnT-=dt;
+        if(f.hideTimer>0){ f.hideTimer-=dt; if(f.hideTimer<=0&&f.group&&!f.alive) f.group.visible=false; }
         if(f.mixer) f.mixer.update(dt);
-        if(f.respawnT<=0&&!f.riding){ f.alive=true; f.hp=K.enemyHp;
+        if(f.respawnT<=0&&!f.riding){ f.alive=true; f.hp=K.enemyHp; f.hideTimer=0; f.animTimer=0;
           f.x=f.home[0]; f.y=f.home[1]; f.z=f.home[2];
           if(f.group){ f.group.position.set(f.x,f.y,f.z); f.group.visible=true; }
           if(f.hpBar) f.hpBar.scale.x=1;
           f.animState=''; }
         continue;
       }
+      if(f.animTimer>0){ f.animTimer-=dt; if(f.animTimer<=0) f.animState=''; }
       if(f.riding||!f.active||!f.group) continue;
       const dP=Math.hypot(p.x-f.x,p.z-f.z);
       if(f.mixer) f.mixer.update(dt);
@@ -1264,19 +1350,25 @@ export function installPlayableGame(ctx){
       f.fireT-=dt*K.aggression;
       const range=wantPlayer?34:30;
       if(f.kind!=='civ'&&f.fireT<=0&&d<range&&(wantPlayer||targetF)){
+        const ty=wantPlayer?p.y+.4:(targetF?targetF.y+1.25:1.25);
+        const mz=muzzleWorldOf(f.gunWrap,new THREE.Vector3(f.x,f.y+1.3,f.z));
+        const aimEnd=new THREE.Vector3(tx+(Math.random()-.5),ty,tz+(Math.random()-.5));
+        const wallBlock=lineBlockedByCollider(mz,aimEnd);
         f.fireT=.9+Math.random()*.9;
         setAnim(f,'shoot',{once:true,force:true});
-        setTimeout(()=>{ if(f.alive) f.animState=''; },420);
-        const ty=wantPlayer?p.y+.4:(targetF?targetF.y+1.25:1.25);
+        f.animTimer=0.42;
         const fwd=new THREE.Vector3(Math.sin(f.group.rotation.y),0,Math.cos(f.group.rotation.y));
-        const mz=muzzleWorldOf(f.gunWrap,new THREE.Vector3(f.x,f.y+1.3,f.z));
         muzzleFlash(mz,fwd);
-        tracer(mz,new THREE.Vector3(tx+(Math.random()-.5),ty,tz+(Math.random()-.5)),f.faction.color);
-        spawnSparks(new THREE.Vector3(tx,ty,tz),f.faction.color,4,2.2);
+        const finalEnd=wallBlock||aimEnd;
+        tracer(mz,finalEnd,f.faction.color);
+        spawnSparks(finalEnd,f.faction.color,4,2.2);
         const fgun=GUNS.find(g=>g.id===f.gunId)||GUNS[0];
         if(dP<85) gunSound(fgun,.75,dP);
-        if(wantPlayer){ if(Math.random()<.42) hurtPlayer(K.enemyDmg); }
-        else if(targetF&&Math.random()<.5) damageFighter(targetF,11,false);
+        if(!wallBlock){
+          const hitProb=Math.max(0.12,Math.min(0.6,0.62-d*0.012));
+          if(wantPlayer){ if(Math.random()<hitProb) hurtPlayer(K.enemyDmg); }
+          else if(targetF&&Math.random()<hitProb) damageFighter(targetF,11,false);
+        }
       }
     }
   }
@@ -1350,14 +1442,25 @@ export function installPlayableGame(ctx){
       b.onclick=()=>{ pick(i,true); phone.classList.remove('pce-open'); };
       sw.appendChild(b);
     });
+    const resetBtn=document.createElement('button');
+    resetBtn.textContent='♻ Reset Wallet & Progress';
+    resetBtn.style.cssText='display:block;width:100%;margin:8px 0;padding:12px;border-radius:12px;border:2px solid #ff5566;background:rgba(70,10,20,.9);color:#fff;font:900 14px system-ui';
+    resetBtn.onclick=()=>{
+      if(wallet) wallet.reset(); else state.money=2000;
+      state.kills=0; supply=0; saveProg(); drawStatus();
+      showToast('♻ Wallet reset to $2000 & progress cleared',2000);
+    };
+    page.appendChild(resetBtn);
     function drawStatus(){
+      const eng=window.__cplEngine?window.__cplEngine.health():null;
+      const errLine=eng?(' · 🛠 ticks '+eng.tickCount+' · colliders '+eng.colliders+' · errors '+eng.errorCount):'';
       page.querySelector('#pg-status').textContent=
-        '❤️ '+Math.round(state.health)+' · 💲 $'+state.money+' · ☠ kills '+state.kills+
+        '❤️ '+Math.round(state.health)+' · 💲 $'+state.money+(wallet?' (unified)':'')+' · ☠ kills '+state.kills+
         ' · 🧸 supply '+supply+' · drops '+drops.length+
         ' · gun '+currentGun().name+(playerGun&&playerGun.userData.real?' (real GLB in hand)':' (loading)')+
         ' · guns loaded '+state.gunsLoaded.length+'/23 · rigs loaded '+state.rigsLoaded.length+
         ' · active NPCs '+state.fighters.filter(f=>f.active).length+'/'+state.fighters.length+' (cap '+K.activeCap+', stream '+K.streamR+')'+
-        ' · ships '+state.ships.length+' · raids landed '+state.raids;
+        ' · ships '+state.ships.length+' · raids landed '+state.raids+errLine;
     }
     setInterval(()=>{ if(page.classList.contains('pce-on')){ drawStatus(); } },1200);
   }

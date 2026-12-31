@@ -4,11 +4,13 @@
 <body><div id=hud>CPL FOUNDATION + PINK CLOUD + CPL LIBRARY · LEFT thumb move · push far RUN · RIGHT thumb drag look</div>
 <script type=module>
 import * as THREE from 'three';import{OrbitControls}from 'three/addons/controls/OrbitControls.js';
+import{initEngineServices}from './modules/core/engine-services.js';
+const __cplEngine=initEngineServices();
 import{EffectComposer}from 'three/addons/postprocessing/EffectComposer.js';import{RenderPass}from 'three/addons/postprocessing/RenderPass.js';import{UnrealBloomPass}from 'three/addons/postprocessing/UnrealBloomPass.js';import{ShaderPass}from 'three/addons/postprocessing/ShaderPass.js';import{VignetteShader}from 'three/addons/shaders/VignetteShader.js';import{GammaCorrectionShader}from 'three/addons/shaders/GammaCorrectionShader.js';import{RoomEnvironment}from 'three/addons/environments/RoomEnvironment.js'; /* exact CPL imports 1211-1217, map KEEP */
 // KEPT from CPL index.html:3989-4006 scene/fog/camera/renderer quality
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x010008);scene.fog=new THREE.FogExp2(0x010008,0.0015);
 const camera=new THREE.PerspectiveCamera(45,innerWidth/innerHeight,0.1,12000);camera.position.set(12,10,18);
-const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=0.62;document.body.appendChild(renderer.domElement);
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=0.62;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;document.body.appendChild(renderer.domElement);
 // SURGEON exact CPL IBL 4125-4142 (Genesis registry/boot stripped per map) + POSTPROCESSING 4143-4162: RenderPass + UnrealBloom(threshold .4/strength .6/radius .7 exact overwritten values) + Vignette(.85/.7) + GammaCorrection. Composer live from frame 1 (deferred scheduling stripped).
 const pmremGenerator=new THREE.PMREMGenerator(renderer);pmremGenerator.compileEquirectangularShader();const cplEnvTarget=pmremGenerator.fromScene(new RoomEnvironment(),0.04);scene.environment=cplEnvTarget.texture;
 const renderScene=new RenderPass(scene,camera);const bloomPass=new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),1.5,0.4,0.85);bloomPass.threshold=0.65;bloomPass.strength=0.22;bloomPass.radius=0.35;
@@ -16,9 +18,9 @@ const effectComposer=new EffectComposer(renderer);effectComposer.addPass(renderS
 const vignettePass=new ShaderPass(VignetteShader);vignettePass.uniforms['offset'].value=0.85;vignettePass.uniforms['darkness'].value=0.7;effectComposer.addPass(vignettePass);
 const gammaPass=new ShaderPass(GammaCorrectionShader);effectComposer.addPass(gammaPass);
 window.__cplComposer={effectComposer,bloomPass,vignettePass,gammaPass,envTarget:cplEnvTarget};
-scene.add(new THREE.HemisphereLight(0x88ccff,0x05060c,1.4));const sun=new THREE.DirectionalLight(0xffe0b3,2);sun.position.set(60,90,40);scene.add(sun);
+scene.add(new THREE.HemisphereLight(0x88ccff,0x05060c,1.4));const sun=new THREE.DirectionalLight(0xffe0b3,2);sun.position.set(60,90,40);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.near=10;sun.shadow.camera.far=320;sun.shadow.camera.left=-110;sun.shadow.camera.right=110;sun.shadow.camera.top=110;sun.shadow.camera.bottom=-110;sun.shadow.bias=-0.0008;scene.add(sun);
 // KEPT CPL city ground 200x200 + neon grid 160/40 (index ~6320)
-const ground=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshStandardMaterial({color:0x05070d,roughness:.85,metalness:.2,emissive:0x03040a}));ground.rotation.x=-Math.PI/2;ground.position.y=-.06;scene.add(ground);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshStandardMaterial({color:0x05070d,roughness:.85,metalness:.2,emissive:0x03040a}));ground.rotation.x=-Math.PI/2;ground.position.y=-.06;ground.receiveShadow=true;scene.add(ground);
 const grid=new THREE.GridHelper(160,40,0x2a6cff,0xff3df0);grid.material.transparent=true;grid.material.opacity=.35;grid.position.y=.01;scene.add(grid);
 const grid2=new THREE.GridHelper(600,60,0x112244,0x0a0520);grid2.material.transparent=true;grid2.material.opacity=.25;scene.add(grid2);
 // SURGEON exact CPL gradient ground disc 4855-4881 (map KEEP-SWIPED: disc under library kept, 200-plane stripped as duplicate of city ground). Adapter only: disc center moved to library ground projection (42,-9) since library floats there, and clipped at Pink footprint east edge x=30 (same seam law as roads/plots) so no dark tint over Soul Lane yards.
@@ -1364,7 +1366,8 @@ function tick(){requestAnimationFrame(tick);if(window.__bp&&window.__bp.active){
   if(player.position.y<5.9)for(const b of colliders){const hw=(b.w||4)/2+0.7,hd=(b.d||4)/2+0.7;const dx=player.position.x-b.x,dz=player.position.z-b.z;if(Math.abs(dx)<hw&&Math.abs(dz)<hd){const px=hw-Math.abs(dx),pz=hd-Math.abs(dz);if(px<pz)player.position.x+=dx>=0?px:-px;else player.position.z+=dz>=0?pz:-pz}} /* exact CPL footprint push-out 9328-9356; y<5.9 guard = pillar/block top 5, god-fly over stays free */
   const eye=player.position.clone().add(new THREE.Vector3(0,1.6,0));const look=new THREE.Vector3(Math.sin(yawCpl)*Math.cos(-pitch),Math.sin(-pitch),Math.cos(yawCpl)*Math.cos(-pitch));const _right=new THREE.Vector3(look.z,0,-look.x).normalize();const _sh=(window.__shoulder?0.95:0);const camPos=eye.clone().addScaledVector(look,-camDist).addScaledVector(_right,_sh);const minAbove=camDist>20?(camDist-20)*0.5:0;camPos.y=Math.max(camPos.y,eye.y+minAbove,1.5);camera.position.lerp(camPos,1-Math.pow(0.0001,dt));camera.lookAt(eye.clone().addScaledVector(_right,_sh));
  }else{controls.enabled=true;controls.target.copy(player.position);controls.update()}
- try{effectComposer.render()}catch(e){renderer.render(scene,camera)}}tick(); /* exact CPL animate render slice: composer, plain fallback */
+ if(window.__cplEngine)window.__cplEngine.loop.step(dt,time,performance.now());
+ try{effectComposer.render()}catch(e){if(window.__cplLogError)window.__cplLogError('render',e);renderer.render(scene,camera)}}tick(); /* exact CPL animate render slice: composer, plain fallback */
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);effectComposer.setSize(innerWidth,innerHeight)});
 
 // SURGEON EXACT Pink Cloud whole code inlined (pink-exact.js, source sha 6ed1e2ef)
@@ -2880,13 +2883,14 @@ const libExact=new THREE.Group();libExact.position.set(42,14,-9);libExact.scale.
         
 
 const ls=sign('CPL LIBRARY','#ffd700');ls.position.set(42,34,8);scene.add(ls);
-setInterval(()=>{libExact.position.y=14+Math.sin(Date.now()*.0006)*1.2;libExact.rotation.y+=.0007},50);
+__cplEngine.loop.register('library-float',(dt,t)=>{libExact.position.y=14+Math.sin(t*.6)*1.2;libExact.rotation.y+=dt*.014;});
 // SURGEON tick glue: animate exact souls/wisps/embers/orbs/pages (source tick slices 15597-15618,15724-15747)
 window.__libExact={books,runes,souls,wisps,dust,embers,emberUniforms,orbs,pages,pltBooks,pltQuotes};
-setInterval(()=>{const t=Date.now()*.001;emberUniforms.uTime.value=t;wisps.rotation.y=t*.02;dust.rotation.y=-t*.015;
- souls.forEach(s=>{s.angle+=.003;s.obj.position.set(Math.cos(s.angle)*s.radius,s.yOff+Math.sin(t*s.ySpeed+s.yPhase)*.3,Math.sin(s.angle)*s.radius)});
- orbs.forEach((o,i)=>{o.position.y+=Math.sin(t*1.3+i)*.002});
- pages.forEach((pg,i)=>{pg.mesh.rotation.y+=pg.speedX;pg.mesh.rotation.x+=pg.speedZ;pg.mesh.position.y=pg.orig.y+Math.sin(t*.7+i)*.15})},50);
+__cplEngine.loop.register('library-fx',(dt,t)=>{emberUniforms.uTime.value=t;wisps.rotation.y=t*.02;dust.rotation.y=-t*.015;
+ const sc=dt*20;
+ souls.forEach(s=>{s.angle+=.003*sc;s.obj.position.set(Math.cos(s.angle)*s.radius,s.yOff+Math.sin(t*s.ySpeed+s.yPhase)*.3,Math.sin(s.angle)*s.radius)});
+ orbs.forEach((o,i)=>{o.position.y+=Math.sin(t*1.3+i)*.002*sc});
+ pages.forEach((pg,i)=>{pg.mesh.rotation.y+=pg.speedX*sc;pg.mesh.rotation.x+=pg.speedZ*sc;pg.mesh.position.y=pg.orig.y+Math.sin(t*.7+i)*.15})});
 player.position.set(0,.9,6);yaw=0;
 
 
@@ -2907,6 +2911,7 @@ import('three/addons/loaders/GLTFLoader.js').then(({GLTFLoader})=>{
 
 // GOD MODE: fly/float/walk/place, walk as main 8, Pope marker Betty sees
 let god=false,fly=false,walkAs=-1;const placed=[];
+try{const _sp=JSON.parse(localStorage.getItem('god-placed')||'[]');if(Array.isArray(_sp))_sp.forEach((p,i)=>{if(typeof p.x!=='number'||typeof p.z!=='number')return;const b=new THREE.Mesh(new THREE.BoxGeometry(6,5,6),new THREE.MeshStandardMaterial({color:[0xff77cc,0x00ffcc,0xffd700,0x88aaff][i%4],emissive:0x221133}));b.castShadow=true;b.receiveShadow=true;b.position.set(p.x,2.5,p.z);scene.add(b);placed.push({x:p.x,z:p.z});colliders.push({x:p.x,z:p.z,w:6,d:6,kind:'god-placed'});});}catch(e){__cplEngine.errors.log('god-placed.load',e);}
 const godHud=document.createElement('div');godHud.style.cssText='position:fixed;left:12px;bottom:176px;z-index:30;background:rgba(20,4,32,.92);border:2px solid #ffd700;border-radius:14px;padding:10px;color:#fff;font:800 15px system-ui;max-width:330px';
 godHud.innerHTML='<b>👑 GOD MODE</b> <button id=gToggle>OFF</button><br><button id=gFly>🕊 Fly/Float</button> <button id=gUp>⬆ Up</button> <button id=gDown>⬇ Down</button><br><button id=gChar>🚶 Walk as: Capsule</button><br><button id=gPlace>🏠 Place block here</button> <button id=gMark>📍 Mark Pope here</button><div id=gInfo style="font-size:13px;margin-top:6px"></div>';
 document.body.appendChild(godHud);
@@ -2918,12 +2923,12 @@ godHud.querySelector('#gFly').onclick=()=>{fly=!fly;god=god||fly;gInfo()};
 godHud.querySelector('#gUp').onclick=()=>{player.position.y+=4;gInfo()};
 godHud.querySelector('#gDown').onclick=()=>{player.position.y=Math.max(.9,player.position.y-4);gInfo()};
 godHud.querySelector('#gChar').onclick=e=>{walkAs=(walkAs+2)%9-1;e.target.textContent='🚶 Walk as: '+charNames[walkAs+1];
- (window.__walkers||[]).forEach((w,i)=>{w.asPlayer=(i===walkAs)});player.visible=walkAs<0;gInfo()};
-godHud.querySelector('#gPlace').onclick=()=>{const b=new THREE.Mesh(new THREE.BoxGeometry(6,5,6),new THREE.MeshStandardMaterial({color:[0xff77cc,0x00ffcc,0xffd700,0x88aaff][placed.length%4],emissive:0x221133}));const fx=-Math.sin(yaw),fz=-Math.cos(yaw);b.position.set(player.position.x+fx*10,2.5,player.position.z+fz*10);scene.add(b);placed.push({x:b.position.x,z:b.position.z});colliders.push({x:b.position.x,z:b.position.z,w:6,d:6,kind:'god-placed'});localStorage.setItem('god-placed',JSON.stringify(placed));gInfo()};
+ (window.__walkers||[]).forEach(w=>{w.asPlayer=(w.idx===walkAs)});player.visible=walkAs<0;gInfo()};
+godHud.querySelector('#gPlace').onclick=()=>{const b=new THREE.Mesh(new THREE.BoxGeometry(6,5,6),new THREE.MeshStandardMaterial({color:[0xff77cc,0x00ffcc,0xffd700,0x88aaff][placed.length%4],emissive:0x221133}));b.castShadow=true;b.receiveShadow=true;const fx=-Math.sin(yaw),fz=-Math.cos(yaw);b.position.set(player.position.x+fx*10,2.5,player.position.z+fz*10);scene.add(b);placed.push({x:b.position.x,z:b.position.z});colliders.push({x:b.position.x,z:b.position.z,w:6,d:6,kind:'god-placed'});localStorage.setItem('god-placed',JSON.stringify(placed));gInfo()};
 godHud.querySelector('#gMark').onclick=()=>{const pin=new THREE.Mesh(new THREE.ConeGeometry(.8,3,12),new THREE.MeshBasicMaterial({color:0xffd700}));pin.rotation.x=Math.PI;pin.position.set(player.position.x,player.position.y+3,player.position.z);scene.add(pin);const note='Betty: Pope marker at ('+player.position.x.toFixed(1)+','+player.position.y.toFixed(1)+','+player.position.z.toFixed(1)+') as '+charNames[walkAs+1];navigator.clipboard&&navigator.clipboard.writeText(note);godHud.querySelector('#gInfo').textContent=note+' — copied, paste to Betty';localStorage.setItem('pope-marker',note)};
 // fly physics hook: patch tick movement via interval (additive)
 setInterval(()=>{if(fly){if(keys.Space)player.position.y+=.35;if(keys.ShiftLeft)player.position.y=Math.max(.9,player.position.y-.35)}
- const w=(window.__walkers||[])[walkAs];if(w&&walkAs>=0){w.m.position.set(player.position.x,Math.max(0,player.position.y-.9),player.position.z);w.m.rotation.y=yaw+Math.PI}},50);
+ const w=(window.__walkers||[]).find(x=>x.idx===walkAs);if(w&&walkAs>=0){w.m.position.set(player.position.x,Math.max(0,player.position.y-.9),player.position.z);w.m.rotation.y=yaw+Math.PI}},50);
 addEventListener('keydown',e=>{if(e.code==='KeyG')godHud.querySelector('#gToggle').click();if(e.code==='KeyF')godHud.querySelector('#gFly').click()});
 
 
@@ -2950,7 +2955,7 @@ function shoot(){if(window.__playable)return; /* playable-game = ONE shooting au
  const ray=new THREE.Raycaster(from,dir,0,240);const hits=ray.intersectObjects(scene.children,true).filter(x=>x.object!==player);
  if(hits[0]){const s=new THREE.Mesh(new THREE.SphereGeometry(.5,12,10),new THREE.MeshBasicMaterial({color:0xff5533}));s.position.copy(hits[0].point);scene.add(s);setTimeout(()=>scene.remove(s),260);
   godHud.querySelector('#gInfo').textContent='💥 HIT '+(hits[0].object.name||'world')+' at '+hits[0].distance.toFixed(1)+'m'}}
-fireBtn.addEventListener('pointerdown',e=>{e.preventDefault();shoot()});addEventListener('keydown',e=>{if(e.code==='KeyX')shoot()});
+fireBtn.addEventListener('pointerdown',e=>{if(window.__playable)return;e.preventDefault();shoot()});addEventListener('keydown',e=>{if(window.__playable)return;if(e.code==='KeyX')shoot()});
 // ALL exact Pink Cloud enterable: doors/theater/safe zone links to exact live code
 const pinkHud=document.createElement('div');pinkHud.style.cssText='position:fixed;left:12px;top:64px;z-index:30;background:rgba(60,8,44,.92);border:2px solid #ff77cc;border-radius:14px;padding:10px;color:#fff;font:800 15px system-ui';
 pinkHud.innerHTML='<b>🏠 PINK CLOUD SAFE ZONE</b><br><button id=enterPink>🚪 Enter exact Pink Cloud / Theater</button>';
@@ -2960,9 +2965,11 @@ setInterval(()=>{const inPink=Math.abs(player.position.x)<16&&player.position.z>
 
 
 // SKY V2 pulse texture clouds
-const pulseClouds=[];for(let i=0;i<60;i++){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');const g=x.createRadialGradient(64,64,4,64,64,62);g.addColorStop(0,'rgba(255,200,240,.9)');g.addColorStop(.55,'rgba(160,120,255,.35)');g.addColorStop(1,'rgba(0,200,255,0)');x.fillStyle=g;x.fillRect(0,0,128,128);
- const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,opacity:.5,depthWrite:false,fog:false}));const a=i/60*6.28;sp.position.set(Math.cos(a)*(240+(i%6)*90),90+(i%9)*36,Math.sin(a)*(240+(i%6)*90));sp.scale.setScalar(90+(i%5)*36);scene.add(sp);pulseClouds.push({sp,base:sp.scale.x,ph:i})}
-setInterval(()=>{const t=Date.now()/1000;for(const c of pulseClouds){const s=c.base*(1+Math.sin(t*1.4+c.ph)*.14);c.sp.scale.set(s,s,1);c.sp.material.opacity=.38+Math.sin(t+c.ph)*.16}},50);
+const _pcCanvas=document.createElement('canvas');_pcCanvas.width=_pcCanvas.height=128;const _pcCtx=_pcCanvas.getContext('2d');const _pcGrad=_pcCtx.createRadialGradient(64,64,4,64,64,62);_pcGrad.addColorStop(0,'rgba(255,200,240,.9)');_pcGrad.addColorStop(.55,'rgba(160,120,255,.35)');_pcGrad.addColorStop(1,'rgba(0,200,255,0)');_pcCtx.fillStyle=_pcGrad;_pcCtx.fillRect(0,0,128,128);
+const _pcTex=new THREE.CanvasTexture(_pcCanvas);
+const pulseClouds=[];for(let i=0;i<60;i++){
+ const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:_pcTex,transparent:true,opacity:.5,depthWrite:false,fog:false}));const a=i/60*6.28;sp.position.set(Math.cos(a)*(240+(i%6)*90),90+(i%9)*36,Math.sin(a)*(240+(i%6)*90));sp.scale.setScalar(90+(i%5)*36);scene.add(sp);pulseClouds.push({sp,base:sp.scale.x,ph:i})}
+__cplEngine.loop.register('pulse-clouds',(dt,t)=>{for(const c of pulseClouds){const s=c.base*(1+Math.sin(t*1.4+c.ph)*.14);c.sp.scale.set(s,s,1);c.sp.material.opacity=.38+Math.sin(t+c.ph)*.16}});
 // SIMPLE UP/DOWN + MOVABLE DIRECTIONAL PAD every square diagonal all way to skybox
 const dpad=document.createElement('div');dpad.style.cssText='position:fixed;right:14px;bottom:150px;z-index:40;background:rgba(8,8,28,.92);border:2px solid #ffd700;border-radius:16px;padding:8px;color:#fff;font:900 18px system-ui;text-align:center;touch-action:none';
 dpad.innerHTML='<div id=dDrag style="cursor:move;font-size:13px">✥ MOVE PAD</div><button data-d="up">⬆ UP</button><div><button data-d="nw">↖</button><button data-d="n">⬆</button><button data-d="ne">↗</button></div><div><button data-d="w">⬅</button><button data-d="c">●</button><button data-d="e">➡</button></div><div><button data-d="sw">↙</button><button data-d="s">⬇</button><button data-d="se">↘</button></div><button data-d="down">⬇ DOWN</button>';
@@ -2995,7 +3002,7 @@ async function sendMarker(){const note={x:+player.position.x.toFixed(1),y:+playe
  else godHud.querySelector('#gInfo').textContent='📍 Pope marker '+JSON.stringify(note)+' — sending via live link'}
 const markBtn=document.createElement('button');markBtn.textContent='📍 MARKER → BETTY';markBtn.style.cssText='position:fixed;left:12px;bottom:320px;z-index:45;background:#ffd700;color:#000;font:900 16px system-ui;padding:14px;border-radius:14px;border:3px solid #ff77cc';
 markBtn.onclick=sendMarker;document.body.appendChild(markBtn);
-setInterval(()=>{window.__popePos={x:player.position.x,y:player.position.y,z:player.position.z}},1000);
+// Clobbering interval removed: gInfo() writes full window.__popePos {x,y,z,god,fly,walkAs,t}.
 
 
 // ===== INTEGRATOR (Dec 30): ALL modules wired, additive. cpl-library SKIPPED on purpose:
@@ -4065,8 +4072,8 @@ window.CPL_FOUNDATION={scene,camera,renderer,player,plots};
  function loadMarkers(){
    fetch(W+'/state').then(function(r){return r.json()}).then(function(s){
      var list=document.querySelector('#bpList');
-     if(list&&s.markers)list.innerHTML='<b>☁️ Betty sees '+s.markers.length+' marker(s):</b><br>'+
-       s.markers.map(function(m,i){return (i+1)+'. ('+m.x+','+m.z+') '+(m.note||m.label||'')}).join('<br>');
+     if(list&&s.markers){list.textContent='';var hdr=document.createElement('b');hdr.textContent='☁️ Betty sees '+s.markers.length+' marker(s):';list.appendChild(hdr);
+       s.markers.forEach(function(m,i){list.appendChild(document.createElement('br'));list.appendChild(document.createTextNode((i+1)+'. ('+m.x+','+m.z+') '+(m.note||m.label||'')));});}
      window.__popeServerMarkers=s.markers;window.__popeServerPresence=s.presence;
    }).catch(function(){});
  }

@@ -32,7 +32,8 @@ export function installCarsFoundation(THREE, scene, camera, player) {
   };
   G.playerPos = () => player.position;
   G.toast = m => { G.toasts.push(m); if (window.__toast) window.__toast(m); };
-  G.addCash = n => { G.state.cash = Math.max(0, Math.round(G.state.cash + n)); };
+  if (window.__cplWallet) window.__cplWallet.bindProperty(G.state, 'cash', 'cars');
+  G.addCash = n => { if (window.__cplWallet) window.__cplWallet.add(n, 'cars'); else G.state.cash = Math.max(0, Math.round(G.state.cash + n)); };
   G.box = (parent, x, y, z, w, h, d, color, o = {}) => {
     const k = 'b' + w + ',' + h + ',' + d;
     if (!geoCache.has(k)) geoCache.set(k, new THREE.BoxGeometry(w, h, d));

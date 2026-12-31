@@ -23,13 +23,16 @@ export function installSkyV22(THREE, scene) {
     catch (e) { failed.push('v22: ' + e.message); console.warn('sky v22', e); }
   }
   let ticks = 0;
-  (function loop(now) {
-    requestAnimationFrame(loop);
-    if (window.__bp && window.__bp.active) return; // pause in blueprint void city, like V3-V21
-    const t = now / 1000;
-    if (mod && mod.tick) { try { mod.tick(t); } catch (e) {} }
+  const step = (dt, t) => {
+    if (window.__bp && window.__bp.active) return;
+    if (mod && mod.tick) { try { mod.tick(t); } catch (e) { if (window.__cplLogError) window.__cplLogError('sky-v22', e); } }
     ticks++;
-  })(performance.now());
+  };
+  if (window.__cplRegisterTick) {
+    window.__cplRegisterTick('sky-v22', step);
+  } else {
+    (function loop(now) { requestAnimationFrame(loop); step(0.016, now / 1000); })(performance.now());
+  }
   const api = {
     results, failed,
     audit() { return { versions: [22], results, failed, ticks }; }

@@ -17,7 +17,8 @@ export function installGunStorePhone(){
   };
   G.playerPos=()=>G.player.group.position;
   G.toast=m=>G.toasts.push(m);
-  G.addCash=n=>{ G.state.cash=Math.max(0,Math.round(G.state.cash+n)); };
+  if(window.__cplWallet) window.__cplWallet.bindProperty(G.state,'cash','gunStore');
+  G.addCash=n=>{ if(window.__cplWallet) window.__cplWallet.add(n,'gunStore'); else G.state.cash=Math.max(0,Math.round(G.state.cash+n)); };
   G.setWeapon=w=>{ G.weapon=w; };
   G.character2={ setWeaponVisual:k=>{ G._visual=k; } };
   G.resolveCollisions=pos=>pos;

@@ -24,13 +24,16 @@ export function installSkyV24(THREE, scene) {
     catch (e) { failed.push('v24: ' + e.message); console.warn('sky v24', e); }
   }
   let ticks = 0;
-  (function loop(now) {
-    requestAnimationFrame(loop);
-    if (window.__bp && window.__bp.active) return; // pause in blueprint void city, like V3-V23
-    const t = now / 1000;
-    if (mod && mod.tick) { try { mod.tick(t); } catch (e) {} }
+  const step = (dt, t) => {
+    if (window.__bp && window.__bp.active) return;
+    if (mod && mod.tick) { try { mod.tick(t); } catch (e) { if (window.__cplLogError) window.__cplLogError('sky-v24', e); } }
     ticks++;
-  })(performance.now());
+  };
+  if (window.__cplRegisterTick) {
+    window.__cplRegisterTick('sky-v24', step);
+  } else {
+    (function loop(now) { requestAnimationFrame(loop); step(0.016, now / 1000); })(performance.now());
+  }
   const api = {
     results, failed,
     audit() { return { versions: [24], results, failed, ticks }; }

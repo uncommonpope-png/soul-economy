@@ -10,8 +10,8 @@
 export function installGunsWave2Phone(){
   let guns=null,page=null,msg='Loading wave-2 catalog…';
   const owned=new Set(), reserve={}; let equipped=null, localCash=6000;
-  const cash=()=> (window.__gunStore&&window.__gunStore.G)?window.__gunStore.G.state.cash:localCash;
-  const spend=n=>{ if(window.__gunStore&&window.__gunStore.G){window.__gunStore.G.addCash(-n);} else localCash-=n; };
+  const cash=()=> window.__cplWallet?window.__cplWallet.get():((window.__gunStore&&window.__gunStore.G)?window.__gunStore.G.state.cash:localCash);
+  const spend=n=>{ if(window.__cplWallet){window.__cplWallet.add(-n,'gunsWave2');} else if(window.__gunStore&&window.__gunStore.G){window.__gunStore.G.addCash(-n);} else localCash-=n; };
   const api={ get guns(){return guns;},
     audit:()=>({cash:cash(),count:guns?guns.length:0,owned:[...owned],equipped,reserve:{...reserve},
       ids:guns?guns.map(g=>g.id):[]}) };
