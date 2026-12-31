@@ -25,6 +25,7 @@ import { createDrivableCars } from './drivable-cars.js';
 import { getPortraitCards } from './portrait-cards.js';
 import { createHarborWater } from './harbor-water.js';
 import { createProceduralPlanets } from './procedural-planets.js';
+import { installMatrixSuitcaseLoader } from './matrix-suitcase-loader.js';
 
 const PREF_KEY = 'cpl-aaa-gfx-v1';
 
@@ -684,6 +685,7 @@ export function installAAAGraphics({ THREE, scene, renderer, sun, hemi, composer
   window.__harborWater = harborWater;
   const proceduralPlanets = createProceduralPlanets({ THREE, scene });
   window.__proceduralPlanets = proceduralPlanets;
+  installMatrixSuitcaseLoader();
 
   let _lastPX = player.position.x, _lastPZ = player.position.z;
   let scanTimer = 0;
