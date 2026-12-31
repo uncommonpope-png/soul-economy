@@ -998,7 +998,7 @@ export function installPlayableGame(ctx){
     let rigId=null;
     if(kind==='civ') rigId=RIGS_CIV[seq%RIGS_CIV.length];
     else if(district&&!['War Row','Rust Colony','Crystal Bazaar','Garden Dome','Pink Matrix Quarter','North blocks','West blocks','East blocks','South-west blocks','South-east blocks','Center-west','Center-east','Market Row','Library steps','Police patrol','City streets'].includes(district))
-      rigId=(seq%2?RIGS_HERO[seq%RIGS_HERO.length]:RIGS_ELITE[seq%RIGS_ELITE.length]);
+      rigId=(seq%3!==2?RIGS_HERO[seq%RIGS_HERO.length]:RIGS_ELITE[seq%RIGS_ELITE.length]); // all 4 heroes incl mage/skeleton-mage
     else if(seq%3===0) rigId=RIGS_ELITE[seq%RIGS_ELITE.length];
     else if(seq%5===0) rigId=RIGS_MINION[seq%RIGS_MINION.length];
     const gunPool=GUNS.filter(g=>!['rpg7','barrett-50'].includes(g.id));
@@ -1620,15 +1620,16 @@ export function installPlayableGame(ctx){
   // rig roster tap = real loader: spawn that rig body in front of player
   function spawnRig(name){
     const key=String(name||'').toLowerCase().replace(/\.glb$/,'');
+    const ALIAS={rogue_hooded:'heroes/archer-rogue-hooded',skeleton_mage:'heroes/skeleton-mage',
+      skeleton_rogue:'heroes/skeleton-archer',mage:'heroes/mage'};
     const all=RIGS_ELITE.concat(RIGS_MINION,RIGS_CIV);
-    const id=all.find(x=>x===key||x.includes(key))||
-      RIGS_HERO.find(x=>x.endsWith(key));
+    const id=ALIAS[key]||all.find(x=>x===key)||RIGS_HERO.find(x=>x===key);
     const dir=new THREE.Vector3(); camera.getWorldDirection(dir);
     const px=player.position.x+dir.x*5, pz=player.position.z+dir.z*5;
     const fac={id:'rig',name:name||'Rig',color:0xffd700,css:'#ffd700'};
     const f=makeFighter(fac,px,0,pz,0,'fighter','Rig showcase');
     f.rigId=id||f.rigId; f.active=true; queueBuild(f);
-    showToast('🦴 '+(name||'Rig')+' body loading in front of you — real rig, real clips, gun in hand.',4000);
+    showToast(id?('🦴 '+(name||'Rig')+' body loading in front of you — real rig, real clips, gun in hand.'):('🦴 '+(name||'Rig')+' body not shipped yet — default fighter spawns instead.'),4000);
     return f;
   }
   window.__spawnRig=spawnRig;
