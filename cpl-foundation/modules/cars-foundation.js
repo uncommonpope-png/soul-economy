@@ -149,21 +149,25 @@ export function installCarsFoundation(THREE, scene, camera, player) {
       msg = 'Fleet on CPL roads + traffic live on East Boulevard (x=56).';
       // exact tickers, paused in blueprint void city; colliders refreshed
       // from foundation placed pieces each frame (hw/hd exact CPL math)
-      let last = performance.now();
-      (function loop(now) {
-        requestAnimationFrame(loop);
-        const dt = Math.min((now - last) / 1000, .05); last = now;
+      const _carsStep = (dt) => {
+        const _dt = Math.min(dt, .05);
         if (window.__bp && window.__bp.active) return;
         G.colliders = (window.__colliders || []).map(b =>
           ({ x: b.x, z: b.z, hw: (b.w || 4) / 2, hd: (b.d || 4) / 2 }));
-        for (const t of G.tickers) { try { t(dt); } catch (e) { console.warn('cars tick', e); } }
+        for (const t of G.tickers) { try { t(_dt); } catch (e) { if (window.__cplLogError) window.__cplLogError('cars', e); else console.warn('cars tick', e); } }
         if (api.trafficG) { // traffic colliders in boulevard-local coords
           api.trafficG.colliders = G.colliders.map(b =>
             ({ x: b.x - TRAFFIC_X, z: b.z, hw: b.hw, hd: b.hd }));
           for (const t of api.trafficG.tickers)
-            { try { t(dt); } catch (e) { console.warn('traffic tick', e); } }
+            { try { t(_dt); } catch (e) { if (window.__cplLogError) window.__cplLogError('traffic', e); else console.warn('traffic tick', e); } }
         }
-      })(performance.now());
+      };
+      if (window.__cplRegisterTick) {
+        window.__cplRegisterTick('cars-foundation', _carsStep);
+      } else {
+        let last = performance.now();
+        (function loop(now) { requestAnimationFrame(loop); const dt = (now - last) / 1000; last = now; _carsStep(dt); })(performance.now());
+      }
     } catch (e) { msg = 'Cars failed: ' + e.message; }
     render();
   })();

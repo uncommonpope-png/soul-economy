@@ -6,6 +6,8 @@
 import * as THREE from 'three';import{OrbitControls}from 'three/addons/controls/OrbitControls.js';
 import{initEngineServices}from './modules/core/engine-services.js';
 const __cplEngine=initEngineServices();
+import{installSystemsPhone}from './modules/core/systems-phone.js';
+installSystemsPhone();
 import{EffectComposer}from 'three/addons/postprocessing/EffectComposer.js';import{RenderPass}from 'three/addons/postprocessing/RenderPass.js';import{UnrealBloomPass}from 'three/addons/postprocessing/UnrealBloomPass.js';import{ShaderPass}from 'three/addons/postprocessing/ShaderPass.js';import{VignetteShader}from 'three/addons/shaders/VignetteShader.js';import{GammaCorrectionShader}from 'three/addons/shaders/GammaCorrectionShader.js';import{RoomEnvironment}from 'three/addons/environments/RoomEnvironment.js'; /* exact CPL imports 1211-1217, map KEEP */
 // KEPT from CPL index.html:3989-4006 scene/fog/camera/renderer quality
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x010008);scene.fog=new THREE.FogExp2(0x010008,0.0015);

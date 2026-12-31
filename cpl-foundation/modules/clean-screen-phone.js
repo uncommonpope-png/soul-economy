@@ -576,7 +576,10 @@ export function initCleanScreenPhone(ctx){
    '#pce-ph-controls>*{position:static!important;transform:none!important;width:100%!important;max-width:100%!important;margin:10px 0!important;box-sizing:border-box!important}'+
    '#pce-ph-controls button{min-height:48px;font-size:16px}'+
    '.cpl-tp{display:block;width:100%;margin:8px 0;padding:15px;border-radius:14px;border:2px solid #2ee6c8;background:rgba(46,230,200,.14);color:#fff;font:900 17px system-ui;text-align:left;cursor:pointer}'+
-   '.cpl-tp small{display:block;font:700 12px system-ui;color:#ffd7ea;margin-top:2px}';
+   '.cpl-tp small{display:block;font:700 12px system-ui;color:#ffd7ea;margin-top:2px}'+
+   '@media (max-width:520px){#mousepad{width:126px!important;height:126px!important;left:12px!important;bottom:16px!important}'+
+   '#mousepad::after{bottom:9px!important;font-size:11px!important}'+
+   '#fireBtn{width:92px!important;height:92px!important;right:12px!important;bottom:24px!important;font-size:15px!important}}';
   document.head.appendChild(css);
   document.body.classList.add('pce-started');
   // ---- Teleport app inside the exact blueprint phone ----

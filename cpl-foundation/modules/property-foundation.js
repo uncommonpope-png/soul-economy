@@ -194,13 +194,17 @@ export function installPropertyFoundation(opts = {}) {
     onSignal: b => { const bark = window.__bark;
       if (bark && bark.director) bark.director.request(b); },
   });
-  let last = performance.now();
-  (function raf(now) {
-    requestAnimationFrame(raf);
-    const dt = Math.min((now - last) / 1000, 0.1); last = now;
+  const _step = (dt) => {
+    const _dt = Math.min(dt, 0.1);
     if (window.__bp && window.__bp.active) return; // pause in blueprint
-    try { api.tick(dt); } catch (e) { console.warn('property', e); }
-  })(performance.now());
+    try { api.tick(_dt); } catch (e) { if (window.__cplLogError) window.__cplLogError('property', e); else console.warn('property', e); }
+  };
+  if (window.__cplRegisterTick) {
+    window.__cplRegisterTick('property-foundation', _step);
+  } else {
+    let last = performance.now();
+    (function raf(now) { requestAnimationFrame(raf); const dt = (now - last) / 1000; last = now; _step(dt); })(performance.now());
+  }
   window.__property = api;
   return api;
 }

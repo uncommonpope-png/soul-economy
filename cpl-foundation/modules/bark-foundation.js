@@ -72,14 +72,18 @@ export function createBarkFoundation(opts = {}) {
 
 export function installBarkFoundation(opts = {}) {
   const api = createBarkFoundation(opts);
-  let last = performance.now();
-  (function raf(now) {
-    requestAnimationFrame(raf);
-    const dt = Math.min((now - last) / 1000, 0.1); last = now;
+  const _step = (dt) => {
+    const _dt = Math.min(dt, 0.1);
     if (window.__bp && window.__bp.active) return; // pause in blueprint
-    try { api.director.tick(dt); api.poll(); }
-    catch (e) { console.warn('bark', e); }
-  })(performance.now());
+    try { api.director.tick(_dt); api.poll(); }
+    catch (e) { if (window.__cplLogError) window.__cplLogError('bark', e); else console.warn('bark', e); }
+  };
+  if (window.__cplRegisterTick) {
+    window.__cplRegisterTick('bark-foundation', _step);
+  } else {
+    let last = performance.now();
+    (function raf(now) { requestAnimationFrame(raf); const dt = (now - last) / 1000; last = now; _step(dt); })(performance.now());
+  }
   window.__bark = api;
   return api;
 }

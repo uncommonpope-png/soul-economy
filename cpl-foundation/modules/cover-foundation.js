@@ -103,17 +103,22 @@ export function createCoverFoundation(opts = {}) {
 
 export function installCoverFoundation(opts = {}) {
   const api = createCoverFoundation(opts);
-  let last = performance.now(), acc = 0;
-  (function raf(now) {
-    requestAnimationFrame(raf);
-    const dt = Math.min((now - last) / 1000, 0.1); last = now;
+  let acc = 0;
+  const _step = (dt) => {
+    const _dt = Math.min(dt, 0.1);
     if (window.__bp && window.__bp.active) return; // pause in blueprint
     try {
-      api.brain.tick(dt); api.peek.tick(dt);
-      acc += dt;
+      api.brain.tick(_dt); api.peek.tick(_dt);
+      acc += _dt;
       if (acc >= 1.5) { acc = 0; api.decide(); } // decide 1.5s, not per frame
-    } catch (e) { console.warn('cover', e); }
-  })(performance.now());
+    } catch (e) { if (window.__cplLogError) window.__cplLogError('cover', e); else console.warn('cover', e); }
+  };
+  if (window.__cplRegisterTick) {
+    window.__cplRegisterTick('cover-foundation', _step);
+  } else {
+    let last = performance.now();
+    (function raf(now) { requestAnimationFrame(raf); const dt = (now - last) / 1000; last = now; _step(dt); })(performance.now());
+  }
   window.__cover = api;
   return api;
 }

@@ -96,10 +96,15 @@ export function installNpcDeathCallerFoundation(opts = {}) {
     },
     isBlueprint: () => !!(window.__bp && window.__bp.active),
   });
-  (function raf() {
-    requestAnimationFrame(raf);
-    try { api.scan(); } catch (e) { console.warn('npc-death-caller', e); }
-  })();
+  const _step = () => {
+    if (window.__bp && window.__bp.active) return;
+    try { api.scan(); } catch (e) { if (window.__cplLogError) window.__cplLogError('npc-death-caller', e); else console.warn('npc-death-caller', e); }
+  };
+  if (window.__cplRegisterTick) {
+    window.__cplRegisterTick('npc-death-caller-foundation', _step);
+  } else {
+    (function raf() { requestAnimationFrame(raf); _step(); })();
+  }
   window.__npcDeathCaller = api;
   return api;
 }
