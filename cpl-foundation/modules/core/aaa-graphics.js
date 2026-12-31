@@ -1,0 +1,668 @@
+// modules/core/aaa-graphics.js — AAA Graphics, Lighting & Procedural PBR Engine
+// Zero external downloads; runs on the single rAF tick (window.__cplRegisterTick).
+// Features:
+//   1. Custom Neon City PMREM environment map (rich magenta/cyan/peach reflections)
+//   2. 3-point stylized neon lighting: warm key sun (2048px player-following shadows),
+//      cool cyan rim backlight, and balanced indigo/pink hemisphere bounce
+//   3. Procedural PBR texture sets (map + roughnessMap + bumpMap + emissiveMap):
+//      - Wet asphalt roads (lane paint, grain, glossy rain puddles reflecting neon)
+//      - Concrete plazas / build pads (expansion joints, aggregate micro-grit, wear)
+//      - Neon glass skyscraper facades (curtain-wall mullions + lit gold/cyan/pink windows)
+//      - Storefront cladding / Market Row walls (ribbed architectural metal + panels)
+//   4. Character/GLB PBR tuning: recursive castShadow/receiveShadow, max anisotropy,
+//      realistic matte fabric/skin vs crisp glossy metal/sneakers, soft contact shadow
+//   5. Live toggle ON <-> CLASSIC persisted in localStorage['cpl-aaa-gfx-v1']
+
+const PREF_KEY = 'cpl-aaa-gfx-v1';
+
+function mulberry32(seed) {
+  let a = seed >>> 0;
+  return function () {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function makeCanvas(w, h) {
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  return [c, c.getContext('2d')];
+}
+
+function configureTex(THREE, canvas, isSRGB, repeatX, repeatY, maxAniso) {
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(repeatX, repeatY);
+  tex.anisotropy = maxAniso;
+  if (isSRGB && THREE.SRGBColorSpace) tex.colorSpace = THREE.SRGBColorSpace;
+  tex.needsUpdate = true;
+  return tex;
+}
+
+// ---- Procedural PBR 1: Wet Asphalt Road (albedo + roughness + bump) ----
+function createAsphaltPBR(THREE, maxAniso) {
+  const S = 512;
+  const rng = mulberry32(101);
+  const [ac, ag] = makeCanvas(S, S);
+  const [rc, rg] = makeCanvas(S, S);
+  const [bc, bg] = makeCanvas(S, S);
+
+  // Base dark asphalt
+  ag.fillStyle = '#1b1d26';
+  ag.fillRect(0, 0, S, S);
+  rg.fillStyle = '#b8b8b8'; // mostly rough dry tar
+  rg.fillRect(0, 0, S, S);
+  bg.fillStyle = '#7c7c7c';
+  bg.fillRect(0, 0, S, S);
+
+  // Aggregate mineral speckle
+  for (let i = 0; i < 16000; i++) {
+    const x = rng() * S, y = rng() * S;
+    const v = 22 + Math.floor(rng() * 34);
+    const sz = rng() < 0.8 ? 1 : 2;
+    ag.fillStyle = `rgb(${v},${v + 1},${v + 6})`;
+    ag.fillRect(x, y, sz, sz);
+    const bv = 100 + Math.floor(rng() * 60);
+    bg.fillStyle = `rgb(${bv},${bv},${bv})`;
+    bg.fillRect(x, y, sz, sz);
+  }
+
+  // Tire wear lanes
+  const tireGrad = ag.createLinearGradient(0, 0, S, 0);
+  tireGrad.addColorStop(0, 'rgba(0,0,0,0)');
+  tireGrad.addColorStop(0.24, 'rgba(8,8,12,0.34)');
+  tireGrad.addColorStop(0.32, 'rgba(0,0,0,0)');
+  tireGrad.addColorStop(0.68, 'rgba(0,0,0,0)');
+  tireGrad.addColorStop(0.76, 'rgba(8,8,12,0.34)');
+  tireGrad.addColorStop(1, 'rgba(0,0,0,0)');
+  ag.fillStyle = tireGrad;
+  ag.fillRect(0, 0, S, S);
+
+  // Rain puddles (dark glossy patches reflecting neon!)
+  for (let p = 0; p < 7; p++) {
+    const px = rng() * S, py = rng() * S;
+    const rx = 40 + rng() * 90, ry = 35 + rng() * 75;
+    const pg = rg.createRadialGradient(px, py, 4, px, py, Math.max(rx, ry));
+    pg.addColorStop(0, 'rgba(20,20,20,0.92)');   // mirror-wet core
+    pg.addColorStop(0.65, 'rgba(48,48,48,0.65)');
+    pg.addColorStop(1, 'rgba(184,184,184,0)');
+    rg.fillStyle = pg;
+    rg.beginPath();
+    rg.ellipse(px, py, rx, ry, rng() * Math.PI, 0, Math.PI * 2);
+    rg.fill();
+
+    // Slightly darker wet albedo
+    const ag2 = ag.createRadialGradient(px, py, 4, px, py, Math.max(rx, ry));
+    ag2.addColorStop(0, 'rgba(6,8,16,0.48)');
+    ag2.addColorStop(1, 'rgba(6,8,16,0)');
+    ag.fillStyle = ag2;
+    ag.beginPath();
+    ag.ellipse(px, py, rx, ry, 0, 0, Math.PI * 2);
+    ag.fill();
+  }
+
+  // Painted edge curb lines & center dashed stripe
+  ag.fillStyle = 'rgba(235, 225, 195, 0.42)';
+  ag.fillRect(22, 0, 10, S);
+  ag.fillRect(S - 32, 0, 10, S);
+  ag.fillStyle = 'rgba(255, 200, 90, 0.62)';
+  for (let y = 16; y < S; y += 96) {
+    ag.fillRect(S / 2 - 5, y, 10, 48);
+  }
+
+  return {
+    map: configureTex(THREE, ac, true, 1, 1, maxAniso),
+    roughnessMap: configureTex(THREE, rc, false, 1, 1, maxAniso),
+    bumpMap: configureTex(THREE, bc, false, 1, 1, maxAniso),
+  };
+}
+
+// ---- Procedural PBR 2: Architectural Concrete Plaza / Sidewalk ----
+function createConcretePBR(THREE, maxAniso) {
+  const S = 512;
+  const rng = mulberry32(202);
+  const [ac, ag] = makeCanvas(S, S);
+  const [rc, rg] = makeCanvas(S, S);
+  const [bc, bg] = makeCanvas(S, S);
+
+  ag.fillStyle = '#181c2b';
+  ag.fillRect(0, 0, S, S);
+  rg.fillStyle = '#c8c8c8';
+  rg.fillRect(0, 0, S, S);
+  bg.fillStyle = '#888888';
+  bg.fillRect(0, 0, S, S);
+
+  // Subtle concrete mottling
+  for (let i = 0; i < 65; i++) {
+    const x = rng() * S, y = rng() * S, r = 20 + rng() * 65;
+    const tone = rng() < 0.5 ? 'rgba(42,48,72,0.14)' : 'rgba(8,10,18,0.18)';
+    const g = ag.createRadialGradient(x, y, 2, x, y, r);
+    g.addColorStop(0, tone);
+    g.addColorStop(1, 'rgba(0,0,0,0)');
+    ag.fillStyle = g;
+    ag.beginPath(); ag.arc(x, y, r, 0, Math.PI * 2); ag.fill();
+
+    const rg2 = rg.createRadialGradient(x, y, 2, x, y, r);
+    rg2.addColorStop(0, rng() < 0.4 ? 'rgba(65,65,65,0.45)' : 'rgba(215,215,215,0.3)');
+    rg2.addColorStop(1, 'rgba(200,200,200,0)');
+    rg.fillStyle = rg2;
+    rg.beginPath(); rg.arc(x, y, r, 0, Math.PI * 2); rg.fill();
+  }
+
+  // Micro-grit noise
+  for (let i = 0; i < 10000; i++) {
+    const x = rng() * S, y = rng() * S;
+    const v = 26 + Math.floor(rng() * 34);
+    ag.fillStyle = `rgb(${v},${v + 3},${v + 12})`;
+    ag.fillRect(x, y, 1, 1);
+    const bv = 110 + Math.floor(rng() * 44);
+    bg.fillStyle = `rgb(${bv},${bv},${bv})`;
+    bg.fillRect(x, y, 1, 1);
+  }
+
+  // Expansion joint grid (4×4 crisp stone slabs)
+  ag.strokeStyle = 'rgba(4,5,10,0.72)';
+  ag.lineWidth = 3;
+  bg.strokeStyle = '#303030';
+  bg.lineWidth = 4;
+  for (let g = 0; g <= S; g += 128) {
+    ag.beginPath(); ag.moveTo(g, 0); ag.lineTo(g, S); ag.stroke();
+    ag.beginPath(); ag.moveTo(0, g); ag.lineTo(S, g); ag.stroke();
+    bg.beginPath(); bg.moveTo(g, 0); bg.lineTo(g, S); bg.stroke();
+    bg.beginPath(); bg.moveTo(0, g); bg.lineTo(S, g); bg.stroke();
+  }
+  // Subtle bevel highlight next to seams
+  ag.strokeStyle = 'rgba(130,150,210,0.12)';
+  ag.lineWidth = 1;
+  for (let g = 2; g < S; g += 128) {
+    ag.beginPath(); ag.moveTo(g, 0); ag.lineTo(g, S); ag.stroke();
+    ag.beginPath(); ag.moveTo(0, g); ag.lineTo(S, g); ag.stroke();
+  }
+
+  return {
+    map: configureTex(THREE, ac, true, 18, 18, maxAniso),
+    roughnessMap: configureTex(THREE, rc, false, 18, 18, maxAniso),
+    bumpMap: configureTex(THREE, bc, false, 18, 18, maxAniso),
+  };
+}
+
+// ---- Procedural PBR 3: Neon Glass Skyscraper Facade (with lit emissive windows!) ----
+function createSkyscraperPBR(THREE, maxAniso) {
+  const S = 512;
+  const rng = mulberry32(303);
+  const [ac, ag] = makeCanvas(S, S);
+  const [rc, rg] = makeCanvas(S, S);
+  const [bc, bg] = makeCanvas(S, S);
+  const [ec, eg] = makeCanvas(S, S);
+
+  // Dark slate architectural cladding
+  ag.fillStyle = '#171925';
+  ag.fillRect(0, 0, S, S);
+  rg.fillStyle = '#9a9a9a'; // mullions rougher than glass
+  rg.fillRect(0, 0, S, S);
+  bg.fillStyle = '#b0b0b0'; // raised mullions
+  bg.fillRect(0, 0, S, S);
+  eg.fillStyle = '#000000';
+  eg.fillRect(0, 0, S, S);
+
+  const cols = 8, rows = 12;
+  const cw = S / cols, rh = S / rows;
+  const palette = ['#ffcf88', '#ffdca8', '#7ce8ff', '#ff77c8', '#b89dff', '#ffe8c2'];
+
+  for (let r = 0; r < rows; r++) {
+    // Structural floor band / spandrel
+    ag.fillStyle = r % 4 === 0 ? '#24283b' : '#121420';
+    ag.fillRect(0, r * rh, S, 7);
+    bg.fillStyle = '#d4d4d4';
+    bg.fillRect(0, r * rh, S, 6);
+
+    for (let c = 0; c < cols; c++) {
+      const wx = c * cw + 6;
+      const wy = r * rh + 9;
+      const ww = cw - 12;
+      const wh = rh - 14;
+
+      // Glass pane (low roughness so neon sky reflects sharply!)
+      rg.fillStyle = '#242424';
+      rg.fillRect(wx, wy, ww, wh);
+      bg.fillStyle = '#404040';
+      bg.fillRect(wx, wy, ww, wh);
+
+      // Lit vs dark room interior
+      const litRoll = rng();
+      if (litRoll < 0.46) {
+        const col = palette[Math.floor(rng() * palette.length)];
+        const dim = 0.45 + rng() * 0.55;
+        ag.fillStyle = col;
+        ag.globalAlpha = 0.65 * dim;
+        ag.fillRect(wx, wy, ww, wh);
+        ag.globalAlpha = 1;
+
+        eg.fillStyle = col;
+        eg.globalAlpha = dim;
+        eg.fillRect(wx, wy, ww, wh);
+        eg.globalAlpha = 1;
+
+        // Subtle blinds / curtain bar
+        if (rng() < 0.55) {
+          const bh = wh * (0.25 + rng() * 0.4);
+          eg.fillStyle = 'rgba(0,0,0,0.48)';
+          eg.fillRect(wx, wy, ww, bh);
+        }
+      } else {
+        const gr = ag.createLinearGradient(wx, wy, wx, wy + wh);
+        gr.addColorStop(0, '#1c243a');
+        gr.addColorStop(1, '#0b0e18');
+        ag.fillStyle = gr;
+        ag.fillRect(wx, wy, ww, wh);
+      }
+
+      // Vertical inner divider
+      ag.fillStyle = '#0d0f18';
+      ag.fillRect(wx + ww / 2 - 1, wy, 2, wh);
+      eg.fillStyle = '#000000';
+      eg.fillRect(wx + ww / 2 - 1, wy, 2, wh);
+    }
+  }
+
+  return {
+    map: configureTex(THREE, ac, true, 1, 2, maxAniso),
+    roughnessMap: configureTex(THREE, rc, false, 1, 2, maxAniso),
+    bumpMap: configureTex(THREE, bc, false, 1, 2, maxAniso),
+    emissiveMap: configureTex(THREE, ec, true, 1, 2, maxAniso),
+  };
+}
+
+// ---- Procedural PBR 4: Architectural Cladding / Market Row Storefront ----
+function createCladdingPBR(THREE, maxAniso) {
+  const S = 256;
+  const rng = mulberry32(404);
+  const [ac, ag] = makeCanvas(S, S);
+  const [rc, rg] = makeCanvas(S, S);
+  const [bc, bg] = makeCanvas(S, S);
+
+  ag.fillStyle = '#252638';
+  ag.fillRect(0, 0, S, S);
+  rg.fillStyle = '#a0a0a0';
+  rg.fillRect(0, 0, S, S);
+  bg.fillStyle = '#808080';
+  bg.fillRect(0, 0, S, S);
+
+  // Clean horizontal masonry / facade panels
+  for (let y = 0; y < S; y += 32) {
+    const shade = 32 + Math.floor(rng() * 14);
+    ag.fillStyle = `rgb(${shade},${shade + 2},${shade + 14})`;
+    ag.fillRect(0, y, S, 30);
+    ag.fillStyle = 'rgba(0,0,0,0.5)';
+    ag.fillRect(0, y + 30, S, 2);
+    bg.fillStyle = '#383838';
+    bg.fillRect(0, y + 30, S, 2);
+    const ox = ((y / 32) % 2) * 32;
+    for (let x = ox; x < S; x += 64) {
+      ag.fillRect(x, y, 2, 32);
+      bg.fillRect(x, y, 2, 32);
+    }
+  }
+  for (let i = 0; i < 4000; i++) {
+    const x = rng() * S, y = rng() * S;
+    ag.fillStyle = rng() < 0.5 ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.05)';
+    ag.fillRect(x, y, 1, 1);
+  }
+
+  return {
+    map: configureTex(THREE, ac, true, 2, 2, maxAniso),
+    roughnessMap: configureTex(THREE, rc, false, 2, 2, maxAniso),
+    bumpMap: configureTex(THREE, bc, false, 2, 2, maxAniso),
+  };
+}
+
+// ---- Custom Neon City PMREM Environment (replaces sterile white RoomEnvironment) ----
+function createNeonEnv(THREE, renderer) {
+  const envScene = new THREE.Scene();
+  envScene.background = new THREE.Color(0x0b0618);
+
+  const panel = (w, h, color, x, y, z, rx, ry) => {
+    const m = new THREE.Mesh(
+      new THREE.PlaneGeometry(w, h),
+      new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide })
+    );
+    m.position.set(x, y, z);
+    m.rotation.set(rx, ry, 0);
+    envScene.add(m);
+  };
+  // Sunset peach/pink overhead bounce
+  panel(30, 30, 0xffb3c8, 0, 14, 0, Math.PI / 2, 0);
+  // Deep indigo/violet ground bounce
+  panel(30, 30, 0x160a2e, 0, -10, 0, -Math.PI / 2, 0);
+  // Hot magenta & electric cyan city walls for crisp specular reflections
+  panel(24, 10, 0xff2e88, -14, 3, 0, 0, Math.PI / 2);
+  panel(24, 10, 0x22e8ff, 14, 3, 0, 0, -Math.PI / 2);
+  panel(24, 8, 0xffd08a, 0, 5, -14, 0, 0);
+  panel(24, 8, 0x7b4dff, 0, 2, 14, 0, Math.PI);
+  // Crisp highlight strips (give guns & chrome real specular streaks!)
+  panel(14, 1.4, 0xffffff, -8, 9, -8, 0.35, 0.78);
+  panel(14, 1.2, 0x8ef5ff, 9, 8, 6, 0.3, -2.2);
+
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  pmrem.compileEquirectangularShader();
+  const target = pmrem.fromScene(envScene, 0.035);
+  pmrem.dispose();
+  return target;
+}
+
+// ---- Soft radial contact shadow decal under characters ----
+function createContactShadowTex(THREE) {
+  const [c, g] = makeCanvas(128, 128);
+  const grad = g.createRadialGradient(64, 64, 6, 64, 64, 60);
+  grad.addColorStop(0, 'rgba(0,0,0,0.62)');
+  grad.addColorStop(0.55, 'rgba(0,0,0,0.26)');
+  grad.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = grad;
+  g.fillRect(0, 0, 128, 128);
+  const tex = new THREE.CanvasTexture(c);
+  tex.needsUpdate = true;
+  return tex;
+}
+
+export function installAAAGraphics({ THREE, scene, renderer, sun, hemi, composer, player }) {
+  if (window.__aaaGfx) return window.__aaaGfx;
+
+  let enabled = true;
+  try {
+    const saved = localStorage.getItem(PREF_KEY);
+    if (saved === '0') enabled = false;
+  } catch (e) { /* ignore storage error */ }
+
+  const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy ? renderer.capabilities.getMaxAnisotropy() : 4);
+  const classicEnv = scene.environment;
+  const neonEnvTarget = createNeonEnv(THREE, renderer);
+
+  // Build shared procedural PBR packs once (0 network bytes)
+  const asphalt = createAsphaltPBR(THREE, maxAniso);
+  const concrete = createConcretePBR(THREE, maxAniso);
+  const skyscraper = createSkyscraperPBR(THREE, maxAniso);
+  const cladding = createCladdingPBR(THREE, maxAniso);
+  const shadowTex = createContactShadowTex(THREE);
+
+  // Cool cyan rim light for character silhouette pop
+  const rimLight = new THREE.DirectionalLight(0x45d8ff, 0.95);
+  rimLight.position.set(-45, 32, -55);
+  scene.add(rimLight);
+  scene.add(sun.target);
+
+  // Upgrade key sun shadow map resolution to crisp 2048x2048
+  const classicSun = {
+    intensity: sun.intensity,
+    color: sun.color.getHex(),
+    left: sun.shadow.camera.left,
+    right: sun.shadow.camera.right,
+    top: sun.shadow.camera.top,
+    bottom: sun.shadow.camera.bottom,
+  };
+  const classicHemi = hemi ? { sky: hemi.color.getHex(), ground: hemi.groundColor.getHex(), intensity: hemi.intensity } : null;
+  const classicFogDensity = scene.fog ? scene.fog.density : 0.0015;
+  const classicFogColor = scene.fog ? scene.fog.color.getHex() : 0x010008;
+
+  // Player contact shadow decal
+  const contactShadow = new THREE.Mesh(
+    new THREE.PlaneGeometry(1.7, 1.7),
+    new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false, opacity: 0.78 })
+  );
+  contactShadow.rotation.x = -Math.PI / 2;
+  contactShadow.position.y = 0.04;
+  contactShadow.name = 'aaa-contact-shadow';
+  scene.add(contactShadow);
+
+  const stats = { texturedMeshes: 0, tunedChars: 0, upgradedLights: true };
+  const originals = new WeakMap();
+
+  function rememberMat(mesh) {
+    if (!originals.has(mesh)) originals.set(mesh, mesh.material);
+  }
+
+  // Apply PBR textures to roads, plazas, buildings & Market Row walls
+  function upgradeWorldMaterials() {
+    scene.traverse(obj => {
+      if (!obj.isMesh || !obj.geometry || !obj.material) return;
+      const mat = obj.material;
+      if (mat.userData && mat.userData.__aaaDone) return;
+      if (obj.name === 'aaa-contact-shadow' || obj.name === 'objective-beacon') return;
+      if (Array.isArray(mat)) return;
+
+      // 1. Roads -> Wet asphalt with puddles & lane paint
+      if (obj.name === 'CPL road seam segment') {
+        rememberMat(obj);
+        const geoP = obj.geometry.parameters || {};
+        const horiz = (geoP.width || 1) > (geoP.depth || 1);
+        const len = Math.max(geoP.width || 2.6, geoP.depth || 2.6);
+        const rm = new THREE.MeshStandardMaterial({
+          color: 0xffffff,
+          map: asphalt.map.clone(),
+          roughnessMap: asphalt.roughnessMap.clone(),
+          bumpMap: asphalt.bumpMap.clone(),
+          bumpScale: 0.04,
+          roughness: 0.65,
+          metalness: 0.12,
+          envMapIntensity: 1.5,
+        });
+        [rm.map, rm.roughnessMap, rm.bumpMap].forEach(t => {
+          t.needsUpdate = true;
+          t.wrapS = t.wrapT = THREE.RepeatWrapping;
+          t.repeat.set(horiz ? 1 : 1, Math.max(1, Math.round(len / 14)));
+          if (horiz) { t.center.set(0.5, 0.5); t.rotation = Math.PI / 2; }
+        });
+        rm.userData.__aaaDone = true;
+        obj.material = rm;
+        obj.receiveShadow = true;
+        stats.texturedMeshes++;
+        return;
+      }
+
+      // 2. Large flat city ground plane -> Concrete plaza PBR
+      if (obj.geometry.type === 'PlaneGeometry' && (obj.geometry.parameters?.width || 0) >= 180 && obj.position.y <= 0.05) {
+        rememberMat(obj);
+        const gm = new THREE.MeshStandardMaterial({
+          color: 0x9aa4c2,
+          map: concrete.map,
+          roughnessMap: concrete.roughnessMap,
+          bumpMap: concrete.bumpMap,
+          bumpScale: 0.035,
+          roughness: 0.85,
+          metalness: 0.14,
+          envMapIntensity: 1.25,
+        });
+        gm.userData.__aaaDone = true;
+        obj.material = gm;
+        obj.receiveShadow = true;
+        stats.texturedMeshes++;
+        return;
+      }
+
+      // 3. Tall untextured BoxGeometry -> Neon glass skyscraper / Market Row cladding PBR
+      if (
+        obj.geometry.type === 'BoxGeometry' &&
+        mat.isMeshStandardMaterial &&
+        !mat.map &&
+        !mat.transparent
+      ) {
+        const gp = obj.geometry.parameters || {};
+        const w = gp.width || 0, h = gp.height || 0, d = gp.depth || 0;
+        if (h >= 7 && Math.max(w, d) >= 2 && Math.max(w, d) <= 45) {
+          rememberMat(obj);
+          const tint = mat.color ? mat.color.clone().lerp(new THREE.Color(0xc8d2f0), 0.35) : new THREE.Color(0xc8d2f0);
+          const bm = new THREE.MeshStandardMaterial({
+            color: tint,
+            map: skyscraper.map,
+            roughnessMap: skyscraper.roughnessMap,
+            bumpMap: skyscraper.bumpMap,
+            bumpScale: 0.06,
+            emissive: 0xffffff,
+            emissiveMap: skyscraper.emissiveMap,
+            emissiveIntensity: 0.85,
+            roughness: 0.55,
+            metalness: 0.42,
+            envMapIntensity: 1.35,
+          });
+          bm.userData.__aaaDone = true;
+          obj.material = bm;
+          obj.castShadow = true;
+          obj.receiveShadow = true;
+          stats.texturedMeshes++;
+          return;
+        }
+        if (h >= 2.2 && h < 7 && Math.max(w, d) >= 3 && Math.max(w, d) <= 22 && !obj.name.startsWith('god-')) {
+          rememberMat(obj);
+          const cm = mat.clone();
+          cm.map = cladding.map;
+          cm.roughnessMap = cladding.roughnessMap;
+          cm.bumpMap = cladding.bumpMap;
+          cm.bumpScale = 0.03;
+          cm.roughness = 0.72;
+          cm.envMapIntensity = 1.1;
+          cm.userData.__aaaDone = true;
+          obj.material = cm;
+          obj.castShadow = true;
+          obj.receiveShadow = true;
+          stats.texturedMeshes++;
+          return;
+        }
+      }
+
+      // 4. General textures -> max anisotropy for razor-sharp angled viewing
+      if (mat.map && mat.map.anisotropy < maxAniso) {
+        mat.map.anisotropy = maxAniso;
+        mat.map.needsUpdate = true;
+      }
+    });
+  }
+
+  // Tune GLB characters/fighters/cars: shadows + crisp PBR roughness + max anisotropy
+  function tuneCharacterHierarchy(obj) {
+    if (!obj || obj.userData.__aaaCharTuned) return;
+    obj.userData.__aaaCharTuned = true;
+    obj.traverse(ch => {
+      if (!ch.isMesh) return;
+      ch.castShadow = true;
+      ch.receiveShadow = true;
+      const mats = Array.isArray(ch.material) ? ch.material : [ch.material];
+      for (const m of mats) {
+        if (!m || !m.isMeshStandardMaterial) continue;
+        if (m.map) { m.map.anisotropy = maxAniso; m.map.needsUpdate = true; }
+        // Heuristic PBR: metallic guns/jewelry shine sharply; puffy cloth/skin stays matte
+        if (m.metalness >= 0.5) {
+          m.roughness = Math.min(m.roughness, 0.34);
+          m.envMapIntensity = 1.5;
+        } else {
+          m.roughness = Math.max(m.roughness, 0.68);
+          m.envMapIntensity = 1.05;
+        }
+      }
+    });
+    stats.tunedChars++;
+  }
+
+  function applyMode(on) {
+    enabled = !!on;
+    try { localStorage.setItem(PREF_KEY, enabled ? '1' : '0'); } catch (e) {}
+
+    if (enabled) {
+      scene.environment = neonEnvTarget.texture;
+      renderer.toneMappingExposure = 0.92;
+      if (composer && composer.bloomPass) {
+        composer.bloomPass.threshold = 0.78;
+        composer.bloomPass.strength = 0.24;
+        composer.bloomPass.radius = 0.38;
+      }
+      sun.color.setHex(0xffdfc2);
+      sun.intensity = 2.4;
+      sun.shadow.mapSize.set(2048, 2048);
+      if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; }
+      sun.shadow.camera.left = -38;
+      sun.shadow.camera.right = 38;
+      sun.shadow.camera.top = 38;
+      sun.shadow.camera.bottom = -38;
+      sun.shadow.camera.updateProjectionMatrix();
+      rimLight.visible = true;
+      if (hemi) { hemi.color.setHex(0x9bc8ff); hemi.groundColor.setHex(0x1f0d33); hemi.intensity = 1.1; }
+      if (scene.fog) { scene.fog.color.setHex(0x0c0620); scene.fog.density = 0.0018; }
+      contactShadow.visible = true;
+      upgradeWorldMaterials();
+    } else {
+      scene.environment = classicEnv;
+      renderer.toneMappingExposure = 0.62;
+      if (composer && composer.bloomPass) {
+        composer.bloomPass.threshold = 0.65;
+        composer.bloomPass.strength = 0.22;
+        composer.bloomPass.radius = 0.35;
+      }
+      sun.color.setHex(classicSun.color);
+      sun.intensity = classicSun.intensity;
+      sun.shadow.camera.left = classicSun.left;
+      sun.shadow.camera.right = classicSun.right;
+      sun.shadow.camera.top = classicSun.top;
+      sun.shadow.camera.bottom = classicSun.bottom;
+      sun.shadow.camera.updateProjectionMatrix();
+      rimLight.visible = false;
+      if (hemi && classicHemi) {
+        hemi.color.setHex(classicHemi.sky);
+        hemi.groundColor.setHex(classicHemi.ground);
+        hemi.intensity = classicHemi.intensity;
+      }
+      if (scene.fog) { scene.fog.color.setHex(classicFogColor); scene.fog.density = classicFogDensity; }
+      contactShadow.visible = false;
+      // Restore swapped materials cleanly
+      scene.traverse(obj => {
+        if (originals.has(obj)) obj.material = originals.get(obj);
+      });
+    }
+  }
+
+  let scanTimer = 0;
+  function tick(dt) {
+    if (!enabled) return;
+    if (window.__bp && window.__bp.active) return;
+
+    // Player-following tight shadow frustum for razor-sharp shadows everywhere!
+    const px = player.position.x, pz = player.position.z;
+    sun.position.set(px + 42, 68, pz + 32);
+    sun.target.position.set(px, 0, pz);
+    sun.target.updateMatrixWorld();
+
+    // Soft contact shadow directly under player feet
+    contactShadow.position.set(px, 0.05, pz);
+    const heightFade = Math.max(0.15, 1 - Math.max(0, player.position.y - 0.9) * 0.2);
+    contactShadow.material.opacity = 0.78 * heightFade;
+    const sc = 1 + Math.max(0, player.position.y - 0.9) * 0.14;
+    contactShadow.scale.set(sc, sc, 1);
+
+    // Periodic lightweight scan to catch late-loading GLB characters & buildings
+    scanTimer += dt;
+    if (scanTimer >= 1.5) {
+      scanTimer = 0;
+      (window.__walkers || []).forEach(w => { if (w && w.m) tuneCharacterHierarchy(w.m); });
+      const pg = window.__playable;
+      if (pg && pg.state && pg.state.fighters) {
+        for (const f of pg.state.fighters) if (f.group) tuneCharacterHierarchy(f.group);
+      }
+      if (stats.texturedMeshes < 40) upgradeWorldMaterials();
+    }
+  }
+
+  applyMode(enabled);
+
+  if (window.__cplRegisterTick) {
+    window.__cplRegisterTick('aaa-graphics', tick);
+  }
+
+  const api = {
+    get enabled() { return enabled; },
+    setEnabled: applyMode,
+    toggle: () => { applyMode(!enabled); return enabled; },
+    rescan: () => { upgradeWorldMaterials(); },
+    stats: () => ({ ...stats, enabled, maxAniso }),
+  };
+  window.__aaaGfx = api;
+  return api;
+}

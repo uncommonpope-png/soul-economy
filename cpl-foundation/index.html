@@ -9,7 +9,8 @@ const __cplEngine=initEngineServices();
 import{installSystemsPhone}from './modules/core/systems-phone.js';
 installSystemsPhone();
 import{installCoreLoopDirector}from './modules/core/game-loop-director.js';
-import{EffectComposer}from 'three/addons/postprocessing/EffectComposer.js';import{RenderPass}from 'three/addons/postprocessing/RenderPass.js';import{UnrealBloomPass}from 'three/addons/postprocessing/UnrealBloomPass.js';import{ShaderPass}from 'three/addons/postprocessing/ShaderPass.js';import{VignetteShader}from 'three/addons/shaders/VignetteShader.js';import{GammaCorrectionShader}from 'three/addons/shaders/GammaCorrectionShader.js';import{RoomEnvironment}from 'three/addons/environments/RoomEnvironment.js'; /* exact CPL imports 1211-1217, map KEEP */
+import{installAAAGraphics}from './modules/core/aaa-graphics.js';
+import{EffectComposer}from 'three/addons/postprocessing/EffectComposer.js';import{RenderPass}from 'three/addons/postprocessing/RenderPass.js';import{UnrealBloomPass}from 'three/addons/postprocessing/UnrealBloomPass.js';import{ShaderPass}from 'three/addons/postprocessing/ShaderPass.js';import{VignetteShader}from 'three/addons/shaders/VignetteShader.js';import{OutputPass}from 'three/addons/postprocessing/OutputPass.js';import{RoomEnvironment}from 'three/addons/environments/RoomEnvironment.js'; /* OutputPass replaces legacy GammaCorrectionShader for true ACES Filmic */
 // KEPT from CPL index.html:3989-4006 scene/fog/camera/renderer quality
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x010008);scene.fog=new THREE.FogExp2(0x010008,0.0015);
 const camera=new THREE.PerspectiveCamera(45,innerWidth/innerHeight,0.1,12000);camera.position.set(12,10,18);
@@ -19,9 +20,9 @@ const pmremGenerator=new THREE.PMREMGenerator(renderer);pmremGenerator.compileEq
 const renderScene=new RenderPass(scene,camera);const bloomPass=new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),1.5,0.4,0.85);bloomPass.threshold=0.65;bloomPass.strength=0.22;bloomPass.radius=0.35;
 const effectComposer=new EffectComposer(renderer);effectComposer.addPass(renderScene);effectComposer.addPass(bloomPass);
 const vignettePass=new ShaderPass(VignetteShader);vignettePass.uniforms['offset'].value=0.85;vignettePass.uniforms['darkness'].value=0.7;effectComposer.addPass(vignettePass);
-const gammaPass=new ShaderPass(GammaCorrectionShader);effectComposer.addPass(gammaPass);
-window.__cplComposer={effectComposer,bloomPass,vignettePass,gammaPass,envTarget:cplEnvTarget};
-scene.add(new THREE.HemisphereLight(0x88ccff,0x05060c,1.4));const sun=new THREE.DirectionalLight(0xffe0b3,2);sun.position.set(60,90,40);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.near=10;sun.shadow.camera.far=320;sun.shadow.camera.left=-110;sun.shadow.camera.right=110;sun.shadow.camera.top=110;sun.shadow.camera.bottom=-110;sun.shadow.bias=-0.0008;scene.add(sun);
+const gammaPass=new OutputPass();effectComposer.addPass(gammaPass);
+window.__cplComposer={effectComposer,bloomPass,vignettePass,gammaPass,outputPass:gammaPass,envTarget:cplEnvTarget};
+const hemi=new THREE.HemisphereLight(0x88ccff,0x05060c,1.4);scene.add(hemi);const sun=new THREE.DirectionalLight(0xffe0b3,2);sun.position.set(60,90,40);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.near=10;sun.shadow.camera.far=320;sun.shadow.camera.left=-110;sun.shadow.camera.right=110;sun.shadow.camera.top=110;sun.shadow.camera.bottom=-110;sun.shadow.bias=-0.0008;scene.add(sun);
 // KEPT CPL city ground 200x200 + neon grid 160/40 (index ~6320)
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshStandardMaterial({color:0x05070d,roughness:.85,metalness:.2,emissive:0x03040a}));ground.rotation.x=-Math.PI/2;ground.position.y=-.06;ground.receiveShadow=true;scene.add(ground);
 const grid=new THREE.GridHelper(160,40,0x2a6cff,0xff3df0);grid.material.transparent=true;grid.material.opacity=.35;grid.position.y=.01;scene.add(grid);
@@ -4029,7 +4030,8 @@ __wire('integrator-ticker',()=>{
 import('./modules/playable-game.js').then(m=>{
  window.__playableApp=m.installPlayableGame({THREE,scene,camera,renderer,player});
  window.__integrator.wired.push('playable-game');
- try{installCoreLoopDirector({THREE,scene,camera,player});window.__integrator.wired.push('core-loop-director')}catch(e){window.__cplLogError('core-loop-director',e)}})
+ try{installCoreLoopDirector({THREE,scene,camera,player});window.__integrator.wired.push('core-loop-director')}catch(e){window.__cplLogError('core-loop-director',e)}
+ try{installAAAGraphics({THREE,scene,renderer,sun,hemi,composer:window.__cplComposer,player});window.__integrator.wired.push('aaa-graphics')}catch(e){window.__cplLogError('aaa-graphics',e)}})
  .catch(e=>{window.__integrator.failed.push('playable-game: '+e.message);console.warn('playable-game',e)});
 window.CPL_FOUNDATION={scene,camera,renderer,player,plots};
 </script>

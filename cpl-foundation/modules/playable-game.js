@@ -1462,6 +1462,12 @@ export function installPlayableGame(ctx){
       b.onclick=()=>{ pick(i,true); phone.classList.remove('pce-open'); };
       sw.appendChild(b);
     });
+    const gfxBtn=document.createElement('button');
+    const syncGfxBtn=()=>{ const on=!(window.__aaaGfx&&!window.__aaaGfx.enabled); gfxBtn.textContent='✨ AAA Graphics: '+(on?'ON (tap for Classic)':'CLASSIC (tap for AAA)'); };
+    gfxBtn.style.cssText='display:block;width:100%;margin:8px 0;padding:12px;border-radius:12px;border:2px solid #2ee6c8;background:rgba(12,38,48,.92);color:#fff;font:900 14px system-ui';
+    gfxBtn.onclick=()=>{ if(window.__aaaGfx){ const on=window.__aaaGfx.toggle(); syncGfxBtn(); showToast(on?'✨ AAA Graphics ON — PBR textures, shadows & neon reflections!':'Classic Graphics ON',2000); } };
+    syncGfxBtn();
+    page.appendChild(gfxBtn);
     const resetBtn=document.createElement('button');
     resetBtn.textContent='♻ Reset Wallet & Progress';
     resetBtn.style.cssText='display:block;width:100%;margin:8px 0;padding:12px;border-radius:12px;border:2px solid #ff5566;background:rgba(70,10,20,.9);color:#fff;font:900 14px system-ui';
