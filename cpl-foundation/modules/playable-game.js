@@ -35,6 +35,7 @@ import { splitClipTracks, findSpineBone, createRecoilSpring, applyWeaponPoseAndI
 import { pickCharacterCraft, pickFactionGun, applyGunFinish, applyCharacterTone } from './core/world-craft.js';
 import { applyFighterImpulse, stepFighterPhysics, stepDropPhysics, createPlayerPhysics } from './core/physics-weight.js';
 import { createStreetPropsManager } from './core/street-props.js';
+import { buildRealGunMesh } from './core/real-guns-mesh.js';
 
 const NAMES=['Mendie','Honey Blossom','Blackbunny','Drippy','Spike Pink Poison','Jester','Listen','Tag'];
 let savedK={};
@@ -376,7 +377,11 @@ export function installPlayableGame(ctx){
       gunObj.rotation.y=-Math.PI/2; // +X barrel (Muzzle at +X in file) -> +Z forward
       gunObj.position.set(0,-.02,-.02);
       if(gunFinish) applyGunFinish(THREE,gunObj,gunFinish);
-    } else { gunObj=proceduralGun(factionColor||0xff2e88); }
+    } else {
+      // Real multi-part proportioned firearm (PCC / TEC ext / suppressed Glock / ext+light / tan mag)
+      gunObj=buildRealGunMesh(THREE,gunId,factionColor||0x22252a);
+      real=true;
+    }
     wrap.add(gunObj);
     hand.add(wrap);
     if(real){ // seat the file's own GripSocket/GripPoint exactly in the palm
