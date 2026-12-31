@@ -78,6 +78,40 @@ export function installSystemsPhone() {
         page.appendChild(el('div', 'margin:4px 0 8px;padding:8px 10px;border-radius:10px;background:rgba(46,230,200,.14);border:1px solid #2ee6c8;color:#fff;font:800 12px system-ui', note));
       }
 
+      // Phase 1 Empire & Core Loop card
+      const dir = window.__cplDirector;
+      if (dir && dir.audit) {
+        const da = dir.audit();
+        const pg = window.__playable;
+        const sup = pg ? (pg.supply || 0) : 0;
+        const q = dir.quoteSupply(sup > 0 ? sup : 1);
+        const acts = [
+          {
+            label: sup > 0 ? ('💵 Sell ' + sup + ' (+$' + q.total + ')') : '💵 Sell Supply (0)',
+            fn: () => {
+              const r = dir.sellSupply();
+              note = r.ok ? ('Sold ' + r.units + ' plushies for $' + r.total + (r.atMarket ? ' (Market +50%!)' : '') + '!') : 'No plushies to sell — defeat enemies & pick up drops!';
+            },
+          },
+          {
+            label: '🪖 Hire Crew ($100)',
+            fn: () => {
+              const r = dir.hireCrew();
+              note = r.ok ? ('Crew Ally #' + r.crewHired + ' spawned beside you!') : 'Need $100 to hire crew.';
+            },
+          },
+          {
+            label: '♻ Reset Objectives',
+            fn: () => { dir.reset(); note = 'Empire objectives reset.'; },
+          },
+        ];
+        page.appendChild(card('Empire Objectives (' + da.step + ')', [
+          'Goal: ' + da.objective,
+          'Blocks captured: ' + da.captured.length + '/' + dir.blocks.length + ' · Kills: ' + da.kills + ' · Crew allies: ' + da.crewHired,
+          'Plushie supply: ' + sup + ' · Live price: $' + q.perUnit + '/ea (demand ' + Math.round(da.demand * 100) + '%' + (da.inMarketRow ? ', Market +50%!' : '') + ')',
+        ], acts));
+      }
+
       // Turf ledger
       const turf = window.__turfApp || window.__turf;
       if (turf && turf.audit) {

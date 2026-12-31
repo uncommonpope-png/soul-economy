@@ -57,14 +57,23 @@ export function installEyeBrains(){
     return { shooter:a, victim:b };
   }
 
-  // Drive the fixed-step loop from rAF; pause in blueprint void city.
-  let last = performance.now(), running = true;
-  (function raf(now){
-    requestAnimationFrame(raf);
-    const dt = Math.min((now - last) / 1000, 0.1); last = now;
+  // Drive the fixed-step loop via unified engine tick (fallback to rAF standalone).
+  const _eyeStep = (dt) => {
+    const _dt = Math.min(dt, 0.1);
     if (window.__bp && window.__bp.active) return;
-    loop.frame(dt);
-  })(performance.now());
+    loop.frame(_dt);
+  };
+  if (window.__cplRegisterTick) {
+    window.__cplRegisterTick('eye-brains', _eyeStep);
+  } else {
+    let last = performance.now();
+    (function raf(now){
+      requestAnimationFrame(raf);
+      const dt = (now - last) / 1000; last = now;
+      _eyeStep(dt);
+    })(performance.now());
+  }
+  const running = true;
 
   const api = { loop, faction, loot, bark, brains: EYE_BRAINS, phases: PHASES,
     feed, testKill, get running(){ return running; },

@@ -611,7 +611,8 @@ export function installPlayableGame(ctx){
           showToast('❤️ Heart +35 HP ('+Math.round(state.health)+')',1500); }
         else { supply++; state.money+=10; saveProg();
           showToast('🧸 Plushie to supply ('+supply+') +$10',1400);
-          try{ if(window.__plushieDrop&&window.__plushieDrop.addSupply) window.__plushieDrop.addSupply(1); }catch(e){ logErr('plushieDrop.addSupply',e); } }
+          try{ if(window.__plushieDrop&&window.__plushieDrop.addSupply) window.__plushieDrop.addSupply(1); }catch(e){ logErr('plushieDrop.addSupply',e); }
+          try{ if(window.__cplDirector&&window.__cplDirector.onSupplyPickup) window.__cplDirector.onSupplyPickup(1); }catch(e){ logErr('director.supply',e); } }
         pickupSound(d.kind);
         root.remove(d.mesh); if(!d.mesh.userData.sharedAssets) disposeObj(d.mesh); drops.splice(i,1);
         continue;
@@ -1033,6 +1034,7 @@ export function installPlayableGame(ctx){
     lootBurst(f); // money bags, cash, hearts, REAL plushies burst out
     explosionFX(new THREE.Vector3(f.x,f.y+1,f.z),2.6);
     try{ if(window.__plushieDrop) window.__plushieDrop.killAt({x:f.x,y:f.y,z:f.z},f.faction.css); }catch(e){ logErr('plushieDrop.killAt',e); }
+    try{ if(window.__cplDirector&&window.__cplDirector.onKill) window.__cplDirector.onKill(f,byPlayer); }catch(e){ logErr('director.onKill',e); }
     if(byPlayer){
       state.kills++; state.money+=35; saveProg();
       showBanner('☠ KILL CONFIRMED  +$35');
@@ -1077,7 +1079,7 @@ export function installPlayableGame(ctx){
     // auto-aim assist: closest visible enemy inside cone AND not blocked by a wall
     let best=null,bestAng=K.autoAim*Math.PI/180,bestDist=90;
     for(const f of state.fighters){
-      if(!f.alive||f.riding||!f.active||!f.group||f.kind==='civ') continue;
+      if(!f.alive||f.riding||!f.active||!f.group||f.kind==='civ'||f.kind==='ally') continue;
       const targetPt=new THREE.Vector3(f.x,f.y+1.25,f.z);
       const to=targetPt.clone().sub(from);
       const d=to.length(); if(d>90) continue;
@@ -1095,7 +1097,7 @@ export function installPlayableGame(ctx){
       explosionFX(end,gun.boom);
       sfx('explosion',1,.9);
       for(const f of state.fighters){
-        if(!f.alive||f.kind==='civ') continue;
+        if(!f.alive||f.kind==='civ'||f.kind==='ally') continue;
         const d=Math.hypot(f.x-end.x,f.z-end.z);
         if(d<gun.boom) damageFighter(f,dmg*(1-d/(gun.boom*1.6)),true);
       }
@@ -1112,7 +1114,7 @@ export function installPlayableGame(ctx){
       const maxD=wallHit?muzzlePos.distanceTo(wallHit):90;
       let hitF=null, hitDist=maxD, hitPt=wallHit||rawEnd;
       for(const f of state.fighters){
-        if(!f.alive||f.riding||!f.active||!f.group||f.kind==='civ') continue;
+        if(!f.alive||f.riding||!f.active||!f.group||f.kind==='civ'||f.kind==='ally') continue;
         const center=new THREE.Vector3(f.x,f.y+1.15,f.z);
         const rel=center.clone().sub(muzzlePos);
         const proj=rel.dot(aimDir);
@@ -1303,8 +1305,14 @@ export function installPlayableGame(ctx){
         f.respawnT-=dt;
         if(f.hideTimer>0){ f.hideTimer-=dt; if(f.hideTimer<=0&&f.group&&!f.alive) f.group.visible=false; }
         if(f.mixer) f.mixer.update(dt);
-        if(f.respawnT<=0&&!f.riding){ f.alive=true; f.hp=K.enemyHp; f.hideTimer=0; f.animTimer=0;
-          f.x=f.home[0]; f.y=f.home[1]; f.z=f.home[2];
+        if(f.respawnT<=0&&!f.riding){
+          // Phase 1: captured blocks stop respawning enemy guards forever!
+          if(f.kind!=='civ'&&f.kind!=='ally'&&window.__cplDirector&&window.__cplDirector.isBlockCaptured(f.district)){
+            f.respawnT=10; continue;
+          }
+          f.alive=true; f.hp=f.kind==='ally'?140:K.enemyHp; f.hideTimer=0; f.animTimer=0;
+          if(f.kind==='ally'){ f.x=p.x+(Math.random()-.5)*4; f.y=0; f.z=p.z+(Math.random()-.5)*4; }
+          else { f.x=f.home[0]; f.y=f.home[1]; f.z=f.home[2]; }
           if(f.group){ f.group.position.set(f.x,f.y,f.z); f.group.visible=true; }
           if(f.hpBar) f.hpBar.scale.x=1;
           f.animState=''; }
@@ -1319,7 +1327,19 @@ export function installPlayableGame(ctx){
           ch.rotation.y=Math.atan2(camera.position.x-f.x,camera.position.z-f.z)-f.group.rotation.y; });
       }
       let tx=null,tz=null,targetF=null,wantPlayer=false;
-      if(state.started&&f.kind!=='civ'&&!inSafe()&&dP<44&&(f.provoked>0||dP<38)){ wantPlayer=true; tx=p.x; tz=p.z; }
+      if(f.kind==='ally'){
+        // Allied crew: follow player and engage nearest hostile within 32m
+        let bd=32;
+        for(const o of state.fighters){
+          if(o===f||!o.alive||o.riding||!o.active||!o.group||o.kind==='civ'||o.kind==='ally'||o.faction.id==='pink') continue;
+          const d=Math.hypot(o.x-f.x,o.z-f.z);
+          if(d<bd){ bd=d; targetF=o; }
+        }
+        if(targetF){ tx=targetF.x; tz=targetF.z; }
+        else if(dP>6){ tx=p.x+Math.cos(f.phase)*3.5; tz=p.z+Math.sin(f.phase)*3.5; }
+        else { tx=f.x; tz=f.z; }
+      }
+      else if(state.started&&f.kind!=='civ'&&!inSafe()&&dP<44&&(f.provoked>0||dP<38)){ wantPlayer=true; tx=p.x; tz=p.z; }
       else if(f.kind!=='civ'){
         let bd=1e9;
         for(const o of state.fighters){
@@ -1447,7 +1467,9 @@ export function installPlayableGame(ctx){
     resetBtn.style.cssText='display:block;width:100%;margin:8px 0;padding:12px;border-radius:12px;border:2px solid #ff5566;background:rgba(70,10,20,.9);color:#fff;font:900 14px system-ui';
     resetBtn.onclick=()=>{
       if(wallet) wallet.reset(); else state.money=2000;
-      state.kills=0; supply=0; saveProg(); drawStatus();
+      state.kills=0; supply=0; saveProg();
+      if(window.__cplDirector&&window.__cplDirector.reset) window.__cplDirector.reset();
+      drawStatus();
       showToast('♻ Wallet reset to $2000 & progress cleared',2000);
     };
     page.appendChild(resetBtn);
@@ -1468,7 +1490,28 @@ export function installPlayableGame(ctx){
     if(document.getElementById('pce-phone')){ clearInterval(dbgPoll); installDebugApp(); }
   },700);
 
-  window.__playable={state,K,pick,shoot:playerShoot,equipGun,spawnRig,assembleSoul,
+  function consumeSupply(n){
+    const amt=Math.floor(Number(n)||0);
+    if(amt<=0||supply<amt) return false;
+    supply-=amt; saveProg(); return true;
+  }
+  function addSupply(n){
+    const amt=Math.floor(Number(n)||0);
+    if(amt<=0) return supply;
+    supply+=amt; saveProg(); return supply;
+  }
+  function spawnAlly(label='Crew Ally'){
+    const fac=CITY_FACTIONS.find(f=>f.id==='pink')||{id:'pink',name:'Pink Cloud',color:0xff2e88,css:'#ff2e88'};
+    const ang=Math.random()*Math.PI*2;
+    const ax=player.position.x+Math.cos(ang)*3.8, az=player.position.z+Math.sin(ang)*3.8;
+    const f=makeFighter(fac,ax,0,az,Math.floor(Math.random()*8),'ally','Pink Cloud');
+    f.hp=140; f.gunId='m4'; f.active=true; queueBuild(f);
+    showToast('🪖 '+label+' joined your squad!',2200);
+    return f;
+  }
+
+  window.__playable={state,K,pick,shoot:playerShoot,equipGun,spawnRig,assembleSoul,spawnAlly,
+    consumeSupply,addSupply,
     spawnAll:()=>spawnAll(),distribution,activeCount:()=>state.fighters.filter(f=>f.active).length,
     GUNS,RIGS:{elite:RIGS_ELITE,hero:RIGS_HERO,minion:RIGS_MINION,civ:RIGS_CIV},
     gunTemplates,rigTemplates,get supply(){return supply;},drops};
