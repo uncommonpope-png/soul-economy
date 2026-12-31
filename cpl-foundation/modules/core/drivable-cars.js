@@ -91,7 +91,10 @@ export function createDrivableCars(ctx) {
     return {
       ...spec,
       group: g, chassis, wheels, barR, barB,
-      vx: 0, vz: 0, speed: 0, steer: 0, pitch: 0,
+      vx: 0, vz: 0, speed: 0, steer: 0, pitch: 0, roll: 0,
+      latVel: 0, // lateral tyre slip velocity (jolt-driving model)
+      susp: [0, 0, 0, 0], suspVel: [0, 0, 0, 0], // 4-wheel independent suspension
+      pitchVel: 0, rollVel: 0,
     };
   }
 
@@ -166,15 +169,38 @@ export function createDrivableCars(ctx) {
         c.speed = Math.max(-c.maxSpd * 0.45, Math.min(c.maxSpd, c.speed * drag));
         const turnRate = Math.min(1, Math.abs(c.speed) / 4.5) * 2.1 * (c.speed >= 0 ? 1 : -1);
         c.rotY += steerIn * turnRate * dt;
-        // Suspension pitch squat/dive
-        const targetPitch = -throttle * 0.035;
-        c.pitch += (targetPitch - c.pitch) * Math.min(1, dt * 8);
+
+        // Lateral tyre slip & grip curve (Pacejka-lite weight transfer)
+        const latForce = steerIn * Math.abs(c.speed) * 0.32;
+        c.latVel += (latForce - c.latVel * (c.grip || 5.5)) * dt;
+        const fwdX = Math.sin(c.rotY), fwdZ = Math.cos(c.rotY);
+        const rightX = Math.cos(c.rotY), rightZ = -Math.sin(c.rotY);
+        c.x += (fwdX * c.speed + rightX * c.latVel) * dt;
+        c.z += (fwdZ * c.speed + rightZ * c.latVel) * dt;
+
+        // Longitudinal squat/dive + lateral roll spring-damper (solved weight transfer!)
+        const targetPitch = -throttle * 0.048;
+        const targetRoll = steerIn * Math.min(0.085, Math.abs(c.speed) * 0.0042);
+        c.pitchVel += (-95 * (c.pitch - targetPitch) - 14 * c.pitchVel) * dt;
+        c.pitch += c.pitchVel * dt;
+        c.rollVel += (-85 * (c.roll - targetRoll) - 13 * c.rollVel) * dt;
+        c.roll += c.rollVel * dt;
         c.chassis.rotation.x = c.pitch;
-        c.x += Math.sin(c.rotY) * c.speed * dt;
-        c.z += Math.cos(c.rotY) * c.speed * dt;
+        c.chassis.rotation.z = c.roll;
+
+        // 4-wheel independent suspension compression from pitch/roll + road micro-bump
+        const bump = Math.sin(c.x * 1.1 + c.z * 0.9) * 0.018 * Math.min(1, Math.abs(c.speed) / 8);
+        c.wheels.forEach((w, idx) => {
+          const front = idx < 2 ? 1 : -1;
+          const left = idx % 2 === 0 ? -1 : 1;
+          const targetY = 0.36 + front * c.pitch * 0.9 + left * c.roll * 0.8 + bump;
+          c.suspVel[idx] += (-120 * (w.position.y - targetY) - 16 * c.suspVel[idx]) * dt;
+          w.position.y += c.suspVel[idx] * dt;
+          w.rotation.x += c.speed * dt * 2.4;
+        });
+
         c.group.position.set(c.x, 0, c.z);
         c.group.rotation.y = c.rotY;
-        c.wheels.forEach(w => { w.rotation.x += c.speed * dt * 2.4; });
         if (player && player.position) {
           player.position.x = c.x;
           player.position.z = c.z;

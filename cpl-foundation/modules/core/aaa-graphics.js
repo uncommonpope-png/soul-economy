@@ -23,6 +23,8 @@ import { createBlockMemory } from './block-memory.js';
 import { createFaceRigManager } from './face-rig-3d.js';
 import { createDrivableCars } from './drivable-cars.js';
 import { getPortraitCards } from './portrait-cards.js';
+import { createHarborWater } from './harbor-water.js';
+import { createProceduralPlanets } from './procedural-planets.js';
 
 const PREF_KEY = 'cpl-aaa-gfx-v1';
 
@@ -678,6 +680,10 @@ export function installAAAGraphics({ THREE, scene, renderer, sun, hemi, composer
   const drivableCars = createDrivableCars({ THREE, scene, player });
   window.__drivableCars = drivableCars;
   window.__portraitCards = getPortraitCards;
+  const harborWater = createHarborWater({ THREE, scene, player });
+  window.__harborWater = harborWater;
+  const proceduralPlanets = createProceduralPlanets({ THREE, scene });
+  window.__proceduralPlanets = proceduralPlanets;
 
   let _lastPX = player.position.x, _lastPZ = player.position.z;
   let scanTimer = 0;
@@ -689,6 +695,8 @@ export function installAAAGraphics({ THREE, scene, renderer, sun, hemi, composer
     heroLife.step(dt);
     blockMemory.step(dt);
     drivableCars.step(dt);
+    harborWater.step(dt);
+    proceduralPlanets.step(dt);
     const pgState = window.__playable && window.__playable.getState ? window.__playable.getState() : {};
     faceRig3D.step(dt, { aiming: !!window.__aiming, heat: pgState.heat || 0 });
     const pspd = Math.hypot(player.position.x - _lastPX, player.position.z - _lastPZ) / Math.max(dt, 0.001);

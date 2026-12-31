@@ -20,6 +20,10 @@ Shared tracking ledger between **Pope** (director & grader), **Betty / Muse** (S
 | Combat Feel | `3a38a4f` | `main` | Antigravity | Layered upper/lower anims (`splitClipTracks`), 7 weapon poses + spine aim + Foregrip IK, spring recoil, hitstop, death collapse, plastic vest removed, `<42ms` gun punch | `52938650063` | success (6m25s) |
 | World Craft + Physics | `7e8caf1` | `main` | Antigravity | `world-craft.js` (`4a5ecfb`: 4 facade families, UV/weathering/district mood, 5 archetypes, muted role markers, faction gun loadouts, 5 gun finishes) + `physics-weight.js` (`7e8caf1`: mass-scaled knockback velocity, drag, safe-zone bounce, stagger, player hit-impulse & landing dip, multi-bounce loot) | `52939612682` | success (HTTP 200 verified) |
 | Round 2 Props + Ragdoll | `d430474` | `main` | Antigravity | `street-props.js` (62 destructible props, bouncing debris, decals, shockwaves, contact shadows, multi-axis death tumble) + `LOOP-LEDGER.md` + `soulnotes-grafting-loop1.md` | `52940977000` | success (HTTP 200 verified) |
+| Round 3 Hero Block + Atm | `7ad3567` | `main` | Atlas | `pink-cloud-hero.js` (8 organic trees w/ bark PBR/roots/cutout leaves/shade/sway/petals, 6 benches, 8 planters, 21 lanterns) + `city-atmosphere.js` | `52942025219` | superseded by `ff2d565` |
+| Round 4 Hero World | `dc63c9e` | `main` | Atlas | `hero-block-life.js`, `hero-interiors.js`, `city-soundscape.js`, `block-memory.js`, `combat-feel.js` 2-bone IK + `ASSET-DIET-AUDIT.md` | `52942827329` | superseded by `ff2d565` |
+| Round 5 Rig + Faces | `ff2d565` | `main` | Atlas | `face-rig-3d.js` (Blender/face-3d morph targets, blink/moods) + full `character-rig` two-hand expansion to ALL combat bodies | `52942996559` | superseded by `14afd8f` |
+| Round 6 Cars + Portraits | `14afd8f` | `main` | Atlas | `drivable-cars.js` (4 cars w/ headlights/lightbar, `F` to drive), `portrait-cards.js` (8 mood cards), `ASSET-DIET-PLAN.md` | `52943273336` | deploying |
 
 ---
 
