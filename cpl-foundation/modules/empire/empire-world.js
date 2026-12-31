@@ -448,12 +448,12 @@ export function installEmpireWorld({ THREE, scene, player }) {
 
     const lb = card('#ff9933');
     lb.appendChild(el('div', 'font:900 13px system-ui', '🚚 Logistics, Events & Living Loop'));
-    lb.appendChild(btn('🏃 Intercept Runner (+12 soul)', () => { c30.interceptRunner(); note$('Intercepted soul runner!'); ECO.save(); }, '#2ee6c8'));
-    lb.appendChild(btn('🛡 Escort Caravan', () => { const r = c30.escortCaravan(); note$('Escorted caravan +$' + r.pay); ECO.save(); }, '#ffd700'));
-    lb.appendChild(btn('⚔ Raid Caravan (+25 soul)', () => { const r = c30.raidCaravan(); note$('Raided caravan +$' + r.loot + ' (storm!)'); ECO.save(); }, '#cc3344'));
+    lb.appendChild(btn('🏃 Intercept Runner (+12 soul)', () => { const r = c30.interceptRunner(); note$(r.ok ? 'Intercepted soul runner!' : '⏳ Runner route cooling down ' + r.waitSec + 's'); ECO.save(); }, '#2ee6c8'));
+    lb.appendChild(btn('🛡 Escort Caravan', () => { const r = c30.escortCaravan(); note$(r.ok ? 'Escorted caravan +$' + r.pay : '⏳ Caravan cooling down ' + r.waitSec + 's'); ECO.save(); }, '#ffd700'));
+    lb.appendChild(btn('⚔ Raid Caravan (+25 soul)', () => { const r = c30.raidCaravan(); note$(r.ok ? 'Raided caravan +$' + r.loot + ' (storm!)' : '⏳ Raid cooling down ' + r.waitSec + 's'); ECO.save(); }, '#cc3344'));
     lb.appendChild(btn('🌦 Roll Void Event', () => { const e = c30.rollEvent(); note$('Event: ' + e.name); ECO.save(); }, '#7b88ff'));
-    lb.appendChild(btn('⏩ Simulate 1 Week (7d)', () => { const r = c30.simulateWeek(); note$(r.summary); ECO.save(); }, '#ff77cc'));
-    lb.appendChild(btn('👑 Retire Hero (Legacy)', () => { const r = c30.retireHero(); note$('Legacy #' + r.legacyCount + ' (+' + r.legacyBonus + ' bonus)'); ECO.save(); }, '#ffd700'));
+    lb.appendChild(btn('⏩ Simulate 1 Week (7d)', () => { const r = c30.simulateWeek(); note$(r.ok ? r.summary : '⏳ Simulate cooling down ' + r.waitSec + 's'); ECO.save(); }, '#ff77cc'));
+    lb.appendChild(btn('👑 Retire Hero (Legacy)', () => { const r = c30.retireHero(); note$(r.ok ? 'Legacy #' + r.legacyCount + ' (+' + r.legacyBonus + ' bonus)' : '⏳ Retire cooling down ' + r.waitSec + 's'); ECO.save(); }, '#ffd700'));
     page.appendChild(lb);
 
     const db = card('#667');

@@ -11,6 +11,8 @@ export const CUSTOMERS = [
   { id:'saya',  name:'Saya',  avatar:'🦋', variant:'Drippy soul variant',      qty:3, offer:180, meet:{x:42, z:28, label:'CPL Library steps'},   line:'My crew wants 3 Drippy variants before tonight. You good?' },
 ];
 const KEY = 'cpl-deals-v1';
+export const DEAL_COOLDOWN_MS = 120000; // audit S: no repeat faucet
+export function coolingUntil(state,id,now){ return Math.max(0,(state.cooldownUntil&&state.cooldownUntil[id]||0)-(now||Date.now())); }
 export function counterPrice(offer){ return Math.round(offer * 1.25 / 5) * 5; }
 export function settlePrice(offer, countered){
   // Deterministic haggle: counter -> customer meets halfway-ish (accepts
@@ -25,11 +27,12 @@ export function createDealState(saved){
     done: s.done || {},          // customerId -> completed deals
     declined: s.declined || {},  // customerId -> declines (they remember)
     log: Array.isArray(s.log) ? s.log.slice(-30) : [],
+    cooldownUntil: s.cooldownUntil || {},
   };
 }
 export function applyOutcome(state, customerId, outcome, price){
   if(outcome === 'decline'){ state.declined[customerId] = (state.declined[customerId]||0) + 1; state.rel[customerId] = (state.rel[customerId]||0) - 1; }
-  if(outcome === 'paid'){ state.done[customerId] = (state.done[customerId]||0) + 1; state.rel[customerId] = (state.rel[customerId]||0) + 2; }
+  if(outcome === 'paid'){ state.done[customerId] = (state.done[customerId]||0) + 1; state.rel[customerId] = (state.rel[customerId]||0) + 2; state.cooldownUntil = state.cooldownUntil||{}; state.cooldownUntil[customerId] = Date.now() + DEAL_COOLDOWN_MS; }
   state.log.push({ id:customerId, outcome, price:price||0, at:Date.now() });
   state.log = state.log.slice(-30);
   return state;
@@ -110,7 +113,7 @@ export function installPhoneDealLoop(opts){
         ' <span style="font:700 11px system-ui;color:#ffd7ea">trust ' + rel + ' · deals done ' + done + (dec ? ' · declined ' + dec + '× (remembers)' : '') + '</span>' +
         '<p style="font:700 13px system-ui;color:#fff;margin:6px 0">“' + esc(c.line) + '”</p>' +
         '<p style="font:800 13px system-ui;color:#9fe8bb;margin:4px 0">Offer: ' + c.qty + '× ' + esc(c.variant) + ' — $' + c.offer + ' · meet ' + esc(c.meet.label) + '</p>' +
-        (busy ? '<p style="font:900 13px system-ui;color:#ffd23f">Meet active — gold pin up.</p>' :
+        (busy ? '<p style="font:900 13px system-ui;color:#ffd23f">Meet active — gold pin up.</p>' : coolingUntil(state,c.id) > 0 ? '<p style="font:900 13px system-ui;color:#ffd23f">⏳ ' + esc(c.name) + ' is moving product — back in ' + Math.ceil(coolingUntil(state,c.id)/1000) + 's.</p>' :
         '<div style="display:flex;gap:8px">' +
         '<button data-deal-accept="' + c.id + '" style="flex:1;min-height:48px;border-radius:12px;border:0;background:#2ee6c8;color:#06281f;font:900 13px system-ui;cursor:pointer">Accept $' + c.offer + '</button>' +
         '<button data-deal-counter="' + c.id + '" style="flex:1;min-height:48px;border-radius:12px;border:0;background:#ffd23f;color:#3a2a00;font:900 13px system-ui;cursor:pointer">Counter $' + counterPrice(c.offer) + '</button>' +
@@ -136,7 +139,7 @@ export function installPhoneDealLoop(opts){
     if(x) x.addEventListener('click', () => { clearPin(); active = null; render(); });
   }
   function startMeet(id, countered){
-    const c = CUSTOMERS.find(x => x.id === id); if(!c) return;
+    const c = CUSTOMERS.find(x => x.id === id); if(!c || coolingUntil(state,id) > 0) return;
     clearPin();
     active = { customer:c, price:settlePrice(c.offer, countered), countered:!!countered, pin:makePin(c) };
     if(badgeEl){ badgeEl.textContent = '1'; badgeEl.style.display = 'flex'; }

@@ -78,6 +78,10 @@ export function createEco30Core({ empire, social, wallet } = {}) {
     spend(n) { if (this._b < n) return false; this._b -= n; return true; },
   };
 
+  const COOLDOWNS = { interceptRunner:60000, escortCaravan:90000, raidCaravan:120000, simulateWeek:120000, retireHero:300000 };
+  function gate(name){ st.cooldowns = st.cooldowns || {}; const now = Date.now(), until = st.cooldowns[name] || 0;
+    if (now < until) return { ok:false, why:'cooldown', waitSec: Math.ceil((until-now)/1000) };
+    st.cooldowns[name] = now + COOLDOWNS[name]; return null; }
   function note(text) {
     st.digest.unshift('Day ' + (empire ? empire.state.day : 0) + ': ' + text);
     if (st.digest.length > 30) st.digest.pop();
@@ -190,6 +194,7 @@ export function createEco30Core({ empire, social, wallet } = {}) {
 
   // Phase 29 — Succession & Legacy
   function retireHero() {
+    const _g = gate('retireHero'); if (_g) return _g;
     const oldLevel = st.heroLevel;
     st.legacyCount++;
     st.legacyBonus += Math.max(1, Math.floor(oldLevel * 0.5));
@@ -202,6 +207,7 @@ export function createEco30Core({ empire, social, wallet } = {}) {
 
   // Phase 8 & 9 — Runner & Caravan Actions
   function interceptRunner() {
+    const _g = gate('interceptRunner'); if (_g) return _g;
     st.runnersIntercepted++;
     st.soulStuff += 12;
     w.add(45, 'intercept-runner');
@@ -211,6 +217,7 @@ export function createEco30Core({ empire, social, wallet } = {}) {
     return { ok: true, soulStuff: st.soulStuff, cash: w.get() };
   }
   function escortCaravan() {
+    const _g = gate('escortCaravan'); if (_g) return _g;
     const ev = currentEvent();
     const pay = Math.round(140 * ev.priceMult);
     st.caravansEscorted++;
@@ -221,6 +228,7 @@ export function createEco30Core({ empire, social, wallet } = {}) {
     return { ok: true, pay, favor: st.favor };
   }
   function raidCaravan() {
+    const _g = gate('raidCaravan'); if (_g) return _g;
     st.caravansRaided++;
     st.soulStuff += 25;
     const loot = 180;
@@ -233,6 +241,7 @@ export function createEco30Core({ empire, social, wallet } = {}) {
 
   // Phase 30 — Simulate 1 full game-week (7 days) & write readable digest
   function simulateWeek() {
+    const _g = gate('simulateWeek'); if (_g) return _g;
     const startCash = w.get();
     const startDay = empire ? empire.state.day : 0;
     for (let i = 0; i < 7; i++) {

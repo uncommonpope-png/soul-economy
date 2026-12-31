@@ -9,7 +9,7 @@ export function installPerfGraft({ THREE, scene, camera, renderer, player, sun, 
   const dprCap = Math.min((typeof devicePixelRatio !== 'undefined' ? devicePixelRatio : 1) || 1, 2);
   const STEPS = [0.75, 1, 1.25, 1.5, 1.75, 2].filter(s => s <= dprCap + 1e-3);
   if (!STEPS.length) STEPS.push(dprCap);
-  let stepIdx = STEPS.length - 1; // start where index.html put us (cap 2)
+  let stepIdx = Math.max(0, STEPS.findIndex(s => s >= 1.25)); if (stepIdx < 0) stepIdx = STEPS.length - 1; // audit S: start <=1.25, step up only after calm windows
   let frames = 0, accMs = 0, emaMs = 16.7, fps = 60, calm = 0, cooldown = 0, last = performance.now();
   let raf = 0, disposed = false, shadowTick = 0;
 
@@ -61,7 +61,8 @@ export function installPerfGraft({ THREE, scene, camera, renderer, player, sun, 
 
   function loop(now) {
     if (disposed) return;
-    raf = requestAnimationFrame(loop);
+    applyRatio('audit-start-low');
+  raf = requestAnimationFrame(loop);
     const dt = now - last; last = now;
     if (!(dt > 0) || dt > 250) return; // tab-switch gap, ignore
     emaMs = emaMs * 0.92 + dt * 0.08; fps = 1000 / emaMs;

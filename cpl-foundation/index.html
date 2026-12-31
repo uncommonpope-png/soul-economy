@@ -15,7 +15,7 @@ import{EffectComposer}from 'three/addons/postprocessing/EffectComposer.js';impor
 // KEPT from CPL index.html:3989-4006 scene/fog/camera/renderer quality
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x010008);scene.fog=new THREE.FogExp2(0x010008,0.0015);
 const camera=new THREE.PerspectiveCamera(45,innerWidth/innerHeight,0.1,12000);camera.position.set(12,10,18);
-const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=0.62;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;document.body.appendChild(renderer.domElement);
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.25)) /* audit S: start low, perf-graft steps up when calm */;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=0.62;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;document.body.appendChild(renderer.domElement);
 // SURGEON exact CPL IBL 4125-4142 (Genesis registry/boot stripped per map) + POSTPROCESSING 4143-4162: RenderPass + UnrealBloom(threshold .4/strength .6/radius .7 exact overwritten values) + Vignette(.85/.7) + GammaCorrection. Composer live from frame 1 (deferred scheduling stripped).
 const pmremGenerator=new THREE.PMREMGenerator(renderer);pmremGenerator.compileEquirectangularShader();const cplEnvTarget=pmremGenerator.fromScene(new RoomEnvironment(),0.04);scene.environment=cplEnvTarget.texture;
 const renderScene=new RenderPass(scene,camera);const bloomPass=new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),1.5,0.4,0.85);bloomPass.threshold=0.65;bloomPass.strength=0.22;bloomPass.radius=0.35;
@@ -615,8 +615,7 @@ function installVoidCosmos(Genesis) {
       sunGlow.scale.set(sunRadius * 6, sunRadius * 6, 1);
       sunGroup.add(sunGlow);
 
-      const sunLight = new T.PointLight(sunColor, 2.0, 500);
-      sunGroup.add(sunLight);
+      // audit S: no per-void-sun PointLight (24 lights in every lit shader); mesh+glow sprite carry the look
 
       sunGroup.position.copy(pos);
       sunGroup.position.y += 60 + rng() * 40;
@@ -1218,9 +1217,7 @@ window.__voidCosmos=__voidCosmos;window.__voidCosmosGroup=__voidBag._voidCosmosG
                 pil.position.set(Math.cos(a) * 4.6, 1.8, Math.sin(a) * 4.6);
                 cg.add(pil);
             }
-            const cl = new THREE.PointLight(col, 2, 30, 2);
-            cl.position.y = 4;
-            cg.add(cl);
+            // audit S: sky-city PointLight removed (emissive disc/pillars carry it)
             const ang = (i / 4) * Math.PI * 2 + 0.4;
             const rad = 30 + Math.random() * 20;
             const y = 26 + Math.random() * 16;
@@ -3014,7 +3011,8 @@ markBtn.onclick=sendMarker;document.body.appendChild(markBtn);
 // inline exact pltBooks/books/pyramid/door/horizon/planets already built above — calling
 // createCplLibrary would double-build. Module ships in modules/cpl-library.js for the swap.
 window.THREE=THREE;
-window.__integrator={wired:[],failed:[]};
+window.__integrator={wired:[],failed:[],report(){return{wired:this.wired.length,failed:this.failed.slice()}}};
+setTimeout(()=>{const f=window.__integrator.failed;if(f.length){console.warn('[integrator] '+f.length+' module(s) failed:',f);try{dispatchEvent(new CustomEvent('cpl:message',{detail:{text:'⚠️ '+f.length+' system(s) failed to load: '+f.slice(0,5).join(' · ')}}))}catch(e){}}},9000);
 const __wire=(name,fn)=>{try{const r=fn();window.__integrator.wired.push(name);return r}catch(e){window.__integrator.failed.push(name+': '+e.message);console.warn('integrator',name,e)}};
 // creator/marker panel restored (#bpMark/#bpNote/#bpSend/#bpList — live-link script wires these)
 __wire('creator-panel',()=>{

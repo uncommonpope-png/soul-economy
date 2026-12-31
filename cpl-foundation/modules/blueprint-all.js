@@ -19535,7 +19535,7 @@ export function installBlueprintVoidCity(THREE, GLTFLoader, hostRenderer, opts =
     var GOODS = [
       { sec: '👕 CLOTHES', id: 'fit-pink', name: 'Pink Poison Fit', desc: 'Branded outfit, +5 respect', price: 300, kind: 'clothes' },
       { sec: '👕 CLOTHES', id: 'fit-teal', name: 'Teal King Fit', desc: 'Street royalty, +5 respect', price: 300, kind: 'clothes' },
-      { sec: '🧸 MERCH', id: 'merch-box', name: 'Betty Plush Merch Box', desc: 'Carry it, sell it for profit', price: 200, kind: 'merch', value: 320 },
+      { sec: '🧸 MERCH', id: 'merch-box', name: 'Betty Plush Merch Box', desc: 'Carry it, sell it for profit', price: 200, kind: 'merch', value: 220 },
       { sec: '🏭 SUPPLY WAREHOUSE', id: 'supply-10', name: 'Plushie Supply ×10', desc: '+10 stock for the house', price: 150, kind: 'supply', stock: 10 },
       { sec: '🏭 SUPPLY WAREHOUSE', id: 'supply-50', name: 'Plushie Supply ×50', desc: '+50 stock, warehouse deal', price: 600, kind: 'supply', stock: 50 },
       { sec: '💎 JEWELRY', id: 'chain', name: '222 Gold Chain', desc: '+10 respect, shines in war', price: 800, kind: 'jewelry' },
