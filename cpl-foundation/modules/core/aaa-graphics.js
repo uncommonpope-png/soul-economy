@@ -21,6 +21,8 @@ import { createHeroInteriors } from './hero-interiors.js';
 import { createCitySoundscape } from './city-soundscape.js';
 import { createBlockMemory } from './block-memory.js';
 import { createFaceRigManager } from './face-rig-3d.js';
+import { createDrivableCars } from './drivable-cars.js';
+import { getPortraitCards } from './portrait-cards.js';
 
 const PREF_KEY = 'cpl-aaa-gfx-v1';
 
@@ -673,6 +675,9 @@ export function installAAAGraphics({ THREE, scene, renderer, sun, hemi, composer
   window.__blockMemory = blockMemory;
   const faceRig3D = createFaceRigManager();
   window.__faceRig3D = faceRig3D;
+  const drivableCars = createDrivableCars({ THREE, scene, player });
+  window.__drivableCars = drivableCars;
+  window.__portraitCards = getPortraitCards;
 
   let _lastPX = player.position.x, _lastPZ = player.position.z;
   let scanTimer = 0;
@@ -683,6 +688,7 @@ export function installAAAGraphics({ THREE, scene, renderer, sun, hemi, composer
     heroBlock.step(dt);
     heroLife.step(dt);
     blockMemory.step(dt);
+    drivableCars.step(dt);
     const pgState = window.__playable && window.__playable.getState ? window.__playable.getState() : {};
     faceRig3D.step(dt, { aiming: !!window.__aiming, heat: pgState.heat || 0 });
     const pspd = Math.hypot(player.position.x - _lastPX, player.position.z - _lastPZ) / Math.max(dt, 0.001);
