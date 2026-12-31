@@ -13,6 +13,8 @@
 //      realistic matte fabric/skin vs crisp glossy metal/sneakers, soft contact shadow
 //   5. Live toggle ON <-> CLASSIC persisted in localStorage['cpl-aaa-gfx-v1']
 
+import { pickBuildingCraft } from './world-craft.js';
+
 const PREF_KEY = 'cpl-aaa-gfx-v1';
 
 function mulberry32(seed) {
@@ -480,7 +482,9 @@ export function installAAAGraphics({ THREE, scene, renderer, sun, hemi, composer
         return;
       }
 
-      // 3. Tall untextured BoxGeometry -> Neon glass skyscraper / Market Row cladding PBR
+      // 3. Tall untextured BoxGeometry -> Hand-crafted district facade families
+      // (glass curtain, art-deco masonry, brutalist concrete, boutique neon)
+      // with deterministic per-building UV repeat, weathering & tint.
       if (
         obj.geometry.type === 'BoxGeometry' &&
         mat.isMeshStandardMaterial &&
@@ -491,21 +495,42 @@ export function installAAAGraphics({ THREE, scene, renderer, sun, hemi, composer
         const w = gp.width || 0, h = gp.height || 0, d = gp.depth || 0;
         if (h >= 7 && Math.max(w, d) >= 2 && Math.max(w, d) <= 45) {
           rememberMat(obj);
-          const tint = mat.color ? mat.color.clone().lerp(new THREE.Color(0xc8d2f0), 0.35) : new THREE.Color(0xc8d2f0);
+          const wp = obj.position || { x: 0, z: 0 };
+          const craft = pickBuildingCraft(wp.x || 0, wp.z || 0, w, h, d);
+          const baseSet = craft.style === 'deco' ? cladding : skyscraper;
+          const baseColor = mat.color
+            ? mat.color.clone().lerp(new THREE.Color(craft.districtTint), 0.38).multiplyScalar(craft.shade)
+            : new THREE.Color(craft.districtTint).multiplyScalar(craft.shade);
+          const mapClone = baseSet.map.clone();
+          const roughClone = baseSet.roughnessMap.clone();
+          const bumpClone = baseSet.bumpMap.clone();
+          const texList = [mapClone, roughClone, bumpClone];
+          let emClone = null;
+          if (baseSet.emissiveMap) {
+            emClone = baseSet.emissiveMap.clone();
+            texList.push(emClone);
+          }
+          texList.forEach(t => {
+            t.wrapS = t.wrapT = THREE.RepeatWrapping;
+            t.repeat.set(craft.repeatX, craft.repeatY);
+            t.offset.set((craft.seed % 7) * 0.14, ((craft.seed >> 3) % 5) * 0.2);
+            t.needsUpdate = true;
+          });
           const bm = new THREE.MeshStandardMaterial({
-            color: tint,
-            map: skyscraper.map,
-            roughnessMap: skyscraper.roughnessMap,
-            bumpMap: skyscraper.bumpMap,
-            bumpScale: 0.06,
-            emissive: 0xffffff,
-            emissiveMap: skyscraper.emissiveMap,
-            emissiveIntensity: 0.85,
-            roughness: 0.55,
-            metalness: 0.42,
-            envMapIntensity: 1.35,
+            color: baseColor,
+            map: mapClone,
+            roughnessMap: roughClone,
+            bumpMap: bumpClone,
+            bumpScale: craft.style === 'brutalist' ? 0.085 : 0.055,
+            emissive: emClone ? 0xffffff : 0x161422,
+            emissiveMap: emClone,
+            emissiveIntensity: emClone ? craft.emissiveIntensity : craft.emissiveIntensity * 0.18,
+            roughness: craft.roughness,
+            metalness: craft.metalness,
+            envMapIntensity: craft.style === 'glass' ? 1.55 : 1.15,
           });
           bm.userData.__aaaDone = true;
+          bm.userData.__facadeStyle = craft.style;
           obj.material = bm;
           obj.castShadow = true;
           obj.receiveShadow = true;
@@ -514,12 +539,20 @@ export function installAAAGraphics({ THREE, scene, renderer, sun, hemi, composer
         }
         if (h >= 2.2 && h < 7 && Math.max(w, d) >= 3 && Math.max(w, d) <= 22 && !obj.name.startsWith('god-')) {
           rememberMat(obj);
+          const wp = obj.position || { x: 0, z: 0 };
+          const craft = pickBuildingCraft(wp.x || 0, wp.z || 0, w, h, d);
           const cm = mat.clone();
-          cm.map = cladding.map;
-          cm.roughnessMap = cladding.roughnessMap;
-          cm.bumpMap = cladding.bumpMap;
-          cm.bumpScale = 0.03;
-          cm.roughness = 0.72;
+          cm.map = cladding.map.clone();
+          cm.roughnessMap = cladding.roughnessMap.clone();
+          cm.bumpMap = cladding.bumpMap.clone();
+          [cm.map, cm.roughnessMap, cm.bumpMap].forEach(t => {
+            t.wrapS = t.wrapT = THREE.RepeatWrapping;
+            t.repeat.set(Math.max(1, Math.round(Math.max(w, d) / 6)), Math.max(1, Math.round(h / 4)));
+            t.needsUpdate = true;
+          });
+          if (cm.color) cm.color.lerp(new THREE.Color(craft.districtTint), 0.25).multiplyScalar(craft.shade);
+          cm.bumpScale = 0.035;
+          cm.roughness = Math.max(0.55, craft.roughness);
           cm.envMapIntensity = 1.1;
           cm.userData.__aaaDone = true;
           obj.material = cm;

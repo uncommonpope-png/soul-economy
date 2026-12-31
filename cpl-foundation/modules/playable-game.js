@@ -32,6 +32,7 @@
 // Spawn outside city + walk-in streaming stays (Pope ordered it).
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 import { splitClipTracks, findSpineBone, createRecoilSpring, applyWeaponPoseAndIK } from './core/combat-feel.js';
+import { pickCharacterCraft, pickFactionGun, applyGunFinish, applyCharacterTone } from './core/world-craft.js';
 
 const NAMES=['Mendie','Honey Blossom','Blackbunny','Drippy','Spike Pink Poison','Jester','Listen','Tag'];
 let savedK={};
@@ -359,7 +360,7 @@ export function installPlayableGame(ctx){
     return g;
   }
   // attach a made gun to a hand bone: barrel +X in file -> body forward +Z
-  function attachGunToHand(hand,gunId,factionColor){
+  function attachGunToHand(hand,gunId,factionColor,gunFinish){
     if(!hand) return null;
     const old=hand.children.find(c=>c.userData&&c.userData.heldGun);
     if(old){ hand.remove(old); disposeObj(old); }
@@ -372,6 +373,7 @@ export function installPlayableGame(ctx){
     if(gunTemplates[gunId]){ gunObj=gunTemplates[gunId].clone(true); real=true;
       gunObj.rotation.y=-Math.PI/2; // +X barrel (Muzzle at +X in file) -> +Z forward
       gunObj.position.set(0,-.02,-.02);
+      if(gunFinish) applyGunFinish(THREE,gunObj,gunFinish);
     } else { gunObj=proceduralGun(factionColor||0xff2e88); }
     wrap.add(gunObj);
     hand.add(wrap);
@@ -1038,13 +1040,16 @@ export function installPlayableGame(ctx){
       rigId=(seq%3!==2?RIGS_HERO[seq%RIGS_HERO.length]:RIGS_ELITE[seq%RIGS_ELITE.length]); // all 4 heroes incl mage/skeleton-mage
     else if(seq%3===0) rigId=RIGS_ELITE[seq%RIGS_ELITE.length];
     else if(seq%5===0) rigId=RIGS_MINION[seq%RIGS_MINION.length];
-    const gunPool=GUNS.filter(g=>!['rpg7','barrett-50'].includes(g.id));
+    const craft=pickCharacterCraft(seq,faction.id,district,kind);
+    const chosenGun=(kind==='civ')?'glock':pickFactionGun(seq,faction.id,district,craft.archetype);
+    const roleHp=Math.round(K.enemyHp*craft.hpMult);
     // enemies never spawn inside the Pink safe block (civs/showcase exempt)
     if(kind!=='civ'&&district!=='Rig showcase'&&inSafePos(x,z)) x=x>=0?SAFE.x+2:-SAFE.x-2;
     const f={faction,group:null,mixer:null,actions:null,animState:'',currentAction:null,hpBar:null,
-      x,y,z,home:[x,y,z],hp:K.enemyHp,alive:true,fireT:Math.random()*1.4,provoked:0,respawnT:0,
+      x,y,z,home:[x,y,z],hp:roleHp,maxHp:roleHp,alive:true,fireT:Math.random()*1.4,provoked:0,respawnT:0,
       phase:Math.random()*9,riding:null,walkerIdx,kind,district,active:false,queued:false,animTimer:0,hideTimer:0,
-      fallback:false,rigId,rigReal:false,gunId:gunPool[seq%gunPool.length].id,gunWrap:null,gunReal:false,seq,
+      fallback:false,rigId,rigReal:false,gunId:chosenGun,gunWrap:null,gunReal:false,seq,
+      craft,archetype:craft.archetype,
       cause:CAUSES[seq%CAUSES.length],aimAmt:0,gunKick:0,barkT:4+Math.random()*22,
       followerUntil:0,feud:null,fleeUntil:0,_lastLine:'',_barkUntil:0,_fightToastAt:0};
     state.fighters.push(f);
@@ -1059,13 +1064,14 @@ export function installPlayableGame(ctx){
   }
   function attachFighterGun(f){
     if(!f.group||f.kind==='civ') return;
+    const finish=f.craft&&f.craft.gunFinish;
     const hand=findHand(f.group);
-    if(hand){ f.gunWrap=attachGunToHand(hand,f.gunId,f.faction.color);
+    if(hand){ f.gunWrap=attachGunToHand(hand,f.gunId,f.faction.color,finish);
       f.gunReal=!!(f.gunWrap&&f.gunWrap.userData.real); return; }
     // no hand bone found: shoulder-height mount on body group (still a real
     // made gun, never a black box)
     const mount=new THREE.Group(); mount.position.set(.34,1.32,.18); f.group.add(mount);
-    f.gunWrap=attachGunToHand(mount,f.gunId,f.faction.color);
+    f.gunWrap=attachGunToHand(mount,f.gunId,f.faction.color,finish);
     f.gunReal=!!(f.gunWrap&&f.gunWrap.userData.real);
   }
   function buildBody(f){
@@ -1079,7 +1085,8 @@ export function installPlayableGame(ctx){
       // hide embedded medieval weapons so the made gun is what they hold
       body.traverse(o=>{ if(/^(1H_|2H_|.*_Shield|Spellbook|.*_Axe|.*_Sword|.*_Staff|.*_Wand)/.test(o.name)) o.visible=false; });
       g.add(body);
-      scaleBodyTo(body,f.rigId.startsWith('minion-')?1.25:1.78);
+      scaleBodyTo(body,(f.rigId.startsWith('minion-')?1.25:1.78)*(f.craft?f.craft.heightMult:1));
+      if(f.craft){ body.scale.x*=f.craft.widthMult/f.craft.heightMult; body.scale.z*=f.craft.widthMult/f.craft.heightMult; applyCharacterTone(THREE,body,f.craft); }
       mixer=new THREE.AnimationMixer(body);
       actions=makeActions(mixer,rig.animations);
       f.rigReal=true; f.bodyObj=body;
@@ -1088,6 +1095,12 @@ export function installPlayableGame(ctx){
       if(src){
         const body=SkeletonUtils.clone(src.m);
         body.position.set(0,0,0); body.rotation.set(0,0,0);
+        if(f.craft){
+          body.scale.y*=f.craft.heightMult;
+          body.scale.x*=f.craft.widthMult;
+          body.scale.z*=f.craft.widthMult;
+          applyCharacterTone(THREE,body,f.craft);
+        }
         g.add(body);
         const clips=(src.clips&&src.clips.length)?src.clips:
           (src.mixer&&src.mixer._actions?src.mixer._actions.map(a=>a.getClip()):[]);
@@ -1102,17 +1115,25 @@ export function installPlayableGame(ctx){
       }
     }
     if(f.kind!=='civ'){
-      // Subtle faction collar accent + ground ring (removed the blocky plastic vest box)
-      const collar=new THREE.Mesh(new THREE.TorusGeometry(.24,.035,6,18),
-        new THREE.MeshStandardMaterial({color:faction.color,emissive:faction.color,emissiveIntensity:.45,roughness:.35,metalness:.25}));
-      collar.rotation.x=Math.PI/2; collar.position.y=1.42; g.add(collar);
-      const ring=new THREE.Mesh(new THREE.TorusGeometry(.85,.07,8,28),
-        new THREE.MeshBasicMaterial({color:faction.color}));
-      ring.rotation.x=Math.PI/2; ring.position.y=.06; g.add(ring);
-      const hpBg=new THREE.Mesh(new THREE.PlaneGeometry(1.1,.13),new THREE.MeshBasicMaterial({color:0x220011,side:THREE.DoubleSide}));
-      hpBg.position.y=2.15; hpBg.userData.hpPlane=true; g.add(hpBg);
-      const hpBar=new THREE.Mesh(new THREE.PlaneGeometry(1.04,.09),new THREE.MeshBasicMaterial({color:faction.color,side:THREE.DoubleSide}));
-      hpBar.position.set(0,2.15,.01); hpBar.userData.hpPlane=true; g.add(hpBar);
+      const arch=f.archetype||'street';
+      // Role-specific muted marker (no copy-paste glowing plastic collar on everyone!)
+      if(arch==='captain'){
+        const crest=new THREE.Mesh(new THREE.TorusGeometry(.25,.038,6,20),
+          new THREE.MeshStandardMaterial({color:0xd8b25a,emissive:faction.color,emissiveIntensity:.35,roughness:.35,metalness:.75}));
+        crest.rotation.x=Math.PI/2; crest.position.y=1.45*(f.craft?f.craft.heightMult:1); g.add(crest);
+      } else if(arch==='bruiser'||arch==='enforcer'){
+        const patch=new THREE.Mesh(new THREE.BoxGeometry(.14,.09,.04),
+          new THREE.MeshStandardMaterial({color:faction.color,roughness:.75,metalness:.15}));
+        patch.position.set(0.24,1.34*(f.craft?f.craft.heightMult:1),0.04); g.add(patch);
+      }
+      const ringOpacity=(f.craft&&f.craft.ringOpacity)||0.3;
+      const ring=new THREE.Mesh(new THREE.TorusGeometry(arch==='bruiser'?.98:arch==='scout'?.72:.82,.045,8,28),
+        new THREE.MeshBasicMaterial({color:faction.color,transparent:true,opacity:ringOpacity,depthWrite:false}));
+      ring.rotation.x=Math.PI/2; ring.position.y=.05; g.add(ring);
+      const hpBg=new THREE.Mesh(new THREE.PlaneGeometry(arch==='captain'?1.28:1.0,.11),new THREE.MeshBasicMaterial({color:0x220011,side:THREE.DoubleSide}));
+      hpBg.position.y=2.12*(f.craft?f.craft.heightMult:1); hpBg.userData.hpPlane=true; g.add(hpBg);
+      const hpBar=new THREE.Mesh(new THREE.PlaneGeometry(arch==='captain'?1.22:0.94,.075),new THREE.MeshBasicMaterial({color:faction.color,side:THREE.DoubleSide}));
+      hpBar.position.set(0,2.12*(f.craft?f.craft.heightMult:1),.01); hpBar.userData.hpPlane=true; g.add(hpBar);
       f.hpBar=hpBar;
     }
     g.visible=f.alive&&!f.riding;
@@ -1451,7 +1472,7 @@ export function installPlayableGame(ctx){
     if(inSafePos(f.x,f.z)) return false; // SAFE: nobody takes damage inside Pink
     const wasAlive=f.alive;
     f.hp-=dmg;
-    if(f.hpBar) f.hpBar.scale.x=Math.max(0,f.hp/K.enemyHp);
+    if(f.hpBar) f.hpBar.scale.x=Math.max(0,f.hp/(f.maxHp||K.enemyHp));
     // Knockback impulse + flinch on every real hit
     f.flinchTimer=0.22;
     if(byPlayer&&hitPt){
@@ -1824,7 +1845,7 @@ export function installPlayableGame(ctx){
           if(f.kind!=='civ'&&f.kind!=='ally'&&window.__cplDirector&&window.__cplDirector.isBlockCaptured(f.district)){
             f.respawnT=10; continue;
           }
-          f.alive=true; f.hp=f.kind==='ally'?140:K.enemyHp; f.hideTimer=0; f.animTimer=0; f.fallProg=0; f.flinchTimer=0;
+          f.alive=true; f.hp=f.kind==='ally'?140:(f.maxHp||K.enemyHp); f.hideTimer=0; f.animTimer=0; f.fallProg=0; f.flinchTimer=0;
           if(f.kind==='ally'){ f.x=p.x+(Math.random()-.5)*4; f.y=0; f.z=p.z+(Math.random()-.5)*4; }
           else { f.x=f.home[0]; f.y=f.home[1]; f.z=f.home[2]; }
           if(f.group){ f.group.position.set(f.x,f.y,f.z); f.group.rotation.x=0; f.group.visible=true; }
@@ -1919,7 +1940,8 @@ export function installPlayableGame(ctx){
       let moving=false;
       const stopD=fleeing?0:(wantPlayer||targetF)?11:1.2;
       if(d>stopD){
-        const sp=(fleeing?5.6:following?6.4:3.4)*dt;
+        const roleSp=(f.craft&&f.craft.speedMult)||1;
+        const sp=(fleeing?5.6:following?6.4:3.4)*roleSp*dt;
         let nx=f.x+dx/d*sp, nz=f.z+dz/d*sp;
         // SAFE clamp: enemies never enter Pink (slide along the edge)
         if(f.kind!=='civ'&&f.district!=='Rig showcase'&&inSafePos(nx,nz)&&!inSafePos(f.x,f.z)){
@@ -1944,7 +1966,7 @@ export function installPlayableGame(ctx){
       // layered animation: legs walk/run independently while upper body aims/shoots!
       const inCombat=f.kind!=='civ'&&!fleeing&&d<36&&(wantPlayer||targetF);
       f.aimAmt+=((inCombat?1:0)-f.aimAmt)*Math.min(1,dt*8);
-      if(moving) setAnim(f,(fleeing||d>26)?'run':'walk');
+      if(moving) setAnim(f,(fleeing||d>26)?'run':'walk',{timeScale:(f.craft&&f.craft.animRate)||1});
       else if(inCombat&&f.rigReal&&f.animTimer<=0) setAnim(f,'aim',{layer:'upper'});
       else setAnim(f,'idle');
       if(inCombat&&f.animTimer<=0) setAnim(f,'aim',{layer:'upper'});
