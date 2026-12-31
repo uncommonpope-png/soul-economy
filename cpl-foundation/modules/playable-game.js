@@ -31,6 +31,7 @@
 // screen clean MOVE+FIRE+crosshair+phone, debug/constants in phone.
 // Spawn outside city + walk-in streaming stays (Pope ordered it).
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
+import { splitClipTracks, findSpineBone, createRecoilSpring, applyWeaponPoseAndIK } from './core/combat-feel.js';
 
 const NAMES=['Mendie','Honey Blossom','Blackbunny','Drippy','Spike Pink Poison','Jester','Listen','Tag'];
 let savedK={};
@@ -473,6 +474,7 @@ export function installPlayableGame(ctx){
     if(performance.now()<state.reloadingUntil) return false;
     if(a.mag>=g.mag||a.reserve<=0) return false;
     state.reloadingUntil=performance.now()+g.reloadMs;
+    if(playerAnim&&playerAnim.actions) setAnim(playerAnim,'reload',{once:true,force:true,layer:'upper'});
     mechSound('reload',.95); updateFireLabel();
     return true;
   }
@@ -720,14 +722,14 @@ export function installPlayableGame(ctx){
     cg.gain.exponentialRampToValueAtTime(.001,t+.055);
     crack.connect(hp); hp.connect(cg); cg.connect(bus);
     crack.start(t,Math.random()*.5); crack.stop(t+.07);
-    // 3) body thump: sine drop 2.2x -> .5x, fast decay (chest hit)
+    // 3) transient punch: tight <42ms sub-kick backing the MP3 (no booming sine drum)
     const osc=audioCtx.createOscillator(); osc.type='sine';
-    osc.frequency.setValueAtTime(spec.body*2.2,t);
-    osc.frequency.exponentialRampToValueAtTime(Math.max(30,spec.body*.5),t+.11);
+    osc.frequency.setValueAtTime(spec.body*2.4,t);
+    osc.frequency.exponentialRampToValueAtTime(Math.max(40,spec.body*.7),t+.038);
     const og=audioCtx.createGain();
-    og.gain.setValueAtTime(spec.bodyGain,t);
-    og.gain.exponentialRampToValueAtTime(.001,t+.16+spec.tail*.35);
-    osc.connect(og); og.connect(bus); osc.start(t); osc.stop(t+.2+spec.tail*.4);
+    og.gain.setValueAtTime(spec.bodyGain*0.35,t);
+    og.gain.exponentialRampToValueAtTime(.001,t+.042);
+    osc.connect(og); og.connect(bus); osc.start(t); osc.stop(t+.055);
     // 4) tail: lowpassed noise decay (world echo off the buildings)
     const tail=audioCtx.createBufferSource(); tail.buffer=noiseBuf;
     tail.playbackRate.value=.7;
@@ -905,20 +907,53 @@ export function installPlayableGame(ctx){
     }
   }
 
-  // ---------- animation state machine ----------
+  // ---------- layered upper/lower-body animation state machine -----------
+  const UPPER_STATES=new Set(['aim','shoot','reload','hit']);
   function makeActions(mixer,clips){
-    const actions={};
-    (clips||[]).forEach(c=>{ actions[c.name]=mixer.clipAction(c); });
+    const actions={}, upperActions={}, lowerActions={};
+    (clips||[]).forEach(c=>{
+      if(!c) return;
+      actions[c.name]=mixer.clipAction(c);
+      const u=splitClipTracks(THREE,c,'upper');
+      const l=splitClipTracks(THREE,c,'lower');
+      if(u) upperActions[c.name]=mixer.clipAction(u);
+      if(l) lowerActions[c.name]=mixer.clipAction(l);
+    });
+    actions.__upper=upperActions; actions.__lower=lowerActions;
     return actions;
   }
   function setAnim(holder,stateName,opts={}){
     if(!holder||!holder.actions) return;
-    if(holder.animState===stateName&&!opts.force) return;
+    const isUpper=opts.layer==='upper'||(opts.layer!=='full'&&UPPER_STATES.has(stateName));
     const names=CLIPMAP[stateName]||[stateName];
+    // Layered upper-body action (aim/shoot/reload/hit) runs alongside legs!
+    if(isUpper&&holder.actions.__upper){
+      if(holder.upperState===stateName&&!opts.force) return;
+      let action=null, clipName=null;
+      for(const n of names){ if(holder.actions.__upper[n]){ action=holder.actions.__upper[n]; clipName=n; break; } }
+      if(action){
+        const prev=holder.upperAction;
+        action.reset();
+        action.setLoop(opts.once?THREE.LoopOnce:THREE.LoopRepeat,opts.once?1:Infinity);
+        action.clampWhenFinished=!!opts.once;
+        action.timeScale=opts.timeScale||1;
+        action.fadeIn(.12); action.play();
+        if(prev&&prev!==action) prev.fadeOut(.12);
+        holder.upperAction=action; holder.upperState=stateName; holder.upperClipName=clipName;
+        return;
+      }
+    }
+    // Lower-body or full-body action (idle/walk/run/jump/death)
+    const pool=(!opts.once&&stateName!=='death'&&holder.actions.__lower&&Object.keys(holder.actions.__lower).length)?holder.actions.__lower:holder.actions;
+    if(holder.animState===stateName&&!opts.force) return;
     let action=null,clipName=null;
-    for(const n of names){ if(holder.actions[n]){ action=holder.actions[n]; clipName=n; break; } }
+    for(const n of names){ if(pool[n]){ action=pool[n]; clipName=n; break; } }
+    if(!action){
+      for(const n of names){ if(holder.actions[n]){ action=holder.actions[n]; clipName=n; break; } }
+    }
     if(!action) return;
     const prev=holder.currentAction;
+    if(stateName==='death'&&holder.upperAction){ holder.upperAction.fadeOut(.08); holder.upperAction=null; holder.upperState=''; }
     action.reset();
     action.setLoop(opts.once?THREE.LoopOnce:THREE.LoopRepeat,opts.once?1:Infinity);
     action.clampWhenFinished=!!opts.once;
@@ -927,22 +962,24 @@ export function installPlayableGame(ctx){
     if(prev&&prev!==action) prev.fadeOut(.16);
     holder.currentAction=action; holder.animState=stateName; holder.clipName=clipName;
   }
-  // procedural aim pose for main-eight (Idle/Walk/Wave only — labeled):
-  // rotate right upper arm + forearm forward so the held gun points at aim.
-  // ADS pose: both arms up, gun shouldered. Bone spellings verified per
-  // GLB (upper_arm.R/UpperArmR/upper_arm_R/upperarm.r...). Applied AFTER
-  // mixer.update in frame() so animation does not overwrite it that frame.
+  function clearUpperAnim(holder){
+    if(holder&&holder.upperAction){ holder.upperAction.fadeOut(.14); holder.upperAction=null; holder.upperState=''; }
+  }
+  // Per-weapon pose + additive spine aim + analytical left-hand Foregrip IK
+  // (replaces the old 4 hard-coded angles). Applied AFTER mixer.update().
   const _aimCache=new WeakMap();
-  function aimPose(body,amount){
+  function aimPose(body,amount,cls='rifle',aimPitch=0,gunWrap=null,recoilBack=0,recoilLift=0,flinch=0){
     if(!body||amount<=0.001) return;
     let bones=_aimCache.get(body);
-    if(!bones){ bones={uaR:findBone(body,ARM_R),faR:findBone(body,FORE_R),
-      uaL:findBone(body,ARM_L),faL:findBone(body,FORE_L)};
-      _aimCache.set(body,bones); }
-    if(bones.uaR) bones.uaR.rotation.x=-1.32*amount;
-    if(bones.faR) bones.faR.rotation.x=-.18*amount;
-    if(bones.uaL){ bones.uaL.rotation.x=-1.05*amount; bones.uaL.rotation.z=.38*amount; }
-    if(bones.faL) bones.faL.rotation.x=-.55*amount;
+    if(!bones){
+      bones={
+        spine:findSpineBone(body),
+        uaR:findBone(body,ARM_R),faR:findBone(body,FORE_R),
+        uaL:findBone(body,ARM_L),faL:findBone(body,FORE_L)
+      };
+      _aimCache.set(body,bones);
+    }
+    applyWeaponPoseAndIK(THREE,bones,cls,amount,aimPitch,gunWrap,recoilBack,recoilLift,flinch);
   }
 
   // ---------- SAFE ZONE: Pink Cloud block, the ONLY safe space ----------
@@ -1065,9 +1102,10 @@ export function installPlayableGame(ctx){
       }
     }
     if(f.kind!=='civ'){
-      const vest=new THREE.Mesh(new THREE.BoxGeometry(.62,.72,.4),
-        new THREE.MeshStandardMaterial({color:faction.color,emissive:faction.color,emissiveIntensity:.3,roughness:.5,transparent:true,opacity:.82}));
-      vest.position.set(0,1.15,0); g.add(vest);
+      // Subtle faction collar accent + ground ring (removed the blocky plastic vest box)
+      const collar=new THREE.Mesh(new THREE.TorusGeometry(.24,.035,6,18),
+        new THREE.MeshStandardMaterial({color:faction.color,emissive:faction.color,emissiveIntensity:.45,roughness:.35,metalness:.25}));
+      collar.rotation.x=Math.PI/2; collar.position.y=1.42; g.add(collar);
       const ring=new THREE.Mesh(new THREE.TorusGeometry(.85,.07,8,28),
         new THREE.MeshBasicMaterial({color:faction.color}));
       ring.rotation.x=Math.PI/2; ring.position.y=.06; g.add(ring);
@@ -1377,14 +1415,20 @@ export function installPlayableGame(ctx){
   // recoil (aim kick + gun kick + body yaw kick; window.__recoil published
   // for the camera owner), ADS (right-mouse / firing) tightens spread.
   let bloom=0, gunKick=0, recoilYaw=0, recoilPitch=0, adsHeld=false;
+  const recoilSpring=createRecoilSpring();
+  let _lastCamOff={p:0,y:0,r:0};
   let lastGunfireAt=0, lastGunfirePos=null, dryToastAt=0;
-  window.__recoil={pitch:0,yaw:0,bloom:0};
+  window.__recoil={pitch:0,yaw:0,roll:0,bloom:0,shake:0};
   const FRIENDLY=new Set(['pink','facets','rig']);
   function killFighter(f,byPlayer){
     f.alive=false; f.respawnT=14; f.animTimer=0; f.provoked=0; f.feud=null;
-    if(f.group){ setAnim(f,'death',{once:true,force:true});
-      if(!f.actions||!f.actions['Death_A']){ f.group.visible=false; f.hideTimer=0; }
-      else f.hideTimer=1.4; }
+    f.flinchTimer=0; f.fallProg=0;
+    if(f.group){
+      setAnim(f,'death',{once:true,force:true});
+      f.hasDeathClip=!!(f.actions&&(f.actions['Death_A']||f.actions['Death_B']));
+      f.hideTimer=f.hasDeathClip?1.4:1.15; // rigs without Death_A now collapse smoothly!
+    }
+    if(byPlayer) recoilSpring.addShake(0.32,0.035);
     lootBurst(f); // money bags, cash, hearts, REAL plushies burst out
     explosionFX(new THREE.Vector3(f.x,f.y+1,f.z),2.6);
     try{ if(window.__plushieDrop) window.__plushieDrop.killAt({x:f.x,y:f.y,z:f.z},f.faction.css); }catch(e){ logErr('plushieDrop.killAt',e); }
@@ -1408,17 +1452,27 @@ export function installPlayableGame(ctx){
     const wasAlive=f.alive;
     f.hp-=dmg;
     if(f.hpBar) f.hpBar.scale.x=Math.max(0,f.hp/K.enemyHp);
+    // Knockback impulse + flinch on every real hit
+    f.flinchTimer=0.22;
+    if(byPlayer&&hitPt){
+      const kx=f.x-player.position.x, kz=f.z-player.position.z;
+      const kd=Math.hypot(kx,kz)||1;
+      const kb=Math.min(0.65,0.14+dmg*0.006);
+      const nx=f.x+(kx/kd)*kb, nz=f.z+(kz/kd)*kb;
+      if(!inSafePos(nx,nz)){ f.x=nx; f.z=nz; if(f.group) f.group.position.set(f.x,f.y,f.z); }
+    }
     if(byPlayer){ f.provoked=10; f.cause='revenge';
       hitmark.style.opacity=1; hitmark.style.color=f.hp<=0?'#ff3344':crit?'#ff8c1a':'#fff';
       hitmark.style.fontSize=f.hp<=0?'40px':'30px';
       clearTimeout(hitmarkTimer); hitmarkTimer=setTimeout(()=>hitmark.style.opacity=0,130);
       mechSound('hit_marker',.75);
+      if(crit) recoilSpring.addShake(0.18,0.024);
       if(hitPt) damageNumber(hitPt,dmg,crit,f.hp<=0);
       if(f.hp>0&&Math.random()<.45) bark(f,'hurt',3);
     }
     if(f.hp<=0&&wasAlive) killFighter(f,byPlayer);
     else if(f.group&&f.actions&&(f.actions['Hit_A']||f.actions['Hit_B'])){
-      setAnim(f,'hit',{once:true,force:true});
+      setAnim(f,'hit',{once:true,force:true,layer:'upper'});
       f.animTimer=0.35;
     }
     return true;
@@ -1470,14 +1524,15 @@ export function installPlayableGame(ctx){
       if(best) baseDir=new THREE.Vector3(best.x,best.y+1.25,best.z).sub(muzzlePos).normalize();
     }
     muzzleFlash(muzzlePos,baseDir,gun.cls); // flash+light+smoke+brass AT GUN TIP
-    // recoil + bloom: aim climbs, crosshair opens, gun kicks in hand
+    // spring-damped camera kick + bloom + physical weapon recoil
     const ads=adsHeld||!!opts.point||!!opts.targetF;
     bloom=Math.min(1,bloom+(gun.cls==='shotgun'||gun.cls==='sniper'||gun.cls==='rpg'?.34:
       gun.cls==='smg'||gun.cls==='lmg'?.09:.15)*(ads?.55:1));
-    recoilPitch=Math.min(.09,recoilPitch+.011*gun.kick);
-    recoilYaw+=(Math.random()-.5)*.012*gun.kick;
-    gunKick=Math.min(1,gunKick+.55*gun.kick);
-    window.__recoil={pitch:recoilPitch,yaw:recoilYaw,bloom};
+    recoilSpring.kick(gun.cls,(gun.kick||1)*(ads?0.72:1));
+    recoilPitch=recoilSpring.state.pitch;
+    recoilYaw=recoilSpring.state.yaw;
+    gunKick=Math.min(1,gunKick+.55*(gun.kick||1));
+    window.__recoil={pitch:recoilSpring.state.pitch,yaw:recoilSpring.state.yaw,roll:recoilSpring.state.roll,bloom,shake:recoilSpring.state.shake};
     const dmgBase=gun.dmg*(K.damage/34);
     const spreadEff=gun.spread*(ads?.45:.8)*(1+bloom*5)+bloom*.016;
     const right=new THREE.Vector3().crossVectors(baseDir,new THREE.Vector3(0,1,0)).normalize();
@@ -1685,11 +1740,11 @@ export function installPlayableGame(ctx){
     // animation states from existing clips (Idle/Walk; run = Walk faster;
     // jump/fire = procedural, main-eight have no such clips — labeled)
     if(playerAnim.walkerIdx!==state.picked){
-      playerAnim={state:'',actions:{},mixer:w.mixer,walkerIdx:state.picked,currentAction:null};
+      playerAnim={state:'',upperState:'',actions:{},upperAction:null,mixer:w.mixer,walkerIdx:state.picked,currentAction:null};
       const clips=w.clips||(w.mixer&&w.mixer._actions?w.mixer._actions.map(a=>a.getClip()):[]);
-      clips.forEach(c=>{ playerAnim.actions[c.name]=w.mixer.clipAction(c); });
+      playerAnim.actions=makeActions(w.mixer,clips);
       // stop the old all-clips-at-once blend on the player body
-      Object.values(playerAnim.actions).forEach(a=>a.stop());
+      Object.values(playerAnim.actions).forEach(a=>{ if(a&&a.stop) a.stop(); });
     }
     const airborne=player.position.y>1.15;
     if(airborne) setAnim(playerAnim,'jump');
@@ -1698,23 +1753,37 @@ export function installPlayableGame(ctx){
     else setAnim(playerAnim,'idle');
     if(playerAnim.currentAction&&speed>.5&&!airborne)
       playerAnim.currentAction.timeScale=speed>10?1.9:Math.max(.7,speed/7);
-    aimPose(w.m,playerAimAmt);
+    const pGun=currentGun();
+    const camAimDir=new THREE.Vector3(); camera.getWorldDirection(camAimDir);
+    const aimPitch=Math.asin(Math.max(-0.8,Math.min(0.8,camAimDir.y)));
+    aimPose(w.m,playerAimAmt,pGun.cls,aimPitch,playerGun,recoilSpring.state.gunBack,recoilSpring.state.gunLift,0);
     if(playerGun){ // gun kick + reload dip, in the hand
       const reloading=performance.now()<state.reloadingUntil;
-      playerGun.position.set(0,gunKick*.035-(reloading?.09:0),-gunKick*.09);
-      playerGun.rotation.x=-gunKick*.55-(reloading?.7:0);
+      playerGun.position.set(0,gunKick*.035-(reloading?.09:0),-gunKick*.09-recoilSpring.state.gunBack);
+      playerGun.rotation.x=-gunKick*.55-(reloading?.7:0)-recoilSpring.state.gunLift*0.4;
     }
     if(!playerGun||!playerGun.userData.real) attachPlayerGun();
   }
   function frame(now){
     requestAnimationFrame(frame);
-    const dt=Math.min((now-last)/1000,.05); last=now;
+    const rawDt=Math.min((now-last)/1000,.05); last=now;
     if(window.__bp&&window.__bp.active) return;
-    // shooting-feel recovery: bloom opens fast, settles ~0.45s after fire
-    bloom=Math.max(0,bloom-dt*(window.__aiming?1.1:2.4));
-    recoilPitch*=Math.pow(.001,dt*2.2); recoilYaw*=Math.pow(.001,dt*2.2);
-    gunKick*=Math.pow(.0001,dt*3.2);
-    window.__recoil={pitch:recoilPitch,yaw:recoilYaw,bloom};
+    // spring-damped recoil + micro screen shake + brief hitstop
+    const rs=recoilSpring.step(rawDt);
+    const dt=rs.hitstop>0?rawDt*0.18:rawDt;
+    recoilPitch=rs.pitch; recoilYaw=rs.yaw;
+    bloom=Math.max(0,bloom-rawDt*(window.__aiming?1.1:2.4));
+    gunKick*=Math.pow(.0001,rawDt*3.2);
+    // Apply micro shake + roll delta onto camera.rotation (index.html owns pitch via window.__recoil.pitch * 0.35)
+    const shX=(Math.random()-0.5)*rs.shake*0.022;
+    const shY=(Math.random()-0.5)*rs.shake*0.022;
+    const shZ=(Math.random()-0.5)*rs.shake*0.016;
+    const nextP=shX, nextY=rs.yaw+shY, nextR=rs.roll+shZ;
+    camera.rotation.x+=nextP-_lastCamOff.p;
+    camera.rotation.y+=nextY-_lastCamOff.y;
+    camera.rotation.z+=nextR-_lastCamOff.r;
+    _lastCamOff={p:nextP,y:nextY,r:nextR};
+    window.__recoil={pitch:rs.pitch,yaw:rs.yaw,roll:rs.roll,bloom,shake:rs.shake};
     finishReloadIfDue(now);
     { const g=currentGun(),a=ammoOf(g); // auto-reload on empty
       if(state.started&&a.mag<=0&&a.reserve>0&&now-lastShotAt>320) startReload(); }
@@ -1743,6 +1812,11 @@ export function installPlayableGame(ctx){
     for(const f of state.fighters){
       if(!f.alive){
         f.respawnT-=dt;
+        if(f.group&&!f.hasDeathClip&&f.hideTimer>0){
+          f.fallProg=Math.min(1,(f.fallProg||0)+dt*3.4);
+          f.group.rotation.x=Math.sin(f.fallProg*Math.PI/2)*(Math.PI/2);
+          f.group.position.y=f.y-f.fallProg*0.18;
+        }
         if(f.hideTimer>0){ f.hideTimer-=dt; if(f.hideTimer<=0&&f.group&&!f.alive) f.group.visible=false; }
         if(f.mixer) f.mixer.update(dt);
         if(f.respawnT<=0&&!f.riding){
@@ -1750,14 +1824,15 @@ export function installPlayableGame(ctx){
           if(f.kind!=='civ'&&f.kind!=='ally'&&window.__cplDirector&&window.__cplDirector.isBlockCaptured(f.district)){
             f.respawnT=10; continue;
           }
-          f.alive=true; f.hp=f.kind==='ally'?140:K.enemyHp; f.hideTimer=0; f.animTimer=0;
+          f.alive=true; f.hp=f.kind==='ally'?140:K.enemyHp; f.hideTimer=0; f.animTimer=0; f.fallProg=0; f.flinchTimer=0;
           if(f.kind==='ally'){ f.x=p.x+(Math.random()-.5)*4; f.y=0; f.z=p.z+(Math.random()-.5)*4; }
           else { f.x=f.home[0]; f.y=f.home[1]; f.z=f.home[2]; }
-          if(f.group){ f.group.position.set(f.x,f.y,f.z); f.group.visible=true; }
+          if(f.group){ f.group.position.set(f.x,f.y,f.z); f.group.rotation.x=0; f.group.visible=true; }
           if(f.hpBar) f.hpBar.scale.x=1;
-          f.animState=''; }
+          f.animState=''; clearUpperAnim(f); }
         continue;
       }
+      if(f.flinchTimer>0) f.flinchTimer=Math.max(0,f.flinchTimer-dt);
       if(f.animTimer>0){ f.animTimer-=dt; if(f.animTimer<=0) f.animState=''; }
       if(f.riding||!f.active||!f.group) continue;
       const dP=Math.hypot(p.x-f.x,p.z-f.z);
@@ -1866,15 +1941,18 @@ export function installPlayableGame(ctx){
           bark(f,sit,1);
         }
       }
-      // animation states: walk / aim / shoot / idle from real clips
+      // layered animation: legs walk/run independently while upper body aims/shoots!
       const inCombat=f.kind!=='civ'&&!fleeing&&d<36&&(wantPlayer||targetF);
       f.aimAmt+=((inCombat?1:0)-f.aimAmt)*Math.min(1,dt*8);
-      if(f.animState!=='hit'){
-        if(inCombat&&!moving) setAnim(f,'aim');
-        else if(moving) setAnim(f,(fleeing||d>26)?'run':'walk');
-        else setAnim(f,'idle');
-      }
-      if(f.kind!=='civ'&&!f.rigReal&&f.bodyObj) aimPose(f.bodyObj,f.aimAmt);
+      if(moving) setAnim(f,(fleeing||d>26)?'run':'walk');
+      else if(inCombat&&f.rigReal&&f.animTimer<=0) setAnim(f,'aim',{layer:'upper'});
+      else setAnim(f,'idle');
+      if(inCombat&&f.animTimer<=0) setAnim(f,'aim',{layer:'upper'});
+      else if(!inCombat&&f.animTimer<=0&&f.upperState) clearUpperAnim(f);
+      const fgunObj=GUNS.find(g=>g.id===f.gunId)||GUNS[0];
+      const fFlinch=f.flinchTimer>0?f.flinchTimer/0.22:0;
+      if(f.kind!=='civ'&&!f.rigReal&&f.bodyObj)
+        aimPose(f.bodyObj,f.aimAmt,fgunObj.cls,0,f.gunWrap,f.gunKick*0.07,f.gunKick*0.12,fFlinch);
       if(f.gunWrap){ f.gunKick*=Math.pow(.0001,dt*3.2);
         f.gunWrap.position.set(0,f.gunKick*.03,-f.gunKick*.08);
         f.gunWrap.rotation.x=-f.gunKick*.5; }
@@ -1889,7 +1967,7 @@ export function installPlayableGame(ctx){
           const aimEnd=new THREE.Vector3(tx+(Math.random()-.5)*1.4,ty,tz+(Math.random()-.5)*1.4);
           const wallBlock=lineBlockedByCollider(mz,aimEnd);
           f.fireT=.9+Math.random()*.9;
-          setAnim(f,'shoot',{once:true,force:true});
+          setAnim(f,'shoot',{once:true,force:true,layer:'upper'});
           f.animTimer=0.42; f.gunKick=Math.min(1,f.gunKick+.6);
           const fwd=new THREE.Vector3(Math.sin(f.group.rotation.y),0,Math.cos(f.group.rotation.y));
           const fgun=GUNS.find(g=>g.id===f.gunId)||GUNS[0];
