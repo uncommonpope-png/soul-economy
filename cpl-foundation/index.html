@@ -4039,7 +4039,9 @@ window.CPL_FOUNDATION={scene,camera,renderer,player,plots};
 // POPE FIX DEC31 (Betty): world life (gun counter/market workers/safe/cars/flow) + movement/god phone controls
 import('./modules/world-life-dec31.js').then(m=>{window.__worldLife=m.installWorldLife({THREE,scene,camera,renderer,player});window.__integrator.wired.push('world-life-dec31')}).catch(e=>{window.__integrator.failed.push('world-life-dec31: '+e.message);console.warn('world-life',e)});
 import('./modules/shooting-feel-dec31.js').then(m=>{window.__shootingFeel=m.installShootingFeel({THREE,scene,camera,player});window.__integrator.wired.push('shooting-feel-dec31')}).catch(e=>{window.__integrator.failed.push('shooting-feel-dec31: '+e.message);console.warn('shooting-feel',e)});
+import('./modules/perf-graft-dec31.js').then(m=>{window.__perfGraft=m.installPerfGraft({THREE,scene,camera,renderer,player,sun,composer:effectComposer});window.__integrator.wired.push('perf-graft-dec31')}).catch(e=>{window.__integrator.failed.push('perf-graft-dec31: '+e.message);console.warn('perf-graft',e)});
 import('./modules/movement-god-dec31.js').then(m=>{window.__movementGod=m.installMovementGod({THREE,scene,camera,renderer,player});window.__integrator.wired.push('movement-god-dec31')}).catch(e=>{window.__integrator.failed.push('movement-god-dec31: '+e.message);console.warn('movement-god',e)});
+import('./modules/perf-instancing-dec31.js').then(m=>{window.__perfInstancing=m.installPerfInstancing({THREE,scene,renderer});window.__integrator.wired.push('perf-instancing-dec31')}).catch(e=>{window.__integrator.failed.push('perf-instancing-dec31: '+e.message);console.warn('perf-instancing',e)});
 </script>
 <script>
 // POPE LIVE LINK (2026-12-30): position heartbeat + markers/notes POST to
