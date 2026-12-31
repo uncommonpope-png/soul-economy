@@ -1,5 +1,9 @@
 // =====================================================================
 // Lane E — mechanics-street.js (ADDITIVE module, index.html untouched)
+// Dec31 Betty big-fix 2: SECOND COMBAT GAME NEUTRALIZED. Capsule faction
+// bots/ally combat, duplicate health/heat/money/HUD retired — playable-game
+// is the ONE combat authority. Kept: street/stalls/shoppers/pickups/market
+// sell-buy routed to the one __cplWallet. Territory rings are visual only.
 // Port of the blueprint game mechanics + the OTHER STREET into the CPL
 // foundation. Shooting already lives inline in cpl-foundation/index.html
 // (crosshair, FIRE button, ammo, tracer, muzzle, KeyX) — this module does
@@ -95,11 +99,14 @@ export function initMechanicsStreet(ctx = {}) {
   const state = freshState();
   try {
     const saved = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null');
-    if (saved) for (const k of ['money', 'supply', 'health', 'respect', 'kills', 'sold', 'recruited'])
+    if (saved) for (const k of ['supply', 'respect', 'sold']) // money/health NOT restored: one wallet, playable health
       if (typeof saved[k] === 'number') state[k] = saved[k];
   } catch (e) { /* fresh start */ }
   let saveT = 0;
-  const save = () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch (e) {} };
+  const save = () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify({supply:state.supply,respect:state.respect,sold:state.sold})); } catch (e) {} };
+  // ONE wallet: bind state.money to __cplWallet (lazy, load order varies)
+  let walletBound=false;
+  const bindWallet=()=>{ if(walletBound||!window.__cplWallet) return; window.__cplWallet.bindProperty(state,'money','mechanicsStreet'); walletBound=true; hudDirty=true; };
 
   const root = new THREE.Group();
   root.name = 'Mechanics Street (Market Row + War Row)';
@@ -269,7 +276,7 @@ export function initMechanicsStreet(ctx = {}) {
   }
   for (let i = 0; i < 10; i++) addPickup('plushie', -14 - i * 5, i % 2 ? -30.6 : -34.4);
   addPickup('plushie', -52, -52); addPickup('plushie', -58, -60);
-  addPickup('health', 30, -32.5); addPickup('health', 55, -62);
+  addPickup('plushie', 30, -32.5); addPickup('plushie', 55, -62); // was health: duplicate pool retired
 
   // ---- bodies: faction fighters, shoppers, allies ------------------------
   const bots = [];
@@ -301,11 +308,8 @@ export function initMechanicsStreet(ctx = {}) {
     bots.push(bot);
     return bot;
   }
-  for (const id of ['receipts', 'teal', 'police']) {
-    const f = FACTIONS[id];
-    for (let i = 0; i < f.count; i++)
-      makeBody(id, f.home[0] + rand(-4, 4), f.home[1] + rand(-2.4, 2.4));
-  }
+  // NEUTRALIZED: no receipts/teal/police capsule bots spawn here.
+  // Real faction fighters live in playable-game (one combat authority).
   const shoppers = [];
   for (let i = 0; i < 5; i++)
     shoppers.push(makeBody('pink', -16 - i * 9, i % 2 ? -31 : -34, { armed: false, shopper: true, shirt: pick(PLUSH) }));
@@ -352,15 +356,12 @@ export function initMechanicsStreet(ctx = {}) {
     const nearStall = stalls.find((s) => dist2(p.x, p.z, s.x, s.z) < 4.5);
     hud.innerHTML =
       '🧸 <b>OTHER STREET</b> · ' + zn.toUpperCase() + '<br>' +
-      '💲 $' + state.money + ' · 🧸 Supply ' + state.supply + ' · ❤️ ' + Math.round(state.health) +
-      ' · 🔥 Heat ' + state.heat + ' · 👥 Allies ' + bots.filter((b) => b.ally && b.alive).length +
-      ' · 🏴 Corners ' + ownedCount() + '/4<br>' +
+      '💲 $' + state.money + ' (one wallet) · 🧸 Supply ' + state.supply + '<br>' +
       '<span style="font-size:12.5px;color:#ffd6ec">' + state.objective + '</span><br>' +
       '<button data-a="sell">💲 Sell' + (nearStall ? ' @' + nearStall.name + ' $' + nearStall.sell : '') + '</button> ' +
       '<button data-a="buy">🧸 Buy supply</button> ' +
-      '<button data-a="recruit">👥 Recruit $50</button> ' +
-      '<button data-a="heal">❤️ Heal $40</button>' +
-      '<div style="font-size:12px;margin-top:4px;color:#bfefff">E = interact · walk left Market / right War · FIRE/X already shoots</div>';
+
+      '<div style="font-size:12px;margin-top:4px;color:#bfefff">E = interact · Market Row stalls/shoppers · combat = playable fighters</div>';
     hud.querySelectorAll('button').forEach((b) => {
       b.style.cssText = 'font:800 13px system-ui;padding:7px 9px;margin:2px 0;border-radius:10px';
       b.onclick = () => actions[b.dataset.a] && actions[b.dataset.a]();
@@ -392,27 +393,8 @@ export function initMechanicsStreet(ctx = {}) {
       toast('🧸 Bought supply $' + s.buy + ' — sell it deeper in Market Row for more');
       hudDirty = true; save();
     },
-    recruit() {
-      const p = player.position;
-      if (dist2(p.x, p.z, recruitPost.x, recruitPost.z) > 7 && zoneAt(p.x, p.z) === 'safe')
-        return toast('👥 Recruit post is at the War Row gate (right at the junction)');
-      if (state.money < 50) return toast('👥 Need $50 — make money in Market Row first');
-      if (bots.filter((b) => b.ally && b.alive).length >= 6) return toast('👥 Squad full (6 allies)');
-      state.money -= 50; state.recruited++;
-      const a = makeBody('pink', p.x + rand(-2, 2), Math.min(p.z - 2, -29), { ally: true });
-      a.home = [recruitPost.x, recruitPost.z];
-      toast('👥 Ally recruited — following you, shoots hostiles');
-      updateObjective(); hudDirty = true; save();
-    },
-    heal() {
-      if (state.health >= 100) return toast('❤️ Already full health');
-      if (zoneAt(player.position.x, player.position.z) === 'safe') {
-        state.health = 100; toast('🏠 Healed at home (safe zone)');
-      } else if (state.money >= 40) {
-        state.money -= 40; state.health = 100; toast('❤️ Patched up -$40');
-      } else return toast('❤️ Need $40, or heal free in the safe zone');
-      hudDirty = true; save();
-    },
+    recruit() { return toast('👥 Recruit crew in Pink Phone / Don\'s View — no capsule allies here'); },
+    heal() { return toast('❤️ Healing is in the safe zone / playable health — no second health pool'); },
   };
   function interact() {
     const p = player.position;
@@ -430,8 +412,8 @@ export function initMechanicsStreet(ctx = {}) {
   }
   function updateObjective() {
     if (ownedCount() >= 4) state.objective = '🏴 WAR ROW TAKEN — corners pay income, hold them';
-    else if (state.recruited >= 1 && ownedCount() >= 1) state.objective = 'Take the next corner: stand in its ring with no rivals inside';
-    else if (state.sold >= 3) state.objective = 'Recruit an ally at the War Row gate ($50), then take WAR GATE corner';
+    else if (ownedCount() >= 1) state.objective = 'War Row corners are held by playable fighters — fight there, sell here';
+    else if (state.sold >= 3) state.objective = 'Recruit crew in Pink Phone, then fight War Row playable fighters';
     else if (state.sold >= 1) state.objective = 'Keep selling — deeper Market Row stalls pay more';
     else state.objective = 'Make money first — turn LEFT into Market Row, sell plushies';
   }
@@ -440,44 +422,8 @@ export function initMechanicsStreet(ctx = {}) {
   // ---- combat resolution for the EXISTING inline shooting ---------------
   const raycaster = new THREE.Raycaster();
   let lastShotAt = 0;
-  function damageBot(bot, dmg, byPlayer) {
-    if (!bot.alive) return;
-    bot.hp -= dmg;
-    bot.hpBar.material.color.setHex(bot.hp > 50 ? 0x33ff77 : bot.hp > 25 ? 0xffcc33 : 0xff3355);
-    bot.hpBar.scale.x = Math.max(0.05, 1.1 * bot.hp / bot.maxHp);
-    if (byPlayer && !bot.ally && !bot.shopper) bot.aggroPlayer = true;
-    if (bot.hp > 0) return;
-    bot.alive = false; bot.respawnT = bot.ally ? 9999 : rand(9, 15);
-    bot.group.visible = false;
-    // killed people burst/drop plushies to pick up (Pope, Dec 30)
-    for (let i = 0; i < 2; i++) addPickup('drop', bot.x + rand(-1.4, 1.4), bot.z + rand(-1.4, 1.4));
-    if (byPlayer && !bot.ally && !bot.shopper) {
-      state.kills++; state.money += 35; state.respect += 2;
-      state.heat = clamp(state.heat + (bot.faction === 'police' ? 2 : 1), 0, 5);
-      toast('💥 ' + FACTIONS[bot.faction].name + ' down +$35 · plushies dropped · Heat ' + state.heat);
-      hudDirty = true; save();
-    } else if (bot.ally) toast('👥 Ally down — recruit another at the gate');
-  }
-  function onPlayerShoot() {
-    const now = performance.now();
-    if (now - lastShotAt < 80) return; // FIRE button + KeyX + explicit hook dedupe
-    lastShotAt = now;
-    if (!camera) return;
-    const dir = new THREE.Vector3();
-    camera.getWorldDirection(dir);
-    raycaster.set(camera.position, dir);
-    raycaster.far = 240;
-    const targets = bots.filter((b) => b.alive).map((b) => b.group);
-    const hits = raycaster.intersectObjects(targets, true);
-    if (!hits.length) return;
-    const bot = hits[0].object.userData.bot;
-    if (!bot || bot.shopper) return; // safe/market people: no people-damage
-    if (bot.ally) return toast('👥 That is your ally — hold fire');
-    // head height = crit, like blueprint gunfx headHits
-    const crit = hits[0].point.y > 1.62;
-    damageBot(bot, crit ? 68 : 34, true);
-    if (bot.alive) toast((crit ? '🎯 HEADSHOT ' : '💥 Hit ') + FACTIONS[bot.faction].name + ' · HP ' + Math.max(0, Math.round(bot.hp)));
-  }
+  function damageBot() { /* neutralized: playable-game owns damage/death */ }
+  function onPlayerShoot() { /* neutralized: playable-game is ONE shooting authority */ }
   const onKey = (e) => {
     if (window.__bp && window.__bp.active) return; // in void city: other street pauses
     /* KeyX retired: playable-game is ONE shooting authority */
@@ -542,67 +488,8 @@ export function initMechanicsStreet(ctx = {}) {
         continue;
       }
 
-      if (bot.ally) { // follow player, engage hostiles near the squad
-        const foe = bots.filter((b) => b.alive && !b.ally && !b.shopper)
-          .sort((a, b) => dist2(a.x, a.z, p.x, p.z) - dist2(b.x, b.z, p.x, p.z))[0];
-        const foeD = foe ? dist2(foe.x, foe.z, p.x, p.z) : 999;
-        if (foe && foeD < 26 && pZone === 'war') {
-          moveToward(bot, foe.x, foe.z, dt, 11);
-          bot.fireT -= dt;
-          if (bot.fireT <= 0 && dist2(bot.x, bot.z, foe.x, foe.z) < 24) {
-            bot.fireT = rand(0.7, 1.3);
-            shootAt(bot, foe.x, 1.2, foe.z, 12, 0xff9fd0);
-            if (Math.random() < 0.72) damageBot(foe, 12, false);
-          }
-        } else {
-          const slot = bots.filter((b) => b.ally && b.alive).indexOf(bot);
-          moveToward(bot, p.x + Math.sin(slot * 2.1) * 2.6, p.z + Math.cos(slot * 2.1) * 2.6 + 1.5, dt, 1.2);
-        }
-        bot.z = Math.min(bot.z, -28.8); // allies hold at the safe wall too
-        continue;
-      }
-
-      // hostile factions: target nearest OTHER faction first (war rages
-      // without the player); player only on aggro/heat/close war contact.
-      const foes = bots.filter((b) => b.alive && !b.shopper && b.faction !== bot.faction);
-      foes.sort((a, b) => dist2(a.x, a.z, bot.x, bot.z) - dist2(b.x, b.z, bot.x, bot.z));
-      const foe = foes[0];
-      const pDist = dist2(p.x, p.z, bot.x, bot.z);
-      const wantsPlayer = pZone === 'war' && (bot.aggroPlayer ||
-        (bot.faction === 'police' && state.heat >= 2) ||
-        (state.heat >= 4) || pDist < 4.5);
-      bot.fireT -= dt;
-      if (wantsPlayer) {
-        moveToward(bot, p.x, p.z, dt, 12);
-        if (bot.fireT <= 0 && pDist < 26) {
-          bot.fireT = rand(0.9, 1.7);
-          shootAt(bot, p.x, 1.2, p.z, 6, FACTIONS[bot.faction].color);
-          if (Math.random() < 0.5) {
-            state.health -= 6; hudDirty = true;
-            if (state.health <= 0) {
-              state.health = 100; state.heat = 0;
-              state.money = Math.max(0, state.money - 60);
-              player.position.set(0, 0.9, 6);
-              bots.forEach((b) => { b.aggroPlayer = false; });
-              toast('🏠 You went down — woke up home in the safe zone (-$60)');
-              save();
-            }
-          }
-        }
-      } else if (foe) {
-        const d = dist2(foe.x, foe.z, bot.x, bot.z);
-        // push toward the meat-grinder midblock when far from any foe
-        if (d > 30) moveToward(bot, 36 + rand(-6, 6), -32.5, dt, 2);
-        else moveToward(bot, foe.x, foe.z, dt, 12);
-        if (bot.fireT <= 0 && d < 25) {
-          bot.fireT = rand(0.8, 1.6);
-          shootAt(bot, foe.x, 1.2, foe.z, 10, FACTIONS[bot.faction].color);
-          if (Math.random() < 0.62) damageBot(foe, 10, false);
-        }
-      } else { // hold home corner
-        moveToward(bot, bot.home[0], bot.home[1], dt, 1.5);
-      }
-      clampToWar(bot);
+      // NEUTRALIZED: non-shopper bodies never spawn; no ally/hostile brain,
+      // no shooting the player, no duplicate death/teleport here.
     }
   }
 
@@ -610,42 +497,7 @@ export function initMechanicsStreet(ctx = {}) {
   function tickMechanics(dt) {
     const p = player.position;
     state.zone = zoneAt(p.x, p.z);
-    for (const zn of zones) {
-      const hostilesIn = bots.filter((b) => b.alive && !b.ally && !b.shopper &&
-        dist2(b.x, b.z, zn.x, zn.z) < zn.r).length;
-      const playerIn = dist2(p.x, p.z, zn.x, zn.z) < zn.r;
-      const alliesIn = bots.filter((b) => b.alive && b.ally &&
-        dist2(b.x, b.z, zn.x, zn.z) < zn.r).length;
-      const before = zn.owner;
-      if ((playerIn || alliesIn) && hostilesIn === 0) {
-        zn.control = clamp(zn.control + dt * (14 + alliesIn * 5), -100, 100);
-      } else if (hostilesIn > 0 && !playerIn && zn.owner === 'pink') {
-        zn.control = clamp(zn.control - dt * Math.min(12, 4 + hostilesIn * 2), -100, 100);
-      }
-      if (zn.control >= 60) zn.owner = 'pink';
-      else if (zn.control <= -60 && zn.owner === 'pink') zn.owner = 'neutral';
-      if (zn.owner !== before) {
-        paintZone(zn); hudDirty = true;
-        if (zn.owner === 'pink') {
-          state.respect += 10;
-          toast('🏴 ' + zn.name + ' TAKEN (' + ownedCount() + '/4 corners) — income ticking');
-          updateObjective();
-        } else toast('⚠️ ' + zn.name + ' lost — rivals drained it back');
-      }
-      zn.flag.rotation.y = Math.sin(performance.now() * 0.002 + zn.x) * 0.35;
-    }
-    incomeT -= dt;
-    if (incomeT <= 0) {
-      incomeT = 20;
-      const pay = ownedCount() * 15;
-      if (pay > 0) { state.money += pay; toast('🏴 Territory income +$' + pay); hudDirty = true; save(); }
-    }
-    heatT += dt;
-    if (heatT > 12) {
-      heatT = 0;
-      if (state.heat > 0 && state.zone === 'safe') { state.heat--; hudDirty = true; }
-      if (state.zone === 'safe' && state.health < 100) { state.health = Math.min(100, state.health + 8); hudDirty = true; }
-    }
+    for (const zn of zones) zn.flag.rotation.y = Math.sin(performance.now() * 0.002 + zn.x) * 0.35; // visual only
     for (const pk of pickups) {
       if (pk.taken) {
         if (pk.home) { pk.respawnT -= dt; if (pk.respawnT <= 0) { pk.taken = false; pk.group.visible = true; } }
@@ -657,10 +509,7 @@ export function initMechanicsStreet(ctx = {}) {
       pk.group.position.y = 0.85 + Math.sin(performance.now() * 0.003 + pk.x) * 0.14;
       if (dist2(p.x, p.z, pk.x, pk.z) < 2.1 && Math.abs(p.y - 0.9) < 3.2) {
         pk.taken = true; pk.group.visible = false; pk.respawnT = 45;
-        if (pk.kind === 'health') {
-          state.health = clamp(state.health + 45, 0, 100);
-          toast('❤️ Health pickup +45 (now ' + Math.round(state.health) + ')');
-        } else {
+        { // health pool retired: every pickup is plushie supply
           state.supply += pk.kind === 'drop' ? 1 : 2;
           toast('🧸 Plushie supply +' + (pk.kind === 'drop' ? 1 : 2) + ' (supply ' + state.supply + ') — sell in Market Row');
         }
@@ -681,6 +530,7 @@ export function initMechanicsStreet(ctx = {}) {
     if (hud.style.display === 'none') { hud.style.display = ''; hudDirty = true; }
     const dt = clamp((now - last) / 1000, 0, 0.05);
     last = now;
+    bindWallet();
     tickBots(dt, now / 1000);
     tickMechanics(dt);
     for (const t of tracers) if (t.line.visible && now > t.until) t.line.visible = false;
@@ -690,9 +540,9 @@ export function initMechanicsStreet(ctx = {}) {
     saveT += dt;
     if (saveT > 10) { saveT = 0; save(); }
   }
-  drawHud();
+  bindWallet(); drawHud();
   raf = requestAnimationFrame(frame);
-  toast('🧸 Other street open: LEFT Market Row (money) · RIGHT War Row (corners)');
+  toast('🧸 Market Row open: stalls + shoppers + plushie pickups');
 
   const api = {
     state, zones, bots, stalls, zoneAt, onPlayerShoot, interact,

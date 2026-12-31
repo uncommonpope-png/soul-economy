@@ -46,8 +46,9 @@ export function installGunsWave2Phone(){
     page.querySelectorAll('[data-w2]').forEach(b=>b.onclick=()=>{
       const g=guns.find(x=>x.id===b.dataset.w2);
       if(owned.has(g.id)){ equipped=g.id; if(window.__equipGun)window.__equipGun(g.id); msg='In hand: '+g.name; }
-      else if(cash()>=g.price){ spend(g.price); owned.add(g.id); equipped=g.id; if(window.__equipGun)window.__equipGun(g.id);
-        reserve[g.id]=g.mag; msg='Bought + equipped '+g.name+' — wallet $'+cash(); }
+      else if(cash()>=g.price){ const eq=window.__equipGun?window.__equipGun(g.id,{force:true}):null;
+        if(eq&&eq.ok===false){ msg='Not charged: '+g.name+' cannot equip yet ('+(eq.reason||'equip failed')+') — wallet $'+cash(); }
+        else { spend(g.price); owned.add(g.id); equipped=g.id; reserve[g.id]=g.mag; msg='Bought + equipped '+g.name+' — wallet $'+cash(); } }
       else msg='Cannot buy '+g.name+' ($'+g.price+', wallet $'+cash()+')';
       saveOwned();
       render(); });

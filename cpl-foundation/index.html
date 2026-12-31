@@ -4042,6 +4042,7 @@ import('./modules/movement-god-dec31.js').then(m=>{window.__movementGod=m.instal
 import('./modules/perf-instancing-dec31.js').then(m=>{window.__perfInstancing=m.installPerfInstancing({THREE,scene,renderer});window.__integrator.wired.push('perf-instancing-dec31')}).catch(e=>{window.__integrator.failed.push('perf-instancing-dec31: '+e.message);console.warn('perf-instancing',e)});
 import('./modules/phone-deal-loop-dec31.js').then(m=>{window.__phoneDeals=m.installPhoneDealLoop({THREE,scene,player});window.__integrator.wired.push('phone-deal-loop-dec31')}).catch(e=>{window.__integrator.failed.push('phone-deal-loop-dec31: '+e.message);console.warn('phone-deals',e)});
 import('./modules/ui-hud-dec31.js').then(m=>{window.__uiHud=m.installUiHud({THREE,camera,player});window.__integrator.wired.push('ui-hud-dec31')}).catch(e=>{window.__integrator.failed.push('ui-hud-dec31: '+e.message);console.warn('ui-hud',e)});
+import('./modules/wallet-adapter-dec31.js').then(m=>{window.__walletAdapter=m.installWalletAdapter();window.__integrator.wired.push('wallet-adapter-dec31')}).catch(e=>{window.__integrator.failed.push('wallet-adapter-dec31: '+e.message)});
 </script>
 <script>
 // POPE LIVE LINK (2026-12-30): position heartbeat + markers/notes POST to

@@ -408,7 +408,7 @@ export function installWorldLife(ctx) {
     try {
       const fn = window.__equipGun || (window.__playableApp && window.__playableApp.equipGun) ||
         (window.__playable && window.__playable.equipGun);
-      if (fn) ok = !!fn(id);
+      if (fn) { const r = fn(id); ok = !(r && r.ok === false); }
     } catch (e) { logErr('equip', e); }
     try { dispatchEvent(new CustomEvent('cpl:equip-gun', { detail: { id, gunId: id } })); } catch (_) {}
     return ok;

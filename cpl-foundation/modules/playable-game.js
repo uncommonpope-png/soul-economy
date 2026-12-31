@@ -32,6 +32,7 @@
 // Spawn outside city + walk-in streaming stays (Pope ordered it).
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 import { DropPool } from './plushie-drop-pool-dec31.js';
+import { mergeGun, gunMergeStats } from './gun-merge-dec31.js'; window.__gunMerge=gunMergeStats;
 
 const NAMES=['Mendie','Honey Blossom','Blackbunny','Drippy','Spike Pink Poison','Jester','Listen','Tag'];
 let savedK={};
@@ -314,7 +315,7 @@ export function installPlayableGame(ctx){
     while(loadingNow<3&&loadQueue.length){
       const job=loadQueue.shift(); loadingNow++;
       loadGLB(job.url).then(gltf=>{
-        if(job.kind==='gun'){ gunTemplates[job.id]=gltf.scene; state.gunsLoaded.push(job.id);
+        if(job.kind==='gun'){ try{ gunTemplates[job.id]=mergeGun(THREE,gltf.scene,job.id); }catch(e){ console.warn('gun-merge',job.id,e&&e.message); gunTemplates[job.id]=gltf.scene; } state.gunsLoaded.push(job.id);
           if(job.id===state.gun) attachPlayerGun();
           state.fighters.forEach(f=>{ if(f.group&&f.gunId===job.id&&!f.gunReal) attachFighterGun(f); });
         } else { rigTemplates[job.id]={scene:gltf.scene,animations:gltf.animations||[]};
@@ -336,6 +337,7 @@ export function installPlayableGame(ctx){
   function findHand(obj){ return findBone(obj,HAND_NAMES); }
   function disposeObj(obj){
     obj.traverse(o=>{
+      if(o.userData&&o.userData.sharedMerged) return; // shared merged gun geo/mat
       if(o.geometry) o.geometry.dispose();
       if(o.material){ (Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{
         if(m.map)m.map.dispose(); m.dispose(); }); }
@@ -459,6 +461,7 @@ export function installPlayableGame(ctx){
     saveProg(); sfx('cash_register',1);
     showToast('🛒 BOUGHT '+g.name+' for $'+g.price+' — in your hand, loaded.',3000);
     const r=equipGun(g.id);
+    if(!r||!r.ok){ state.owned=state.owned.filter(x=>x!==g.id); if(wallet)wallet.add(g.price,'playable.buyGun.refund.'+g.id); else state.money+=g.price; saveProg(); return {ok:false,reason:'equip-failed',gun:g.id,price:g.price,refunded:true,money:state.money}; }
     try{ dispatchEvent(new CustomEvent('cpl:gun-bought',{detail:getState()})); }catch(e){}
     return {...r,bought:true,price:g.price,money:state.money};
   }
