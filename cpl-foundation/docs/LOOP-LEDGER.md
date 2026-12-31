@@ -19,6 +19,7 @@ Shared tracking ledger between **Pope** (director & grader), **Betty / Muse** (S
 | Sync | `a3228f3` | `main` | Betty | Upper-body aim + left IK, shoulder/camera recoil (`_rp * .35`), muzzle/smoke/sparks/shells, louder layered sound, reload blend, rig aliases + mage rotation | `52937349067` | success (8m13s) |
 | Combat Feel | `3a38a4f` | `main` | Antigravity | Layered upper/lower anims (`splitClipTracks`), 7 weapon poses + spine aim + Foregrip IK, spring recoil, hitstop, death collapse, plastic vest removed, `<42ms` gun punch | `52938650063` | success (6m25s) |
 | World Craft + Physics | `7e8caf1` | `main` | Antigravity | `world-craft.js` (`4a5ecfb`: 4 facade families, UV/weathering/district mood, 5 archetypes, muted role markers, faction gun loadouts, 5 gun finishes) + `physics-weight.js` (`7e8caf1`: mass-scaled knockback velocity, drag, safe-zone bounce, stagger, player hit-impulse & landing dip, multi-bounce loot) | `52939612682` | success (HTTP 200 verified) |
+| Round 2 Props + Ragdoll | `d430474` | `main` | Antigravity | `street-props.js` (62 destructible props, bouncing debris, decals, shockwaves, contact shadows, multi-axis death tumble) + `LOOP-LEDGER.md` + `soulnotes-grafting-loop1.md` | `52940977000` | success (HTTP 200 verified) |
 
 ---
 

@@ -15,6 +15,7 @@
 
 import { pickBuildingCraft } from './world-craft.js';
 import { createCityAtmosphere } from './city-atmosphere.js';
+import { createPinkCloudHeroBlock } from './pink-cloud-hero.js';
 
 const PREF_KEY = 'cpl-aaa-gfx-v1';
 
@@ -655,12 +656,15 @@ export function installAAAGraphics({ THREE, scene, renderer, sun, hemi, composer
 
   const atmosphere = createCityAtmosphere({ THREE, scene, player });
   window.__cityAtmosphere = atmosphere;
+  const heroBlock = createPinkCloudHeroBlock({ THREE, scene });
+  window.__pinkCloudHero = heroBlock;
 
   let scanTimer = 0;
   function tick(dt) {
     if (!enabled) return;
     if (window.__bp && window.__bp.active) return;
     atmosphere.step(dt);
+    heroBlock.step(dt);
 
     // Player-following tight shadow frustum for razor-sharp shadows everywhere!
     const px = player.position.x, pz = player.position.z;
