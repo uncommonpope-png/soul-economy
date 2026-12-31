@@ -31,13 +31,19 @@ export function createBlockMemory(ctx) {
     const g = new THREE.Group();
     g.position.set(x, 0.025, z);
 
-    // Chalk stitched-heart / circle memory outline on asphalt
-    const chalk = new THREE.Mesh(
-      ringGeo,
-      new THREE.MeshBasicMaterial({ color: 0xf4ecf2, transparent: true, opacity: 0.45, depthWrite: false, side: THREE.DoubleSide })
-    );
-    chalk.rotation.x = -Math.PI / 2;
-    g.add(chalk);
+    // Chalk stitched-heart memory outline on asphalt (replaces plain circle!)
+    const chalkMat = new THREE.MeshBasicMaterial({ color: 0xf4ecf2, transparent: true, opacity: 0.52, depthWrite: false, side: THREE.DoubleSide });
+    for (const [hx, hz] of [[-0.18, -0.10], [0.18, -0.10]]) {
+      const lobe = new THREE.Mesh(new THREE.RingGeometry(0.18, 0.24, 10), chalkMat);
+      lobe.rotation.x = -Math.PI / 2; lobe.position.set(hx, 0.004, hz);
+      g.add(lobe);
+    }
+    const stem = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.06), chalkMat);
+    stem.rotation.x = -Math.PI / 2; stem.rotation.z = 0.78; stem.position.set(0.11, 0.004, 0.14);
+    g.add(stem);
+    const stem2 = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.06), chalkMat);
+    stem2.rotation.x = -Math.PI / 2; stem2.rotation.z = -0.78; stem2.position.set(-0.11, 0.004, 0.14);
+    g.add(stem2);
 
     // 7 scattered faction confetti / plush stuffing flakes
     const cMat = new THREE.MeshBasicMaterial({ color: factionColor, side: THREE.DoubleSide, transparent: true, opacity: 0.72 });

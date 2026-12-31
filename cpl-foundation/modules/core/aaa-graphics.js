@@ -30,6 +30,7 @@ import { createCityRolloutVoid } from './city-rollout-void.js';
 import { createOpenGameCastStreamer } from './opengame-cast-stream.js';
 import { createNPCTalk } from './npc-talk.js';
 import { createRigContactValidator } from './rig-contact-validator.js';
+import { createSoulNotesWorld } from './soul-notes-world.js';
 
 const PREF_KEY = 'cpl-aaa-gfx-v1';
 
@@ -703,6 +704,8 @@ export function installAAAGraphics({ THREE, scene, renderer, sun, hemi, composer
   window.__npcTalk = npcTalk;
   const rigValidator = createRigContactValidator(THREE);
   window.__rigValidator = rigValidator;
+  const soulNotesWorld = createSoulNotesWorld({ THREE, scene, player });
+  window.__soulNotesWorld = soulNotesWorld;
 
   let _lastPX = player.position.x, _lastPZ = player.position.z;
   let scanTimer = 0;
@@ -720,6 +723,7 @@ export function installAAAGraphics({ THREE, scene, renderer, sun, hemi, composer
     openGameCast.step(dt);
     const pgState = window.__playable && window.__playable.getState ? window.__playable.getState() : {};
     faceRig3D.step(dt, { aiming: !!window.__aiming, heat: pgState.heat || 0 });
+    soulNotesWorld.step(dt, pgState);
     const pspd = Math.hypot(player.position.x - _lastPX, player.position.z - _lastPZ) / Math.max(dt, 0.001);
     _lastPX = player.position.x; _lastPZ = player.position.z;
     citySound.step(dt, player.position, pspd, 1.0);

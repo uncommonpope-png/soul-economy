@@ -1530,6 +1530,7 @@ export function installPlayableGame(ctx){
     if(now-(playerShoot._savedAt||0)>2500){ playerShoot._savedAt=now; saveProg(); }
     gunSound(gun,1,0); // real mp3 + crack/body/tail, LOUD, limited
     try{ if(window.__citySound&&window.__citySound.playGunEcho) window.__citySound.playGunEcho(0); }catch(e){}
+    try{ if(window.__soulNotesWorld){ window.__soulNotesWorld.triggerChimeScream(); window.__soulNotesWorld.scatterDominoes(); } }catch(e){}
     const from=camera.position.clone();
     const camDir=new THREE.Vector3(); camera.getWorldDirection(camDir);
     const muzzlePos=muzzleWorldOf(playerGun,
