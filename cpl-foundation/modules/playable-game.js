@@ -33,6 +33,7 @@
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 import { splitClipTracks, findSpineBone, createRecoilSpring, applyWeaponPoseAndIK } from './core/combat-feel.js';
 import { pickCharacterCraft, pickFactionGun, applyGunFinish, applyCharacterTone } from './core/world-craft.js';
+import { applyFighterImpulse, stepFighterPhysics, stepDropPhysics, createPlayerPhysics } from './core/physics-weight.js';
 
 const NAMES=['Mendie','Honey Blossom','Blackbunny','Drippy','Spike Pink Poison','Jester','Listen','Tag'];
 let savedK={};
@@ -884,10 +885,7 @@ export function installPlayableGame(ctx){
         d.mesh.position.z+=dz/Math.max(dist,.01)*pull*dt;
         d.mesh.position.y+=((p.y+.2)-d.mesh.position.y)*Math.min(1,dt*6);
       } else if(!d.landed){
-        d.vy-=11*dt;
-        d.mesh.position.x+=d.vx*dt; d.mesh.position.z+=d.vz*dt;
-        d.mesh.position.y+=d.vy*dt;
-        if(d.mesh.position.y<=d.y+.15){ d.mesh.position.y=d.y+.15; d.landed=true; }
+        stepDropPhysics(d,dt);
       } else {
         d.mesh.position.y=d.y+.15+Math.abs(Math.sin(now/420+d.phase))*.14;
         d.mesh.rotation.y+=dt*1.8;
@@ -1437,6 +1435,7 @@ export function installPlayableGame(ctx){
   // for the camera owner), ADS (right-mouse / firing) tightens spread.
   let bloom=0, gunKick=0, recoilYaw=0, recoilPitch=0, adsHeld=false;
   const recoilSpring=createRecoilSpring();
+  const playerPhys=createPlayerPhysics();
   let _lastCamOff={p:0,y:0,r:0};
   let lastGunfireAt=0, lastGunfirePos=null, dryToastAt=0;
   window.__recoil={pitch:0,yaw:0,roll:0,bloom:0,shake:0};
@@ -1473,14 +1472,12 @@ export function installPlayableGame(ctx){
     const wasAlive=f.alive;
     f.hp-=dmg;
     if(f.hpBar) f.hpBar.scale.x=Math.max(0,f.hp/(f.maxHp||K.enemyHp));
-    // Knockback impulse + flinch on every real hit
+    // Mass-scaled physics knockback velocity + stagger + flinch (replaces teleport nudge!)
     f.flinchTimer=0.22;
     if(byPlayer&&hitPt){
       const kx=f.x-player.position.x, kz=f.z-player.position.z;
-      const kd=Math.hypot(kx,kz)||1;
-      const kb=Math.min(0.65,0.14+dmg*0.006);
-      const nx=f.x+(kx/kd)*kb, nz=f.z+(kz/kd)*kb;
-      if(!inSafePos(nx,nz)){ f.x=nx; f.z=nz; if(f.group) f.group.position.set(f.x,f.y,f.z); }
+      const force=Math.min(11,2.6+dmg*0.11);
+      applyFighterImpulse(f,kx,kz,force);
     }
     if(byPlayer){ f.provoked=10; f.cause='revenge';
       hitmark.style.opacity=1; hitmark.style.color=f.hp<=0?'#ff3344':crit?'#ff8c1a':'#fff';
@@ -1643,9 +1640,12 @@ export function installPlayableGame(ctx){
   document.addEventListener('visibilitychange',()=>{ if(document.hidden) stopFiring(); });
   addEventListener('keydown',e=>{ if(e.code==='KeyX'&&!e.repeat) playerShoot(); });
 
-  function hurtPlayer(dmg){
+  function hurtPlayer(dmg,fromX,fromZ){
     if(inSafe()) return; // SAFE: no damage inside the Pink block, period
     state.health-=dmg;
+    recoilSpring.addShake(0.22,0.018);
+    if(fromX!==undefined&&fromZ!==undefined)
+      playerPhys.hitImpulse(fromX,fromZ,player.position.x,player.position.z,3.8+dmg*0.18);
     hurt.style.opacity=1; setTimeout(()=>hurt.style.opacity=0,260);
     if(state.health<=0){
       state.health=100; state.money=Math.max(0,state.money-60); state.heat=0;
@@ -1789,14 +1789,15 @@ export function installPlayableGame(ctx){
     requestAnimationFrame(frame);
     const rawDt=Math.min((now-last)/1000,.05); last=now;
     if(window.__bp&&window.__bp.active) return;
-    // spring-damped recoil + micro screen shake + brief hitstop
+    // spring-damped recoil + micro screen shake + brief hitstop + player weight/landing dip
     const rs=recoilSpring.step(rawDt);
+    const pp=playerPhys.step(player.position,rawDt);
     const dt=rs.hitstop>0?rawDt*0.18:rawDt;
     recoilPitch=rs.pitch; recoilYaw=rs.yaw;
     bloom=Math.max(0,bloom-rawDt*(window.__aiming?1.1:2.4));
     gunKick*=Math.pow(.0001,rawDt*3.2);
-    // Apply micro shake + roll delta onto camera.rotation (index.html owns pitch via window.__recoil.pitch * 0.35)
-    const shX=(Math.random()-0.5)*rs.shake*0.022;
+    // Apply micro shake + roll + landing dip delta onto camera.rotation (index.html owns pitch via window.__recoil.pitch * 0.35)
+    const shX=(Math.random()-0.5)*rs.shake*0.022+pp.landDip*0.18;
     const shY=(Math.random()-0.5)*rs.shake*0.022;
     const shZ=(Math.random()-0.5)*rs.shake*0.016;
     const nextP=shX, nextY=rs.yaw+shY, nextR=rs.roll+shZ;
@@ -1854,6 +1855,7 @@ export function installPlayableGame(ctx){
         continue;
       }
       if(f.flinchTimer>0) f.flinchTimer=Math.max(0,f.flinchTimer-dt);
+      stepFighterPhysics(f,dt,inSafePos,null);
       if(f.animTimer>0){ f.animTimer-=dt; if(f.animTimer<=0) f.animState=''; }
       if(f.riding||!f.active||!f.group) continue;
       const dP=Math.hypot(p.x-f.x,p.z-f.z);
@@ -1939,7 +1941,7 @@ export function installPlayableGame(ctx){
       f.group.rotation.y=angleLerp(f.group.rotation.y,targetRot,dt*7);
       let moving=false;
       const stopD=fleeing?0:(wantPlayer||targetF)?11:1.2;
-      if(d>stopD){
+      if(d>stopD&&!(f.staggerTimer>0)){
         const roleSp=(f.craft&&f.craft.speedMult)||1;
         const sp=(fleeing?5.6:following?6.4:3.4)*roleSp*dt;
         let nx=f.x+dx/d*sp, nz=f.z+dz/d*sp;
@@ -1953,6 +1955,8 @@ export function installPlayableGame(ctx){
         f.x=nx; f.z=nz;
       }
       f.group.position.set(f.x,f.y,f.z);
+      if(f.leanBack>0) f.group.rotation.x=-f.leanBack;
+      else if(f.group.rotation.x<0&&f.alive) f.group.rotation.x*=Math.pow(.001,dt*3);
       // ambient barks by situation (market/safe/idle/recruit), earshot only
       f.barkT-=dt;
       if(f.barkT<=0){ f.barkT=9+Math.random()*26;
@@ -2001,7 +2005,7 @@ export function installPlayableGame(ctx){
           if(Math.random()<.16) bark(f,'combat',2);
           if(!wallBlock){
             const hitProb=Math.max(0.1,Math.min(0.55,0.58-d*0.012));
-            if(wantPlayer){ if(Math.random()<hitProb) hurtPlayer(K.enemyDmg); }
+            if(wantPlayer){ if(Math.random()<hitProb) hurtPlayer(K.enemyDmg,f.x,f.z); }
             else if(targetF&&Math.random()<hitProb){
               damageFighter(targetF,11,false);
               if(targetF.alive&&Math.random()<.3) bark(targetF,'hurt',2);
