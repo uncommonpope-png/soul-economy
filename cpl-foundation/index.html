@@ -10,6 +10,7 @@ import{installSystemsPhone}from './modules/core/systems-phone.js';
 installSystemsPhone();
 import{installCoreLoopDirector}from './modules/core/game-loop-director.js';
 import{installAAAGraphics}from './modules/core/aaa-graphics.js';
+import{installEmpireWorld}from './modules/empire/empire-world.js';
 import{EffectComposer}from 'three/addons/postprocessing/EffectComposer.js';import{RenderPass}from 'three/addons/postprocessing/RenderPass.js';import{UnrealBloomPass}from 'three/addons/postprocessing/UnrealBloomPass.js';import{ShaderPass}from 'three/addons/postprocessing/ShaderPass.js';import{VignetteShader}from 'three/addons/shaders/VignetteShader.js';import{OutputPass}from 'three/addons/postprocessing/OutputPass.js';import{RoomEnvironment}from 'three/addons/environments/RoomEnvironment.js'; /* OutputPass replaces legacy GammaCorrectionShader for true ACES Filmic */
 // KEPT from CPL index.html:3989-4006 scene/fog/camera/renderer quality
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x010008);scene.fog=new THREE.FogExp2(0x010008,0.0015);
@@ -4031,7 +4032,8 @@ import('./modules/playable-game.js').then(m=>{
  window.__playableApp=m.installPlayableGame({THREE,scene,camera,renderer,player});
  window.__integrator.wired.push('playable-game');
  try{installCoreLoopDirector({THREE,scene,camera,player});window.__integrator.wired.push('core-loop-director')}catch(e){window.__cplLogError('core-loop-director',e)}
- try{installAAAGraphics({THREE,scene,renderer,sun,hemi,composer:window.__cplComposer,player});window.__integrator.wired.push('aaa-graphics')}catch(e){window.__cplLogError('aaa-graphics',e)}})
+ try{installAAAGraphics({THREE,scene,renderer,sun,hemi,composer:window.__cplComposer,player});window.__integrator.wired.push('aaa-graphics')}catch(e){window.__cplLogError('aaa-graphics',e)}
+ try{installEmpireWorld({THREE,scene,player});window.__integrator.wired.push('empire-world')}catch(e){window.__cplLogError('empire-world',e)}})
  .catch(e=>{window.__integrator.failed.push('playable-game: '+e.message);console.warn('playable-game',e)});
 window.CPL_FOUNDATION={scene,camera,renderer,player,plots};
 // POPE FIX DEC31 (Betty): world life (gun counter/market workers/safe/cars/flow) + movement/god phone controls
