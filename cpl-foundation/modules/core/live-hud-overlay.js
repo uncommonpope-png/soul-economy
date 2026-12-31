@@ -1,11 +1,10 @@
-// modules/core/live-hud-overlay.js — Clean minimal HUD overlay surfacing:
-//   - Wanted Stars (0..5★ from window.__crimeKit, pulses at 4-5★)
-//   - Collectible Soul Notes count (X/8 from window.__soulNotesWorld)
-//   - Active World Event / Timed Job pill (distance, countdown, payout)
-//   - Proximity [E] Talk prompt near Vex / Sable / Nori dialogue contacts
-//   - Tiny quick-trigger pills: Cutscene, Suitcase Replay, Trigger Event
-// Non-blocking (pointer-events:none on containers), throttled DOM updates (5 Hz).
-// Leaves #mousepad, #fireBtn, phone & zoom camera completely untouched.
+// modules/core/live-hud-overlay.js — Clean, sharp high-contrast Action HUD.
+// ZERO emoji soup, ZERO cluttered rounded pills!
+//   - Wanted Stars (hidden at 0★, crisp gold/crimson corner pips when active)
+//   - Directional Red Hit-Arc around center when shot
+//   - Punchy Brawl / Kill-Streak callout (JAB / CROSS / HEAVY KO / 3X STREAK)
+//   - Hairline Active Event strip (hidden when idle)
+//   - Minimal [E] TALK prompt only near dialogue contacts
 
 export function createLiveHudOverlay(ctx = {}) {
   const { player } = ctx;
@@ -13,64 +12,34 @@ export function createLiveHudOverlay(ctx = {}) {
     return { step: () => {}, destroy: () => {} };
   }
 
-  // Top-right compact status chip (Wanted + Notes + Replay buttons)
-  const chip = document.createElement('div');
-  chip.id = 'atlas-live-hud';
-  chip.style.cssText = 'position:fixed;top:12px;right:12px;z-index:9940;display:flex;flex-direction:column;align-items:flex-end;gap:6px;pointer-events:none;font:600 12px system-ui,sans-serif;color:#fff;';
+  // Minimal Wanted Stars (only shown when > 0)
+  const starsEl = document.createElement('div');
+  starsEl.id = 'atlas-wanted-stars';
+  starsEl.style.cssText = 'position:fixed;top:16px;right:18px;z-index:9940;display:none;font:900 18px system-ui,sans-serif;letter-spacing:3px;text-shadow:0 2px 6px rgba(0,0,0,.85);pointer-events:none;';
+  document.body.appendChild(starsEl);
 
-  const topRow = document.createElement('div');
-  topRow.style.cssText = 'display:flex;align-items:center;gap:8px;background:rgba(12,8,22,.72);border:1px solid rgba(255,214,102,.32);border-radius:999px;padding:5px 11px;backdrop-filter:blur(6px);';
-
-  const starsEl = document.createElement('span');
-  starsEl.style.cssText = 'letter-spacing:1px;font-size:13px;';
-  starsEl.textContent = '☆☆☆☆☆';
-
-  const sep = document.createElement('span');
-  sep.style.cssText = 'opacity:.35;';
-  sep.textContent = '|';
-
-  const notesEl = document.createElement('span');
-  notesEl.style.cssText = 'color:#ffd666;';
-  notesEl.textContent = '📝 0/8';
-
-  topRow.appendChild(starsEl);
-  topRow.appendChild(sep);
-  topRow.appendChild(notesEl);
-
-  const btnRow = document.createElement('div');
-  btnRow.style.cssText = 'display:flex;gap:5px;pointer-events:auto;';
-  const mkBtn = (label, title, onClick) => {
-    const b = document.createElement('button');
-    b.textContent = label;
-    b.title = title;
-    b.style.cssText = 'background:rgba(16,10,28,.78);color:#ffe8a8;border:1px solid rgba(255,105,180,.42);border-radius:999px;padding:4px 8px;font:600 11px system-ui,sans-serif;cursor:pointer;';
-    b.onclick = onClick;
-    return b;
-  };
-  btnRow.appendChild(mkBtn('🎬', 'Play Pink Cloud Arrival Cutscene', () => {
-    if (window.__cutsceneDirector) window.__cutsceneDirector.play('pink-arrival');
-  }));
-  btnRow.appendChild(mkBtn('🧳', 'Replay Matrix Suitcase Loader', () => {
-    if (window.__suitcaseLoader) window.__suitcaseLoader.replay();
-  }));
-  btnRow.appendChild(mkBtn('⚡', 'Start Next World Event', () => {
-    if (window.__worldEvents) window.__worldEvents.triggerEvent();
-  }));
-
-  chip.appendChild(topRow);
-  chip.appendChild(btnRow);
-  document.body.appendChild(chip);
-
-  // Top-center compact event pill (hidden when idle)
+  // Sharp hairline active event line (hidden when idle)
   const evPill = document.createElement('div');
   evPill.id = 'atlas-event-pill';
-  evPill.style.cssText = 'position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:9940;display:none;background:rgba(16,10,28,.86);border:1px solid rgba(69,245,220,.55);border-radius:999px;padding:6px 14px;color:#fff;font:600 12px system-ui,sans-serif;pointer-events:none;box-shadow:0 4px 16px rgba(0,0,0,.45);white-space:nowrap;';
+  evPill.style.cssText = 'position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:9940;display:none;background:rgba(8,8,10,.78);border-left:3px solid #f5d061;padding:5px 12px;color:#fff;font:700 11px ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;pointer-events:none;white-space:nowrap;';
   document.body.appendChild(evPill);
 
-  // Proximity [E] Talk pill (hidden when far from dialogue contacts)
+  // Directional Red Hit-Arc (shows where bullets came from)
+  const hitArc = document.createElement('div');
+  hitArc.id = 'atlas-hit-arc';
+  hitArc.style.cssText = 'position:fixed;left:50%;top:50%;width:140px;height:140px;margin:-70px 0 0 -70px;border-radius:50%;border:4px solid transparent;border-top-color:#ff2244;z-index:9942;pointer-events:none;opacity:0;transition:opacity .08s linear;';
+  document.body.appendChild(hitArc);
+
+  // Punchy Brawl / Streak callout (below crosshair)
+  const brawlCall = document.createElement('div');
+  brawlCall.id = 'atlas-brawl-callout';
+  brawlCall.style.cssText = 'position:fixed;left:50%;top:62%;transform:translateX(-50%);z-index:9943;font:900 20px system-ui,sans-serif;letter-spacing:.12em;color:#f5d061;text-shadow:0 2px 10px #000;pointer-events:none;opacity:0;transition:opacity .15s ease;';
+  document.body.appendChild(brawlCall);
+
+  // Minimal [E] TALK prompt
   const talkPill = document.createElement('button');
   talkPill.id = 'atlas-talk-pill';
-  talkPill.style.cssText = 'position:fixed;left:50%;bottom:124px;transform:translateX(-50%);z-index:9945;display:none;background:rgba(20,12,34,.92);color:#ffd666;border:1px solid rgba(255,214,102,.65);border-radius:999px;padding:7px 14px;font:700 12px system-ui,sans-serif;cursor:pointer;';
+  talkPill.style.cssText = 'position:fixed;left:50%;bottom:118px;transform:translateX(-50%);z-index:9945;display:none;background:rgba(8,8,10,.88);color:#fff;border:1px solid #f5d061;padding:6px 14px;font:700 11px ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;';
   let nearContact = null;
   talkPill.onclick = () => {
     if (nearContact && window.__cityRollout && window.__cityRollout.openDialogue) {
@@ -89,37 +58,54 @@ export function createLiveHudOverlay(ctx = {}) {
 
   let accum = 0;
   function step(dt) {
+    // Smooth high-frequency hit arc & brawl callout
+    const brawl = window.__brawlAction && window.__brawlAction.state;
+    if (brawl) {
+      if (brawl.hitArcAlpha > 0.02) {
+        const deg = brawl.lastHitFromAngle !== null ? (brawl.lastHitFromAngle * 180 / Math.PI) : 0;
+        hitArc.style.transform = `rotate(${deg}deg)`;
+        hitArc.style.opacity = String(brawl.hitArcAlpha.toFixed(2));
+      } else {
+        hitArc.style.opacity = '0';
+      }
+      if (brawl.hitLabelT > 0 && brawl.hitLabel) {
+        brawlCall.textContent = brawl.hitLabel;
+        brawlCall.style.opacity = String(Math.min(1, brawl.hitLabelT * 2.4).toFixed(2));
+      } else {
+        brawlCall.style.opacity = '0';
+      }
+    }
+
     accum += dt;
-    if (accum < 0.2) return; // throttled 5 Hz DOM updates
+    if (accum < 0.2) return;
     accum = 0;
 
-    // 1. Wanted Stars
+    // Wanted Stars (hidden when 0)
     const stars = (window.__crimeKit && window.__crimeKit.state && window.__crimeKit.state.stars) || 0;
-    let sText = '';
-    for (let i = 0; i < 5; i++) sText += i < stars ? '★' : '☆';
-    starsEl.textContent = sText;
-    starsEl.style.color = stars >= 4 ? '#ff3355' : stars >= 2 ? '#ffaa33' : stars >= 1 ? '#ffd666' : 'rgba(255,255,255,.45)';
+    if (stars > 0) {
+      starsEl.textContent = '★'.repeat(stars) + '☆'.repeat(5 - stars);
+      starsEl.style.color = stars >= 4 ? '#ff2a55' : stars >= 2 ? '#ff9933' : '#f5d061';
+      starsEl.style.display = 'block';
+    } else {
+      starsEl.style.display = 'none';
+    }
 
-    // 2. Soul Notes Counter
-    const sn = window.__soulNotesWorld && window.__soulNotesWorld.stats ? window.__soulNotesWorld.stats() : null;
-    if (sn) notesEl.textContent = `📝 ${sn.notesCollected}/${sn.notesTotal}`;
-
-    // 3. Active World Event or Timed Job pill
+    // Active Event / Job strip
     const ev = window.__worldEvents && window.__worldEvents.activeEvent;
     const job = window.__crimeKit && window.__crimeKit.state && window.__crimeKit.state.activeJob;
     if (ev && player && player.position) {
       const dist = Math.round(Math.hypot(player.position.x - ev.x, player.position.z - ev.z));
-      evPill.textContent = `⚡ ${ev.name} · ${dist}m · ${Math.ceil(ev.timeLeft)}s · +$${ev.reward}`;
+      evPill.textContent = `${ev.name}  //  ${dist}M  //  ${Math.ceil(ev.timeLeft)}S  //  +$${ev.reward}`;
       evPill.style.display = 'block';
     } else if (job && player && player.position) {
       const dist = Math.round(Math.hypot(player.position.x - job.target.x, player.position.z - job.target.z));
-      evPill.textContent = `🎯 ${job.name} · ${dist}m · ${Math.ceil(job.timeLeft)}s · +$${job.reward}`;
+      evPill.textContent = `${job.name}  //  ${dist}M  //  ${Math.ceil(job.timeLeft)}S  //  +$${job.reward}`;
       evPill.style.display = 'block';
     } else {
       evPill.style.display = 'none';
     }
 
-    // 4. Nearest Talking Contact
+    // Nearest Talking Contact
     const contacts = (window.__cityRollout && window.__cityRollout.contacts) || [];
     let best = null, bd = 5.5;
     if (player && player.position) {
@@ -130,7 +116,7 @@ export function createLiveHudOverlay(ctx = {}) {
     }
     nearContact = best;
     if (best) {
-      talkPill.textContent = `[E] Talk to ${best.name}`;
+      talkPill.textContent = `[E] ${best.name}`;
       talkPill.style.display = 'block';
     } else {
       talkPill.style.display = 'none';
@@ -138,8 +124,10 @@ export function createLiveHudOverlay(ctx = {}) {
   }
 
   function destroy() {
-    chip.remove();
+    starsEl.remove();
     evPill.remove();
+    hitArc.remove();
+    brawlCall.remove();
     talkPill.remove();
   }
 

@@ -37,7 +37,7 @@ export function createCityAtmosphere(ctx) {
   const darkMetal = new THREE.MeshStandardMaterial({ color: 0x1e222c, roughness: 0.58, metalness: 0.65 });
   const warmBulb = new THREE.MeshBasicMaterial({ color: 0xffd7a0 });
   const coneMatBase = new THREE.MeshBasicMaterial({
-    color: 0xffcf88, transparent: true, opacity: 0.055, depthWrite: false, side: THREE.DoubleSide,
+    color: 0xffcf88, transparent: true, opacity: 0.018, depthWrite: false, side: THREE.DoubleSide,
   });
 
   // Soft radial light pool texture

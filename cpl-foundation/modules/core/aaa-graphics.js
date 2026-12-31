@@ -37,6 +37,8 @@ import { createCutsceneDirector } from './cutscene-director.js';
 import { createWorldEventsDirector } from './world-events-director.js';
 import { createTacticalAI } from './tactical-ai.js';
 import { createLiveHudOverlay } from './live-hud-overlay.js';
+import { createBrawlAction } from './brawl-action.js';
+import { createTrashTalk } from './trash-talk.js';
 
 const PREF_KEY = 'cpl-aaa-gfx-v1';
 
@@ -724,6 +726,10 @@ export function installAAAGraphics({ THREE, scene, renderer, sun, hemi, composer
   window.__tacticalAI = tacticalAI;
   const liveHud = createLiveHudOverlay({ player });
   window.__liveHud = liveHud;
+  const brawlAction = createBrawlAction({ player, camera });
+  window.__brawlAction = brawlAction;
+  const trashTalk = createTrashTalk({ THREE, camera });
+  window.__trashTalk = trashTalk;
 
   let _lastPX = player.position.x, _lastPZ = player.position.z;
   let scanTimer = 0;
@@ -746,6 +752,8 @@ export function installAAAGraphics({ THREE, scene, renderer, sun, hemi, composer
     crimeKit.step(dt, player.position, !!window.__safeZone);
     cutsceneDirector.step(dt);
     worldEvents.step(dt, pgState);
+    brawlAction.step(dt);
+    trashTalk.step(dt);
     liveHud.step(dt);
     const pspd = Math.hypot(player.position.x - _lastPX, player.position.z - _lastPZ) / Math.max(dt, 0.001);
     _lastPX = player.position.x; _lastPZ = player.position.z;

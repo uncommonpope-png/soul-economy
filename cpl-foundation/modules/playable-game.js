@@ -479,6 +479,12 @@ export function installPlayableGame(ctx){
     if(a.mag>=g.mag||a.reserve<=0) return false;
     state.reloadingUntil=performance.now()+g.reloadMs;
     mechSound('reload',.95); updateFireLabel();
+    try{
+      if(window.__trashTalk){
+        const nearby=state.fighters.find(o=>o.alive&&o.kind!=='civ'&&o.kind!=='ally'&&Math.hypot(o.x-player.position.x,o.z-player.position.z)<32);
+        if(nearby) window.__trashTalk.say(nearby,'reload-rush');
+      }
+    }catch(e){}
     return true;
   }
   function finishReloadIfDue(now){
@@ -1414,7 +1420,13 @@ export function installPlayableGame(ctx){
     try{ if(window.__cplDirector&&window.__cplDirector.onKill) window.__cplDirector.onKill(f,byPlayer); }catch(e){ logErr('director.onKill',e); }
     try{ if(window.__blockMemory&&window.__blockMemory.recordFall) window.__blockMemory.recordFall(f.x,f.z,f.faction?f.faction.color:0xff77cc,f.archetype==='captain'); }catch(e){}
     if(byPlayer){
-      try{ if(window.__tacticalAI) window.__tacticalAI.adjustReputation(f.faction&&f.faction.id,-12); }catch(e){}
+      try{
+        if(window.__tacticalAI) window.__tacticalAI.adjustReputation(f.faction&&f.faction.id,-12);
+        if(window.__brawlAction){
+          const sk=window.__brawlAction.recordKill();
+          if(sk>=2&&window.__trashTalk) window.__trashTalk.say(f,'streak',{x:f.x,y:f.y+2.2,z:f.z},true);
+        }
+      }catch(e){}
       state.kills++; state.money+=35; state.heat=Math.min(5,state.heat+1); saveProg();
       showBanner('☠ KILL CONFIRMED  +$35');
       sfx('cash_register',1); mechSound('hit_marker',1);
@@ -1556,7 +1568,17 @@ export function installPlayableGame(ctx){
         totalDmg+=dmg;
         spawnSparks(hitPt,crit?0xff8c1a:0xffcc55,6,2.6);
         damageFighter(hitF,dmg,true,hitPt,crit);
-      } else spawnSparks(hitPt,0xffe9a8,3,1.8);
+        if(crit) try{ if(window.__trashTalk) window.__trashTalk.say(hitF,'headshot',null,true); }catch(e){}
+        try{ if(window.__brawlAction) window.__brawlAction.recordShot(true); }catch(e){}
+      } else {
+        spawnSparks(hitPt,0xffe9a8,3,1.8);
+        try{
+          if(window.__brawlAction&&window.__brawlAction.recordShot(false)===3&&window.__trashTalk){
+            const taunter=state.fighters.find(o=>o.alive&&o.kind!=='civ'&&o.kind!=='ally'&&Math.hypot(o.x-player.position.x,o.z-player.position.z)<34);
+            if(taunter) window.__trashTalk.say(taunter,'miss-streak');
+          }
+        }catch(e){}
+      }
     }
     // gunfire provokes the victim's nearby crew + scares civilians
     if(best&&best.alive) for(const o of state.fighters)
@@ -1590,10 +1612,21 @@ export function installPlayableGame(ctx){
   ['pointerup','pointercancel'].forEach(ev=>document.addEventListener(ev,stopFiring,true));
   addEventListener('blur',stopFiring);
   document.addEventListener('visibilitychange',()=>{ if(document.hidden) stopFiring(); });
-  addEventListener('keydown',e=>{ if(e.code==='KeyX'&&!e.repeat) playerShoot(); });
+  addEventListener('keydown',e=>{
+    if(e.code==='KeyX'&&!e.repeat) playerShoot();
+    if((e.code==='KeyV'||e.code==='KeyQ')&&!e.repeat&&window.__brawlAction){
+      window.__brawlAction.triggerMelee(state.fighters,(f,dmg)=>damageFighter(f,dmg,true,new THREE.Vector3(f.x,f.y+1.2,f.z),false));
+    }
+    if(e.code==='ShiftLeft'&&!e.repeat&&window.__brawlAction){
+      const d=new THREE.Vector3(); camera.getWorldDirection(d);
+      window.__brawlAction.triggerDash(d.x,d.z);
+    }
+  });
 
-  function hurtPlayer(dmg){
+  function hurtPlayer(dmg,fromX,fromZ){
     if(inSafe()) return; // SAFE: no damage inside the Pink block, period
+    if(window.__brawlAction&&window.__brawlAction.invulnerable) return; // dodge-dash i-frames!
+    try{ if(window.__brawlAction) window.__brawlAction.recordDamageTaken(fromX,fromZ); }catch(e){}
     state.health-=dmg;
     hurt.style.opacity=1; setTimeout(()=>hurt.style.opacity=0,260);
     if(state.health<=0){
