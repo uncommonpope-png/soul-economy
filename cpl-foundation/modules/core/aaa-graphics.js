@@ -36,6 +36,7 @@ import { createCrimeKit } from './crime-kit.js';
 import { createCutsceneDirector } from './cutscene-director.js';
 import { createWorldEventsDirector } from './world-events-director.js';
 import { createTacticalAI } from './tactical-ai.js';
+import { createLiveHudOverlay } from './live-hud-overlay.js';
 
 const PREF_KEY = 'cpl-aaa-gfx-v1';
 
@@ -721,6 +722,8 @@ export function installAAAGraphics({ THREE, scene, renderer, sun, hemi, composer
   window.__worldEvents = worldEvents;
   const tacticalAI = createTacticalAI();
   window.__tacticalAI = tacticalAI;
+  const liveHud = createLiveHudOverlay({ player });
+  window.__liveHud = liveHud;
 
   let _lastPX = player.position.x, _lastPZ = player.position.z;
   let scanTimer = 0;
@@ -743,6 +746,7 @@ export function installAAAGraphics({ THREE, scene, renderer, sun, hemi, composer
     crimeKit.step(dt, player.position, !!window.__safeZone);
     cutsceneDirector.step(dt);
     worldEvents.step(dt, pgState);
+    liveHud.step(dt);
     const pspd = Math.hypot(player.position.x - _lastPX, player.position.z - _lastPZ) / Math.max(dt, 0.001);
     _lastPX = player.position.x; _lastPZ = player.position.z;
     citySound.step(dt, player.position, pspd, 1.0);

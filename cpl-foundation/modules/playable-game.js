@@ -303,6 +303,7 @@ export function installPlayableGame(ctx){
     gltfLoader=new m.GLTFLoader(); return gltfLoader;
   }
   function loadGLB(url){ return getLoader().then(l=>new Promise((res,rej)=>l.load(url,res,undefined,rej))); }
+  window.__cplLoadGLB=loadGLB;
   // staggered background load: default gun first, then all 23 guns, then rigs.
   // Build-the-game: everything loads, nothing is phone-only/lazy-forever.
   const loadQueue=[];
