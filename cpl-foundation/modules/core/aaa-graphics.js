@@ -29,6 +29,7 @@ import { installMatrixSuitcaseLoader } from './matrix-suitcase-loader.js';
 import { createCityRolloutVoid } from './city-rollout-void.js';
 import { createOpenGameCastStreamer } from './opengame-cast-stream.js';
 import { createNPCTalk } from './npc-talk.js';
+import { createRigContactValidator } from './rig-contact-validator.js';
 
 const PREF_KEY = 'cpl-aaa-gfx-v1';
 
@@ -700,6 +701,8 @@ export function installAAAGraphics({ THREE, scene, renderer, sun, hemi, composer
     getWorldState: () => (window.__playable && window.__playable.getState ? window.__playable.getState() : {}),
   });
   window.__npcTalk = npcTalk;
+  const rigValidator = createRigContactValidator(THREE);
+  window.__rigValidator = rigValidator;
 
   let _lastPX = player.position.x, _lastPZ = player.position.z;
   let scanTimer = 0;
@@ -741,6 +744,7 @@ export function installAAAGraphics({ THREE, scene, renderer, sun, hemi, composer
       (window.__walkers || []).forEach((w, idx) => {
         if (w && w.m) {
           tuneCharacterHierarchy(w.m);
+          rigValidator.validateRig(w.m, 0, w.asPlayer ? pspd : 1.5, null);
           const fid = w.asPlayer ? 'player' : 'walker-' + idx;
           if (!faceRig3D.heads.has(fid)) faceRig3D.attachShapeKeyHead(w.m, fid);
         }
