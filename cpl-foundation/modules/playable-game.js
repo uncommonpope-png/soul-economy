@@ -2369,7 +2369,7 @@ export function installPlayableGame(ctx){
     spawnAll:()=>spawnAll(),distribution,activeCount:()=>state.fighters.filter(f=>f.active).length,
     GUNS,RIGS:{elite:RIGS_ELITE,hero:RIGS_HERO,minion:RIGS_MINION,civ:RIGS_CIV},
     gunTemplates,rigTemplates,get supply(){return supply;},drops,
-    npcLines:NPC_LINES,bark,inSafe};
+    npcLines:NPC_LINES,bark,inSafe,damageFighter,hurtPlayer};
   // phone / world-life API (Pope buy-weapons flow + state getter)
   window.__playableApp={
     version:'v3-combat',equipGun,buyGun,addAmmo,reload:startReload,
