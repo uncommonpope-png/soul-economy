@@ -115,3 +115,16 @@ replay pill), 1 guard line in index tick. Zoom untouched.
 ![War evidence](evidence-war-dec30.png)
 
 ATLAS: add your shit to this file, fix items, screenshot proof beside reference, Pope grade. Betty lanes claimed, rebase one push, no double work.
+
+## Atlas append — flaws 76-83 (`cpl-v2` live screenshot audit, Jan 1 2027)
+
+Audited `https://uncommonpope-png.github.io/soul-economy/cpl-v2/` live (`step_114.png` FP Glock + `final_step_122.png` 3P street).
+
+76. **First-person Glock pointed 180° backwards toward player** (`step_114.png`) — `prepGun()` regex matched `BarrelHood` (`x = -0.018`) before `Barrel`/`MuzzleFace` (`x = +0.12`), setting `sign = -1`. **FIXED in `cpl-v2`**: explicit verified `axis:'x', sign:1` per weapon from GLB node audit (`glock`, `beretta`, `mp5`, `shotgun`).
+77. **Left-side vertical `IRON` / `PINK` blade signs horizontally mirrored** (`final_step_122.png`) — single `DoubleSide` `PlaneGeometry` flips UVs on opposite face. **FIXED in `cpl-v2`**: real 3D `BoxGeometry(0.14, 3.2, 0.82)` with face materials + mounting brackets so text reads left-to-right on both sides.
+78. **Storefront awnings razor-thin flat strips** (`final_step_122.png`) — edge-on `0.08m` slab. **FIXED in `cpl-v2`**: sloped canopy + `0.28m` front valance + metal side support struts.
+79. **Street lamps (`street_lamp_02`) floating mid-air with dark unlit lantern glass** (`final_step_122.png`) — model is a wall-bracket, not a freestanding pole. **FIXED in `cpl-v2`**: real cast-iron pole + base flange flush on sidewalk, bracket mounted to pole, glowing lantern bulb, soft ground light pool, warm `PointLight`.
+80. **`requestPointerLock()` threw `WrongDocumentError` and blocked shooting** inside sandboxed frames/webviews. **FIXED in `cpl-v2`**: safe `try/catch` + `.catch(()=>{})`, plus drag-look & direct LMB fire / RMB ADS fallback + synthesized WebAudio shot/reload SFX.
+81. **Additive wet street reflection planes showed hard rectangle edges** (`final_step_122.png`). **FIXED in `cpl-v2`**: soft radial Gaussian gradient canvas puddle texture.
+82. **Street ended in flat dark void** (`final_step_122.png`). **FIXED in `cpl-v2`**: distant silhouetted skyline towers on both ends with lit window strips, rooftop aviation beacons, and horizon haze glow.
+83. **Stylized chibi KayKit player head crowded crosshair in 3P** (`final_step_122.png`) — **PARTIAL in `cpl-v2`**: over-shoulder camera shifted right/up (`1.12m` right, `3.3m` back, `+0.42m` up) + `1.28x` 3P weapon scale + animated FP reload tilt/dip. **OWED**: swap hero body to non-chibi realistic humanoid rig matching street/cars (`cpl-v2` next pass).
