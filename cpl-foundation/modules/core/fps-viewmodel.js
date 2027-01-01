@@ -146,11 +146,21 @@ export function createFPSViewmodel(ctx) {
     st.punchT = 0.28;
   }
 
+  let _bodyHidden=[];
   function setEnabled(on) {
     on = !!on;
     if (on === active) return active;
     active = on;
     vmRoot.visible = active;
+    if (typeof window !== 'undefined') {
+      window.__fpsActive = active;
+      const b=document.getElementById('fpsEyeBtn'); if(b){b.textContent=active?'👁 FPS ON — T to exit':'👁 FIRST PERSON (T)';b.style.background=active?'#ff2e88':'rgba(20,10,30,.85)';}
+      const c=document.getElementById('fpsCrosshair'); if(c) c.style.display=active?'block':'none';
+      if (active && window.__pinkNotify) window.__pinkNotify('👁 FIRST PERSON — drag mouse look · click shoot · right-click aim · T exit','fps');
+    }
+    // hide own body in FPS, restore after
+    if (active && player && player.traverse) { _bodyHidden=[]; player.traverse(o=>{ if(o.isMesh){_bodyHidden.push(o); o.visible=false;} }); }
+    else if (!active) { _bodyHidden.forEach(o=>o.visible=true); _bodyHidden=[]; }
     if (active && camera) {
       st.savedPos = { x: camera.position.x, y: camera.position.y, z: camera.position.z };
       st.savedRot = { x: camera.rotation.x, y: camera.rotation.y, z: camera.rotation.z };
@@ -238,7 +248,7 @@ export function createFPSViewmodel(ctx) {
 
     // Move camera cleanly to player eye height when in First-Person
     if (camera && player && player.position) {
-      camera.position.set(player.position.x, player.position.y + 0.72 + bobY * 0.6, player.position.z);
+      camera.position.set(player.position.x, player.position.y + 1.6 + bobY * 0.6, player.position.z);
       if (typeof camera.fov === 'number' && camera.updateProjectionMatrix) {
         const targetFov = isADS ? Math.max(46, st.baseFov - 18) : st.baseFov;
         if (Math.abs(camera.fov - targetFov) > 0.05) {
@@ -247,6 +257,28 @@ export function createFPSViewmodel(ctx) {
         }
       }
     }
+  }
+
+  // Obvious eye button + center crosshair + true crosshair shooting (Pope Dec31)
+  if (typeof document !== 'undefined') {
+    const btn=document.createElement('button'); btn.id='fpsEyeBtn';
+    btn.textContent='👁 FIRST PERSON (T)';
+    btn.style.cssText='position:fixed;right:14px;top:110px;z-index:9999;padding:14px 18px;font-size:17px;font-weight:900;color:#fff;background:rgba(20,10,30,.85);border:3px solid #ff2e88;border-radius:16px;cursor:pointer';
+    btn.onclick=e=>{e.stopPropagation();toggle();};
+    document.body.appendChild(btn);
+    const ch=document.createElement('div'); ch.id='fpsCrosshair'; ch.textContent='+';
+    ch.style.cssText='position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:9998;font-size:34px;font-weight:900;color:#fff;text-shadow:0 0 6px #ff2e88;display:none;pointer-events:none';
+    document.body.appendChild(ch);
+    // click in FPS = shoot from camera crosshair (no point => camera-forward authority)
+    addEventListener('pointerdown',e=>{
+      if(!active) return;
+      if(e.target && (e.target.id==='fpsEyeBtn' || e.target.closest && e.target.closest('button'))) return;
+      if(e.button===2){ window.__aiming=1; return; }
+      if(e.button!==0) return;
+      if(window.__playable && window.__playable.shoot){ if(window.__playable.shoot({})) kickRecoil(1); }
+    },true);
+    addEventListener('pointerup',e=>{ if(active && e.button===2) window.__aiming=0; });
+    addEventListener('contextmenu',e=>{ if(active) e.preventDefault(); });
   }
 
   return {
