@@ -18,17 +18,25 @@ export function installHeroBlock({THREE,scene,player}={}){
  const brick=tex(g=>{g.fillStyle='#6e4a3d';g.fillRect(0,0,256,256);for(let y=0;y<16;y++)for(let x=0;x<8;x++){const v=95+rand()*55;g.fillStyle=`rgb(${v+30},${v*.62},${v*.45})`;g.fillRect(x*32+(y%2)*16-16,y*16+1,30,14)}},2);
  const roughT=tex(g=>{g.fillStyle='#c9c9c9';g.fillRect(0,0,256,256);for(let i=0;i<2400;i++){const v=120+rand()*130;g.fillStyle=`rgb(${v},${v},${v})`;g.fillRect(rand()*256,rand()*256,3+rand()*10,2+rand()*4)}},2);
  const asphalt=tex(g=>{g.fillStyle='#17181d';g.fillRect(0,0,256,256);for(let i=0;i<4200;i++){const v=18+rand()*46;g.fillStyle=`rgb(${v},${v},${v+6})`;g.fillRect(rand()*256,rand()*256,2,2)}},6);
+ // Real PBR (Polydex source library direct, ambientCG CC0 — assets/pbr-dec31/MANIFEST.json)
+ // albedo sRGB 1K, normal/rough linear 512; canvas maps stay as instant fallback until load.
+ const TL=new THREE.TextureLoader(); const pbrLoaded=[];
+ function pbrMat(name,fallback,rx,ry,opts={}){const m=new THREE.MeshStandardMaterial({map:fallback,roughnessMap:roughT,bumpMap:roughT,bumpScale:.5,roughness:.92,metalness:0,...opts});
+  const load=(kind,srgb,apply)=>TL.load(`assets/pbr-dec31/${name}-${kind}.jpg`,t=>{t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);t.anisotropy=8;if(srgb)t.colorSpace=THREE.SRGBColorSpace;apply(t);m.needsUpdate=true;pbrLoaded.push(name+'-'+kind)},undefined,()=>{});
+  load('color',true,t=>m.map=t); load('normal',false,t=>{m.normalMap=t;m.bumpMap=null}); load('rough',false,t=>m.roughnessMap=t); return m}
  const M={
-  stucco:new THREE.MeshStandardMaterial({map:stucco,roughnessMap:roughT,bumpMap:roughT,bumpScale:.6,roughness:.92,metalness:0}),
-  brick:new THREE.MeshStandardMaterial({map:brick,roughnessMap:roughT,bumpMap:roughT,bumpScale:.9,roughness:.95,metalness:0}),
+  stucco:pbrMat('stucco',stucco,3,6,{roughness:.94}),
+  brick:pbrMat('brick',brick,4,8,{roughness:.96}),
+  canvas:pbrMat('canvas',stucco,6,1,{roughness:.9}),
+  wood:pbrMat('wood',stucco,2,1,{roughness:.75}),
   trim:new THREE.MeshStandardMaterial({color:0xe8ded2,roughness:.7,metalness:0}),
   darkMetal:new THREE.MeshStandardMaterial({color:0x2a2e38,roughness:.45,metalness:.85}),
   ac:new THREE.MeshStandardMaterial({color:0x9aa0a8,roughness:.55,metalness:.7}),
   glass:new THREE.MeshPhysicalMaterial({color:0x9fd8e8,roughness:.08,metalness:0,transparent:true,opacity:.38}),
   glassLit:new THREE.MeshStandardMaterial({color:0xffd9a0,emissive:0xffb45e,emissiveIntensity:1.15,roughness:.25}),
   glassDark:new THREE.MeshStandardMaterial({color:0x1a2733,roughness:.12,metalness:.4}),
-  wet:new THREE.MeshStandardMaterial({map:asphalt,roughnessMap:roughT,roughness:.18,metalness:.15}),
-  concrete:new THREE.MeshStandardMaterial({color:0x8d8d94,roughnessMap:roughT,roughness:.85}),
+  wet:pbrMat('asphalt',asphalt,12,3,{roughness:.32,metalness:.1,envMapIntensity:1.4}),
+  concrete:pbrMat('concrete',roughT,12,1,{roughness:.88}),
   pink:new THREE.MeshStandardMaterial({color:0xff5fa2,emissive:0xff2e88,emissiveIntensity:2.6,roughness:.3}),
   teal:new THREE.MeshStandardMaterial({color:0x19e6d2,emissive:0x00c9b7,emissiveIntensity:2.2,roughness:.3}),
   gold:new THREE.MeshStandardMaterial({color:0xffc94d,emissive:0xff9d1c,emissiveIntensity:1.9,roughness:.3}),
@@ -49,11 +57,11 @@ export function installHeroBlock({THREE,scene,player}={}){
   box(w-1.2,.12,.12,M.darkMetal,0,shopH-.72,-depth/2-.14,g);
   box(1.05,2.1,.14,M.glass,-w/2+1.5,1.05,-depth/2-.16,g);        // door 2.1m contract
   box(.5,.06,.06,M.gold,-w/2+1.95,1.05,-depth/2-.26,g);          // handle
-  for(let s=0;s<3;s++){box(w-3,.08,.5,M.darkMetal,.6,.7+s*.75,-depth/2+.55,g);
+  for(let s=0;s<3;s++){box(w-3,.08,.5,M.wood,.6,.7+s*.75,-depth/2+.55,g);
     for(let p=0;p<7;p++) box(.42,.5,.4,[M.pink,M.teal,M.gold][(p+s)%3],-w/2+2.4+p*((w-4.4)/6),1.0+s*.75,-depth/2+.55,g)} // plushies on shelves
-  box(2.2,.95,.7,M.darkMetal,w/2-1.9,.48,-depth/2+.8,g);         // counter
+  box(2.2,.95,.7,M.wood,w/2-1.9,.48,-depth/2+.8,g);         // counter
   // awning + sign band + blade sign
-  const awn=box(w-1,.08,1.5,neonMat,0,shopH-.35,-depth/2-.8,g); awn.rotation.x=.32;
+  const awnMat=M.canvas.clone(); awnMat.color=new THREE.Color(neon); awnMat.emissive=new THREE.Color(neon); awnMat.emissiveIntensity=.18; const awn=box(w-1,.08,1.5,awnMat,0,shopH-.35,-depth/2-.8,g); awn.rotation.x=.32;
   const band=new THREE.Mesh(new THREE.PlaneGeometry(w-.6,1.0),new THREE.MeshBasicMaterial({map:signTex(shop,sub,neon)}));
   band.position.set(0,shopH+.55,-depth/2-.28); band.rotation.y=Math.PI; g.add(band); signs++;
   box(w-.4,1.15,.16,M.darkMetal,0,shopH+.55,-depth/2-.16,g);
@@ -124,6 +132,6 @@ export function installHeroBlock({THREE,scene,player}={}){
  let t=0; const flick=[M.pink,M.teal];
  if(window.__registerTick) window.__registerTick('hero-block',dt=>{t+=dt;M.pink.emissiveIntensity=2.6+(Math.sin(t*23)>.96?-1.4:0);M.teal.emissiveIntensity=2.2+Math.sin(t*2.1)*.25});
  addEventListener('keydown',e=>{if(e.code==='F7'){root.visible=!root.visible;if(window.__pinkNotify)window.__pinkNotify('🏙️ Hero block '+(root.visible?'ON':'OFF'),'hero','Betty')}});
- const api={root,audit:()=>({meshes,windows,acs,signs,buildings:3,at:'Market Row gap x=14 z=49, front -z',keys:'F7 toggle',contract:'door2.1 story3.2 shop3.6 sidewalk2.2 lane3.5'})};
+ const api={root,audit:()=>({meshes,windows,acs,signs,buildings:3,at:'Market Row gap x=14 z=49, front -z',keys:'F7 toggle',contract:'door2.1 story3.2 shop3.6 sidewalk2.2 lane3.5',pbr:'ambientCG CC0 brick/stucco/asphalt/concrete/canvas/wood',pbrLoaded})};
  window.__heroBlock=api; return api;
 }

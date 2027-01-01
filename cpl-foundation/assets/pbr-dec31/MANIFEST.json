@@ -1,0 +1,168 @@
+{
+ "note": "Polydex source libraries used directly (no Linux Polydex): ambientCG CC0 PBR, albedo 1K, normal/rough 512",
+ "assets": [
+  {
+   "set": "brick",
+   "map": "color",
+   "file": "assets/pbr-dec31/brick-color.jpg",
+   "bytes": 137816,
+   "source": "https://ambientcg.com/view?id=Bricks075A",
+   "download": "https://ambientcg.com/get?file=Bricks075A_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)"
+  },
+  {
+   "set": "brick",
+   "map": "normal",
+   "file": "assets/pbr-dec31/brick-normal.jpg",
+   "bytes": 40496,
+   "source": "https://ambientcg.com/view?id=Bricks075A",
+   "download": "https://ambientcg.com/get?file=Bricks075A_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)"
+  },
+  {
+   "set": "brick",
+   "map": "rough",
+   "file": "assets/pbr-dec31/brick-rough.jpg",
+   "bytes": 23891,
+   "source": "https://ambientcg.com/view?id=Bricks075A",
+   "download": "https://ambientcg.com/get?file=Bricks075A_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)"
+  },
+  {
+   "set": "stucco",
+   "map": "color",
+   "file": "assets/pbr-dec31/stucco-color.jpg",
+   "bytes": 96790,
+   "source": "https://ambientcg.com/view?id=Plaster001",
+   "download": "https://ambientcg.com/get?file=Plaster001_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)"
+  },
+  {
+   "set": "stucco",
+   "map": "normal",
+   "file": "assets/pbr-dec31/stucco-normal.jpg",
+   "bytes": 38945,
+   "source": "https://ambientcg.com/view?id=Plaster001",
+   "download": "https://ambientcg.com/get?file=Plaster001_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)"
+  },
+  {
+   "set": "stucco",
+   "map": "rough",
+   "file": "assets/pbr-dec31/stucco-rough.jpg",
+   "bytes": 17538,
+   "source": "https://ambientcg.com/view?id=Plaster001",
+   "download": "https://ambientcg.com/get?file=Plaster001_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)"
+  },
+  {
+   "set": "asphalt",
+   "map": "color",
+   "file": "assets/pbr-dec31/asphalt-color.jpg",
+   "bytes": 203897,
+   "source": "https://ambientcg.com/view?id=Asphalt012",
+   "download": "https://ambientcg.com/get?file=Asphalt012_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)"
+  },
+  {
+   "set": "asphalt",
+   "map": "normal",
+   "file": "assets/pbr-dec31/asphalt-normal.jpg",
+   "bytes": 37514,
+   "source": "https://ambientcg.com/view?id=Asphalt012",
+   "download": "https://ambientcg.com/get?file=Asphalt012_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)"
+  },
+  {
+   "set": "asphalt",
+   "map": "rough",
+   "file": "assets/pbr-dec31/asphalt-rough.jpg",
+   "bytes": 56266,
+   "source": "https://ambientcg.com/view?id=Asphalt012",
+   "download": "https://ambientcg.com/get?file=Asphalt012_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)"
+  },
+  {
+   "set": "concrete",
+   "map": "color",
+   "file": "assets/pbr-dec31/concrete-color.jpg",
+   "bytes": 49879,
+   "source": "https://ambientcg.com/view?id=Concrete034",
+   "download": "https://ambientcg.com/get?file=Concrete034_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)"
+  },
+  {
+   "set": "concrete",
+   "map": "normal",
+   "file": "assets/pbr-dec31/concrete-normal.jpg",
+   "bytes": 17356,
+   "source": "https://ambientcg.com/view?id=Concrete034",
+   "download": "https://ambientcg.com/get?file=Concrete034_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)"
+  },
+  {
+   "set": "concrete",
+   "map": "rough",
+   "file": "assets/pbr-dec31/concrete-rough.jpg",
+   "bytes": 13567,
+   "source": "https://ambientcg.com/view?id=Concrete034",
+   "download": "https://ambientcg.com/get?file=Concrete034_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)"
+  },
+  {
+   "set": "canvas",
+   "map": "color",
+   "file": "assets/pbr-dec31/canvas-color.jpg",
+   "bytes": 107983,
+   "source": "https://ambientcg.com/view?id=Fabric060",
+   "download": "https://ambientcg.com/get?file=Fabric060_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)"
+  },
+  {
+   "set": "canvas",
+   "map": "normal",
+   "file": "assets/pbr-dec31/canvas-normal.jpg",
+   "bytes": 12599,
+   "source": "https://ambientcg.com/view?id=Fabric060",
+   "download": "https://ambientcg.com/get?file=Fabric060_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)"
+  },
+  {
+   "set": "canvas",
+   "map": "rough",
+   "file": "assets/pbr-dec31/canvas-rough.jpg",
+   "bytes": 42268,
+   "source": "https://ambientcg.com/view?id=Fabric060",
+   "download": "https://ambientcg.com/get?file=Fabric060_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)"
+  },
+  {
+   "set": "wood",
+   "map": "color",
+   "file": "assets/pbr-dec31/wood-color.jpg",
+   "bytes": 84358,
+   "source": "https://ambientcg.com/view?id=WoodFloor043",
+   "download": "https://ambientcg.com/get?file=WoodFloor043_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)"
+  },
+  {
+   "set": "wood",
+   "map": "normal",
+   "file": "assets/pbr-dec31/wood-normal.jpg",
+   "bytes": 6333,
+   "source": "https://ambientcg.com/view?id=WoodFloor043",
+   "download": "https://ambientcg.com/get?file=WoodFloor043_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)"
+  },
+  {
+   "set": "wood",
+   "map": "rough",
+   "file": "assets/pbr-dec31/wood-rough.jpg",
+   "bytes": 13268,
+   "source": "https://ambientcg.com/view?id=WoodFloor043",
+   "download": "https://ambientcg.com/get?file=WoodFloor043_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)"
+  }
+ ],
+ "totalBytes": 1000764
+}
