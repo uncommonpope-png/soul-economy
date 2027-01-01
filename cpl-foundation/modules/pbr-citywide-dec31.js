@@ -30,23 +30,24 @@
 
 const SETS = {
   // name: [dir, tileMeters(x,y), roughness, metalness, envIntensity]
-  brick:      ['assets/pbr-dec31',    [2.0, 2.0], 0.96, 0.0, 0.20], // hero reuse Bricks075A
-  brick2:     ['assets/pbr-citywide', [2.4, 2.4], 0.94, 0.0, 0.20], // Bricks051 modern red
-  stucco:     ['assets/pbr-dec31',    [3.2, 3.2], 0.94, 0.0, 0.22], // hero reuse Plaster001
-  stucco2:    ['assets/pbr-citywide', [3.2, 3.2], 0.92, 0.0, 0.22], // Plaster002 white, tinted
-  concrete:   ['assets/pbr-dec31',    [3.2, 3.2], 0.90, 0.0, 0.25], // hero reuse Concrete034
-  asphalt:    ['assets/pbr-dec31',    [4.0, 4.0], 0.55, 0.05, 0.45],// hero reuse Asphalt012, wet-ish
-  canvas:     ['assets/pbr-dec31',    [2.2, 2.2], 0.90, 0.0, 0.18], // hero reuse Fabric060 awnings
-  wood:       ['assets/pbr-dec31',    [2.4, 2.4], 0.75, 0.0, 0.25], // hero reuse WoodFloor043
-  paving:     ['assets/pbr-citywide', [3.0, 3.0], 0.85, 0.0, 0.35], // PavingStones136 sidewalks
-  'roof-clay':['assets/pbr-citywide', [3.2, 3.2], 0.90, 0.0, 0.20], // RoofingTiles013A
-  'roof-slate':['assets/pbr-citywide',[3.2, 3.2], 0.80, 0.05, 0.30],// RoofingTiles001 slate shingles
-  corrugated: ['assets/pbr-citywide', [3.2, 1.6], 0.55, 0.75, 0.55],// CorrugatedSteel009 (2:1) shutters
-  planks:     ['assets/pbr-citywide', [2.4, 2.4], 0.85, 0.0, 0.22], // Planks037A
-  marble:     ['assets/pbr-citywide', [3.2, 3.2], 0.32, 0.0, 0.55], // Marble012 library/columns
-  tile:       ['assets/pbr-citywide', [2.4, 2.4], 0.40, 0.0, 0.45], // Tiles139 interior floors
-  darkmetal:  ['assets/pbr-citywide', [2.0, 2.0], 0.45, 0.85, 0.60],// Metal046A neon backing/trim
-  grass:      ['assets/pbr-citywide', [4.0, 4.0], 0.95, 0.0, 0.15], // Grass005 lawns
+  // Floor & paver sets tuned to crisp ~1.1m-1.8m human-foot scale (matches the high-detail plaza stone scale Pope approved!)
+  brick:      ['assets/pbr-dec31',    [1.8, 1.8], 0.94, 0.0, 0.22], // hero reuse Bricks075A
+  brick2:     ['assets/pbr-citywide', [2.0, 2.0], 0.92, 0.0, 0.22], // Bricks051 modern red
+  stucco:     ['assets/pbr-dec31',    [2.6, 2.6], 0.92, 0.0, 0.24], // hero reuse Plaster001
+  stucco2:    ['assets/pbr-citywide', [2.6, 2.6], 0.90, 0.0, 0.24], // Plaster002 white, tinted
+  concrete:   ['assets/pbr-dec31',    [1.4, 1.4], 0.86, 0.0, 0.30], // crisp 1.4m concrete slabs
+  asphalt:    ['assets/pbr-dec31',    [1.8, 1.8], 0.42, 0.02, 0.55],// crisp 1.8m rain-damp micromilled asphalt
+  canvas:     ['assets/pbr-dec31',    [1.8, 1.8], 0.90, 0.0, 0.18], // hero reuse Fabric060 awnings
+  wood:       ['assets/pbr-dec31',    [1.4, 1.4], 0.72, 0.0, 0.28], // hero reuse WoodFloor043
+  paving:     ['assets/pbr-citywide', [1.1, 1.1], 0.78, 0.0, 0.42], // crisp 1.1m PavingStones136 plaza/sidewalk pavers
+  'roof-clay':['assets/pbr-citywide', [2.2, 2.2], 0.88, 0.0, 0.22], // RoofingTiles013A
+  'roof-slate':['assets/pbr-citywide',[2.2, 2.2], 0.78, 0.04, 0.32],// RoofingTiles001 slate shingles
+  corrugated: ['assets/pbr-citywide', [2.4, 1.2], 0.52, 0.78, 0.58],// CorrugatedSteel009 shutters
+  planks:     ['assets/pbr-citywide', [1.3, 1.3], 0.82, 0.0, 0.25], // Planks037A
+  marble:     ['assets/pbr-citywide', [1.25, 1.25], 0.28, 0.0, 0.62], // crisp 1.25m Marble012 promenade slabs
+  tile:       ['assets/pbr-citywide', [0.95, 0.95], 0.34, 0.0, 0.52], // crisp 0.95m Tiles139 market/interior pavers
+  darkmetal:  ['assets/pbr-citywide', [1.6, 1.6], 0.42, 0.88, 0.62],// Metal046A neon backing/trim
+  grass:      ['assets/pbr-citywide', [2.2, 2.2], 0.94, 0.0, 0.16], // Grass005 lawns
 };
 // Load order: facades + streets first (what Pope sees), rest after.
 const LOAD_ORDER = ['brick2','stucco2','paving','brick','stucco','asphalt','concrete',

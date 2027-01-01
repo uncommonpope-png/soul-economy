@@ -106,16 +106,16 @@ export function createProceduralPlanets(ctx) {
   const specs = [
     {
       name: 'ember-moon',
-      x: -140, y: 120, z: -260,
-      radius: 28, segments: 24, seed: 41, craters: 9,
+      x: -360, y: 660, z: -640,
+      radius: 56, segments: 24, seed: 41, craters: 9,
       palette: [0x2c1b22, 0x8f4b3e, 0xf2b38a],
       ringColor: 0xffa8d2,
       spin: 0.045,
     },
     {
       name: 'frost-world',
-      x: 165, y: 145, z: -280,
-      radius: 22, segments: 22, seed: 88, craters: 7,
+      x: 410, y: 760, z: -690,
+      radius: 46, segments: 22, seed: 88, craters: 7,
       palette: [0x12263a, 0x2f7d99, 0xb8f0ff],
       ringColor: 0x7ce8ff,
       spin: -0.032,

@@ -510,18 +510,30 @@ export function installAAAGraphics({ THREE, scene, renderer, sun, hemi, composer
         return;
       }
 
-      // 2. Large flat city ground plane -> Concrete plaza PBR
+      // 2. Large flat city ground plane -> Crisp ~1.15m Paver Stone UV Scale (matches the circle detail scale Pope approved!)
       if (obj.geometry.type === 'PlaneGeometry' && (obj.geometry.parameters?.width || 0) >= 180 && obj.position.y <= 0.05) {
+        if (mat.name && mat.name.startsWith('pbr-citywide-')) return;
         rememberMat(obj);
+        const gw = obj.geometry.parameters?.width || 400;
+        const gh = obj.geometry.parameters?.height || gw;
+        const repX = Math.max(40, Math.round(gw / 2.4));
+        const repY = Math.max(40, Math.round(gh / 2.4));
+        const cMap = concrete.map.clone(), cRough = concrete.roughnessMap.clone(), cBump = concrete.bumpMap.clone();
+        [cMap, cRough, cBump].forEach(t => {
+          t.wrapS = t.wrapT = THREE.RepeatWrapping;
+          t.repeat.set(repX, repY);
+          t.anisotropy = maxAniso;
+          t.needsUpdate = true;
+        });
         const gm = new THREE.MeshStandardMaterial({
-          color: 0x9aa4c2,
-          map: concrete.map,
-          roughnessMap: concrete.roughnessMap,
-          bumpMap: concrete.bumpMap,
-          bumpScale: 0.035,
-          roughness: 0.85,
-          metalness: 0.14,
-          envMapIntensity: 1.25,
+          color: 0x262434,
+          map: cMap,
+          roughnessMap: cRough,
+          bumpMap: cBump,
+          bumpScale: 0.028,
+          roughness: 0.44,
+          metalness: 0.0,
+          envMapIntensity: 1.3,
         });
         gm.userData.__aaaDone = true;
         obj.material = gm;

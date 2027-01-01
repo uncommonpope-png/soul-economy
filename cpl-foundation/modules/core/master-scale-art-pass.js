@@ -181,30 +181,40 @@ export function createMasterScaleArtPass({ THREE, scene, renderer, sun } = {}) {
     }
 
     // C. Upgrade flat Lambert / Phong / untextured plastic world meshes & flat plaza discs to true PBR + Normal Maps
+    //    CRITICAL PERF GUARD: Never touch meshes/materials owned by Betty's pbr-citywide-dec31 or pbr-surfaces-dec31
+    //    so we never trigger main-thread WebGL shader recompilation stalls!
     scene.traverse(obj => {
       if (!obj || !obj.isMesh || obj.isSkinnedMesh || !obj.material || !obj.geometry) return;
+      if (obj.userData && (obj.userData.__masterArtScanned || obj.userData.pbrSurfaces)) return;
+      obj.userData.__masterArtScanned = true;
       if (Array.isArray(obj.material)) return;
       const mat = obj.material;
-      if (mat.userData && mat.userData.__masterArtDone) return;
+      if ((mat.name && mat.name.startsWith('pbr-citywide-')) || (mat.userData && mat.userData.__masterArtDone)) return;
       if (mat.transparent && mat.opacity < 0.85) return; // keep glass/fx/decals untouched
 
       const gType = obj.geometry.type || '';
       const gp = obj.geometry.parameters || {};
 
-      // 1) Flat circular spawn/plaza discs (Cylinder/Circle radius >= 3, thin height <= 0.6)
+      // 1) Flat circular spawn/plaza discs -> flush courtyard stone & roll out crisp multi-zone floor plazas!
       const isFlatPlazaDisc =
         ((gType === 'CylinderGeometry' && (gp.radiusTop || 0) >= 2.8 && (gp.height || 0) <= 0.8) ||
          (gType === 'CircleGeometry' && (gp.radius || 0) >= 2.8)) &&
         obj.position.y <= 0.6;
 
       if (isFlatPlazaDisc && basaltAlbedo) {
+        // Sink raised sticker discs nearly flush into the floor & expand UV tiling cleanly by radius!
+        if (obj.position.y > 0.03) obj.position.y = 0.018;
+        const rad = gp.radiusTop || gp.radius || 8;
+        const rep = Math.max(4, Math.round((rad * 2) / 1.15));
+        const bMap = basaltAlbedo.clone(), nMap = stoneNormal ? stoneNormal.clone() : null, rMap = stoneRough ? stoneRough.clone() : null;
+        [bMap, nMap, rMap].forEach(t => { if (t) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep, rep); t.needsUpdate = true; } });
         const pm = new THREE.MeshStandardMaterial({
           color: 0xffffff,
-          map: basaltAlbedo,
-          normalMap: stoneNormal || undefined,
+          map: bMap,
+          normalMap: nMap || undefined,
           normalScale: THREE.Vector2 ? new THREE.Vector2(0.55, 0.55) : undefined,
-          roughnessMap: stoneRough || undefined,
-          roughness: 0.34, // rain-damp polished stone
+          roughnessMap: rMap || undefined,
+          roughness: 0.34,
           metalness: 0.0,
           envMapIntensity: 1.35,
         });
@@ -267,13 +277,46 @@ export function createMasterScaleArtPass({ THREE, scene, renderer, sun } = {}) {
     });
   }
 
-  // Run initial sweep + periodic catch for streamed/lazy modules
+  // District-specific high-detail floor slabs at the exact crisp 1.1m paver scale Pope approved on the circles!
+  if (basaltAlbedo && stoneNormal) {
+    const DISTRICT_FLOORS = [
+      { name: 'plaza-floor-soul-home',  x: 0,   z:  12, w: 64, d: 56, tint: 0xd8c8e8, rough: 0.34, tileM: 1.10 }, // dark polished violet-basalt courtyard
+      { name: 'plaza-floor-market-row', x: 4,   z:  44, w: 88, d: 28, tint: 0xe6d5c3, rough: 0.38, tileM: 0.95 }, // warm travertine Market Row promenade
+      { name: 'plaza-floor-soul-steel', x: -16, z:  10, w: 36, d: 34, tint: 0xb8c8d8, rough: 0.32, tileM: 1.05 }, // brushed slate Armory apron
+      { name: 'plaza-floor-war-row',    x: 0,   z: -52, w: 76, d: 36, tint: 0x9ea2ad, rough: 0.44, tileM: 1.25 }, // distressed industrial War Row foundry stone
+    ];
+    for (const df of DISTRICT_FLOORS) {
+      const rx = Math.round(df.w / df.tileM), ry = Math.round(df.d / df.tileM);
+      const bMap = basaltAlbedo.clone(), nMap = stoneNormal.clone(), rMap = stoneRough ? stoneRough.clone() : null;
+      [bMap, nMap, rMap].forEach(t => { if (t) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); t.needsUpdate = true; } });
+      const fm = new THREE.MeshStandardMaterial({
+        color: df.tint,
+        map: bMap,
+        normalMap: nMap,
+        normalScale: THREE.Vector2 ? new THREE.Vector2(0.58, 0.58) : undefined,
+        roughnessMap: rMap || undefined,
+        roughness: df.rough,
+        metalness: 0.0,
+        envMapIntensity: 1.35,
+      });
+      fm.userData.__masterArtDone = true;
+      const slab = new THREE.Mesh(new THREE.PlaneGeometry(df.w, df.d), fm);
+      slab.name = df.name;
+      slab.rotation.x = -Math.PI / 2;
+      slab.position.set(df.x, 0.014, df.z);
+      slab.receiveShadow = true;
+      slab.userData.__masterArtScanned = true;
+      scene.add(slab);
+    }
+  }
+
+  // Run initial sweep + lightweight 6s catch for streamed chunks (zero shader-recompile loop!)
   runArtAndScaleSweep();
   let accum = 0;
   function step(dt) {
     if (dt <= 0) return;
     accum += dt;
-    if (accum >= 2.5) {
+    if (accum >= 6.0) {
       accum = 0;
       runArtAndScaleSweep();
     }
