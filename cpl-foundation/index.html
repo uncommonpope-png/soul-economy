@@ -4051,6 +4051,7 @@ import('./modules/phone-market-dec31.js').then(m=>{const go=()=>{if(window.__pin
 import('./modules/multiplayer-client-dec31.js').then(m=>{window.__multiplayer=m.installMultiplayerClient({THREE,scene,camera,player});window.__integrator.wired.push('multiplayer-client-dec31')}).catch(e=>{window.__integrator.failed.push('multiplayer-client-dec31: '+e.message);console.warn('multiplayer-client',e)});
 import('./modules/phone-player-call-dec31.js').then(()=>{window.__integrator.wired.push('phone-player-call-dec31')}).catch(e=>{window.__integrator.failed.push('phone-player-call-dec31: '+e.message);console.warn('phone-player-call',e)});
 import('./modules/warcraft-build-dec31.js').then(m=>{window.__warcraft=m.installWarcraftBuild({THREE,scene,camera,player});window.__integrator.wired.push('warcraft-build-dec31')}).catch(e=>{window.__integrator.failed.push('warcraft-build-dec31: '+e.message);console.warn('warcraft-build',e)});
+import('./modules/faction-currency-dec31.js').then(m=>{const go=()=>{if(window.__pinkPhone&&m.installFactionCurrency()){window.__integrator.wired.push('faction-currency-dec31')}else setTimeout(go,500)};go()}).catch(e=>{window.__integrator.failed.push('faction-currency-dec31: '+e.message);console.warn('faction-currency',e)});
 </script>
 <script>
 // POPE LIVE LINK (2026-12-30): position heartbeat + markers/notes POST to
