@@ -4046,6 +4046,7 @@ import('./modules/wallet-adapter-dec31.js').then(m=>{window.__walletAdapter=m.in
 import('./modules/hud-registry-dec31.js').then(m=>{window.__hudRegistry=m.installHudRegistry();window.__integrator.wired.push('hud-registry-dec31')}).catch(e=>{window.__integrator.failed.push('hud-registry-dec31: '+e.message);console.warn('hud-registry',e)});
 import('./modules/phone-shell-dec31.js').then(m=>{const go=()=>{if(m.installPhoneShell()){window.__integrator.wired.push('phone-shell-dec31')}else setTimeout(go,500)};go()}).catch(e=>{window.__integrator.failed.push('phone-shell-dec31: '+e.message);console.warn('phone-shell',e)});
 import('./modules/phone-contacts-dec31.js').then(m=>{const go=()=>{if(window.__pinkPhone&&m.installPhoneContacts()){window.__integrator.wired.push('phone-contacts-dec31')}else setTimeout(go,500)};go()}).catch(e=>{window.__integrator.failed.push('phone-contacts-dec31: '+e.message);console.warn('phone-contacts',e)});
+import('./modules/multiplayer-client-dec31.js').then(m=>{window.__multiplayer=m.installMultiplayerClient({THREE,scene,camera,player});window.__integrator.wired.push('multiplayer-client-dec31')}).catch(e=>{window.__integrator.failed.push('multiplayer-client-dec31: '+e.message);console.warn('multiplayer-client',e)});
 </script>
 <script>
 // POPE LIVE LINK (2026-12-30): position heartbeat + markers/notes POST to
