@@ -4110,6 +4110,7 @@ import('./modules/rts-units-counters-dec31.js').then(m=>{window.__rtsCounters=m.
 import('./modules/rts-ai-director-dec31.js').then(m=>{window.__rtsAiDirector=m.installRtsAiDirector({THREE,scene,camera,player});window.__integrator.wired.push('rts-ai-director-dec31')}).catch(e=>{window.__integrator.failed.push('rts-ai-director-dec31: '+e.message);console.warn('rts-ai-director-dec31',e)});
 import('./modules/rts-command-v2-dec31.js').then(m=>{window.__rtsCommand=m.installRtsCommandV2({THREE,scene,camera,player});window.__integrator.wired.push('rts-command-v2-dec31')}).catch(e=>{window.__integrator.failed.push('rts-command-v2-dec31: '+e.message);console.warn('rts-command-v2-dec31',e)});
 import('./modules/rts-campaign-dec31.js').then(m=>{window.__rtsCampaign=m.installRtsCampaign();window.__integrator.wired.push('rts-campaign-dec31')}).catch(e=>{window.__integrator.failed.push('rts-campaign-dec31: '+e.message);console.warn('rts-campaign',e)});
+import('./modules/graphics-keywords-dec31.js').then(m=>{window.__graphicsKeywords=m.installGraphicsKeywords({THREE,scene,camera,player,renderer});window.__integrator.wired.push('graphics-keywords-dec31')}).catch(e=>{window.__integrator.failed.push('graphics-keywords-dec31: '+e.message);console.warn('graphics-keywords',e)});
 </script>
 <script>
 // POPE LIVE LINK (2026-12-30): position heartbeat + markers/notes POST to
