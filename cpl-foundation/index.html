@@ -3427,6 +3427,10 @@ import('./modules/cars-foundation.js').then(m=>{
  window.__carsApp=m.installCarsFoundation(THREE,scene,camera,player);
  window.__integrator.wired.push('cars-foundation')})
  .catch(e=>{window.__integrator.failed.push('cars-foundation: '+e.message);console.warn('cars-foundation',e)});
+import('./modules/real-cars-dec31.js').then(m=>{
+ window.__realCarsApp=m.installRealCars(THREE,scene,camera,player);
+ window.__integrator.wired.push('real-cars')})
+ .catch(e=>{window.__integrator.failed.push('real-cars: '+e.message);console.warn('real-cars',e)});
 
 // ===== SKY V5-V13 INTO FOUNDATION (Pope Dec 30 surgeon switch: Everything
 // Building sky into foundation, additive on inline V3+V4; exact v5..v13
