@@ -45,6 +45,8 @@ import { createRTSCommandCore } from './rts-command-core.js';
 import { createRTSEconomyFog } from './rts-economy-fog.js';
 import { createLivingWorkersRTS } from './living-workers-rts.js';
 import { createCivRetargetIK } from './civ-retarget-ik.js';
+import { createBeastsBossesLazy } from './beasts-bosses-lazy.js';
+import { createBibleChecklistGate } from './bible-checklist-gate.js';
 import * as combatFeel from './combat-feel.js';
 import * as physicsWeight from './physics-weight.js';
 import { createStreetPropsManager } from './street-props.js';
@@ -74,6 +76,7 @@ function configureTex(THREE, canvas, isSRGB, repeatX, repeatY, maxAniso) {
   tex.repeat.set(repeatX, repeatY);
   tex.anisotropy = maxAniso;
   if (isSRGB && THREE.SRGBColorSpace) tex.colorSpace = THREE.SRGBColorSpace;
+  else if (!isSRGB && THREE.NoColorSpace) tex.colorSpace = THREE.NoColorSpace;
   tex.needsUpdate = true;
   return tex;
 }
@@ -758,6 +761,10 @@ export function installAAAGraphics({ THREE, scene, renderer, sun, hemi, composer
   window.__livingWorkersRTS = livingWorkers;
   const civRetargetIK = createCivRetargetIK({ THREE });
   window.__civRetargetIK = civRetargetIK;
+  const beastsBosses = createBeastsBossesLazy({ THREE, scene });
+  window.__beastsBosses = beastsBosses;
+  const bibleGate = createBibleChecklistGate();
+  window.__bibleGate = bibleGate;
 
   let _lastPX = player.position.x, _lastPZ = player.position.z;
   let scanTimer = 0;
