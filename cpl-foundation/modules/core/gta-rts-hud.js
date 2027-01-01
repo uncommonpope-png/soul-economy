@@ -232,6 +232,13 @@ export function createGTARTSHud(ctx = {}) {
       g.beginPath(); g.arc(toX(state.rallyPoint.x), toY(state.rallyPoint.z), 6, 0, Math.PI * 2); g.stroke();
     }
 
+    // Attack ping red flash (from window.__rtsCommand)
+    const rtsPing = window.__rtsCommand && window.__rtsCommand.state && window.__rtsCommand.state.attackPing;
+    if (rtsPing && Math.sin(performance.now() / 120) > 0) {
+      g.strokeStyle = '#ff2a55'; g.lineWidth = 2;
+      g.beginPath(); g.arc(toX(rtsPing.x), toY(rtsPing.z), 8, 0, Math.PI * 2); g.stroke();
+    }
+
     // Fighters / Allies / Police blips
     const pg = window.__playable;
     if (pg && pg.state && Array.isArray(pg.state.fighters)) {
@@ -240,10 +247,11 @@ export function createGTARTSHud(ctx = {}) {
         if (!f.alive || f.kind === 'civ') continue;
         const fx = toX(f.x), fy = toY(f.z);
         if (fx < 0 || fx > W || fy < 0 || fy > H) continue;
-        if (f.kind === 'ally') g.fillStyle = '#4dff9b';
+        if (f._rtsSelected) g.fillStyle = '#ffffff'; // selected units shine crisp white!
+        else if (f.kind === 'ally') g.fillStyle = '#4dff9b';
         else if (f.faction && f.faction.id === 'police') g.fillStyle = flash ? '#ff3355' : '#3388ff';
         else g.fillStyle = '#ff5566';
-        g.beginPath(); g.arc(fx, fy, 2.6, 0, Math.PI * 2); g.fill();
+        g.beginPath(); g.arc(fx, fy, f._rtsSelected ? 3.4 : 2.6, 0, Math.PI * 2); g.fill();
       }
     }
 
