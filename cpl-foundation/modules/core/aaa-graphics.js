@@ -42,6 +42,7 @@ import { createTrashTalk } from './trash-talk.js';
 import { createFPSViewmodel } from './fps-viewmodel.js';
 import { createGTARTSHud } from './gta-rts-hud.js';
 import { createRTSCommandCore } from './rts-command-core.js';
+import { createRTSEconomyFog } from './rts-economy-fog.js';
 
 const PREF_KEY = 'cpl-aaa-gfx-v1';
 
@@ -739,6 +740,8 @@ export function installAAAGraphics({ THREE, scene, renderer, sun, hemi, composer
   window.__gtaRtsHud = gtaRtsHud;
   const rtsCommand = createRTSCommandCore({ THREE, camera, player });
   window.__rtsCommand = rtsCommand;
+  const rtsEconomy = createRTSEconomyFog({ THREE, scene, player, camera });
+  window.__rtsEconomy = rtsEconomy;
 
   let _lastPX = player.position.x, _lastPZ = player.position.z;
   let scanTimer = 0;
@@ -767,6 +770,7 @@ export function installAAAGraphics({ THREE, scene, renderer, sun, hemi, composer
     fpsView.step(dt, { speed: pspd, aiming: !!window.__aiming, gunId: pgState.gun });
     gtaRtsHud.step(dt);
     rtsCommand.step(dt);
+    rtsEconomy.step(dt);
     const pspd = Math.hypot(player.position.x - _lastPX, player.position.z - _lastPZ) / Math.max(dt, 0.001);
     _lastPX = player.position.x; _lastPZ = player.position.z;
     citySound.step(dt, player.position, pspd, 1.0);

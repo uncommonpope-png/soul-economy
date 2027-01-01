@@ -239,12 +239,14 @@ export function createGTARTSHud(ctx = {}) {
       g.beginPath(); g.arc(toX(rtsPing.x), toY(rtsPing.z), 8, 0, Math.PI * 2); g.stroke();
     }
 
-    // Fighters / Allies / Police blips
+    // Fighters / Allies / Police blips (Fog-of-War respected!)
     const pg = window.__playable;
+    const fogApi = window.__rtsEconomy;
     if (pg && pg.state && Array.isArray(pg.state.fighters)) {
       const flash = Math.sin(performance.now() / 140) > 0;
       for (const f of pg.state.fighters) {
         if (!f.alive || f.kind === 'civ') continue;
+        if (f.kind !== 'ally' && fogApi && fogApi.fogAt && fogApi.fogAt(f.x, f.z) < 2) continue;
         const fx = toX(f.x), fy = toY(f.z);
         if (fx < 0 || fx > W || fy < 0 || fy > H) continue;
         if (f._rtsSelected) g.fillStyle = '#ffffff'; // selected units shine crisp white!
@@ -252,6 +254,22 @@ export function createGTARTSHud(ctx = {}) {
         else if (f.faction && f.faction.id === 'police') g.fillStyle = flash ? '#ff3355' : '#3388ff';
         else g.fillStyle = '#ff5566';
         g.beginPath(); g.arc(fx, fy, f._rtsSelected ? 3.4 : 2.6, 0, Math.PI * 2); g.fill();
+      }
+    }
+
+    // 3-State Fog of War shroud overlay (0=dark unexplored, 1=dim explored, 2=clear live)
+    if (fogApi && fogApi.fog) {
+      const cellW = (200 / 20) * scale;
+      for (let gz = 0; gz < 20; gz++) {
+        for (let gx = 0; gx < 20; gx++) {
+          const st = fogApi.fog[gz * 20 + gx];
+          if (st === 2) continue;
+          const sx = toX(-100 + gx * 10);
+          const sy = toY(-100 + gz * 10);
+          if (sx + cellW < 0 || sx > W || sy + cellW < 0 || sy > H) continue;
+          g.fillStyle = st === 0 ? 'rgba(6,8,12,0.82)' : 'rgba(10,14,20,0.42)';
+          g.fillRect(sx, sy, cellW + 0.5, cellW + 0.5);
+        }
       }
     }
 
