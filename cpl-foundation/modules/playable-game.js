@@ -33,6 +33,8 @@
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 import { DropPool } from './plushie-drop-pool-dec31.js';
 import { mergeGun, gunMergeStats } from './gun-merge-dec31.js'; window.__gunMerge=gunMergeStats;
+import { buildRealGunMesh } from './core/real-guns-mesh.js';
+import { applyGunFinish } from './core/world-craft.js';
 
 const NAMES=['Mendie','Honey Blossom','Blackbunny','Drippy','Spike Pink Poison','Jester','Listen','Tag'];
 let savedK={};
@@ -362,7 +364,7 @@ export function installPlayableGame(ctx){
     return g;
   }
   // attach a made gun to a hand bone: barrel +X in file -> body forward +Z
-  function attachGunToHand(hand,gunId,factionColor){
+  function attachGunToHand(hand,gunId,factionColor,gunFinish){
     if(!hand) return null;
     const old=hand.children.find(c=>c.userData&&c.userData.heldGun);
     if(old){ hand.remove(old); disposeObj(old); }
@@ -375,7 +377,12 @@ export function installPlayableGame(ctx){
     if(gunTemplates[gunId]){ gunObj=gunTemplates[gunId].clone(true); real=true;
       gunObj.rotation.y=-Math.PI/2; // +X barrel (Muzzle at +X in file) -> +Z forward
       gunObj.position.set(0,-.02,-.02);
-    } else { gunObj=proceduralGun(factionColor||0xff2e88); }
+      if(gunFinish) applyGunFinish(THREE,gunObj,gunFinish);
+    } else {
+      // Restored real multi-part proportioned firearms (never plastic box fallback)
+      gunObj=buildRealGunMesh(THREE,gunId,factionColor||0x22252a);
+      real=true;
+    }
     wrap.add(gunObj);
     hand.add(wrap);
     if(real){ // seat the file's own GripSocket/GripPoint exactly in the palm
@@ -473,13 +480,22 @@ export function installPlayableGame(ctx){
     try{ dispatchEvent(new CustomEvent('cpl:ammo-added',{detail:getState()})); }catch(e){}
     return {ok:true,gun:g.id,mag:a.mag,reserve:a.reserve};
   }
+  let _reloadTimer=null;
   function startReload(){
     const g=currentGun(), a=ammoOf(g);
-    if(performance.now()<state.reloadingUntil) return false;
-    if(a.mag>=g.mag||a.reserve<=0) return false;
-    state.reloadingUntil=performance.now()+g.reloadMs;
+    const tNow=performance.now();
+    // Self-heal if reloadingUntil ever drifted or stuck in the past/future
+    if(state.reloadingUntil&&tNow<state.reloadingUntil&&state.reloadingUntil-tNow<5000) return false;
+    if(a.mag>=g.mag) return false;
+    // Never soft-lock player at 0 reserve forever: issue emergency spare mag on R press
+    if(a.reserve<=0) a.reserve=g.mag;
+    const ms=Math.max(400,g.reloadMs||1000);
+    state.reloadingUntil=tNow+ms;
+    clearTimeout(_reloadTimer);
+    _reloadTimer=setTimeout(()=>finishReloadIfDue(performance.now()+5),ms+25);
     mechSound('reload',.95); updateFireLabel();
     try{
+      if(window.__fpsView&&window.__fpsView.active) window.__fpsView.triggerReload();
       if(window.__trashTalk){
         const nearby=state.fighters.find(o=>o.alive&&o.kind!=='civ'&&o.kind!=='ally'&&Math.hypot(o.x-player.position.x,o.z-player.position.z)<32);
         if(nearby) window.__trashTalk.say(nearby,'reload-rush');
@@ -488,9 +504,12 @@ export function installPlayableGame(ctx){
     return true;
   }
   function finishReloadIfDue(now){
-    if(!state.reloadingUntil||now<state.reloadingUntil) return;
+    const tNow=Math.max(now||0,performance.now());
+    if(!state.reloadingUntil||tNow<state.reloadingUntil) return;
+    clearTimeout(_reloadTimer); _reloadTimer=null;
     state.reloadingUntil=0;
     const g=currentGun(), a=ammoOf(g);
+    if(a.reserve<=0) a.reserve=g.mag;
     const take=Math.min(g.mag-a.mag,a.reserve);
     a.mag+=take; a.reserve-=take; saveProg(); updateFireLabel();
     showToast('🔄 '+g.name+' reloaded · '+a.mag+'/'+a.reserve,1100);
