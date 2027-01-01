@@ -97,12 +97,12 @@ export function installWarcraftBuild(opts={}){
   notify('👑 '+n.name+'! New units/buildings unlocked.');refresh();return{ok:true};}
  // rival Receipts base at war block (0,-60): builds on its own clock
  const rivalMeshes=[];
- function rivalBuild(){const types=['house','barracks','workshop','tower'];
+ function rivalBuild(){const cost=5+S.rival.buildings*2;if((S.rival.plush||0)<cost)return false;S.rival.plush-=cost;const types=['house','barracks','workshop','tower'];
   const type=S.rival.buildings===1?'townhall':types[Math.min(types.length-1,S.rival.buildings-2)]||'house';
   const i=S.rival.buildings,b={type,x:-14+(i%4)*10,z:-60-Math.floor(i/4)*11,done:true,rival:true};
   buildingMesh(b);rivalMeshes.push(b);S.rival.buildings++;
   if(S.rival.buildings===3)S.rival.age=2; if(S.rival.buildings>=6)S.rival.age=3;
-  notify('🧾 Receipts built '+BUILDINGS[type].name+' at the war block. Rival strength '+rivalStrength()+'.');save();}
+  notify('🧾 Receipts built '+BUILDINGS[type].name+' at the war block — paid '+cost+'🧸 from rival deliveries. Rival strength '+rivalStrength()+'.');save();return true;}
  function rivalStrength(){return S.rival.buildings*10+S.rival.units*5+S.rival.age*15;}
  let rivalTimer=45;
  // restore
@@ -144,7 +144,10 @@ export function installWarcraftBuild(opts={}){
   btn('📞 Call co-op crew','Texts your crew / multiplayer room to pull up','call',false)+
   btn('🧾 Taunt the Receipts','Rival hears it. They build faster angry.','taunt',false)+
   '</div>';}
- const api={place,placeAt,buildings:BUILDINGS,units:UNITS,cash,train,advanceAge,state:()=>JSON.parse(JSON.stringify(S)),supply:()=>[supplyUsed(),supplyCap()],
+ const api={place,placeAt,buildings:BUILDINGS,units:UNITS,cash,train,advanceAge,
+  addPlush:(n=2,rival=false)=>{n=Math.max(0,Math.round(n));if(rival){S.rival.plush=(S.rival.plush||0)+n;}else{S.plush+=n;}save();refresh();return rival?S.rival.plush:S.plush;},
+  spendPlush:(n=0)=>{if(S.plush<n)return false;S.plush-=n;save();refresh();return true;},
+  harvestRate:()=>S.buildings.some(b=>b.type==='workshop'&&b.done)?2:1,state:()=>JSON.parse(JSON.stringify(S)),supply:()=>[supplyUsed(),supplyCap()],
   rivalStrength,_ui:(a)=>{let r;if(a.startsWith('place:'))r=place(a.slice(6));
    else if(a.startsWith('train:'))r=train(a.slice(6));else if(a==='age')r=advanceAge();
    else if(a==='call'){notify('📞 Crew called — pull up to Pink Cloud. Build together, fight together.');
@@ -180,7 +183,7 @@ export function installWarcraftBuild(opts={}){
   nodes.forEach((n,i)=>{const s=1+Math.sin(performance.now()/700+i)*.06;n.puff.scale.set(s,s,s);});
   // rival clock
   rivalTimer-=dt;if(rivalTimer<=0){rivalTimer=75;
-   if(S.rival.buildings<8)rivalBuild();else{S.rival.units+=2;notify('🧾 Receipts recruited 2 more. Strength '+rivalStrength()+'.');save();}
+   if(S.rival.buildings<8){if(!rivalBuild())notify('🧾 Receipts are short on plushies — their workers must deliver before they build.');}else{S.rival.units+=2;notify('🧾 Receipts recruited 2 more. Strength '+rivalStrength()+'.');save();}
    refresh();}
   if(acc>2){acc=0;refresh();}}
  if(window.__cplEngine&&window.__cplEngine.loop)window.__cplEngine.loop.register('warcraft-build',tick);

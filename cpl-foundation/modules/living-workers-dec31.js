@@ -35,10 +35,21 @@ export function installLivingWorkers({THREE,scene,player}={}){
     {id:'crowd_spectator_man_white_tshirt_beard',role:'market',stall:32},
     {id:'team_boss_rosa',role:'vendor',stall:-8},
     {id:'mentor_zelia',role:'vendor',stall:20},
+    {id:'rival_driver_breno',role:'rival-harvest',node:4},
+    {id:'rival_team_owner_augusto',role:'rival-harvest',node:5},
+    {id:'crowd_spectator_man_gray_jacket',role:'rival-build'},
+    {id:'crowd_spectator_old_man_straw_hat',role:'rival-market',stall:-14},
   ];
+  const RIVAL_HOME={x:0,z:-60};
+  const SOURCE={pack:'kayquer/low-poly-characters-rigged-animated',license:'CC0-1.0',sketchfab:false,
+    joints:19,clips:['andar','correr','empurrar','apontar','acenar','parado'],hands:['Mao_D','Mao_E']};
   const assetBase=new URL('../assets/',import.meta.url).href;
   const group=new THREE.Group();group.name='living-workers';scene.add(group);
-  const workers=[];let loaded=0,failed=0,delivered=0,builtCycles=0;
+  const workers=[];let loaded=0,failed=0,delivered=0,rivalDelivered=0,builtCycles=0,framePaid=false;
+  const economy={plushCredited:0,rivalPlushCredited:0,cashEarned:0,cashSpent:0,plushSpent:0,marketSales:0,prosperity:{pink:0,market:0,'war-row':0}};
+  function prosperity(id,amt){try{const E=window.__cplEmpire&&window.__cplEmpire.core;const d=E&&E.districts&&E.districts.get(id);if(d){d.prosperity=Math.max(0,Math.min(100,d.prosperity+amt));economy.prosperity[id]=+(economy.prosperity[id]+amt).toFixed(3);}}catch(e){}}
+  function earn(n){try{const w=window.__cplWallet;if(w&&w.add){w.add(n);economy.cashEarned+=n;}}catch(e){}}
+  function payFrame(){if(framePaid)return true;const wc=window.__warcraft,w=window.__cplWallet;if(!wc||!w||w.get()<30||!wc.spendPlush||!wc.spendPlush(5))return false;w.spend?w.spend(30):w.add(-30);economy.cashSpent+=30;economy.plushSpent+=5;framePaid=true;if(window.__pinkNotify)window.__pinkNotify('🔨 Crew frame paid: $30 + 5🧸 from Soul Home stock.','build','Crew');return true;}
   const box=new THREE.Box3(),size=new THREE.Vector3();
   const mat=(c,e=.3)=>new THREE.MeshStandardMaterial({color:c,roughness:.6,metalness:.15,emissive:c,emissiveIntensity:e});
 
@@ -120,7 +131,8 @@ export function installLivingWorkers({THREE,scene,player}={}){
       const m=await import('three/addons/loaders/GLTFLoader.js');
       const gltf=await new m.GLTFLoader().loadAsync(assetBase+'rigs/'+spec.id+'.glb');
       const root=gltf.scene;root.name='living-worker-'+spec.id;
-      const start=spec.role==='harvest'?[HOME.x+(i-2)*2,HOME.z+3]
+      const start=spec.role.startsWith('rival')?[RIVAL_HOME.x+(i%3-1)*3,RIVAL_HOME.z+4]
+        :spec.role==='harvest'?[HOME.x+(i-2)*2,HOME.z+3]
         :spec.role==='market'||spec.role==='vendor'?[spec.stall,41]
         :[site.x-5+i,site.z+5];
       root.position.set(start[0],0,start[1]);
@@ -137,7 +149,8 @@ export function installLivingWorkers({THREE,scene,player}={}){
       if(handR){handR.add(axe);handR.add(hammer);}
       if(handL){handL.add(bundle);handL.add(crate);bundle.position.set(.1,0,0);crate.position.set(.1,0,0);}
       const tag=spec.role==='harvest'?'🧸 HARVEST':spec.role==='build'?'🔨 BUILDER'
-        :spec.role==='planks'?'🪵 PLANKS':spec.role==='market'?'📦 MARKET':'🛍️ VENDOR';
+        :spec.role==='planks'?'🪵 PLANKS':spec.role==='market'?'📦 MARKET':spec.role==='vendor'?'🛍️ VENDOR'
+        :spec.role==='rival-harvest'?'🧾 RECEIPTS HARVEST':spec.role==='rival-build'?'🧾 RECEIPTS BUILDER':'🧾 RECEIPTS MARKET';
       root.add(label(tag,spec.role==='harvest'?'#ffb3e6':'#ffd23f'));
       const w={...spec,root,mixer,clips,current:'',state:'init',t:Math.random()*2,
         x:start[0],z:start[1],tx:start[0],tz:start[1],speed:2.6+(i%4)*.35,
@@ -172,7 +185,7 @@ export function installLivingWorkers({THREE,scene,player}={}){
     for(const w of workers){
       w.mixer.update(dt);
       // --- task state machines (visible jobs, not sine strolls) ---
-      if(w.role==='harvest'){
+      if(w.role==='harvest'||w.role==='rival-harvest'){
         const node=NODES[w.node%NODES.length];
         if(w.state==='init'||w.state==='toNode'){w.state='toNode';goTo(w,node[0]+1.8,node[1]+1.2);
           if(arrived(w)){w.state='chop';w.t=3;}}
@@ -180,21 +193,27 @@ export function installLivingWorkers({THREE,scene,player}={}){
           w.axe.rotation.z=Math.sin(time*7+w.phase)*1.15-.4; // procedural swing, honest
           w.root.rotation.y=Math.atan2(node[0]-w.x,node[1]-w.z);
           w.t-=dt;if(w.t<=0){w.state='return';w.axe.visible=false;w.bundle.visible=true;}}
-        else if(w.state==='return'){goTo(w,HOME.x+(w.node%3-1)*2.4,HOME.z+2.5);
+        else if(w.state==='return'){const h=w.role==='rival-harvest'?RIVAL_HOME:HOME;goTo(w,h.x+(w.node%3-1)*2.4,h.z+2.5);
           if(arrived(w,2)){w.state='drop';w.t=.8;play(w,'idle');}}
         else if(w.state==='drop'){w.t-=dt;
-          if(w.t<=0){w.bundle.visible=false;w.deliveries++;delivered++;
+          if(w.t<=0){w.bundle.visible=false;w.deliveries++;
+            const rival=w.role==='rival-harvest',wc=window.__warcraft;
+            const amt=rival?2:2*((wc&&wc.harvestRate&&wc.harvestRate())||1);
+            if(wc&&wc.addPlush)wc.addPlush(amt,rival);
+            if(rival){rivalDelivered++;economy.rivalPlushCredited+=amt;prosperity('war-row',.05);}
+            else{delivered++;economy.plushCredited+=amt;prosperity('pink',.04);
+              if(delivered%6===0){earn(12);prosperity('market',.12);}}
             w.node=(w.node+3)%NODES.length;w.state='toNode';
-            if(delivered%6===0&&window.__pinkNotify)
-              window.__pinkNotify('🧸 Crew delivered plushies to Soul Home ('+delivered+' bundles).','build','Crew');}}
-      }else if(w.role==='build'){
-        const side=w.id.includes('woman')?1:-1;
-        if(w.state!=='hammer'){w.state='toSite';goTo(w,bt.x+side*4.4,bt.z+2.2);
+            if(!rival&&delivered%6===0&&window.__pinkNotify)
+              window.__pinkNotify('🧸 Crew delivered '+delivered+' bundles: +'+economy.plushCredited+'🧸 stock, workshop sale +$12, Pink prosperity up.','build','Crew');}}
+      }else if(w.role==='build'||w.role==='rival-build'){
+        const side=w.id.includes('woman')?1:-1;const myBt=w.role==='rival-build'?{x:RIVAL_HOME.x+8,z:RIVAL_HOME.z,real:true}:bt;
+        if(w.state!=='hammer'){w.state='toSite';goTo(w,myBt.x+side*4.4,myBt.z+2.2);
           if(arrived(w))w.state='hammer';}
-        else{play(w,'push');w.hammer.visible=true;hammering++;
+        else{play(w,'push');w.hammer.visible=true;if(w.role==='build')hammering++;
           w.hammer.rotation.z=Math.sin(time*8+w.phase)*1.25-.5;
-          w.root.rotation.y=Math.atan2(bt.x-w.x,bt.z-w.z);
-          if(Math.hypot(bt.x-w.x,bt.z-w.z)>7)w.state='toSite';}
+          w.root.rotation.y=Math.atan2(myBt.x-w.x,myBt.z-w.z);
+          if(Math.hypot(myBt.x-w.x,myBt.z-w.z)>7)w.state='toSite';}
       }else if(w.role==='planks'){
         if(w.state==='init'||w.state==='toHome'){w.state='toHome';goTo(w,HOME.x-3,HOME.z+3);
           if(arrived(w)){w.state='load';w.t=1;play(w,'push');}}
@@ -202,14 +221,14 @@ export function installLivingWorkers({THREE,scene,player}={}){
         else if(w.state==='toSite'){goTo(w,bt.x-4.6,bt.z-2);
           if(arrived(w)){w.state='unload';w.t=1;play(w,'push');}}
         else if(w.state==='unload'){w.t-=dt;if(w.t<=0){w.crate.visible=false;w.state='toHome';}}
-      }else if(w.role==='market'){
+      }else if(w.role==='market'||w.role==='rival-market'){
         const a=w.stall,b=w.stall>0?w.stall-26:w.stall+26;
         if(w.state==='init'||w.state==='toA'){w.state='toA';goTo(w,a,41.5);
           if(arrived(w)){w.state='load';w.t=1.2;play(w,'push');}}
         else if(w.state==='load'){w.t-=dt;if(w.t<=0){w.crate.visible=true;w.state='toB';}}
         else if(w.state==='toB'){goTo(w,b,41.5);
           if(arrived(w)){w.state='unload';w.t=1.2;play(w,'push');}}
-        else if(w.state==='unload'){w.t-=dt;if(w.t<=0){w.crate.visible=false;w.state='toA';}}
+        else if(w.state==='unload'){w.t-=dt;if(w.t<=0){w.crate.visible=false;w.state='toA';if(w.role==='market'){earn(6);economy.marketSales++;prosperity('market',.06);}else prosperity('war-row',.04);}}
       }else if(w.role==='vendor'){
         w.root.position.set(w.stall,0,39.6);
         w.root.rotation.y=Math.PI; // face Market Row shoppers
@@ -230,9 +249,9 @@ export function installLivingWorkers({THREE,scene,player}={}){
       w.root.position.set(w.x,0,w.z);
     }
     // scaffold rises only while builders actually hammer it
-    if(hammering&&!bt.real){
+    if(hammering&&!bt.real&&payFrame()){
       site.progress+=dt*hammering/55;
-      if(site.progress>=1){site.progress=0;builtCycles++;
+      if(site.progress>=1){site.progress=0;builtCycles++;framePaid=false;prosperity('pink',1.5);prosperity('market',.5);
         if(window.__pinkNotify)window.__pinkNotify('🏠 Crew finished a frame — starting the next one. Place a real building with B and they will hammer that instead.','build','Crew');}
       drawScaffold();
     }
@@ -244,7 +263,7 @@ export function installLivingWorkers({THREE,scene,player}={}){
     (function loop(now){requestAnimationFrame(loop);
       const dt=Math.min(.05,(now-last)/1000);last=now;try{step(dt);}catch(e){}})(performance.now());}
   start();
-  const api={crew:CREW,audit:()=>({roster:CREW.length,loaded,failed,delivered,builtCycles,
+  const api={crew:CREW,source:SOURCE,economy:()=>JSON.parse(JSON.stringify(economy)),audit:()=>({roster:CREW.length,loaded,failed,delivered,rivalDelivered,builtCycles,economy,source:SOURCE,
     scaffold:+site.progress.toFixed(2),
     workers:workers.map(w=>({id:w.id,role:w.role,state:w.state,clip:w.current,
       h:w.root.userData.__rigNormalized,deliveries:w.deliveries,
