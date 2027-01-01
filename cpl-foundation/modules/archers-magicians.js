@@ -35,8 +35,13 @@ export function installArchersMagicians(THREE, GLTFLoader, scene, opts={}){
   for(const h of HEROES){
     loader.load(h.glb, gltf=>{
       const obj=gltf.scene; obj.name='hero-'+h.id;
-      obj.position.set(h.x+h.dx, h.y+1.2, h.z+h.dz);
-      obj.scale.setScalar(opts.scale||2.2);
+      obj.position.set(h.x+h.dx, h.y, h.z+h.dz);
+      // NPC scale law (Pope Dec 31): measured normalize, never blind scale.
+      // KayKit natives are 2.31-3.03m; old 2.2x made 5-6.7m giants.
+      // Heroes/bosses slightly bigger than player 1.8m: 1.95m.
+      { const _b=new THREE.Box3().setFromObject(obj),_h=_b.max.y-_b.min.y;
+        if(_h>0)obj.scale.multiplyScalar((opts.height||1.95)/_h);
+        const _b2=new THREE.Box3().setFromObject(obj); obj.position.y-=_b2.min.y-h.y; }
       obj.traverse(o=>{ if(o.isMesh){o.castShadow=true;} });
       group.add(obj);
       // name sign
@@ -51,7 +56,7 @@ export function installArchersMagicians(THREE, GLTFLoader, scene, opts={}){
         g.fillText(h.voidCity,384,128);
         const spr=new THREE.Sprite(new THREE.SpriteMaterial({
           map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}));
-        spr.scale.set(16,3.3,1); spr.position.set(h.x+h.dx,h.y+8.5,h.z+h.dz);
+        spr.scale.set(4.4,.92,1); spr.position.set(h.x+h.dx,h.y+2.7,h.z+h.dz);
         group.add(spr);
       }catch(e){}
       // animate: cycle the verified clips in order

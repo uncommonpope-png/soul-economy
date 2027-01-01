@@ -86,7 +86,9 @@ export function installMultiplayerClient(opts={}){
    if(window.__cplLoadGLB){try{
      const r=window.__cplLoadGLB('rosa');
      if(r&&r.then)r.then(m=>{const o=m&&(m.scene||m);if(o&&ghosts.get(p.id)===gh){
-       o.scale.setScalar(.95);grp.add(o);body.visible=head.visible=false;}}).catch(()=>{});
+       grp.add(o);try{const _b=new THREE.Box3().setFromObject(o),_h=_b.max.y-_b.min.y;
+       if(_h>0)o.scale.multiplyScalar(1.78/_h);
+       const _b2=new THREE.Box3().setFromObject(o);o.position.y-=_b2.min.y;}catch(e){}body.visible=head.visible=false;}}).catch(()=>{});
    }catch(e){}}
    return gh;
  }

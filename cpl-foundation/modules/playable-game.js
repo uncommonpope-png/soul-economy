@@ -1060,12 +1060,22 @@ export function installPlayableGame(ctx){
     state.fighters.push(f);
     return f;
   }
+  function visibleBox(body){ // Box3.setFromObject counts invisible meshes:
+    const box=new THREE.Box3(); // hidden medieval weapons inflated height
+    body.updateWorldMatrix(true,true);
+    (function walk(o){ if(o.visible===false)return;
+      if(o.isMesh&&o.geometry){ if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();
+        box.union(o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld)); }
+      (o.children||[]).forEach(walk); })(body);
+    return box;
+  }
   function scaleBodyTo(body,targetH){
-    const box=new THREE.Box3().setFromObject(body);
+    const box=visibleBox(body);
     const h=box.max.y-box.min.y;
-    if(h>0) body.scale.multiplyScalar(targetH/h);
-    const box2=new THREE.Box3().setFromObject(body);
-    body.position.y-=box2.min.y;
+    if(h>0&&isFinite(h)) body.scale.multiplyScalar(targetH/h);
+    body.updateWorldMatrix(true,true);
+    const box2=visibleBox(body);
+    if(isFinite(box2.min.y)) body.position.y-=box2.min.y;
   }
   function attachFighterGun(f){
     if(!f.group||f.kind==='civ') return;
@@ -1089,7 +1099,10 @@ export function installPlayableGame(ctx){
       // hide embedded medieval weapons so the made gun is what they hold
       body.traverse(o=>{ if(/^(1H_|2H_|.*_Shield|Spellbook|.*_Axe|.*_Sword|.*_Staff|.*_Wand)/.test(o.name)) o.visible=false; });
       g.add(body);
-      scaleBodyTo(body,f.rigId.startsWith('minion-')?1.25:1.78);
+      scaleBodyTo(body,f.rigId.startsWith('minion-')?1.25
+        :f.rigId.startsWith('heroes/')?1.92   // boss/hero: slightly bigger only
+        :RIGS_ELITE.includes(f.rigId)?1.82
+        :f.kind==='civ'?1.72:1.78); // player ~1.8m law
       mixer=new THREE.AnimationMixer(body);
       actions=makeActions(mixer,rig.animations);
       f.rigReal=true; f.bodyObj=body;
@@ -1099,6 +1112,7 @@ export function installPlayableGame(ctx){
         const body=SkeletonUtils.clone(src.m);
         body.position.set(0,0,0); body.rotation.set(0,0,0);
         g.add(body);
+        scaleBodyTo(body,1.78); // never trust inherited walker scale
         const clips=(src.clips&&src.clips.length)?src.clips:
           (src.mixer&&src.mixer._actions?src.mixer._actions.map(a=>a.getClip()):[]);
         mixer=new THREE.AnimationMixer(body);

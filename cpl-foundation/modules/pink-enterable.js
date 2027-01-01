@@ -831,7 +831,8 @@ window.__pinkHood={THEMES,ADDR,neighbors,applyHouse,animateNeighbors,decor,get c
   function(gltf){
    papa=gltf.scene;
    papa.name='PapaAGM';
-   papa.scale.setScalar(0.95);
+   { var _pb=new T.Box3().setFromObject(papa),_ph=_pb.max.y-_pb.min.y;
+     if(_ph>0)papa.scale.multiplyScalar(1.9/_ph); } // measured, boss slightly bigger
    papa.position.set(state.x,0,state.z);
    papa.traverse(function(o){if(o.isMesh){o.frustumCulled=false;}});
    out.add(papa);
