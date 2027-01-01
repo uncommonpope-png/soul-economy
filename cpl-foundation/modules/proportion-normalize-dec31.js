@@ -28,7 +28,7 @@ export function installProportionNormalize({THREE,scene}={}){
     while (cur && cur !== stopAt) {
       if (cur.visible === false) return false;
       if (PROP_EXCLUDE.test(cur.name || '')) return false;
-      if (cur.userData && (cur.userData.wearableSlot || cur.userData.ignoreScaleMeasure)) return false;
+      if (cur.userData && (cur.userData.wearableSlot || cur.userData.ignoreScaleMeasure || cur.userData.hpPlane || cur.userData.heldGun)) return false; // Jan1: hp-bar plane at 2.15m + held gun inflated measure -> fighters shrunk to ~1.42m, guns oversized
       cur = cur.parent;
     }
     return cur ? cur.visible !== false : true;
@@ -125,9 +125,9 @@ export function installProportionNormalize({THREE,scene}={}){
     scene.traverse(o=>{
       if(!o.isGroup||done.has(o))return; const n=nameOf(o); let band=null;
       if(o.userData?.billboard||/billboard/.test(n))band=[5.5,7.0];       // panel+frame+pole
-      else if(/market.?stall|stall\b|vendor.?cart/.test(n))band=[2.7,3.4];
-      else if(/^house\d|peoplehouses|corehouse/.test(n))band=[4.8,6.2]; // wall+roof
-      else if(/shop|storefront|market.?store/.test(n))band=[3.4,4.4];    // one shop story
+      else if(/market.?stall|stall\b|vendor.?cart/.test(n))band=[2.9,3.6];
+      else if(/^house\d|peoplehouses|corehouse/.test(n))band=[5.4,7.2]; // wall+roof, Pope Jan1 buildings bigger
+      else if(/shop|storefront|market.?store/.test(n))band=[4.2,7.5];    // shop story 3.6 + upper floor; was [3.4,4.4] shrinking buildings (Pope Jan1)
       if(!band)return; const m=measure(o); if(!m||m.h<0.1)return;
       if(m.h>band[1])rescaleToHeight(o,band[1]);
       else if(m.h<band[0]&&m.h>1)rescaleToHeight(o,band[0]);

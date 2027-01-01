@@ -39,7 +39,7 @@ import { applyGunFinish } from './core/world-craft.js';
 const NAMES=['Mendie','Honey Blossom','Blackbunny','Drippy','Spike Pink Poison','Jester','Listen','Tag'];
 let savedK={};
 try{ savedK=JSON.parse(localStorage.getItem('pope-constants')||'{}')||{}; }catch(e){ savedK={}; }
-const K=Object.assign({bloom:.22,exposure:.62,damage:34,enemyDmg:6,aggression:1,autoAim:14,fireMs:170,enemyHp:100,volume:.8,speed:1,streamR:95,activeCap:18},savedK);
+const K=Object.assign({bloom:.22,exposure:.62,damage:34,enemyDmg:6,aggression:1,autoAim:14,fireMs:170,enemyHp:100,volume:.8,speed:1,streamR:95,activeCap:26},savedK);
 const saveK=()=>{ try{localStorage.setItem('pope-constants',JSON.stringify(K));}catch(e){} };
 if(!window.__popeSpeed)window.__popeSpeed=K.speed; /* owner movement/index */
 
@@ -395,6 +395,12 @@ export function installPlayableGame(ctx){
         gunObj.position.sub(local); // socket now at hand origin, barrel +Z
       }
     }
+    // Jan1 gun proportion contract: world length by class, whatever body/hand scale.
+    // (inv-hand-scale alone restored full-size guns onto shrunken fighters = oversized guns)
+    try{ const _g=GUNS.find(x=>x.id===gunId); const _len={pistol:.24,smg:.55,shotgun:.95,rifle:.92,sniper:1.15,lmg:1.0,rpg:1.0}[_g&&_g.cls]||.6;
+      wrap.updateWorldMatrix(true,true); const _b=new THREE.Box3().setFromObject(gunObj); const _sz=new THREE.Vector3(); _b.getSize(_sz);
+      const _cur=Math.max(_sz.x,_sz.y,_sz.z); if(_cur>0.01&&isFinite(_cur)) wrap.scale.multiplyScalar(_len/_cur);
+    }catch(e){}
     wrap.userData.gunObj=gunObj; wrap.userData.real=real; wrap.userData.gunId=gunId;
     wrap.userData.handName=hand.name||'(mount)'; wrap.userData.socketName=socketName;
     wrap.userData.basePos=wrap.position.clone();
@@ -618,7 +624,7 @@ export function installPlayableGame(ctx){
   }
   const tracerPool=[];
   for(let i=0;i<36;i++){
-    const m=new THREE.Mesh(new THREE.CylinderGeometry(.016,.016,1,5,1,true),
+    const m=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,1,5,1,true),
       new THREE.MeshBasicMaterial({color:0xffdd55,transparent:true,opacity:0,
         blending:THREE.AdditiveBlending,depthWrite:false}));
     m.visible=false; root.add(m); tracerPool.push({m,until:0});
@@ -633,7 +639,7 @@ export function installPlayableGame(ctx){
     tr.m.scale.set(1,len,1);
     tr.m.quaternion.setFromUnitVectors(_tUp,_tDir.normalize());
     tr.m.material.color.setHex(color); tr.m.material.opacity=.95;
-    tr.m.visible=true; tr.until=performance.now()+80;
+    tr.m.visible=true; tr.until=performance.now()+170;
   }
   function fxTick(dt,now){
     for(const f of fx.flashes) if(f.g.visible&&now>f.until) f.g.visible=false;
@@ -1091,7 +1097,7 @@ export function installPlayableGame(ctx){
   function buildBody(f){
     if(f.group) return;
     const faction=f.faction;
-    const g=new THREE.Group(); g.position.set(f.x,f.y,f.z);
+    const g=new THREE.Group(); g.position.set(f.x,f.y,f.z); g.name=f.rigId||f.kind; g.userData.rigId=f.rigId; g.userData.kind=f.kind; // Jan1: proportion sweep reads class from root (minion/boss/civ), unnamed roots all became 1.78m
     let mixer=null,actions=null; f.fallback=false; f.rigReal=false;
     const rig=f.rigId&&rigTemplates[f.rigId];
     if(rig){
@@ -1138,6 +1144,7 @@ export function installPlayableGame(ctx){
       hpBar.position.set(0,2.15,.01); hpBar.userData.hpPlane=true; g.add(hpBar);
       f.hpBar=hpBar;
     }
+    g.traverse(o=>{ if(o.isMesh||o.isSkinnedMesh) o.frustumCulled=false; }); // Jan1: skinned bounds culling = invisible shooters
     g.visible=f.alive&&!f.riding;
     root.add(g);
     f.group=g; f.mixer=mixer; f.actions=actions; f.animState=''; f.currentAction=null;
@@ -1526,20 +1533,20 @@ export function installPlayableGame(ctx){
     // aim direction: explicit desktop point/target beats camera-forward
     let baseDir=camDir.clone(), best=opts.targetF&&opts.targetF.alive?opts.targetF:null;
     if(opts.point) baseDir=opts.point.clone().sub(muzzlePos).normalize(); // CROSSHAIR TRUTH: shot goes where pointed
-    else if(best) baseDir=new THREE.Vector3(best.x,best.y+1.25,best.z).sub(muzzlePos).normalize();
+    else if(best) baseDir=new THREE.Vector3(best.x,best.y+1.0,best.z).sub(muzzlePos).normalize();
     else if(opts.dir) baseDir=opts.dir.clone().normalize();
     else { // touch/keyboard: auto-aim assist, closest in cone, wall-checked
       let bestAng=K.autoAim*Math.PI/180;
       for(const f of state.fighters){
         if(!f.alive||f.riding||!f.active||!f.group||f.kind==='civ'||f.kind==='ally') continue;
         if(inSafePos(f.x,f.z)) continue;
-        const targetPt=new THREE.Vector3(f.x,f.y+1.25,f.z);
+        const targetPt=new THREE.Vector3(f.x,f.y+1.0,f.z);
         const to=targetPt.clone().sub(from), d=to.length(); if(d>95) continue;
         const ang=camDir.angleTo(to.normalize());
         if(ang<bestAng&&!lineBlockedByCollider(muzzlePos,targetPt)){
           bestAng=ang; best=f; }
       }
-      if(best) baseDir=new THREE.Vector3(best.x,best.y+1.25,best.z).sub(muzzlePos).normalize();
+      if(best) baseDir=new THREE.Vector3(best.x,best.y+1.0,best.z).sub(muzzlePos).normalize();
     }
     muzzleFlash(muzzlePos,baseDir,gun.cls); // flash+light+smoke+brass AT GUN TIP
     // recoil + bloom: aim climbs, crosshair opens, gun kicks in hand
@@ -1582,12 +1589,12 @@ export function installPlayableGame(ctx){
       for(const f of state.fighters){
         if(!f.alive||f.riding||!f.active||!f.group||f.kind==='civ') continue;
         if(inSafePos(f.x,f.z)) continue; // cannot shoot into the safe block
-        const center=new THREE.Vector3(f.x,f.y+1.15,f.z);
+        const center=new THREE.Vector3(f.x,f.y+0.95,f.z);
         const rel=center.clone().sub(muzzlePos);
         const proj=rel.dot(aimDir);
         if(proj<=0||proj>hitDist) continue;
         const perpSq=rel.lengthSq()-proj*proj;
-        const hitRadius=gun.pellets>1?0.95:0.75;
+        const hitRadius=gun.pellets>1?1.0:0.85;
         if(perpSq<=hitRadius*hitRadius){
           hitDist=proj; hitF=f;
           hitPt=muzzlePos.clone().addScaledVector(aimDir,proj);
@@ -1596,7 +1603,7 @@ export function installPlayableGame(ctx){
       tracer(muzzlePos,hitPt,0xffdd55); // tracer FROM THE MUZZLE TIP
       if(hitF){
         hits++;
-        const crit=hitPt.y>hitF.y+1.52; // headshot band
+        const crit=hitPt.y>hitF.y+1.45; // headshot band
         let dmg=dmgBase*(crit?1.8:1);
         dmg*=gun.cls==='shotgun'?Math.max(.22,1-hitDist/48)
           :hitDist<20?1:Math.max(.45,1-(hitDist-20)/150); // range falloff
