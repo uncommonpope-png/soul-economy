@@ -1463,9 +1463,10 @@ export function installPlayableGame(ctx){
     if(inSafePos(f.x,f.z)) return false; // SAFE: nobody takes damage inside Pink
     const wasAlive=f.alive;
     f.hp-=dmg;
+    if(byPlayer&&f.hp>0){ const kx=f.x-player.position.x,kz=f.z-player.position.z,kd=Math.hypot(kx,kz)||1; const kb=crit?.55:.28; f.x+=kx/kd*kb; f.z+=kz/kd*kb; if(f.group)f.group.position.set(f.x,f.y,f.z); f.staggerUntil=performance.now()+(crit?420:240); }
     if(f.hpBar) f.hpBar.scale.x=Math.max(0,f.hp/K.enemyHp);
     if(byPlayer){ f.provoked=10; f.cause='revenge';
-      hitmark.style.opacity=1; hitmark.style.color=f.hp<=0?'#ff3344':crit?'#ff8c1a':'#fff';
+      hitmark.style.left=(desktopMouse.inside?desktopMouse.x:innerWidth/2)+'px';hitmark.style.top=(desktopMouse.inside?desktopMouse.y:innerHeight/2)+'px';hitmark.style.opacity=1; hitmark.style.color=f.hp<=0?'#ff3344':crit?'#ff8c1a':'#fff';
       hitmark.style.fontSize=f.hp<=0?'40px':'30px';
       clearTimeout(hitmarkTimer); hitmarkTimer=setTimeout(()=>hitmark.style.opacity=0,130);
       mechSound('hit_marker',.75);
@@ -1488,7 +1489,7 @@ export function installPlayableGame(ctx){
     const gun=currentGun(), now=performance.now();
     const rateMs=Math.max(40,gun.rate*(K.fireMs/170));
     if(!opts.force&&now-lastShotAt<rateMs-9) return false;      // real fire rate
-    if(!gun.auto&&opts.heldRepeat) return false;              // semi: re-click
+    if(!gun.auto&&opts.heldRepeat&&now-lastShotAt<rateMs*1.35) return false; // semi: held trigger fires at disciplined rate, never dead
     if(now<state.reloadingUntil) return false;
     const a=ammoOf(gun);
     if(a.mag<=0){
@@ -1510,8 +1511,8 @@ export function installPlayableGame(ctx){
       from.clone().addScaledVector(camDir,1.2).add(new THREE.Vector3(0,-.3,0)));
     // aim direction: explicit desktop point/target beats camera-forward
     let baseDir=camDir.clone(), best=opts.targetF&&opts.targetF.alive?opts.targetF:null;
-    if(best) baseDir=new THREE.Vector3(best.x,best.y+1.25,best.z).sub(muzzlePos).normalize();
-    else if(opts.point) baseDir=opts.point.clone().sub(muzzlePos).normalize();
+    if(opts.point) baseDir=opts.point.clone().sub(muzzlePos).normalize(); // CROSSHAIR TRUTH: shot goes where pointed
+    else if(best) baseDir=new THREE.Vector3(best.x,best.y+1.25,best.z).sub(muzzlePos).normalize();
     else if(opts.dir) baseDir=opts.dir.clone().normalize();
     else { // touch/keyboard: auto-aim assist, closest in cone, wall-checked
       let bestAng=K.autoAim*Math.PI/180;
@@ -1536,7 +1537,7 @@ export function installPlayableGame(ctx){
     gunKick=Math.min(1,gunKick+.55*gun.kick);
     window.__recoil={pitch:recoilPitch,yaw:recoilYaw,bloom};
     const dmgBase=gun.dmg*(K.damage/34);
-    const spreadEff=gun.spread*(ads?.45:.8)*(1+bloom*5)+bloom*.016;
+    const spreadEff=gun.spread*(ads?.4:.75)*(1+bloom*2.2)+bloom*.007; // bloom capped: crosshair stays honest
     const right=new THREE.Vector3().crossVectors(baseDir,new THREE.Vector3(0,1,0)).normalize();
     const up=new THREE.Vector3().crossVectors(right,baseDir).normalize();
     if(gun.boom){
@@ -1935,7 +1936,7 @@ export function installPlayableGame(ctx){
       f.group.rotation.y=angleLerp(f.group.rotation.y,targetRot,dt*7);
       let moving=false;
       const stopD=fleeing?0:(wantPlayer||targetF)?11:1.2;
-      if(d>stopD){
+      if(d>stopD&&performance.now()>(f.staggerUntil||0)){ // stagger: hit stops his feet
         const sp=(fleeing?5.6:following?6.4:3.4)*dt;
         let nx=f.x+dx/d*sp, nz=f.z+dz/d*sp;
         // SAFE clamp: enemies never enter Pink (slide along the edge)
@@ -2110,7 +2111,7 @@ export function installPlayableGame(ctx){
     desktopMouse.x=e.clientX; desktopMouse.y=e.clientY;
     desktopMouse.inside=!isUIEvent(e); // crosshair hides over phone/UI
     if(mouseDown&&!mouseDown.dragging&&
-       Math.hypot(e.clientX-mouseDown.x,e.clientY-mouseDown.y)>7&&
+       Math.hypot(e.clientX-mouseDown.x,e.clientY-mouseDown.y)>(mouseDown.enemy||mouseDown.firingGround?42:7)&&
        performance.now()-mouseDown.at<300){
       mouseDown.dragging=true; // drag-look: index rotates camera, click dies
       clearTimeout(holdFireTimer); stopFiring();
@@ -2120,6 +2121,10 @@ export function installPlayableGame(ctx){
       const pt=groundPoint(e); if(pt) desktopAimPoint=pt;
     }
   });
+  function crosshairPoint(targetF){ // 3D point under the mouse crosshair at target range
+    const ray=pointerRay({clientX:desktopMouse.x,clientY:desktopMouse.y});
+    const dist=targetF?Math.hypot(targetF.x-camera.position.x,targetF.z-camera.position.z):70;
+    return ray.origin.clone().addScaledVector(ray.direction,Math.max(4,dist)); }
   renderer.domElement.addEventListener('pointerdown',e=>{
     if(e.pointerType==='touch'||!state.started||isUIEvent(e)) return;
     if(pickUI.style.display!=='none') return;
@@ -2132,15 +2137,15 @@ export function installPlayableGame(ctx){
       enemy,point:pt,wasGround:!!pt,firingGround:false};
     if(enemy){ // click enemy = attack now, hold = keep shooting him
       attackTarget=enemy; desktopAimPoint=new THREE.Vector3(enemy.x,enemy.y+1.25,enemy.z);
-      startHoldFire(()=>({targetF:attackTarget}));
+      startHoldFire(()=>({targetF:attackTarget,point:crosshairPoint(attackTarget)}));
     } else if(pt){ // click ground = walk there; HOLD = fire at the spot
       attackTarget=null; setMoveTarget(pt); desktopAimPoint=pt;
       holdFireTimer=setTimeout(()=>{
         if(mouseDown&&!mouseDown.dragging){
           mouseDown.firingGround=true; moveTarget=null; // hold = shoot, not walk
-          startHoldFire(()=>({point:desktopAimPoint}));
+          startHoldFire(()=>({point:crosshairPoint(null)}));
         }
-      },350);
+      },160);
     }
   });
   addEventListener('pointerup',e=>{
@@ -2369,7 +2374,7 @@ export function installPlayableGame(ctx){
     spawnAll:()=>spawnAll(),distribution,activeCount:()=>state.fighters.filter(f=>f.active).length,
     GUNS,RIGS:{elite:RIGS_ELITE,hero:RIGS_HERO,minion:RIGS_MINION,civ:RIGS_CIV},
     gunTemplates,rigTemplates,get supply(){return supply;},drops,
-    npcLines:NPC_LINES,bark,inSafe,damageFighter,hurtPlayer};
+    npcLines:NPC_LINES,bark,inSafe};
   // phone / world-life API (Pope buy-weapons flow + state getter)
   window.__playableApp={
     version:'v3-combat',equipGun,buyGun,addAmmo,reload:startReload,
