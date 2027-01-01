@@ -591,12 +591,12 @@ function seededRandom(seed) {
         }
     // ---- exact CPL index.html:7020-7126 — makeBillboard (adaptations marked) ----
         function makeBillboard(spot, idx) {
-            const w = spot.w || 5.8;
-            const h = spot.h || 5.8;
-            const y = spot.y || 5.4;
+            const w = spot.w || 6.0; // SCALE CONTRACT billboard 6x3.375 centre 4.6 (was 5.8x5.8 square @5.4)
+            const h = spot.h || 3.375;
+            const y = spot.y || 4.6;
             const group = new THREE.Group();
             group.position.set(spot.x, spot.yBase || 0, spot.z); // Lane D: void boards sit on their world's y (city spots yBase unset = exact CPL 0)
-            group.rotation.y = spot.rot || 0;
+            group.rotation.y = spot.rot || 0; group.name='billboard';
             const accent = spot.accent || 0xff0033;
             billboardRoot.add(group); // Lane D: module root instead of CPL cityGroup
             // Lane D: Genesis.declareCost dropped (no Genesis registry in foundation).
@@ -608,6 +608,7 @@ function seededRandom(seed) {
             const back = new THREE.Mesh(new THREE.BoxGeometry(w + 0.35, h + 0.35, 0.18), darkMat);
             back.position.set(0, y, -0.08);
             group.add(back);
+            const pole=new THREE.Mesh(new THREE.CylinderGeometry(0.14,0.18,y,10),darkMat); pole.position.set(0,y/2,-0.18); group.add(pole);
 
             // Shang Tsung soul-steal: the visible plane wears samsy.ninja's shader form.
             const soulMat = makeBillboardSoulMaterial(accent);

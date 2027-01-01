@@ -177,8 +177,8 @@ export function initMechanicsStreet(ctx = {}) {
   sMarket.position.set(-16, 4.6, -28.4); root.add(sMarket);
   const sWar = sign('WAR ROW · TAKE THE STREET →', '#ff5566', 11);
   sWar.position.set(16, 4.6, -28.4); root.add(sWar);
-  const sSafe = sign('PINK CLOUD SAFE ZONE', '#ff77cc', 9);
-  sSafe.position.set(0, 5.4, -28.4); root.add(sSafe);
+  const sSafe = sign('PINK CLOUD SAFE ZONE', '#ff77cc', 4.2);
+  sSafe.position.set(0, 3.6, -28.4); root.add(sSafe);
   // street lamps (emissive only — no extra point lights)
   for (const [x, z, c] of [[-40, -28.6, 0x7fe7dc], [-20, -36.4, 0x7fe7dc], [-55, -50, 0x7fe7dc],
                            [20, -28.6, 0xffaa33], [40, -36.4, 0xff5566], [55, -58, 0xff5566], [55, -84, 0xffaa33]]) {
@@ -196,26 +196,26 @@ export function initMechanicsStreet(ctx = {}) {
     { x: -55, z: -58, name: 'NORTH MARKET', sell: 46, buy: 20 },
   ];
   for (const sd of stallDefs) {
-    const g = new THREE.Group(); g.position.set(sd.x, 0, sd.z); root.add(g);
+    const g = new THREE.Group(); g.name='market-stall '+sd.name; g.position.set(sd.x, 0, sd.z); root.add(g);
     const face = sd.z < -33 ? 1 : -1; // counter faces the road
-    box(g, 4.6, 1.1, 1.6, 0x4a2b3a, 0, 0.55, 0);
-    box(g, 5.2, 0.18, 2.6, 0xff77cc, 0, 2.9, 0, 0x551133, 0.5);
-    for (const px of [-2.3, 2.3]) box(g, 0.16, 2.9, 0.16, 0x8888aa, px, 1.45, 0);
+    box(g, 3.6, 0.95, 1.4, 0x4a2b3a, 0, 0.475, 0);
+    box(g, 4.0, 0.14, 2.2, 0xff77cc, 0, 2.55, 0, 0x551133, 0.5);
+    for (const px of [-1.8, 1.8]) box(g, 0.12, 2.55, 0.12, 0x8888aa, px, 1.275, 0);
     for (let i = 0; i < 5; i++) { // plushie blobs on the counter
       const c = PLUSH[i % PLUSH.length];
-      ball(g, 0.34, c, -1.7 + i * 0.85, 1.42, face * 0.2, c, 0.25);
-      ball(g, 0.13, c, -1.7 + i * 0.85 - 0.2, 1.74, face * 0.2);
-      ball(g, 0.13, c, -1.7 + i * 0.85 + 0.2, 1.74, face * 0.2);
+      ball(g, 0.30, c, -1.35 + i * 0.68, 1.25, face * 0.2, c, 0.25);
+      ball(g, 0.12, c, -1.35 + i * 0.68 - 0.18, 1.53, face * 0.2);
+      ball(g, 0.12, c, -1.35 + i * 0.68 + 0.18, 1.53, face * 0.2);
     }
-    const s = sign(sd.name + '  SELL $' + sd.sell, '#7fe7dc', 6.4);
-    s.position.set(0, 3.8, face * 0.4); if (face < 0) s.rotation.y = Math.PI;
+    const s = sign(sd.name + '  SELL $' + sd.sell, '#7fe7dc', 3.6);
+    s.position.set(0, 3.05, face * 0.4); if (face < 0) s.rotation.y = Math.PI;
     g.add(s);
     stalls.push({ ...sd, group: g });
   }
   // recruit corner (Pink Cloud) at the war gate — allies wait here
   const recruitPost = { x: 11, z: -35 };
-  const sRecruit = sign('👥 RECRUIT ALLY $50', '#ff5fa2', 6.4);
-  sRecruit.position.set(recruitPost.x, 3.6, recruitPost.z + 1.6); root.add(sRecruit);
+  const sRecruit = sign('👥 RECRUIT ALLY $50', '#ff5fa2', 3.6);
+  sRecruit.position.set(recruitPost.x, 2.9, recruitPost.z + 1.6); root.add(sRecruit);
   box(root, 3.4, 0.14, 3.4, 0x3a1030, recruitPost.x, 0.08, recruitPost.z, 0xff5fa2, 0.35);
 
   // ---- War Row: barricades/crates (cover), territory corners -------------
@@ -238,8 +238,8 @@ export function initMechanicsStreet(ctx = {}) {
     box(root, 0.22, 5.6, 0.22, 0x44445e, zn.x, 2.8, zn.z);
     zn.flag = box(root, 2.2, 1.3, 0.08, 0x8a8f98, zn.x + 1.2, 4.9, zn.z, 0x222222, 0.4);
     zn.ring = ring;
-    const s = sign(zn.name, '#ffd700', 7);
-    s.position.set(zn.x, 6.6, zn.z); root.add(s);
+    const s = sign(zn.name, '#ffd700', 4.2);
+    s.position.set(zn.x, 5.6, zn.z); root.add(s);
   }
   const zoneColor = (owner) => owner === 'pink' ? 0xff5fa2
     : (FACTIONS[owner] ? FACTIONS[owner].color : 0x8a8f98);
@@ -346,7 +346,7 @@ export function initMechanicsStreet(ctx = {}) {
   document.body.appendChild(toastEl);
   let toastUntil = 0;
   function toast(msg) {
-    if (window.__pinkNotify) { window.__pinkNotify(msg); return; } /* Dec31 one toast truth */
+    if (window.__pinkNotify) { window.__pinkNotify(msg); return; } /* Dec31: one toast truth */
     toastEl.textContent = msg; toastEl.style.display = 'block';
     toastUntil = performance.now() + 3200;
   }
