@@ -4062,7 +4062,7 @@ import('./modules/playable-game.js').then(m=>{
  window.__playableApp=m.installPlayableGame({THREE,scene,camera,renderer,player});
  window.__integrator.wired.push('playable-game');
  try{installCoreLoopDirector({THREE,scene,camera,player});window.__integrator.wired.push('core-loop-director')}catch(e){window.__cplLogError('core-loop-director',e)}
- try{installAAAGraphics({THREE,scene,renderer,sun,hemi,composer:window.__cplComposer,player});window.__integrator.wired.push('aaa-graphics')}catch(e){window.__cplLogError('aaa-graphics',e)}
+ try{installAAAGraphics({THREE,scene,renderer,sun,hemi,composer:window.__cplComposer,player,camera});window.__integrator.wired.push('aaa-graphics')}catch(e){window.__cplLogError('aaa-graphics',e)}
  try{installEmpireWorld({THREE,scene,player});window.__integrator.wired.push('empire-world')}catch(e){window.__cplLogError('empire-world',e)}})
  .catch(e=>{window.__integrator.failed.push('playable-game: '+e.message);console.warn('playable-game',e)});
 window.CPL_FOUNDATION={scene,camera,renderer,player,plots};

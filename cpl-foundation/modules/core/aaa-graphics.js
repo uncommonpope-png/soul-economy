@@ -44,6 +44,10 @@ import { createGTARTSHud } from './gta-rts-hud.js';
 import { createRTSCommandCore } from './rts-command-core.js';
 import { createRTSEconomyFog } from './rts-economy-fog.js';
 import { createLivingWorkersRTS } from './living-workers-rts.js';
+import * as combatFeel from './combat-feel.js';
+import * as physicsWeight from './physics-weight.js';
+import { createStreetPropsManager } from './street-props.js';
+import * as npcNavigation from './npc-navigation.js';
 
 const PREF_KEY = 'cpl-aaa-gfx-v1';
 
@@ -398,7 +402,8 @@ function createContactShadowTex(THREE) {
   return tex;
 }
 
-export function installAAAGraphics({ THREE, scene, renderer, sun, hemi, composer, player }) {
+export function installAAAGraphics({ THREE, scene, renderer, sun, hemi, composer, player, camera }) {
+  const cam = camera || window.__cplCamera || null;
   if (window.__aaaGfx) return window.__aaaGfx;
 
   let enabled = true;
@@ -723,7 +728,12 @@ export function installAAAGraphics({ THREE, scene, renderer, sun, hemi, composer
   window.__structuralPhysics = structuralPhysics;
   const crimeKit = createCrimeKit({});
   window.__crimeKit = crimeKit;
-  const cutsceneDirector = createCutsceneDirector({ camera });
+  const streetProps = createStreetPropsManager({ THREE, scene });
+  window.__streetProps = streetProps;
+  window.__combatFeel = combatFeel;
+  window.__physicsWeight = physicsWeight;
+  window.__npcNavigation = npcNavigation;
+  const cutsceneDirector = createCutsceneDirector({ camera: cam });
   window.__cutsceneDirector = cutsceneDirector;
   const worldEvents = createWorldEventsDirector({ THREE, scene, player });
   window.__worldEvents = worldEvents;
@@ -731,26 +741,28 @@ export function installAAAGraphics({ THREE, scene, renderer, sun, hemi, composer
   window.__tacticalAI = tacticalAI;
   const liveHud = createLiveHudOverlay({ player });
   window.__liveHud = liveHud;
-  const brawlAction = createBrawlAction({ player, camera });
+  const brawlAction = createBrawlAction({ player, camera: cam });
   window.__brawlAction = brawlAction;
-  const trashTalk = createTrashTalk({ THREE, camera });
+  const trashTalk = createTrashTalk({ THREE, camera: cam });
   window.__trashTalk = trashTalk;
-  const fpsView = createFPSViewmodel({ THREE, scene, camera, player });
+  const fpsView = createFPSViewmodel({ THREE, scene, camera: cam, player });
   window.__fpsView = fpsView;
-  const gtaRtsHud = createGTARTSHud({ THREE, scene, player, camera });
+  const gtaRtsHud = createGTARTSHud({ THREE, scene, player, camera: cam });
   window.__gtaRtsHud = gtaRtsHud;
-  const rtsCommand = createRTSCommandCore({ THREE, camera, player });
+  const rtsCommand = createRTSCommandCore({ THREE, camera: cam, player });
   window.__rtsCommand = rtsCommand;
-  const rtsEconomy = createRTSEconomyFog({ THREE, scene, player, camera });
+  const rtsEconomy = createRTSEconomyFog({ THREE, scene, player, camera: cam });
   window.__rtsEconomy = rtsEconomy;
   const livingWorkers = createLivingWorkersRTS({ THREE, scene });
-  window.__livingWorkers = livingWorkers;
+  window.__livingWorkersRTS = livingWorkers;
 
   let _lastPX = player.position.x, _lastPZ = player.position.z;
   let scanTimer = 0;
   function tick(dt) {
     if (!enabled) return;
     if (window.__bp && window.__bp.active) return;
+    const pspd = Math.hypot(player.position.x - _lastPX, player.position.z - _lastPZ) / Math.max(dt, 0.001);
+    _lastPX = player.position.x; _lastPZ = player.position.z;
     atmosphere.step(dt);
     heroBlock.step(dt);
     heroLife.step(dt);
@@ -764,6 +776,7 @@ export function installAAAGraphics({ THREE, scene, renderer, sun, hemi, composer
     faceRig3D.step(dt, { aiming: !!window.__aiming, heat: pgState.heat || 0 });
     soulNotesWorld.step(dt, pgState);
     structuralPhysics.step(dt);
+    streetProps.step(dt);
     crimeKit.step(dt, player.position, !!window.__safeZone);
     cutsceneDirector.step(dt);
     worldEvents.step(dt, pgState);
@@ -775,8 +788,6 @@ export function installAAAGraphics({ THREE, scene, renderer, sun, hemi, composer
     rtsCommand.step(dt);
     rtsEconomy.step(dt);
     livingWorkers.step(dt);
-    const pspd = Math.hypot(player.position.x - _lastPX, player.position.z - _lastPZ) / Math.max(dt, 0.001);
-    _lastPX = player.position.x; _lastPZ = player.position.z;
     citySound.step(dt, player.position, pspd, 1.0);
 
     // Player-following tight shadow frustum for razor-sharp shadows everywhere!
