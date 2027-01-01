@@ -69,14 +69,16 @@ export function installWarcraftBuild(opts={}){
    workers.push({mesh:m.g,carry:m.carry,x:0,z:14,state:'toNode',node:nodes[workers.length%nodes.length],t:Math.random()});}}
  function townhall(){return S.buildings.find(b=>b.type==='townhall'&&b.done)||S.buildings[0]||{x:0,z:14};}
  function place(type){
+  const p=player?player.position:{x:0,z:6};const ry=player?player.rotation.y:0;
+  return placeAt(type,p.x-Math.sin(ry)*11,p.z-Math.cos(ry)*11);}
+ function placeAt(type,px,pz){
   const d=BUILDINGS[type];if(!d)return{ok:false,why:'unknown'};
   if(d.age&&S.age<d.age)return{ok:false,why:'needs Age '+d.age};
   if(type==='townhall'&&S.buildings.some(b=>b.type==='townhall'))return{ok:false,why:'already have Soul Home'};
   if(cash()<d.cash)return{ok:false,why:'need $'+d.cash+' cash (have $'+cash()+')'};
   if(S.plush<d.plush)return{ok:false,why:'need '+d.plush+' 🧸 (have '+S.plush+')'};
-  const p=player?player.position:{x:0,z:6};const ry=player?player.rotation.y:0;
-  const x=Math.round((p.x-Math.sin(ry)*11)/2)*2,z=Math.round((p.z-Math.cos(ry)*11)/2)*2;
-  if(S.buildings.some(b=>Math.hypot(b.x-x,b.z-z)<11))return{ok:false,why:'too close to another building — move and retry'};
+  const x=Math.round(px/2)*2,z=Math.round(pz/2)*2;
+  if(S.buildings.some(b=>Math.hypot(b.x-x,b.z-z)<11))return{ok:false,why:'too close to another building — pick another plot'};
   const w=wallet();if(w&&d.cash)w.spend? w.spend(d.cash):w.add(-d.cash);
   S.plush-=d.plush;
   const b={type,x,z,done:false,progress:0};S.buildings.push(b);buildingMesh(b);save();
@@ -142,7 +144,7 @@ export function installWarcraftBuild(opts={}){
   btn('📞 Call co-op crew','Texts your crew / multiplayer room to pull up','call',false)+
   btn('🧾 Taunt the Receipts','Rival hears it. They build faster angry.','taunt',false)+
   '</div>';}
- const api={place,train,advanceAge,state:()=>JSON.parse(JSON.stringify(S)),supply:()=>[supplyUsed(),supplyCap()],
+ const api={place,placeAt,buildings:BUILDINGS,units:UNITS,cash,train,advanceAge,state:()=>JSON.parse(JSON.stringify(S)),supply:()=>[supplyUsed(),supplyCap()],
   rivalStrength,_ui:(a)=>{let r;if(a.startsWith('place:'))r=place(a.slice(6));
    else if(a.startsWith('train:'))r=train(a.slice(6));else if(a==='age')r=advanceAge();
    else if(a==='call'){notify('📞 Crew called — pull up to Pink Cloud. Build together, fight together.');
