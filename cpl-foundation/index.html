@@ -1,6 +1,33 @@
 <!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>CPL Foundation — Pink Cloud base</title>
 <style>body{margin:0;overflow:hidden;background:#010008;color:#fff;font-family:system-ui}#hud{display:none!important;position:fixed;left:12px;top:12px;background:rgba(6,10,20,.82);padding:10px 14px;border:1px solid #00ffcc55;border-radius:10px;font-weight:700}#pope-live-chip{display:none!important}#pce-phone #pope-live-chip{display:block!important;position:static!important;transform:none!important;margin:10px 0!important}</style>
-<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script></head>
+<link rel="preconnect" href="https://unpkg.com" crossorigin><link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>
+<link rel="modulepreload" href="./modules/playable-game.js"><link rel="modulepreload" href="./modules/phone-shell-dec31.js"><link rel="modulepreload" href="./modules/ammo-store-dec31.js"><link rel="modulepreload" href="./modules/clean-screen-phone.js">
+<script>/* Load scheduler Dec31: critical first, honest progress, deferred noncritical */
+window.__loadStats={t0:performance.now(),deferred:0,deferredDone:0,glbDeferred:0};
+(function(){var q=[],started=false;
+ function pump(){if(!q.length)return;var batch=q.splice(0,6);batch.forEach(function(job){job.fn().then(job.res,job.rej).finally(function(){window.__loadStats.deferredDone++})});setTimeout(pump,200)}
+ function start(){if(started)return;started=true;pump()}
+ window.__deferLoad=function(fn){window.__loadStats.deferred++;return new Promise(function(res,rej){q.push({fn:fn,res:res,rej:rej});if(started)pump()})};
+ window.__deferGLB=function(i,fn){if(i<2)return fn();window.__loadStats.glbDeferred++;return new Promise(function(res){var go=function(){fn();res()};var wait=function(){if(window.__playableApp||performance.now()-window.__loadStats.t0>9000)setTimeout(go,(i-1)*900);else setTimeout(wait,600)};wait()})};
+ var iv=setInterval(function(){if(window.__playableApp||performance.now()-window.__loadStats.t0>6000){clearInterval(iv);if(window.requestIdleCallback)requestIdleCallback(start,{timeout:1500});else setTimeout(start,300)}},400);
+ document.addEventListener('DOMContentLoaded',function(){
+  var ov=document.createElement('div');ov.id='pink-loading';ov.style.cssText='position:fixed;inset:0;z-index:999;background:radial-gradient(circle at 50% 35%,#3a0a2e,#010008 70%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font:800 18px system-ui;text-align:center;padding:24px';
+  ov.innerHTML='<div style="font-size:42px">🌸 PINK CLOUD</div><div id=pl-stage style="margin:14px 0">Loading city…</div><div style="width:min(520px,86vw);height:18px;background:#222;border:2px solid #ff77cc;border-radius:99px;overflow:hidden"><div id=pl-bar style="height:100%;width:2%;background:linear-gradient(90deg,#ff3df0,#ffd700);transition:width .3s"></div></div><div id=pl-count style="margin-top:10px;font-size:15px;color:#ffd7f2"></div><div style="margin-top:18px;font-size:16px;line-height:1.7">🖱 Click ground = walk &nbsp;·&nbsp; Click enemy = attack<br>⌨ WASD move · R reload · E talk · 1-9 guns<br>📱 Phone = gun store, ammo, Soul Collection, Market</div><button id=pl-enter style="display:none;margin-top:18px;padding:14px 28px;font:900 18px system-ui;border-radius:14px;border:3px solid #ffd700;background:#ff3355;color:#fff">ENTER ANYWAY</button>';
+  document.body.appendChild(ov);
+  var done=false;function hide(){if(done)return;done=true;ov.style.opacity='0';ov.style.transition='opacity .4s';setTimeout(function(){ov.remove()},450);
+   var p=document.createElement('div');p.id='pink-prompts';p.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:60;background:rgba(6,10,20,.88);border:2px solid #ff77cc;border-radius:14px;color:#fff;font:800 15px system-ui;padding:10px 16px;text-align:center;max-width:94vw';
+   p.innerHTML='🖱 Click ground <b>walk</b> · Click enemy <b>attack</b> · <b>E</b> talk · <b>R</b> reload · 📱 Phone → 🔫 Soul &amp; Steel buy guns/ammo <button id=pp-x style="margin-left:8px;font-weight:900">✕</button>';
+   document.body.appendChild(p);document.getElementById('pp-x').onclick=function(){p.remove()};setTimeout(function(){if(p.parentNode)p.remove()},30000);}
+  document.getElementById('pl-enter').onclick=hide;
+  var poll=setInterval(function(){var w=(window.__integrator&&window.__integrator.wired.length)||0,f=(window.__integrator&&window.__integrator.failed.length)||0,walk=(window.__walkers&&window.__walkers.length)||0;
+   var pct=Math.min(96,Math.round((w/55)*100));document.getElementById('pl-bar').style.width=Math.max(2,pct)+'%';
+   document.getElementById('pl-stage').textContent=window.__playableApp?'City ready — entering…':(w>20?'Wiring guns, phone & factions…':w>5?'Building streets & people…':'Loading city…');
+   document.getElementById('pl-count').textContent=w+' systems ready · '+walk+'/8 people arrived'+(f?' · '+f+' skipped':'')+' · '+Math.round((performance.now()-window.__loadStats.t0)/100)/10+'s';
+   if(performance.now()-window.__loadStats.t0>8000)document.getElementById('pl-enter').style.display='block';
+   if(window.__playableApp){document.getElementById('pl-bar').style.width='100%';clearInterval(poll);setTimeout(hide,350)}
+   if(performance.now()-window.__loadStats.t0>30000){clearInterval(poll);hide()}},300);
+ });})();
+</script><script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script></head>
 <body><div id=hud>CPL FOUNDATION + PINK CLOUD + CPL LIBRARY · LEFT thumb move · push far RUN · RIGHT thumb drag look</div>
 <script type=module>
 import * as THREE from 'three';import{OrbitControls}from 'three/addons/controls/OrbitControls.js';
@@ -2901,12 +2928,12 @@ player.position.set(0,.9,6);yaw=0;
 import('three/addons/loaders/GLTFLoader.js').then(({GLTFLoader})=>{
  const names=['1-split-pigtails-doll','2-blonde-bob-doll','3-black-hood-bunny','4-pink-tentacle-eye','5-pink-liberty','6-screaming-buns','7-afro-puffs-headphones','8-graffiti-girl'];
  const loader=new GLTFLoader();window.__walkers=[];
- names.forEach((n,i)=>loader.load('https://raw.githubusercontent.com/uncommonpope-png/soul-economy/main/assets/people/'+n+'.glb',g=>{
+ names.forEach((n,i)=>window.__deferGLB(i,()=>loader.load('https://raw.githubusercontent.com/uncommonpope-png/soul-economy/main/assets/people/'+n+'.glb',g=>{
   const m=g.scene;const box=new THREE.Box3().setFromObject(m);const h=box.max.y-box.min.y||1;m.scale.setScalar(1.8/h);
   m.position.set((i%2?4:-4),0,-30+i*8);scene.add(m);
   const mixer=new THREE.AnimationMixer(m);const _idle=g.animations.find(a=>a.name==='Idle')||g.animations[0];if(_idle)mixer.clipAction(_idle).play();
   window.__walkers.push({m,mixer,clips:g.animations,dir:i%2?1:-1,speed:1.2+Math.random(),name:n,idx:i});
- },undefined,e=>console.warn(n,e)));
+ },undefined,e=>console.warn(n,e))));
  const clk=new THREE.Clock();(function walk(){requestAnimationFrame(walk);const dt=Math.min(clk.getDelta(),.05);
   (window.__walkers||[]).forEach(w=>{w.mixer.update(dt);if(w.asPlayer)return;w.m.position.z+=w.dir*w.speed*dt;w.m.rotation.y=w.dir>0?0:Math.PI;
    if(w.m.position.z>36)w.dir=-1;if(w.m.position.z<-36)w.dir=1})})()});
@@ -3222,7 +3249,7 @@ __wire('sky-v3+v4',()=>{
 // god-mode.js
 import('./modules/god-mode.js').then(m=>{window.__godMode=m.initGodMode(THREE,scene,camera,player);window.__integrator.wired.push('god-mode')}).catch(e=>{window.__integrator.failed.push('god-mode: '+e.message);console.warn('god-mode',e)});
 // billboards-void-ships.js (inline billboard/void-box/ship duplicates removed above)
-import('./modules/billboards-void-ships.js').then(m=>{window.__laneD=m.createBillboardsVoidShips(THREE,scene,{renderer});window.__integrator.wired.push('billboards-void-ships')}).catch(e=>{window.__integrator.failed.push('billboards-void-ships: '+e.message);console.warn('billboards-void-ships',e)});
+window.__deferLoad(()=>import('./modules/billboards-void-ships.js')).then(m=>{window.__laneD=m.createBillboardsVoidShips(THREE,scene,{renderer});window.__integrator.wired.push('billboards-void-ships')}).catch(e=>{window.__integrator.failed.push('billboards-void-ships: '+e.message);console.warn('billboards-void-ships',e)});
 // pink-enterable.js (inline interior removed above; street duplicate hidden, inn/theater/Papa live; host.scene omitted so pink sky never overrides CPL sky)
 import('three/addons/loaders/GLTFLoader.js').then(({GLTFLoader})=>import('./modules/pink-enterable.js').then(m=>{
  const pink=m.createPinkEnterable(THREE,{camera,renderer,GLTFLoader});
@@ -3318,7 +3345,7 @@ import('./modules/faction-void-cities.js').then(m=>{
  window.__integrator.wired.push('faction-void-cities')})
  .catch(e=>{window.__integrator.failed.push('faction-void-cities: '+e.message);console.warn('faction-void-cities',e)});
 Promise.all([import('three/addons/loaders/GLTFLoader.js'),
- import('./modules/archers-magicians.js')])
+ window.__deferLoad(()=>import('./modules/archers-magicians.js'))])
  .then(([{GLTFLoader},m])=>{window.__heroes=m.installArchersMagicians(THREE,GLTFLoader,scene);
   window.__integrator.wired.push('archers-magicians')})
  .catch(e=>{window.__integrator.failed.push('archers-magicians: '+e.message);console.warn('archers-magicians',e)});
@@ -3326,7 +3353,7 @@ Promise.all([import('three/addons/loaders/GLTFLoader.js'),
 // ===== THE 222 FACETS GANG HOME (Pope Dec 30 surgeon switch: blueprint
 // gang into foundation; exact gang.js byte-copy + six facet banners in
 // own colorways at Soul Arena, their own void city). Bodies lazy GLB.
-import('./modules/facets222-home.js').then(m=>{
+window.__deferLoad(()=>import('./modules/facets222-home.js')).then(m=>{
  window.__facets222=m.installFacets222Home(THREE,scene,{});
  window.__integrator.wired.push('facets222-home')})
  .catch(e=>{window.__integrator.failed.push('facets222-home: '+e.message);console.warn('facets222-home',e)});
@@ -3336,7 +3363,7 @@ import('./modules/facets222-home.js').then(m=>{
 // data, lazy items load on demand, rejected never wired). Sound piece:
 // sounds/*.mp3 now ship beside index so blueprint barks/gun samples
 // (relative 'sounds/...') resolve in foundation too.
-import('./modules/everything-building-manifest.js').then(m=>{
+window.__deferLoad(()=>import('./modules/everything-building-manifest.js')).then(m=>{
  window.__everything=m.installEverythingManifest(THREE,scene,{});
  window.__integrator.wired.push('everything-building-manifest')})
  .catch(e=>{window.__integrator.failed.push('everything-building-manifest: '+e.message);console.warn('everything-building-manifest',e)});
@@ -3344,7 +3371,7 @@ import('./modules/everything-building-manifest.js').then(m=>{
 // ===== STORY MISSIONS INTO PHONE (Pope Dec 30 surgeon switch: Everything
 // Building story into foundation; 24 missions in phone app, Mission 1
 // playable via exact first-mission.js copy). CPL untouched, screen clean.
-import('./modules/story-missions-phone.js').then(m=>{
+window.__deferLoad(()=>import('./modules/story-missions-phone.js')).then(m=>{
  window.__story=m.installStoryMissionsPhone();
  window.__integrator.wired.push('story-missions-phone')})
  .catch(e=>{window.__integrator.failed.push('story-missions-phone: '+e.message);console.warn('story-missions-phone',e)});
@@ -3352,7 +3379,7 @@ import('./modules/story-missions-phone.js').then(m=>{
 // ===== SOUNDBOARD INTO PHONE (Pope Dec 30 surgeon switch: Everything
 // Building soundboard into foundation; 20 real sounds/ mp3 pads in phone
 // app, siren loops, stop-all). CPL untouched, screen clean.
-import('./modules/soundboard-phone.js').then(m=>{
+window.__deferLoad(()=>import('./modules/soundboard-phone.js')).then(m=>{
  window.__soundboardApp=m.installSoundboardPhone();
  window.__integrator.wired.push('soundboard-phone')})
  .catch(e=>{window.__integrator.failed.push('soundboard-phone: '+e.message);console.warn('soundboard-phone',e)});
@@ -3360,7 +3387,7 @@ import('./modules/soundboard-phone.js').then(m=>{
 // ===== SOUL NOTES INTO PHONE (Pope Dec 30 surgeon switch: Everything
 // Building Soul Notes into foundation; 203 exact approved notes in phone
 // app, lazy-fetched data, search + detail. CPL untouched, screen clean.
-import('./modules/soul-notes-phone.js').then(m=>{
+window.__deferLoad(()=>import('./modules/soul-notes-phone.js')).then(m=>{
  window.__soulNotesApp=m.installSoulNotesPhone();
  window.__integrator.wired.push('soul-notes-phone')})
  .catch(e=>{window.__integrator.failed.push('soul-notes-phone: '+e.message);console.warn('soul-notes-phone',e)});
@@ -3369,7 +3396,7 @@ import('./modules/soul-notes-phone.js').then(m=>{
 // Building Eye brains into foundation; all 24 exact in modules/eye/, loop
 // running with kill chain loot/heat/bark, phone Eye app live audit).
 // CPL untouched, screen clean, pauses in blueprint void city.
-import('./modules/eye-brains.js').then(m=>{
+window.__deferLoad(()=>import('./modules/eye-brains.js')).then(m=>{
  window.__eyeApp=m.installEyeBrains();
  window.__integrator.wired.push('eye-brains')})
  .catch(e=>{window.__integrator.failed.push('eye-brains: '+e.message);console.warn('eye-brains',e)});
@@ -3378,7 +3405,7 @@ import('./modules/eye-brains.js').then(m=>{
 // Building mechanisms into foundation; 6 exact modules in
 // modules/mechanisms/, shooting/save/bapple/crosshair running in phone
 // app, movement+perf loaded not double-driving). CPL untouched.
-import('./modules/mechanisms-phone.js').then(m=>{
+window.__deferLoad(()=>import('./modules/mechanisms-phone.js')).then(m=>{
  window.__mechanismsApp=m.installMechanismsPhone();
  window.__integrator.wired.push('mechanisms-phone')})
  .catch(e=>{window.__integrator.failed.push('mechanisms-phone: '+e.message);console.warn('mechanisms-phone',e)});
@@ -3405,7 +3432,7 @@ import('./modules/cars-foundation.js').then(m=>{
 // Building sky into foundation, additive on inline V3+V4; exact v5..v13
 // byte-copies in modules/sky/, positions moved 0, Pope grade owed).
 // CPL untouched, screen clean, pauses in blueprint void city.
-import('./modules/sky-v5-v13.js').then(m=>{
+window.__deferLoad(()=>import('./modules/sky-v5-v13.js')).then(m=>{
  window.__skyApp=m.installSkyV5V13(THREE,scene);
  window.__integrator.wired.push('sky-v5-v13')})
  .catch(e=>{window.__integrator.failed.push('sky-v5-v13: '+e.message);console.warn('sky-v5-v13',e)});
@@ -3414,7 +3441,7 @@ import('./modules/sky-v5-v13.js').then(m=>{
 // Everything Building wave-2 guns into foundation; exact heavy+SMG
 // catalog in phone app buy/equip/ammo, pistols excluded rejected,
 // GLBs lazy). CPL untouched, screen clean.
-import('./modules/guns-wave2-phone.js').then(m=>{
+window.__deferLoad(()=>import('./modules/guns-wave2-phone.js')).then(m=>{
  window.__gunsWave2App=m.installGunsWave2Phone();
  window.__integrator.wired.push('guns-wave2-phone')})
  .catch(e=>{window.__integrator.failed.push('guns-wave2-phone: '+e.message);console.warn('guns-wave2-phone',e)});
@@ -3423,7 +3450,7 @@ import('./modules/guns-wave2-phone.js').then(m=>{
 // Everything Building rigs into foundation; exact typed-catalog roster
 // in phone app pack filters + weapon/socket/verified clips, all CC0,
 // GLB bodies lazy). CPL untouched, screen clean.
-import('./modules/rigs-roster-phone.js').then(m=>{
+window.__deferLoad(()=>import('./modules/rigs-roster-phone.js')).then(m=>{
  window.__rigsApp=m.installRigsRosterPhone();
  window.__integrator.wired.push('rigs-roster-phone')})
  .catch(e=>{window.__integrator.failed.push('rigs-roster-phone: '+e.message);console.warn('rigs-roster-phone',e)});
@@ -3432,7 +3459,7 @@ import('./modules/rigs-roster-phone.js').then(m=>{
 // Building every-GLB board into foundation; 325 GLBs singly labeled from
 // real scan, search/category/pick + where-it-goes controls, bodies lazy).
 // CPL untouched, screen clean.
-import('./modules/glb-board-phone.js').then(m=>{
+window.__deferLoad(()=>import('./modules/glb-board-phone.js')).then(m=>{
  window.__glbBoardApp=m.installGlbBoardPhone();
  window.__integrator.wired.push('glb-board-phone')})
  .catch(e=>{window.__integrator.failed.push('glb-board-phone: '+e.message);console.warn('glb-board-phone',e)});
@@ -3441,7 +3468,7 @@ import('./modules/glb-board-phone.js').then(m=>{
 // switch: Everything Building explode/mix-match creator into foundation;
 // exact creator.js runs recipes on 1,894 real pieces, main 8, 7 slots,
 // piece bodies lazy). CPL untouched, screen clean.
-import('./modules/soul-studio-phone.js').then(m=>{
+window.__deferLoad(()=>import('./modules/soul-studio-phone.js')).then(m=>{
  window.__soulStudioApp=m.installSoulStudioPhone();
  window.__integrator.wired.push('soul-studio-phone')})
  .catch(e=>{window.__integrator.failed.push('soul-studio-phone: '+e.message);console.warn('soul-studio-phone',e)});
@@ -3449,7 +3476,7 @@ import('./modules/soul-studio-phone.js').then(m=>{
 // ===== CLOTHES REDO WARDROBE INTO PHONE (Pope Dec 30 surgeon switch:
 // Everything Building 4 sculpted outfits into foundation; real report data,
 // 5 refs/piece, Pope grade owed, GLB bodies lazy). CPL untouched.
-import('./modules/clothes-wardrobe-phone.js').then(m=>{
+window.__deferLoad(()=>import('./modules/clothes-wardrobe-phone.js')).then(m=>{
  window.__wardrobeApp=m.installClothesWardrobePhone();
  window.__integrator.wired.push('clothes-wardrobe-phone')})
  .catch(e=>{window.__integrator.failed.push('clothes-wardrobe-phone: '+e.message);console.warn('clothes-wardrobe-phone',e)});
@@ -3457,7 +3484,7 @@ import('./modules/clothes-wardrobe-phone.js').then(m=>{
 // ===== JEWELRY HERO ICE BOX INTO PHONE (Pope Dec 30 surgeon switch:
 // Everything Building 8 sculpted jewelry pieces into foundation; real
 // report/reference data, 5 refs/piece shown, worn main-8, GLB lazy).
-import('./modules/jewelry-icebox-phone.js').then(m=>{
+window.__deferLoad(()=>import('./modules/jewelry-icebox-phone.js')).then(m=>{
  window.__iceboxApp=m.installJewelryIceboxPhone();
  window.__integrator.wired.push('jewelry-icebox-phone')})
  .catch(e=>{window.__integrator.failed.push('jewelry-icebox-phone: '+e.message);console.warn('jewelry-icebox-phone',e)});
@@ -3474,7 +3501,7 @@ import('./modules/market-row.js').then(m=>{
 // Building sky v14 polar aurora ovals + v15 planet/cloud lightning into
 // foundation, additive on V3-V13; exact byte-copies in modules/sky/,
 // positions moved 0, Pope grade owed). CPL untouched, screen clean.
-import('./modules/sky-v14-v15.js').then(m=>{
+window.__deferLoad(()=>import('./modules/sky-v14-v15.js')).then(m=>{
  window.__skyV14V15App=m.installSkyV14V15(THREE,scene);
  window.__integrator.wired.push('sky-v14-v15')})
  .catch(e=>{window.__integrator.failed.push('sky-v14-v15: '+e.message);console.warn('sky-v14-v15',e)});
@@ -3483,7 +3510,7 @@ import('./modules/sky-v14-v15.js').then(m=>{
 // Building sky v16 banded jet-stream drift + great storm oval into
 // foundation, additive on V3-V15; exact byte-copy in modules/sky/,
 // positions moved 0, Pope grade owed). CPL untouched, screen clean.
-import('./modules/sky-v16.js').then(m=>{
+window.__deferLoad(()=>import('./modules/sky-v16.js')).then(m=>{
  window.__skyV16App=m.installSkyV16(THREE,scene);
  window.__integrator.wired.push('sky-v16')})
  .catch(e=>{window.__integrator.failed.push('sky-v16: '+e.message);console.warn('sky-v16',e)});
@@ -3492,7 +3519,7 @@ import('./modules/sky-v16.js').then(m=>{
 // Building sky v17 polar cyclone clusters + Saturn hexagon jet into
 // foundation, additive on V3-V16; exact byte-copy in modules/sky/,
 // positions moved 0, Pope grade owed). CPL untouched, screen clean.
-import('./modules/sky-v17.js').then(m=>{
+window.__deferLoad(()=>import('./modules/sky-v17.js')).then(m=>{
  window.__skyV17App=m.installSkyV17(THREE,scene);
  window.__integrator.wired.push('sky-v17')})
  .catch(e=>{window.__integrator.failed.push('sky-v17: '+e.message);console.warn('sky-v17',e)});
@@ -3501,7 +3528,7 @@ import('./modules/sky-v17.js').then(m=>{
 // Building sky v18 equatorial super-rotation + ammonia cirrus into
 // foundation, additive on V3-V17; exact byte-copy in modules/sky/,
 // positions moved 0, Pope grade owed). CPL untouched, screen clean.
-import('./modules/sky-v18.js').then(m=>{
+window.__deferLoad(()=>import('./modules/sky-v18.js')).then(m=>{
  window.__skyV18App=m.installSkyV18(THREE,scene);
  window.__integrator.wired.push('sky-v18')})
  .catch(e=>{window.__integrator.failed.push('sky-v18: '+e.message);console.warn('sky-v18',e)});
@@ -3510,7 +3537,7 @@ import('./modules/sky-v18.js').then(m=>{
 // Building sky v19 limb haze + detached stratospheric haze into
 // foundation, additive on V3-V18; exact byte-copy in modules/sky/,
 // positions moved 0, Pope grade owed). CPL untouched, screen clean.
-import('./modules/sky-v19.js').then(m=>{
+window.__deferLoad(()=>import('./modules/sky-v19.js')).then(m=>{
  window.__skyV19App=m.installSkyV19(THREE,scene);
  window.__integrator.wired.push('sky-v19')})
  .catch(e=>{window.__integrator.failed.push('sky-v19: '+e.message);console.warn('sky-v19',e)});
@@ -3519,7 +3546,7 @@ import('./modules/sky-v19.js').then(m=>{
 // Building sky v20 cloud-box silver lining + crepuscular rays into
 // foundation, additive on V3-V19; exact byte-copy in modules/sky/,
 // positions moved 0, Pope grade owed). CPL untouched, screen clean.
-import('./modules/sky-v20.js').then(m=>{
+window.__deferLoad(()=>import('./modules/sky-v20.js')).then(m=>{
  window.__skyV20App=m.installSkyV20(THREE,scene);
  window.__integrator.wired.push('sky-v20')})
  .catch(e=>{window.__integrator.failed.push('sky-v20: '+e.message);console.warn('sky-v20',e)});
@@ -3528,7 +3555,7 @@ import('./modules/sky-v20.js').then(m=>{
 // Building sky v21 ring shadow on disc + cloud-box self-shadow underside
 // into foundation, additive on V3-V20; exact byte-copy in modules/sky/,
 // positions moved 0, Pope grade owed). CPL untouched, screen clean.
-import('./modules/sky-v21.js').then(m=>{
+window.__deferLoad(()=>import('./modules/sky-v21.js')).then(m=>{
  window.__skyV21App=m.installSkyV21(THREE,scene);
  window.__integrator.wired.push('sky-v21')})
  .catch(e=>{window.__integrator.failed.push('sky-v21: '+e.message);console.warn('sky-v21',e)});
@@ -3537,7 +3564,7 @@ import('./modules/sky-v21.js').then(m=>{
 // Building sky v22 ringshine on night side + cloud-box ground shadow
 // into foundation, additive on V3-V21; exact byte-copy in modules/sky/,
 // positions moved 0, Pope grade owed). CPL untouched, screen clean.
-import('./modules/sky-v22.js').then(m=>{
+window.__deferLoad(()=>import('./modules/sky-v22.js')).then(m=>{
  window.__skyV22App=m.installSkyV22(THREE,scene);
  window.__integrator.wired.push('sky-v22')})
  .catch(e=>{window.__integrator.failed.push('sky-v22: '+e.message);console.warn('sky-v22',e)});
@@ -3546,7 +3573,7 @@ import('./modules/sky-v22.js').then(m=>{
 // Building sky v23 Saturnshine on rings + cloud-box shadow on lower deck
 // into foundation, additive on V3-V22; exact byte-copy in modules/sky/,
 // positions moved 0, Pope grade owed). CPL untouched, screen clean.
-import('./modules/sky-v23.js').then(m=>{
+window.__deferLoad(()=>import('./modules/sky-v23.js')).then(m=>{
  window.__skyV23App=m.installSkyV23(THREE,scene);
  window.__integrator.wired.push('sky-v23')})
  .catch(e=>{window.__integrator.failed.push('sky-v23: '+e.message);console.warn('sky-v23',e)});
@@ -3555,7 +3582,7 @@ import('./modules/sky-v23.js').then(m=>{
 // Building sky v24 B-ring spokes + cloud-box low-sun shadow elongation
 // into foundation, additive on V3-V23; exact byte-copy in modules/sky/,
 // positions moved 0, Pope grade owed). CPL untouched, screen clean.
-import('./modules/sky-v24.js').then(m=>{
+window.__deferLoad(()=>import('./modules/sky-v24.js')).then(m=>{
  window.__skyV24App=m.installSkyV24(THREE,scene);
  window.__integrator.wired.push('sky-v24')})
  .catch(e=>{window.__integrator.failed.push('sky-v24: '+e.message);console.warn('sky-v24',e)});
@@ -3564,7 +3591,7 @@ import('./modules/sky-v24.js').then(m=>{
 // Building sky v25 ring opposition surge + cloud-box golden-hour shadow
 // colour into foundation, additive on V3-V24; exact byte-copy in
 // modules/sky/, positions moved 0, Pope grade owed). CPL untouched.
-import('./modules/sky-v25.js').then(m=>{
+window.__deferLoad(()=>import('./modules/sky-v25.js')).then(m=>{
  window.__skyV25App=m.installSkyV25(THREE,scene);
  window.__integrator.wired.push('sky-v25')})
  .catch(e=>{window.__integrator.failed.push('sky-v25: '+e.message);console.warn('sky-v25',e)});
@@ -3573,7 +3600,7 @@ import('./modules/sky-v25.js').then(m=>{
 // Building sky v26 ring self-gravity wake asymmetry + cloud-box wet-ground
 // shadow sheen into foundation, additive on V3-V25; exact byte-copy in
 // modules/sky/, positions moved 0, Pope grade owed). CPL untouched.
-import('./modules/sky-v26.js').then(m=>{
+window.__deferLoad(()=>import('./modules/sky-v26.js')).then(m=>{
  window.__skyV26App=m.installSkyV26(THREE,scene);
  window.__integrator.wired.push('sky-v26')})
  .catch(e=>{window.__integrator.failed.push('sky-v26: '+e.message);console.warn('sky-v26',e)});
@@ -3582,7 +3609,7 @@ import('./modules/sky-v26.js').then(m=>{
 // Building sky v27 ring density-wave spiral trains + cloud-box wet-ground
 // shadow caustic fringe into foundation, additive on V3-V26; exact
 // byte-copy in modules/sky/, positions moved 0, Pope grade owed). CPL untouched.
-import('./modules/sky-v27.js').then(m=>{
+window.__deferLoad(()=>import('./modules/sky-v27.js')).then(m=>{
  window.__skyV27App=m.installSkyV27(THREE,scene);
  window.__integrator.wired.push('sky-v27')})
  .catch(e=>{window.__integrator.failed.push('sky-v27: '+e.message);console.warn('sky-v27',e)});
@@ -3592,7 +3619,7 @@ import('./modules/sky-v27.js').then(m=>{
 // shadow rainbow diffraction fringe into foundation, additive on
 // V3-V27; exact byte-copy in modules/sky/, positions moved 0, Pope
 // grade owed). CPL untouched.
-import('./modules/sky-v28.js').then(m=>{
+window.__deferLoad(()=>import('./modules/sky-v28.js')).then(m=>{
  window.__skyV28App=m.installSkyV28(THREE,scene);
  window.__integrator.wired.push('sky-v28')})
  .catch(e=>{window.__integrator.failed.push('sky-v28: '+e.message);console.warn('sky-v28',e)});
@@ -3602,7 +3629,7 @@ import('./modules/sky-v28.js').then(m=>{
 // shadow glory rings into foundation, additive on V3-V28; exact
 // byte-copy in modules/sky/, positions moved 0, Pope grade owed).
 // CPL untouched.
-import('./modules/sky-v29.js').then(m=>{
+window.__deferLoad(()=>import('./modules/sky-v29.js')).then(m=>{
  window.__skyV29App=m.installSkyV29(THREE,scene);
  window.__integrator.wired.push('sky-v29')})
  .catch(e=>{window.__integrator.failed.push('sky-v29: '+e.message);console.warn('sky-v29',e)});
@@ -3611,7 +3638,7 @@ import('./modules/sky-v29.js').then(m=>{
 // Building sky v30 ring G-ring arc + cloud-box shadow fogbow into
 // foundation, additive on V3-V29; exact byte-copy in modules/sky/,
 // positions moved 0, Pope grade owed). CPL untouched.
-import('./modules/sky-v30.js').then(m=>{
+window.__deferLoad(()=>import('./modules/sky-v30.js')).then(m=>{
  window.__skyV30App=m.installSkyV30(THREE,scene);
  window.__integrator.wired.push('sky-v30')})
  .catch(e=>{window.__integrator.failed.push('sky-v30: '+e.message);console.warn('sky-v30',e)});
@@ -3621,7 +3648,7 @@ import('./modules/sky-v30.js').then(m=>{
 // secondary fogbow/Alexander dark band into foundation, additive on
 // V3-V30; exact byte-copy in modules/sky/, positions moved 0, Pope
 // grade owed). CPL untouched.
-import('./modules/sky-v31.js').then(m=>{
+window.__deferLoad(()=>import('./modules/sky-v31.js')).then(m=>{
  window.__skyV31App=m.installSkyV31(THREE,scene);
  window.__integrator.wired.push('sky-v31')})
  .catch(e=>{window.__integrator.failed.push('sky-v31: '+e.message);console.warn('sky-v31',e)});
@@ -3630,7 +3657,7 @@ import('./modules/sky-v31.js').then(m=>{
 // Building sky v32 Phoebe ring retrograde dust halo + cloud-box tertiary
 // bow sunward proxy into foundation, additive on V3-V31; exact byte-copy
 // in modules/sky/, positions moved 0, Pope grade owed). CPL untouched.
-import('./modules/sky-v32.js').then(m=>{
+window.__deferLoad(()=>import('./modules/sky-v32.js')).then(m=>{
  window.__skyV32App=m.installSkyV32(THREE,scene);
  window.__integrator.wired.push('sky-v32')})
  .catch(e=>{window.__integrator.failed.push('sky-v32: '+e.message);console.warn('sky-v32',e)});
@@ -3639,7 +3666,7 @@ import('./modules/sky-v32.js').then(m=>{
 // Building sky v33 D-ring innermost faint sheet + cloud-box quaternary
 // bow sunward proxy into foundation, additive on V3-V32; exact byte-copy
 // in modules/sky/, positions moved 0, Pope grade owed). CPL untouched.
-import('./modules/sky-v33.js').then(m=>{
+window.__deferLoad(()=>import('./modules/sky-v33.js')).then(m=>{
  window.__skyV33App=m.installSkyV33(THREE,scene);
  window.__integrator.wired.push('sky-v33')})
  .catch(e=>{window.__integrator.failed.push('sky-v33: '+e.message);console.warn('sky-v33',e)});
@@ -3649,7 +3676,7 @@ import('./modules/sky-v33.js').then(m=>{
 // Alexander dark band into foundation, additive on V3-V33; exact
 // byte-copy in modules/sky/, positions moved 0, Pope grade owed).
 // CPL untouched.
-import('./modules/sky-v34.js').then(m=>{
+window.__deferLoad(()=>import('./modules/sky-v34.js')).then(m=>{
  window.__skyV34App=m.installSkyV34(THREE,scene);
  window.__integrator.wired.push('sky-v34')})
  .catch(e=>{window.__integrator.failed.push('sky-v34: '+e.message);console.warn('sky-v34',e)});
@@ -3658,7 +3685,7 @@ import('./modules/sky-v34.js').then(m=>{
 // Building sky v35 Roche Division dust sheet + cloud-box senary bow
 // inside primary into foundation, additive on V3-V34; exact byte-copy
 // in modules/sky/, positions moved 0, Pope grade owed). CPL untouched.
-import('./modules/sky-v35.js').then(m=>{
+window.__deferLoad(()=>import('./modules/sky-v35.js')).then(m=>{
  window.__skyV35App=m.installSkyV35(THREE,scene);
  window.__integrator.wired.push('sky-v35')})
  .catch(e=>{window.__integrator.failed.push('sky-v35: '+e.message);console.warn('sky-v35',e)});
@@ -3667,7 +3694,7 @@ import('./modules/sky-v35.js').then(m=>{
 // Building sky v36 Keeler Gap Daphnis edge waves + cloud-box septenary
 // bow sunward into foundation, additive on V3-V35; exact byte-copy
 // in modules/sky/, positions moved 0, Pope grade owed). CPL untouched.
-import('./modules/sky-v36.js').then(m=>{
+window.__deferLoad(()=>import('./modules/sky-v36.js')).then(m=>{
  window.__skyV36App=m.installSkyV36(THREE,scene);
  window.__integrator.wired.push('sky-v36')})
  .catch(e=>{window.__integrator.failed.push('sky-v36: '+e.message);console.warn('sky-v36',e)});
@@ -3676,7 +3703,7 @@ import('./modules/sky-v36.js').then(m=>{
 // Building sky v37 Encke Gap Pan wakes + cloud-box octonary bow sunward
 // into foundation, additive on V3-V36; exact byte-copy in modules/sky/,
 // positions moved 0, Pope grade owed). CPL untouched.
-import('./modules/sky-v37.js').then(m=>{
+window.__deferLoad(()=>import('./modules/sky-v37.js')).then(m=>{
  window.__skyV37App=m.installSkyV37(THREE,scene);
  window.__integrator.wired.push('sky-v37')})
  .catch(e=>{window.__integrator.failed.push('sky-v37: '+e.message);console.warn('sky-v37',e)});
@@ -3685,7 +3712,7 @@ import('./modules/sky-v37.js').then(m=>{
 // Building sky v38 Maxwell Gap eccentric ringlet + cloud-box nonary bow
 // antisolar into foundation, additive on V3-V37; exact byte-copy in
 // modules/sky/, positions moved 0, Pope grade owed). CPL untouched.
-import('./modules/sky-v38.js').then(m=>{
+window.__deferLoad(()=>import('./modules/sky-v38.js')).then(m=>{
  window.__skyV38App=m.installSkyV38(THREE,scene);
  window.__integrator.wired.push('sky-v38')})
  .catch(e=>{window.__integrator.failed.push('sky-v38: '+e.message);console.warn('sky-v38',e)});
@@ -3694,7 +3721,7 @@ import('./modules/sky-v38.js').then(m=>{
 // Building sky v39 Colombo Gap Titan ringlet + cloud-box denary bow
 // antisolar into foundation, additive on V3-V38; exact byte-copy in
 // modules/sky/, positions moved 0, Pope grade owed). CPL untouched.
-import('./modules/sky-v39.js').then(m=>{
+window.__deferLoad(()=>import('./modules/sky-v39.js')).then(m=>{
  window.__skyV39App=m.installSkyV39(THREE,scene);
  window.__integrator.wired.push('sky-v39')})
  .catch(e=>{window.__integrator.failed.push('sky-v39: '+e.message);console.warn('sky-v39',e)});
@@ -3703,7 +3730,7 @@ import('./modules/sky-v39.js').then(m=>{
 // Building sky v40 Dawes Gap plateau + cloud-box undenary bow sunward
 // into foundation, additive on V3-V39; exact byte-copy in modules/sky/,
 // positions moved 0, Pope grade owed). CPL untouched.
-import('./modules/sky-v40.js').then(m=>{
+window.__deferLoad(()=>import('./modules/sky-v40.js')).then(m=>{
  window.__skyV40App=m.installSkyV40(THREE,scene);
  window.__integrator.wired.push('sky-v40')})
  .catch(e=>{window.__integrator.failed.push('sky-v40: '+e.message);console.warn('sky-v40',e)});
@@ -3712,7 +3739,7 @@ import('./modules/sky-v40.js').then(m=>{
 // Building sky v41 Bond Gap ringlet + cloud-box duodenary bow sunward
 // into foundation, additive on V3-V40; exact byte-copy in modules/sky/,
 // positions moved 0, Pope grade owed). CPL untouched.
-import('./modules/sky-v41.js').then(m=>{
+window.__deferLoad(()=>import('./modules/sky-v41.js')).then(m=>{
  window.__skyV41App=m.installSkyV41(THREE,scene);
  window.__integrator.wired.push('sky-v41')})
  .catch(e=>{window.__integrator.failed.push('sky-v41: '+e.message);console.warn('sky-v41',e)});
@@ -3721,7 +3748,7 @@ import('./modules/sky-v41.js').then(m=>{
 // Building sky v42 Huygens Gap eccentric ringlet + cloud-box tridenary
 // bow sunward into foundation, additive on V3-V41; exact byte-copy in
 // modules/sky/, positions moved 0, Pope grade owed). CPL untouched.
-import('./modules/sky-v42.js').then(m=>{
+window.__deferLoad(()=>import('./modules/sky-v42.js')).then(m=>{
  window.__skyV42App=m.installSkyV42(THREE,scene);
  window.__integrator.wired.push('sky-v42')})
  .catch(e=>{window.__integrator.failed.push('sky-v42: '+e.message);console.warn('sky-v42',e)});
@@ -3731,7 +3758,7 @@ import('./modules/sky-v42.js').then(m=>{
 // 14-reflection bow antisolar into foundation, additive on V3-V42;
 // exact module in modules/sky/, positions moved 0, Pope grade owed).
 // CPL untouched.
-import('./modules/sky-v43.js').then(m=>{
+window.__deferLoad(()=>import('./modules/sky-v43.js')).then(m=>{
  window.__skyV43App=m.installSkyV43(THREE,scene);
  window.__integrator.wired.push('sky-v43')})
  .catch(e=>{window.__integrator.failed.push('sky-v43: '+e.message);console.warn('sky-v43',e)});
@@ -3740,7 +3767,7 @@ import('./modules/sky-v43.js').then(m=>{
 // Building sky v44 Russell Gap empty lane + cloud-box 15-reflection bow
 // antisolar into foundation, additive on V3-V43; exact module in
 // modules/sky/, positions moved 0, Pope grade owed). CPL untouched.
-import('./modules/sky-v44.js').then(m=>{
+window.__deferLoad(()=>import('./modules/sky-v44.js')).then(m=>{
  window.__skyV44App=m.installSkyV44(THREE,scene);
  window.__integrator.wired.push('sky-v44')})
  .catch(e=>{window.__integrator.failed.push('sky-v44: '+e.message);console.warn('sky-v44',e)});
@@ -3749,7 +3776,7 @@ import('./modules/sky-v44.js').then(m=>{
 // Building sky v45 Jeffreys Gap empty lane + cloud-box 16-reflection bow
 // sunward into foundation, additive on V3-V44; exact module in
 // modules/sky/, positions moved 0, Pope grade owed). CPL untouched.
-import('./modules/sky-v45.js').then(m=>{
+window.__deferLoad(()=>import('./modules/sky-v45.js')).then(m=>{
  window.__skyV45App=m.installSkyV45(THREE,scene);
  window.__integrator.wired.push('sky-v45')})
  .catch(e=>{window.__integrator.failed.push('sky-v45: '+e.message);console.warn('sky-v45',e)});
@@ -3758,7 +3785,7 @@ import('./modules/sky-v45.js').then(m=>{
 // Building sky v46 Kuiper Gap empty lane + cloud-box 17-reflection bow
 // sunward into foundation, additive on V3-V45; exact module in
 // modules/sky/, positions moved 0, Pope grade owed). CPL untouched.
-import('./modules/sky-v46.js').then(m=>{
+window.__deferLoad(()=>import('./modules/sky-v46.js')).then(m=>{
  window.__skyV46App=m.installSkyV46(THREE,scene);
  window.__integrator.wired.push('sky-v46')})
  .catch(e=>{window.__integrator.failed.push('sky-v46: '+e.message);console.warn('sky-v46',e)});
@@ -3767,7 +3794,7 @@ import('./modules/sky-v46.js').then(m=>{
 // Building sky v47 Laplace Gap complex lane + cloud-box 18-reflection bow
 // antisolar into foundation, additive on V3-V46; exact module in
 // modules/sky/, positions moved 0, Pope grade owed). CPL untouched.
-import('./modules/sky-v47.js').then(m=>{
+window.__deferLoad(()=>import('./modules/sky-v47.js')).then(m=>{
  window.__skyV47App=m.installSkyV47(THREE,scene);
  window.__integrator.wired.push('sky-v47')})
  .catch(e=>{window.__integrator.failed.push('sky-v47: '+e.message);console.warn('sky-v47',e)});
@@ -3776,7 +3803,7 @@ import('./modules/sky-v47.js').then(m=>{
 // Building sky v48 Bessel Gap empty lane + cloud-box 19-reflection bow
 // antisolar into foundation, additive on V3-V47; exact module in
 // modules/sky/, positions moved 0, Pope grade owed). CPL untouched.
-import('./modules/sky-v48.js').then(m=>{
+window.__deferLoad(()=>import('./modules/sky-v48.js')).then(m=>{
  window.__skyV48App=m.installSkyV48(THREE,scene);
  window.__integrator.wired.push('sky-v48')})
  .catch(e=>{window.__integrator.failed.push('sky-v48: '+e.message);console.warn('sky-v48',e)});
@@ -3785,7 +3812,7 @@ import('./modules/sky-v48.js').then(m=>{
 // Building sky v49 Barnard Gap m=5 resonant lane + cloud-box
 // 20-reflection bow sunward into foundation, additive on V3-V48; exact
 // module in modules/sky/, positions moved 0, Pope grade owed). CPL untouched.
-import('./modules/sky-v49.js').then(m=>{
+window.__deferLoad(()=>import('./modules/sky-v49.js')).then(m=>{
  window.__skyV49App=m.installSkyV49(THREE,scene);
  window.__integrator.wired.push('sky-v49')})
  .catch(e=>{window.__integrator.failed.push('sky-v49: '+e.message);console.warn('sky-v49',e)});
@@ -3794,7 +3821,7 @@ import('./modules/sky-v49.js').then(m=>{
 // Building sky v50 A-ring inner edge ramp + cloud-box 21-reflection bow
 // sunward into foundation, additive on V3-V49; exact module in
 // modules/sky/, positions moved 0, Pope grade owed). CPL untouched.
-import('./modules/sky-v50.js').then(m=>{
+window.__deferLoad(()=>import('./modules/sky-v50.js')).then(m=>{
  window.__skyV50App=m.installSkyV50(THREE,scene);
  window.__integrator.wired.push('sky-v50')})
  .catch(e=>{window.__integrator.failed.push('sky-v50: '+e.message);console.warn('sky-v50',e)});
@@ -3803,7 +3830,7 @@ import('./modules/sky-v50.js').then(m=>{
 // Everything Building avatar pictures into CPL foundation phone, real
 // pictures 8 of 10, #01/#06 never generated labeled, tap pick/reject-all,
 // Pope grade owed). CPL untouched, screen clean.
-import('./modules/avatar-picker-phone.js').then(m=>{
+window.__deferLoad(()=>import('./modules/avatar-picker-phone.js')).then(m=>{
  window.__avatarPickerApp=m.installAvatarPickerPhone();
  window.__integrator.wired.push('avatar-picker-phone')})
  .catch(e=>{window.__integrator.failed.push('avatar-picker-phone: '+e.message);console.warn('avatar-picker-phone',e)});
@@ -3812,7 +3839,7 @@ import('./modules/avatar-picker-phone.js').then(m=>{
 // CPL perfect/locked, no surgeon CPL — this is the want/don't-want record
 // of what the foundation took, 110 scanned pieces, tap records Pope pick,
 // Pope grade owed). CPL untouched, screen clean.
-import('./modules/cpl-map-phone.js').then(m=>{
+window.__deferLoad(()=>import('./modules/cpl-map-phone.js')).then(m=>{
  window.__cplMapApp=m.installCplMapPhone();
  window.__integrator.wired.push('cpl-map-phone')})
  .catch(e=>{window.__integrator.failed.push('cpl-map-phone: '+e.message);console.warn('cpl-map-phone',e)});
@@ -3821,7 +3848,7 @@ import('./modules/cpl-map-phone.js').then(m=>{
 // blueprint radio piece — 8 exact verified tracks, official Spotify embed
 // unaltered, prototype/non-commercial labeled, Pope grade owed).
 // CPL untouched, screen clean.
-import('./modules/radio-phone.js').then(m=>{
+window.__deferLoad(()=>import('./modules/radio-phone.js')).then(m=>{
  window.__radioApp=m.installRadioPhone();
  window.__integrator.wired.push('radio-phone')})
  .catch(e=>{window.__integrator.failed.push('radio-phone: '+e.message);console.warn('radio-phone',e)});
@@ -3830,7 +3857,7 @@ import('./modules/radio-phone.js').then(m=>{
 // Eye brains piece — gang sentries at their own void cities notice the
 // player stepwise unaware->suspicious->alert, LKP memory, hearing hook;
 // exact byte-copy modules/eye/perception.js, Pope grade owed). CPL untouched.
-import('./modules/perception-foundation.js').then(m=>{
+window.__deferLoad(()=>import('./modules/perception-foundation.js')).then(m=>{
  window.__perceptionApp=m.installPerceptionFoundation({player});
  window.__integrator.wired.push('perception-foundation')})
  .catch(e=>{window.__integrator.failed.push('perception-foundation: '+e.message);console.warn('perception-foundation',e)});
@@ -3840,7 +3867,7 @@ import('./modules/perception-foundation.js').then(m=>{
 // searching requests a bark, director gates cooldowns/echo/cap/earshot,
 // refusals named; decisions only, recorded voices owed, Pope grade
 // owed). Exact byte-copy modules/eye/bark-director.js. CPL untouched.
-import('./modules/bark-foundation.js').then(m=>{
+window.__deferLoad(()=>import('./modules/bark-foundation.js')).then(m=>{
  window.__barkApp=m.installBarkFoundation({player});
  window.__integrator.wired.push('bark-foundation')})
  .catch(e=>{window.__integrator.failed.push('bark-foundation: '+e.message);console.warn('bark-foundation',e)});
@@ -3851,7 +3878,7 @@ import('./modules/bark-foundation.js').then(m=>{
 // profile per gang, peek turns stagger; geometric facing proxy, NPC
 // bodies not moving to spot yet, Pope grade owed). Exact byte-copy
 // modules/eye/cover-brain.js. CPL untouched.
-import('./modules/cover-foundation.js').then(m=>{
+window.__deferLoad(()=>import('./modules/cover-foundation.js')).then(m=>{
  window.__coverApp=m.installCoverFoundation({player});
  window.__integrator.wired.push('cover-foundation')})
  .catch(e=>{window.__integrator.failed.push('cover-foundation: '+e.message);console.warn('cover-foundation',e)});
@@ -3864,7 +3891,7 @@ import('./modules/cover-foundation.js').then(m=>{
 // expands unseen, give up+retire; car/occupant renderer wired 11:38
 // traffic-pattern cars + gang-outfit bodies from sim snapshot, Pope
 // grade owed). modules/eye/faction-responders.js. CPL untouched.
-import('./modules/responders-foundation.js').then(m=>{
+window.__deferLoad(()=>import('./modules/responders-foundation.js')).then(m=>{
  window.__respondersApp=m.installRespondersFoundation({THREE,scene,player});
  window.__integrator.wired.push('responders-foundation')})
  .catch(e=>{window.__integrator.failed.push('responders-foundation: '+e.message);console.warn('responders-foundation',e)});
@@ -3874,7 +3901,7 @@ import('./modules/responders-foundation.js').then(m=>{
 // dry = no shot + buy-ammo label, R reloads, phone gun-store ammo
 // purchases feed reserve, carry-risk seam for robbery. Exact module
 // modules/eye/ammo-supply.js. CPL untouched, Pope grade owed.
-import('./modules/ammo-foundation.js').then(m=>{
+window.__deferLoad(()=>import('./modules/ammo-foundation.js')).then(m=>{
  window.__ammoApp=m.installAmmoFoundation({player});
  window.__integrator.wired.push('ammo-foundation')})
  .catch(e=>{window.__integrator.failed.push('ammo-foundation: '+e.message);console.warn('ammo-foundation',e)});
@@ -3886,7 +3913,7 @@ import('./modules/ammo-foundation.js').then(m=>{
 // standing in zone (player = Pink presence), contested pays nothing,
 // hourly income net of land tax, respect feeds recruit cap. Exact
 // module modules/eye/turf-ledger.js. CPL untouched, Pope grade owed.
-import('./modules/turf-foundation.js').then(m=>{
+window.__deferLoad(()=>import('./modules/turf-foundation.js')).then(m=>{
  window.__turfApp=m.installTurfFoundation({player});
  window.__integrator.wired.push('turf-foundation')})
  .catch(e=>{window.__integrator.failed.push('turf-foundation: '+e.message);console.warn('turf-foundation',e)});
@@ -3898,7 +3925,7 @@ import('./modules/turf-foundation.js').then(m=>{
 // only after grace below loyalty floor, jobs earn loyalty, training
 // rank-capped/reprices wage, low-loyalty collectors skim. Exact module
 // modules/eye/crew-ledger.js. CPL untouched, Pope grade owed.
-import('./modules/crew-foundation.js').then(m=>{
+window.__deferLoad(()=>import('./modules/crew-foundation.js')).then(m=>{
  window.__crewApp=m.installCrewFoundation({player});
  window.__integrator.wired.push('crew-foundation')})
  .catch(e=>{window.__integrator.failed.push('crew-foundation: '+e.message);console.warn('crew-foundation',e)});
@@ -3909,7 +3936,7 @@ import('./modules/crew-foundation.js').then(m=>{
 // back, pocket exposed to robbery, banked safe, market day 600s with
 // rotating headline. Exact module modules/eye/market-ledger.js.
 // CPL untouched, Pope grade owed.
-import('./modules/market-foundation.js').then(m=>{
+window.__deferLoad(()=>import('./modules/market-foundation.js')).then(m=>{
  window.__marketApp=m.installMarketFoundation({player});
  window.__integrator.wired.push('market-foundation')})
  .catch(e=>{window.__integrator.failed.push('market-foundation: '+e.message);console.warn('market-foundation',e)});
@@ -3920,7 +3947,7 @@ import('./modules/market-foundation.js').then(m=>{
 // crew roster = workers, finished pieces collect into market stock,
 // upkeep 600s, raid exposure. Exact modules/eye/property-factory.js.
 // CPL untouched, Pope grade owed.
-import('./modules/property-foundation.js').then(m=>{
+window.__deferLoad(()=>import('./modules/property-foundation.js')).then(m=>{
  window.__propertyApp=m.installPropertyFoundation({player});
  window.__integrator.wired.push('property-foundation')})
  .catch(e=>{window.__integrator.failed.push('property-foundation: '+e.message);console.warn('property-foundation',e)});
@@ -3931,7 +3958,7 @@ import('./modules/property-foundation.js').then(m=>{
 // tribute cycles move real cash, exhaustion -> peace table, hegemon
 // coalition threat, attitude feeds market. Exact
 // modules/eye/alliance-ledger.js. CPL untouched, Pope grade owed.
-import('./modules/alliance-foundation.js').then(m=>{
+window.__deferLoad(()=>import('./modules/alliance-foundation.js')).then(m=>{
  window.__allianceApp=m.installAllianceFoundation({player});
  window.__integrator.wired.push('alliance-foundation')})
  .catch(e=>{window.__integrator.failed.push('alliance-foundation: '+e.message);console.warn('alliance-foundation',e)});
@@ -3943,7 +3970,7 @@ import('./modules/alliance-foundation.js').then(m=>{
 // cash, exploit kills stick, dead rival pays bounty, vendetta
 // board worst-first, ambush suppressed safe/mission/allied. Exact
 // modules/eye/rival-ledger.js. CPL untouched, Pope grade owed.
-import('./modules/rival-foundation.js').then(m=>{
+window.__deferLoad(()=>import('./modules/rival-foundation.js')).then(m=>{
  window.__rivalApp=m.installRivalFoundation({player});
  window.__integrator.wired.push('rival-foundation')})
  .catch(e=>{window.__integrator.failed.push('rival-foundation: '+e.message);console.warn('rival-foundation',e)});
@@ -3954,7 +3981,7 @@ import('./modules/rival-foundation.js').then(m=>{
 // bags fill under silent-alarm clock, dirty cash fences clean,
 // crew roles from real roster, exposure prices being robbed back.
 // Exact modules/eye/stickup-ledger.js. CPL untouched, Pope grade owed.
-import('./modules/stickup-foundation.js').then(m=>{
+window.__deferLoad(()=>import('./modules/stickup-foundation.js')).then(m=>{
  window.__stickupApp=m.installStickupFoundation({player});
  window.__integrator.wired.push('stickup-foundation')})
  .catch(e=>{window.__integrator.failed.push('stickup-foundation: '+e.message);console.warn('stickup-foundation',e)});
@@ -3967,7 +3994,7 @@ import('./modules/stickup-foundation.js').then(m=>{
 // danger by daylight and zone, phase + shop transitions signal
 // bark-director. Exact modules/eye/city-clock.js. CPL untouched,
 // Pope grade owed.
-import('./modules/clock-foundation.js').then(m=>{
+window.__deferLoad(()=>import('./modules/clock-foundation.js')).then(m=>{
  window.__clockApp=m.installClockFoundation({player});
  window.__integrator.wired.push('clock-foundation')})
  .catch(e=>{window.__integrator.failed.push('clock-foundation: '+e.message);console.warn('clock-foundation',e)});
@@ -3978,7 +4005,7 @@ import('./modules/clock-foundation.js').then(m=>{
 // + pickup signal bark-director for dollar/plushie sounds.
 // killAt(pos,faction) is the one kill seam. Exact
 // modules/eye/plushie-drop.js. CPL untouched, Pope grade owed.
-import('./modules/plushie-drop-foundation.js').then(m=>{
+window.__deferLoad(()=>import('./modules/plushie-drop-foundation.js')).then(m=>{
  window.__plushieDropApp=m.installPlushieDropFoundation({THREE,scene,player});
  window.__integrator.wired.push('plushie-drop-foundation')})
  .catch(e=>{window.__integrator.failed.push('plushie-drop-foundation: '+e.message);console.warn('plushie-drop-foundation',e)});
@@ -3990,7 +4017,7 @@ import('./modules/plushie-drop-foundation.js').then(m=>{
 // __plushieDrop.killAt(pos,faction) once per death (player +
 // gang-vs-gang kills), shoppers excluded, pauses in blueprint.
 // CPL untouched, Pope grade owed.
-import('./modules/npc-death-caller-foundation.js').then(m=>{
+window.__deferLoad(()=>import('./modules/npc-death-caller-foundation.js')).then(m=>{
  window.__npcDeathCallerApp=m.installNpcDeathCallerFoundation();
  window.__integrator.wired.push('npc-death-caller-foundation')})
  .catch(e=>{window.__integrator.failed.push('npc-death-caller-foundation: '+e.message);console.warn('npc-death-caller-foundation',e)});
@@ -4004,7 +4031,7 @@ import('./modules/npc-death-caller-foundation.js').then(m=>{
 // change clears recognition heat, counterfeit check, pawn once,
 // flash = robbery attraction. Exact modules/eye/wardrobe-ledger.js.
 // CPL untouched, Pope grade owed.
-import('./modules/wardrobe-foundation.js').then(m=>{
+window.__deferLoad(()=>import('./modules/wardrobe-foundation.js')).then(m=>{
  window.__wardrobeApp=m.installWardrobeFoundation({player});
  window.__integrator.wired.push('wardrobe-foundation')})
  .catch(e=>{window.__integrator.failed.push('wardrobe-foundation: '+e.message);console.warn('wardrobe-foundation',e)});
