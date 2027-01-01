@@ -4096,6 +4096,9 @@ import('./modules/glb-crowd-lazy-dec31.js').then(m=>{window.__glbCrowd=m.install
 import('./modules/rig-normalize-dec31.js').then(m=>{window.__rigNormalize=m.installRigNormalize({THREE,scene});window.__integrator.wired.push('rig-normalize-dec31')}).catch(e=>{window.__integrator.failed.push('rig-normalize-dec31: '+e.message);console.warn('rig-normalize',e)});
 import('./modules/ui-subtraction-dec31.js').then(m=>{m.installUiSubtraction();window.__integrator.wired.push('ui-subtraction-dec31')}).catch(e=>{window.__integrator.failed.push('ui-subtraction-dec31: '+e.message);console.warn('ui-subtraction',e)});
 import('./modules/rpg-soul-dec31.js').then(m=>{const go=()=>{if(window.__pinkPhone&&m.installRpgSoul()){window.__integrator.wired.push('rpg-soul-dec31')}else setTimeout(go,500)};go()}).catch(e=>{window.__integrator.failed.push('rpg-soul-dec31: '+e.message);console.warn('rpg-soul',e)});
+// RIGGED SCENES + ROB WIRING (Pope Dec31: rigged scenes per character? rob orphaned)
+import('./modules/rob-cutscene-dec31.js').then(m=>{window.__robCutscene=m.installRobCutscene({THREE,scene,camera,player});window.__integrator.wired.push('rob-cutscene-dec31')}).catch(e=>{window.__integrator.failed.push('rob-cutscene-dec31: '+e.message);console.warn('rob-cutscene',e)});
+import('./modules/rigged-scenes-dec31.js').then(m=>{window.__riggedScenes=m.installRiggedScenes({THREE,scene,camera,player});window.__integrator.wired.push('rigged-scenes-dec31')}).catch(e=>{window.__integrator.failed.push('rigged-scenes-dec31: '+e.message);console.warn('rigged-scenes',e)});
 </script>
 <script>
 // POPE LIVE LINK (2026-12-30): position heartbeat + markers/notes POST to
