@@ -39,6 +39,7 @@ import { createTacticalAI } from './tactical-ai.js';
 import { createLiveHudOverlay } from './live-hud-overlay.js';
 import { createBrawlAction } from './brawl-action.js';
 import { createTrashTalk } from './trash-talk.js';
+import { createFPSViewmodel } from './fps-viewmodel.js';
 
 const PREF_KEY = 'cpl-aaa-gfx-v1';
 
@@ -730,6 +731,8 @@ export function installAAAGraphics({ THREE, scene, renderer, sun, hemi, composer
   window.__brawlAction = brawlAction;
   const trashTalk = createTrashTalk({ THREE, camera });
   window.__trashTalk = trashTalk;
+  const fpsView = createFPSViewmodel({ THREE, scene, camera, player });
+  window.__fpsView = fpsView;
 
   let _lastPX = player.position.x, _lastPZ = player.position.z;
   let scanTimer = 0;
@@ -755,6 +758,7 @@ export function installAAAGraphics({ THREE, scene, renderer, sun, hemi, composer
     brawlAction.step(dt);
     trashTalk.step(dt);
     liveHud.step(dt);
+    fpsView.step(dt, { speed: pspd, aiming: !!window.__aiming, gunId: pgState.gun });
     const pspd = Math.hypot(player.position.x - _lastPX, player.position.z - _lastPZ) / Math.max(dt, 0.001);
     _lastPX = player.position.x; _lastPZ = player.position.z;
     citySound.step(dt, player.position, pspd, 1.0);
