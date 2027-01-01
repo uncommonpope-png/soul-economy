@@ -9,21 +9,26 @@
 // Zero external downloads; runs on single rAF tick via aaa-graphics.js.
 
 export const WORKER_ROSTER = [
-  { id: 'w-sup-1', name: 'Caetano', role: 'gatherer', resource: 'sup', glb: 'assets/rigs/co_driver_caetano.glb',                      x: -28, z: -22, color: 0x4b8eff },
-  { id: 'w-sup-2', name: 'Fiona',   role: 'gatherer', resource: 'sup', glb: 'assets/rigs/co_driver_fiona.glb',                        x: -32, z: -18, color: 0x4dff9b },
-  { id: 'w-scr-1', name: 'Rafa',    role: 'gatherer', resource: 'scr', glb: 'assets/rigs/crowd_driver_man_blue_racing_suit.glb',    x: 22,  z: -28, color: 0xffa833 },
-  { id: 'w-scr-2', name: 'Ines',    role: 'gatherer', resource: 'scr', glb: 'assets/rigs/crowd_driver_woman_green_racing_suit.glb', x: 26,  z: -24, color: 0xff8844 },
-  { id: 'w-bld-1', name: 'Marta',   role: 'builder',  resource: 'bld', glb: 'assets/rigs/team_director_marta.glb',                    x: -16, z: -32, color: 0xffd666 },
-  { id: 'w-bld-2', name: 'Tiao',    role: 'builder',  resource: 'bld', glb: 'assets/rigs/crowd_marshal_man_red_vest.glb',             x: -12, z: -32, color: 0xf4a7c8 },
-  { id: 'w-grd-1', name: 'Breno',   role: 'guard',    resource: 'grd', glb: 'assets/rigs/rival_driver_breno.glb',                     x: -24, z: -16, color: 0x62f2d8 },
-  { id: 'w-grd-2', name: 'Cody',    role: 'guard',    resource: 'grd', glb: 'assets/rigs/crowd_spectator_man_gray_jacket.glb',        x: 18,  z: -18, color: 0xff5577 },
+  { id: 'w-sup-1', name: 'Caetano', role: 'gatherer', resource: 'sup', faction: 'player', glb: 'assets/rigs/co_driver_caetano.glb',                      x: -28, z: -22, color: 0x4b8eff },
+  { id: 'w-sup-2', name: 'Fiona',   role: 'gatherer', resource: 'sup', faction: 'player', glb: 'assets/rigs/co_driver_fiona.glb',                        x: -32, z: -18, color: 0x4dff9b },
+  { id: 'w-scr-1', name: 'Rafa',    role: 'gatherer', resource: 'scr', faction: 'player', glb: 'assets/rigs/crowd_driver_man_blue_racing_suit.glb',    x: 22,  z: -28, color: 0xffa833 },
+  { id: 'w-scr-2', name: 'Ines',    role: 'gatherer', resource: 'scr', faction: 'player', glb: 'assets/rigs/crowd_driver_woman_green_racing_suit.glb', x: 26,  z: -24, color: 0xff8844 },
+  { id: 'w-bld-1', name: 'Marta',   role: 'builder',  resource: 'bld', faction: 'player', glb: 'assets/rigs/team_director_marta.glb',                    x: -16, z: -32, color: 0xffd666 },
+  { id: 'w-bld-2', name: 'Tiao',    role: 'builder',  resource: 'bld', faction: 'player', glb: 'assets/rigs/crowd_marshal_man_red_vest.glb',             x: -12, z: -32, color: 0xf4a7c8 },
+  { id: 'w-grd-1', name: 'Breno',   role: 'guard',    resource: 'grd', faction: 'player', glb: 'assets/rigs/rival_driver_breno.glb',                     x: -24, z: -16, color: 0x62f2d8 },
+  { id: 'w-grd-2', name: 'Cody',    role: 'guard',    resource: 'grd', faction: 'player', glb: 'assets/rigs/crowd_spectator_man_gray_jacket.glb',        x: 18,  z: -18, color: 0xff5577 },
+  // Rival Receipts foundry crew (non-duplicate CC0 GLBs from e6432da)
+  { id: 'r-scr-1', name: 'Receipts-1', role: 'rival-gatherer', resource: 'scr', faction: 'rival', glb: 'assets/rigs/crowd_spectator_man_green_jacket_bald.glb', x: 32, z: -48, color: 0xff3b5c },
+  { id: 'r-scr-2', name: 'Receipts-2', role: 'rival-gatherer', resource: 'scr', faction: 'rival', glb: 'assets/rigs/crowd_spectator_man_white_polo.glb',        x: 28, z: -52, color: 0xd92647 },
 ];
 
 export const NODES = {
-  hq:      { x: -24, z: -26, label: 'FOUNDRY DROP-OFF' },
-  supply:  { x: -38, z: -20, label: 'SUPPLY DEPOT' },
-  scrap:   { x: 28,  z: -32, label: 'SCRAP YARD' },
-  build:   { x: -14, z: -34, label: 'FOUNDRY BUILD SITE' },
+  hq:          { x: -24, z: -26, label: 'FOUNDRY DROP-OFF' },
+  supply:      { x: -38, z: -20, label: 'SUPPLY DEPOT' },
+  scrap:       { x: 28,  z: -32, label: 'SCRAP YARD' },
+  build:       { x: -14, z: -34, label: 'FOUNDRY BUILD SITE' },
+  rivalHq:     { x: 24,  z: -56, label: 'RECEIPTS DEPOT' },
+  rivalScrap:  { x: 38,  z: -48, label: 'RECEIPTS SCRAP' },
 };
 
 const GUARD_LOOPS = [
@@ -99,11 +104,31 @@ export function createLivingWorkersRTS(ctx) {
   let buildProgress = 0.08;
   let completedBuilds = 0;
   let deposits = 0;
+  let scrapDeposited = 0;
+  let supplyDeposited = 0;
+  let cashEarned = 0;
+  let cashSpent = 0;
+  let rivalDeposits = 0;
+  let rivalScrap = 0;
+  let fleeEvents = 0;
+  let framePaid = false;
+  const selectedIds = new Set();
+  const threat = { x: 0, z: 0, radius: 0, timer: 0 };
 
   // Build visible worker actors (articulated fallback immediately + real GLB upgrade!)
   const workers = WORKER_ROSTER.map((spec, idx) => {
     const g = new THREE.Group();
     g.position.set(spec.x, 0, spec.z);
+
+    // Selection ring (visible when selected via RTS command / selectWorker)
+    const selRing = new THREE.Mesh(
+      new THREE.RingGeometry(0.58, 0.72, 20),
+      new THREE.MeshBasicMaterial({ color: spec.faction === 'rival' ? 0xff3b5c : 0x62f2d8, side: THREE.DoubleSide })
+    );
+    selRing.rotation.x = -Math.PI / 2;
+    selRing.position.y = 0.05;
+    selRing.visible = false;
+    g.add(selRing);
 
     const bodyGroup = new THREE.Group();
     const coat = new THREE.Mesh(new THREE.BoxGeometry(0.50, 0.66, 0.30), new THREE.MeshStandardMaterial({ color: spec.color, roughness: 0.78 }));
@@ -141,9 +166,11 @@ export function createLivingWorkersRTS(ctx) {
 
     return {
       ...spec,
-      group: g, bodyGroup, legL, legR, armL, armR, tool, carryCrate,
+      group: g, bodyGroup, selRing, legL, legR, armL, armR, tool, carryCrate,
       x: spec.x, z: spec.z,
       state: spec.role === 'builder' ? 'TO_BUILD' : spec.role === 'guard' ? 'PATROL' : 'TO_RESOURCE',
+      prevState: null,
+      orderTarget: null,
       workT: 0, sparkT: 0, phase: idx * 1.1,
       patIdx: 0, patLoop: GUARD_LOOPS[idx % GUARD_LOOPS.length],
       mixer: null, glbLoaded: false,
@@ -209,11 +236,40 @@ export function createLivingWorkersRTS(ctx) {
       hydrateGLBs(window.__cplLoadGLB);
     }
 
+    if (threat.timer > 0) threat.timer = Math.max(0, threat.timer - dt);
+
     for (const w of workers) {
       if (w.mixer) w.mixer.update(dt);
+      if (w.selRing) w.selRing.visible = selectedIds.has(w.id);
 
-      if (w.role === 'gatherer') {
-        const resNode = w.resource === 'scr' ? NODES.scrap : NODES.supply;
+      // Flee-under-fire for non-guard player workers within threat radius
+      if (w.faction === 'player' && w.role !== 'guard') {
+        if (threat.timer > 0 && Math.hypot(w.x - threat.x, w.z - threat.z) <= threat.radius) {
+          if (w.state !== 'FLEEING') { w.prevState = w.state; w.state = 'FLEEING'; fleeEvents++; }
+        } else if (w.state === 'FLEEING' && threat.timer <= 0) {
+          w.state = w.prevState || (w.role === 'builder' ? 'TO_BUILD' : 'TO_RESOURCE');
+          w.prevState = null;
+        }
+      }
+
+      if (w.state === 'FLEEING') {
+        w.carryCrate.visible = false;
+        moveToward(w, NODES.hq.x, NODES.hq.z, 4.9, dt);
+        continue;
+      }
+
+      if (w.state === 'ORDERED' && w.orderTarget) {
+        if (moveToward(w, w.orderTarget.x, w.orderTarget.z, 3.8, dt)) {
+          w.orderTarget = null;
+          w.state = w.role === 'builder' ? 'TO_BUILD' : w.role === 'guard' ? 'PATROL' : 'TO_RESOURCE';
+        }
+        continue;
+      }
+
+      if (w.role === 'gatherer' || w.role === 'rival-gatherer') {
+        const isRival = w.role === 'rival-gatherer';
+        const resNode = isRival ? NODES.rivalScrap : (w.resource === 'scr' ? NODES.scrap : NODES.supply);
+        const dropNode = isRival ? NODES.rivalHq : NODES.hq;
         if (w.state === 'TO_RESOURCE') {
           w.carryCrate.visible = false;
           if (moveToward(w, resNode.x, resNode.z, 3.6, dt)) { w.state = 'GATHERING'; w.workT = 2.2; w.sparkT = 0; }
@@ -223,20 +279,29 @@ export function createLivingWorkersRTS(ctx) {
           // Visible overhead tool swing!
           w.armR.rotation.x = -1.6 + Math.sin(tAccum * 12 + w.phase) * 1.1;
           w.tool.rotation.x = 0.6 + Math.sin(tAccum * 12 + w.phase) * 1.0;
-          if (w.sparkT <= 0) { w.sparkT = 0.45; burstSparks(w.x, 1.0, w.z, w.resource === 'scr' ? 0xffaa33 : 0xff9ad8); }
+          if (w.sparkT <= 0) { w.sparkT = 0.45; burstSparks(w.x, 1.0, w.z, isRival ? 0xff3b5c : (w.resource === 'scr' ? 0xffaa33 : 0xff9ad8)); }
           if (w.workT <= 0) { w.state = 'CARRYING'; w.carryCrate.visible = true; }
         } else if (w.state === 'CARRYING') {
-          if (moveToward(w, NODES.hq.x, NODES.hq.z, 2.9, dt)) {
+          if (moveToward(w, dropNode.x, dropNode.z, 2.9, dt)) {
             w.carryCrate.visible = false;
-            deposits++;
-            const eco = typeof window !== 'undefined' ? window.__rtsEconomy : null;
-            if (eco && eco.state) {
-              if (w.resource === 'scr') eco.addScrap(10);
-              else eco.state.supply += 12;
+            if (isRival) {
+              rivalDeposits++;
+              rivalScrap += 10;
+              burstSparks(w.x, 1.4, w.z, 0xff3b5c);
+            } else {
+              deposits++;
+              const eco = typeof window !== 'undefined' ? window.__rtsEconomy : null;
+              if (w.resource === 'scr') {
+                scrapDeposited += 10;
+                if (eco && eco.addScrap) eco.addScrap(10);
+              } else {
+                supplyDeposited += 12;
+                if (eco && eco.state) eco.state.supply += 12;
+              }
+              const wal = typeof window !== 'undefined' ? window.__cplWallet : null;
+              if (wal && wal.add) { wal.add(8, 'worker-haul'); cashEarned += 8; }
+              burstSparks(w.x, 1.4, w.z, 0x4dff9b);
             }
-            const wal = typeof window !== 'undefined' ? window.__cplWallet : null;
-            if (wal && wal.add) wal.add(8, 'worker-haul');
-            burstSparks(w.x, 1.4, w.z, 0x4dff9b);
             w.state = 'TO_RESOURCE';
           }
         }
@@ -246,6 +311,16 @@ export function createLivingWorkersRTS(ctx) {
             w.state = 'BUILDING'; w.sparkT = 0;
           }
         } else if (w.state === 'BUILDING') {
+          // Real build cost gate: pay $15 once per frame cycle before rising
+          if (!framePaid) {
+            const wal = typeof window !== 'undefined' ? window.__cplWallet : null;
+            if (wal && typeof wal.spend === 'function') {
+              if (wal.spend(15, 'foundry-frame')) { framePaid = true; cashSpent += 15; }
+            } else {
+              framePaid = true; cashSpent += 15;
+            }
+          }
+          if (!framePaid) continue;
           w.group.rotation.y = Math.atan2(NODES.build.x - w.x, NODES.build.z - w.z);
           w.armR.rotation.x = -1.7 + Math.sin(tAccum * 13 + w.phase) * 1.2;
           w.sparkT -= dt;
@@ -253,6 +328,7 @@ export function createLivingWorkersRTS(ctx) {
           buildProgress += dt * 0.045;
           if (buildProgress >= 1.0) {
             buildProgress = 0.08;
+            framePaid = false;
             completedBuilds++;
             const eco = typeof window !== 'undefined' ? window.__rtsEconomy : null;
             if (eco && eco.state) eco.state.popCap += 2;
@@ -280,16 +356,52 @@ export function createLivingWorkersRTS(ctx) {
     }
   }
 
+  function selectWorker(id) { if (workers.some(w => w.id === id)) selectedIds.add(id); return selectedIds.size; }
+  function clearSelection() { selectedIds.clear(); }
+  function commandWorker(id, { x, z, role } = {}) {
+    const w = workers.find(wk => wk.id === id);
+    if (!w) return false;
+    if (role) w.role = role;
+    if (typeof x === 'number' && typeof z === 'number') { w.orderTarget = { x, z }; w.state = 'ORDERED'; }
+    return true;
+  }
+  function commandSelected(x, z, role) {
+    let n = 0;
+    for (const id of selectedIds) if (commandWorker(id, { x, z, role })) n++;
+    return n;
+  }
+  function triggerThreat(x, z, radius = 22, duration = 5) {
+    threat.x = x; threat.z = z; threat.radius = radius; threat.timer = duration;
+  }
+
   return {
     workers,
     hydrateGLBs,
     step,
+    selectWorker,
+    clearSelection,
+    commandWorker,
+    commandSelected,
+    triggerThreat,
     stats: () => ({
       workers: workers.length,
       hydratedGLBs: workers.filter(w => w.glbLoaded).length,
       deposits,
+      scrapDeposited,
+      supplyDeposited,
+      cashEarned,
+      cashSpent,
+      rivalDeposits,
+      rivalScrap,
+      fleeEvents,
+      selectedCount: selectedIds.size,
       buildProgress: +buildProgress.toFixed(2),
       completedBuilds,
+      framePaid,
+    }),
+    audit: () => ({
+      roster: workers.map(w => ({ id: w.id, name: w.name, role: w.role, faction: w.faction, state: w.state, glb: w.glb, selected: selectedIds.has(w.id) })),
+      economy: { deposits, scrapDeposited, supplyDeposited, cashEarned, cashSpent, rivalDeposits, rivalScrap, framePaid },
     }),
   };
 }
