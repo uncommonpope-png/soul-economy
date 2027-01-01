@@ -48,6 +48,7 @@ import { createCivRetargetIK } from './civ-retarget-ik.js';
 import { createBeastsBossesLazy } from './beasts-bosses-lazy.js';
 import { createBibleChecklistGate } from './bible-checklist-gate.js';
 import { createHeroFacadeKit } from './hero-facade-kit.js';
+import { createKatanaRetargetFX } from './katana-retarget-fx.js';
 import * as combatFeel from './combat-feel.js';
 import * as physicsWeight from './physics-weight.js';
 import { createStreetPropsManager } from './street-props.js';
@@ -768,6 +769,8 @@ export function installAAAGraphics({ THREE, scene, renderer, sun, hemi, composer
   window.__bibleGate = bibleGate;
   const heroFacadeKit = createHeroFacadeKit({ THREE, scene });
   window.__heroFacadeKit = heroFacadeKit;
+  const katanaRetargetFX = createKatanaRetargetFX({ THREE, scene, player });
+  window.__katanaRetargetFX = katanaRetargetFX;
 
   let _lastPX = player.position.x, _lastPZ = player.position.z;
   let scanTimer = 0;
@@ -803,6 +806,7 @@ export function installAAAGraphics({ THREE, scene, renderer, sun, hemi, composer
     livingWorkers.step(dt);
     civRetargetIK.step(dt);
     heroFacadeKit.step(dt);
+    katanaRetargetFX.step(dt);
     citySound.step(dt, player.position, pspd, 1.0);
 
     // Player-following tight shadow frustum for razor-sharp shadows everywhere!
