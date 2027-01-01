@@ -1,0 +1,347 @@
+{
+ "note": "Polydex source libraries used directly (no Linux Polydex): ambientCG CC0 PBR + Poly Haven CC0 HDRI. Albedo/normal/roughness 1K JPG (recompressed q80-82). Hero-block sets brick/stucco/asphalt/concrete/canvas/wood REUSED from assets/pbr-dec31/, not duplicated here.",
+ "license": "CC0 1.0 \u2014 ambientCG (https://ambientcg.com) and Poly Haven (https://polyhaven.com/license); free for any use, no attribution required",
+ "assets": [
+  {
+   "set": "brick2",
+   "map": "color",
+   "file": "assets/pbr-citywide/brick2-color.jpg",
+   "bytes": 175483,
+   "source": "https://ambientcg.com/view?id=Bricks051",
+   "download": "https://ambientcg.com/get?file=Bricks051_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)",
+   "dims": "1024x1024"
+  },
+  {
+   "set": "brick2",
+   "map": "normal",
+   "file": "assets/pbr-citywide/brick2-normal.jpg",
+   "bytes": 210104,
+   "source": "https://ambientcg.com/view?id=Bricks051",
+   "download": "https://ambientcg.com/get?file=Bricks051_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)",
+   "dims": "1024x1024"
+  },
+  {
+   "set": "brick2",
+   "map": "rough",
+   "file": "assets/pbr-citywide/brick2-rough.jpg",
+   "bytes": 71118,
+   "source": "https://ambientcg.com/view?id=Bricks051",
+   "download": "https://ambientcg.com/get?file=Bricks051_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)",
+   "dims": "1024x1024"
+  },
+  {
+   "set": "stucco2",
+   "map": "color",
+   "file": "assets/pbr-citywide/stucco2-color.jpg",
+   "bytes": 190416,
+   "source": "https://ambientcg.com/view?id=Plaster002",
+   "download": "https://ambientcg.com/get?file=Plaster002_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)",
+   "dims": "1024x1024"
+  },
+  {
+   "set": "stucco2",
+   "map": "normal",
+   "file": "assets/pbr-citywide/stucco2-normal.jpg",
+   "bytes": 206141,
+   "source": "https://ambientcg.com/view?id=Plaster002",
+   "download": "https://ambientcg.com/get?file=Plaster002_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)",
+   "dims": "1024x1024"
+  },
+  {
+   "set": "stucco2",
+   "map": "rough",
+   "file": "assets/pbr-citywide/stucco2-rough.jpg",
+   "bytes": 115237,
+   "source": "https://ambientcg.com/view?id=Plaster002",
+   "download": "https://ambientcg.com/get?file=Plaster002_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)",
+   "dims": "1024x1024"
+  },
+  {
+   "set": "paving",
+   "map": "color",
+   "file": "assets/pbr-citywide/paving-color.jpg",
+   "bytes": 154697,
+   "source": "https://ambientcg.com/view?id=PavingStones136",
+   "download": "https://ambientcg.com/get?file=PavingStones136_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)",
+   "dims": "1024x1024"
+  },
+  {
+   "set": "paving",
+   "map": "normal",
+   "file": "assets/pbr-citywide/paving-normal.jpg",
+   "bytes": 60318,
+   "source": "https://ambientcg.com/view?id=PavingStones136",
+   "download": "https://ambientcg.com/get?file=PavingStones136_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)",
+   "dims": "1024x1024"
+  },
+  {
+   "set": "paving",
+   "map": "rough",
+   "file": "assets/pbr-citywide/paving-rough.jpg",
+   "bytes": 165528,
+   "source": "https://ambientcg.com/view?id=PavingStones136",
+   "download": "https://ambientcg.com/get?file=PavingStones136_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)",
+   "dims": "1024x1024"
+  },
+  {
+   "set": "roof-clay",
+   "map": "color",
+   "file": "assets/pbr-citywide/roof-clay-color.jpg",
+   "bytes": 50684,
+   "source": "https://ambientcg.com/view?id=RoofingTiles013A",
+   "download": "https://ambientcg.com/get?file=RoofingTiles013A_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)",
+   "dims": "1024x1024"
+  },
+  {
+   "set": "roof-clay",
+   "map": "normal",
+   "file": "assets/pbr-citywide/roof-clay-normal.jpg",
+   "bytes": 94656,
+   "source": "https://ambientcg.com/view?id=RoofingTiles013A",
+   "download": "https://ambientcg.com/get?file=RoofingTiles013A_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)",
+   "dims": "1024x1024"
+  },
+  {
+   "set": "roof-clay",
+   "map": "rough",
+   "file": "assets/pbr-citywide/roof-clay-rough.jpg",
+   "bytes": 128383,
+   "source": "https://ambientcg.com/view?id=RoofingTiles013A",
+   "download": "https://ambientcg.com/get?file=RoofingTiles013A_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)",
+   "dims": "1024x1024"
+  },
+  {
+   "set": "roof-slate",
+   "map": "color",
+   "file": "assets/pbr-citywide/roof-slate-color.jpg",
+   "bytes": 182007,
+   "source": "https://ambientcg.com/view?id=RoofingTiles001",
+   "download": "https://ambientcg.com/get?file=RoofingTiles001_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)",
+   "dims": "1024x1024"
+  },
+  {
+   "set": "roof-slate",
+   "map": "normal",
+   "file": "assets/pbr-citywide/roof-slate-normal.jpg",
+   "bytes": 243625,
+   "source": "https://ambientcg.com/view?id=RoofingTiles001",
+   "download": "https://ambientcg.com/get?file=RoofingTiles001_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)",
+   "dims": "1024x1024"
+  },
+  {
+   "set": "roof-slate",
+   "map": "rough",
+   "file": "assets/pbr-citywide/roof-slate-rough.jpg",
+   "bytes": 259921,
+   "source": "https://ambientcg.com/view?id=RoofingTiles001",
+   "download": "https://ambientcg.com/get?file=RoofingTiles001_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)",
+   "dims": "1024x1024"
+  },
+  {
+   "set": "corrugated",
+   "map": "color",
+   "file": "assets/pbr-citywide/corrugated-color.jpg",
+   "bytes": 77092,
+   "source": "https://ambientcg.com/view?id=CorrugatedSteel009",
+   "download": "https://ambientcg.com/get?file=CorrugatedSteel009_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)",
+   "dims": "1024x512 (native 2:1)"
+  },
+  {
+   "set": "corrugated",
+   "map": "normal",
+   "file": "assets/pbr-citywide/corrugated-normal.jpg",
+   "bytes": 67556,
+   "source": "https://ambientcg.com/view?id=CorrugatedSteel009",
+   "download": "https://ambientcg.com/get?file=CorrugatedSteel009_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)",
+   "dims": "1024x512 (native 2:1)"
+  },
+  {
+   "set": "corrugated",
+   "map": "rough",
+   "file": "assets/pbr-citywide/corrugated-rough.jpg",
+   "bytes": 82404,
+   "source": "https://ambientcg.com/view?id=CorrugatedSteel009",
+   "download": "https://ambientcg.com/get?file=CorrugatedSteel009_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)",
+   "dims": "1024x512 (native 2:1)"
+  },
+  {
+   "set": "planks",
+   "map": "color",
+   "file": "assets/pbr-citywide/planks-color.jpg",
+   "bytes": 151638,
+   "source": "https://ambientcg.com/view?id=Planks037A",
+   "download": "https://ambientcg.com/get?file=Planks037A_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)",
+   "dims": "1024x1024"
+  },
+  {
+   "set": "planks",
+   "map": "normal",
+   "file": "assets/pbr-citywide/planks-normal.jpg",
+   "bytes": 71526,
+   "source": "https://ambientcg.com/view?id=Planks037A",
+   "download": "https://ambientcg.com/get?file=Planks037A_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)",
+   "dims": "1024x1024"
+  },
+  {
+   "set": "planks",
+   "map": "rough",
+   "file": "assets/pbr-citywide/planks-rough.jpg",
+   "bytes": 130134,
+   "source": "https://ambientcg.com/view?id=Planks037A",
+   "download": "https://ambientcg.com/get?file=Planks037A_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)",
+   "dims": "1024x1024"
+  },
+  {
+   "set": "marble",
+   "map": "color",
+   "file": "assets/pbr-citywide/marble-color.jpg",
+   "bytes": 243947,
+   "source": "https://ambientcg.com/view?id=Marble012",
+   "download": "https://ambientcg.com/get?file=Marble012_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)",
+   "dims": "1024x1024"
+  },
+  {
+   "set": "marble",
+   "map": "normal",
+   "file": "assets/pbr-citywide/marble-normal.jpg",
+   "bytes": 6434,
+   "source": "https://ambientcg.com/view?id=Marble012",
+   "download": "https://ambientcg.com/get?file=Marble012_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)",
+   "dims": "1024x1024"
+  },
+  {
+   "set": "marble",
+   "map": "rough",
+   "file": "assets/pbr-citywide/marble-rough.jpg",
+   "bytes": 114328,
+   "source": "https://ambientcg.com/view?id=Marble012",
+   "download": "https://ambientcg.com/get?file=Marble012_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)",
+   "dims": "1024x1024"
+  },
+  {
+   "set": "tile",
+   "map": "color",
+   "file": "assets/pbr-citywide/tile-color.jpg",
+   "bytes": 145570,
+   "source": "https://ambientcg.com/view?id=Tiles139",
+   "download": "https://ambientcg.com/get?file=Tiles139_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)",
+   "dims": "1024x1024"
+  },
+  {
+   "set": "tile",
+   "map": "normal",
+   "file": "assets/pbr-citywide/tile-normal.jpg",
+   "bytes": 21004,
+   "source": "https://ambientcg.com/view?id=Tiles139",
+   "download": "https://ambientcg.com/get?file=Tiles139_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)",
+   "dims": "1024x1024"
+  },
+  {
+   "set": "tile",
+   "map": "rough",
+   "file": "assets/pbr-citywide/tile-rough.jpg",
+   "bytes": 125490,
+   "source": "https://ambientcg.com/view?id=Tiles139",
+   "download": "https://ambientcg.com/get?file=Tiles139_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)",
+   "dims": "1024x1024"
+  },
+  {
+   "set": "darkmetal",
+   "map": "color",
+   "file": "assets/pbr-citywide/darkmetal-color.jpg",
+   "bytes": 81182,
+   "source": "https://ambientcg.com/view?id=Metal046A",
+   "download": "https://ambientcg.com/get?file=Metal046A_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)",
+   "dims": "1024x1024"
+  },
+  {
+   "set": "darkmetal",
+   "map": "normal",
+   "file": "assets/pbr-citywide/darkmetal-normal.jpg",
+   "bytes": 58209,
+   "source": "https://ambientcg.com/view?id=Metal046A",
+   "download": "https://ambientcg.com/get?file=Metal046A_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)",
+   "dims": "1024x1024"
+  },
+  {
+   "set": "darkmetal",
+   "map": "rough",
+   "file": "assets/pbr-citywide/darkmetal-rough.jpg",
+   "bytes": 66885,
+   "source": "https://ambientcg.com/view?id=Metal046A",
+   "download": "https://ambientcg.com/get?file=Metal046A_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)",
+   "dims": "1024x1024"
+  },
+  {
+   "set": "grass",
+   "map": "color",
+   "file": "assets/pbr-citywide/grass-color.jpg",
+   "bytes": 286657,
+   "source": "https://ambientcg.com/view?id=Grass005",
+   "download": "https://ambientcg.com/get?file=Grass005_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)",
+   "dims": "1024x1024"
+  },
+  {
+   "set": "grass",
+   "map": "normal",
+   "file": "assets/pbr-citywide/grass-normal.jpg",
+   "bytes": 246300,
+   "source": "https://ambientcg.com/view?id=Grass005",
+   "download": "https://ambientcg.com/get?file=Grass005_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)",
+   "dims": "1024x1024"
+  },
+  {
+   "set": "grass",
+   "map": "rough",
+   "file": "assets/pbr-citywide/grass-rough.jpg",
+   "bytes": 343369,
+   "source": "https://ambientcg.com/view?id=Grass005",
+   "download": "https://ambientcg.com/get?file=Grass005_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)",
+   "dims": "1024x1024"
+  },
+  {
+   "set": "hdri-city-night",
+   "map": "hdri-1k",
+   "file": "assets/pbr-citywide/city-night-1k.hdr",
+   "bytes": 1640377,
+   "source": "https://polyhaven.com/a/shanghai_bund",
+   "download": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/shanghai_bund_1k.hdr",
+   "md5": "682071576d231d9ed36309cbe511309f",
+   "license": "CC0 1.0 (Poly Haven)"
+  }
+ ],
+ "totalBytes": 6268420
+}

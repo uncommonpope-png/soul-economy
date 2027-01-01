@@ -1,0 +1,305 @@
+{
+ "note": "Lane3 Dec31: ambientCG CC0 (Polydex source library direct, no Linux Polydex/Poliigon paid). Albedo 1K, normal/rough 512. Car paint/glass = tuned MeshPhysicalMaterial clearcoat in module (no texture).",
+ "assets": [
+  {
+   "set": "stall-wood",
+   "map": "color",
+   "file": "assets/pbr-surfaces/stall-wood-color.jpg",
+   "bytes": 151638,
+   "source": "https://ambientcg.com/view?id=Planks037A",
+   "download": "https://ambientcg.com/get?file=Planks037A_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)"
+  },
+  {
+   "set": "stall-wood",
+   "map": "normal",
+   "file": "assets/pbr-surfaces/stall-wood-normal.jpg",
+   "bytes": 21438,
+   "source": "https://ambientcg.com/view?id=Planks037A",
+   "download": "https://ambientcg.com/get?file=Planks037A_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)"
+  },
+  {
+   "set": "stall-wood",
+   "map": "rough",
+   "file": "assets/pbr-surfaces/stall-wood-rough.jpg",
+   "bytes": 35073,
+   "source": "https://ambientcg.com/view?id=Planks037A",
+   "download": "https://ambientcg.com/get?file=Planks037A_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)"
+  },
+  {
+   "set": "awning-canvas",
+   "map": "color",
+   "file": "assets/pbr-surfaces/awning-canvas-color.jpg",
+   "bytes": 270909,
+   "source": "https://ambientcg.com/view?id=Fabric026",
+   "download": "https://ambientcg.com/get?file=Fabric026_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)"
+  },
+  {
+   "set": "awning-canvas",
+   "map": "normal",
+   "file": "assets/pbr-surfaces/awning-canvas-normal.jpg",
+   "bytes": 39923,
+   "source": "https://ambientcg.com/view?id=Fabric026",
+   "download": "https://ambientcg.com/get?file=Fabric026_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)"
+  },
+  {
+   "set": "awning-canvas",
+   "map": "rough",
+   "file": "assets/pbr-surfaces/awning-canvas-rough.jpg",
+   "bytes": 43151,
+   "source": "https://ambientcg.com/view?id=Fabric026",
+   "download": "https://ambientcg.com/get?file=Fabric026_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)"
+  },
+  {
+   "set": "crate-wood",
+   "map": "color",
+   "file": "assets/pbr-surfaces/crate-wood-color.jpg",
+   "bytes": 154194,
+   "source": "https://ambientcg.com/view?id=WoodFloor040",
+   "download": "https://ambientcg.com/get?file=WoodFloor040_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)"
+  },
+  {
+   "set": "crate-wood",
+   "map": "normal",
+   "file": "assets/pbr-surfaces/crate-wood-normal.jpg",
+   "bytes": 10553,
+   "source": "https://ambientcg.com/view?id=WoodFloor040",
+   "download": "https://ambientcg.com/get?file=WoodFloor040_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)"
+  },
+  {
+   "set": "crate-wood",
+   "map": "rough",
+   "file": "assets/pbr-surfaces/crate-wood-rough.jpg",
+   "bytes": 17512,
+   "source": "https://ambientcg.com/view?id=WoodFloor040",
+   "download": "https://ambientcg.com/get?file=WoodFloor040_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)"
+  },
+  {
+   "set": "floor-wood",
+   "map": "color",
+   "file": "assets/pbr-surfaces/floor-wood-color.jpg",
+   "bytes": 108988,
+   "source": "https://ambientcg.com/view?id=WoodFloor064",
+   "download": "https://ambientcg.com/get?file=WoodFloor064_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)"
+  },
+  {
+   "set": "floor-wood",
+   "map": "normal",
+   "file": "assets/pbr-surfaces/floor-wood-normal.jpg",
+   "bytes": 2514,
+   "source": "https://ambientcg.com/view?id=WoodFloor064",
+   "download": "https://ambientcg.com/get?file=WoodFloor064_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)"
+  },
+  {
+   "set": "floor-wood",
+   "map": "rough",
+   "file": "assets/pbr-surfaces/floor-wood-rough.jpg",
+   "bytes": 17637,
+   "source": "https://ambientcg.com/view?id=WoodFloor064",
+   "download": "https://ambientcg.com/get?file=WoodFloor064_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)"
+  },
+  {
+   "set": "marble",
+   "map": "color",
+   "file": "assets/pbr-surfaces/marble-color.jpg",
+   "bytes": 243947,
+   "source": "https://ambientcg.com/view?id=Marble012",
+   "download": "https://ambientcg.com/get?file=Marble012_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)"
+  },
+  {
+   "set": "marble",
+   "map": "normal",
+   "file": "assets/pbr-surfaces/marble-normal.jpg",
+   "bytes": 1910,
+   "source": "https://ambientcg.com/view?id=Marble012",
+   "download": "https://ambientcg.com/get?file=Marble012_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)"
+  },
+  {
+   "set": "marble",
+   "map": "rough",
+   "file": "assets/pbr-surfaces/marble-rough.jpg",
+   "bytes": 30441,
+   "source": "https://ambientcg.com/view?id=Marble012",
+   "download": "https://ambientcg.com/get?file=Marble012_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)"
+  },
+  {
+   "set": "tile",
+   "map": "color",
+   "file": "assets/pbr-surfaces/tile-color.jpg",
+   "bytes": 178722,
+   "source": "https://ambientcg.com/view?id=Tiles141",
+   "download": "https://ambientcg.com/get?file=Tiles141_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)"
+  },
+  {
+   "set": "tile",
+   "map": "normal",
+   "file": "assets/pbr-surfaces/tile-normal.jpg",
+   "bytes": 5679,
+   "source": "https://ambientcg.com/view?id=Tiles141",
+   "download": "https://ambientcg.com/get?file=Tiles141_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)"
+  },
+  {
+   "set": "tile",
+   "map": "rough",
+   "file": "assets/pbr-surfaces/tile-rough.jpg",
+   "bytes": 31338,
+   "source": "https://ambientcg.com/view?id=Tiles141",
+   "download": "https://ambientcg.com/get?file=Tiles141_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)"
+  },
+  {
+   "set": "carpet",
+   "map": "color",
+   "file": "assets/pbr-surfaces/carpet-color.jpg",
+   "bytes": 160081,
+   "source": "https://ambientcg.com/view?id=Carpet016",
+   "download": "https://ambientcg.com/get?file=Carpet016_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)"
+  },
+  {
+   "set": "carpet",
+   "map": "normal",
+   "file": "assets/pbr-surfaces/carpet-normal.jpg",
+   "bytes": 64223,
+   "source": "https://ambientcg.com/view?id=Carpet016",
+   "download": "https://ambientcg.com/get?file=Carpet016_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)"
+  },
+  {
+   "set": "carpet",
+   "map": "rough",
+   "file": "assets/pbr-surfaces/carpet-rough.jpg",
+   "bytes": 47835,
+   "source": "https://ambientcg.com/view?id=Carpet016",
+   "download": "https://ambientcg.com/get?file=Carpet016_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)"
+  },
+  {
+   "set": "tire-rubber",
+   "map": "color",
+   "file": "assets/pbr-surfaces/tire-rubber-color.jpg",
+   "bytes": 165873,
+   "source": "https://ambientcg.com/view?id=Rubber004",
+   "download": "https://ambientcg.com/get?file=Rubber004_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)"
+  },
+  {
+   "set": "tire-rubber",
+   "map": "normal",
+   "file": "assets/pbr-surfaces/tire-rubber-normal.jpg",
+   "bytes": 31085,
+   "source": "https://ambientcg.com/view?id=Rubber004",
+   "download": "https://ambientcg.com/get?file=Rubber004_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)"
+  },
+  {
+   "set": "tire-rubber",
+   "map": "rough",
+   "file": "assets/pbr-surfaces/tire-rubber-rough.jpg",
+   "bytes": 41077,
+   "source": "https://ambientcg.com/view?id=Rubber004",
+   "download": "https://ambientcg.com/get?file=Rubber004_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)"
+  },
+  {
+   "set": "chrome-metal",
+   "map": "color",
+   "file": "assets/pbr-surfaces/chrome-metal-color.jpg",
+   "bytes": 125328,
+   "source": "https://ambientcg.com/view?id=Metal064",
+   "download": "https://ambientcg.com/get?file=Metal064_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)"
+  },
+  {
+   "set": "chrome-metal",
+   "map": "normal",
+   "file": "assets/pbr-surfaces/chrome-metal-normal.jpg",
+   "bytes": 2306,
+   "source": "https://ambientcg.com/view?id=Metal064",
+   "download": "https://ambientcg.com/get?file=Metal064_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)"
+  },
+  {
+   "set": "chrome-metal",
+   "map": "rough",
+   "file": "assets/pbr-surfaces/chrome-metal-rough.jpg",
+   "bytes": 79329,
+   "source": "https://ambientcg.com/view?id=Metal064",
+   "download": "https://ambientcg.com/get?file=Metal064_1K-JPG.zip",
+   "license": "CC0 1.0 (ambientCG)"
+  }
+ ],
+ "props": [
+  {
+   "prop": "barrel",
+   "id": "barrel_03",
+   "dir": "assets/pbr-surfaces/props/barrel/",
+   "gltf": "barrel_03_1k.gltf",
+   "bytes": 162742,
+   "source": "https://polyhaven.com/a/barrel_03",
+   "license": "CC0 (Poly Haven)"
+  },
+  {
+   "prop": "crate",
+   "id": "wooden_crate_02",
+   "dir": "assets/pbr-surfaces/props/crate/",
+   "gltf": "wooden_crate_02_1k.gltf",
+   "bytes": 284018,
+   "source": "https://polyhaven.com/a/wooden_crate_02",
+   "license": "CC0 (Poly Haven)"
+  },
+  {
+   "prop": "street-lamp",
+   "id": "street_lamp_02",
+   "dir": "assets/pbr-surfaces/props/street-lamp/",
+   "gltf": "street_lamp_02_1k.gltf",
+   "bytes": 624090,
+   "source": "https://polyhaven.com/a/street_lamp_02",
+   "license": "CC0 (Poly Haven)"
+  },
+  {
+   "prop": "chair",
+   "id": "painted_wooden_chair_01",
+   "dir": "assets/pbr-surfaces/props/chair/",
+   "gltf": "painted_wooden_chair_01_1k.gltf",
+   "bytes": 154595,
+   "source": "https://polyhaven.com/a/painted_wooden_chair_01",
+   "license": "CC0 (Poly Haven)"
+  },
+  {
+   "prop": "table",
+   "id": "painted_wooden_table",
+   "dir": "assets/pbr-surfaces/props/table/",
+   "gltf": "painted_wooden_table_1k.gltf",
+   "bytes": 116940,
+   "source": "https://polyhaven.com/a/painted_wooden_table",
+   "license": "CC0 (Poly Haven)"
+  },
+  {
+   "prop": "plant",
+   "id": "potted_plant_04",
+   "dir": "assets/pbr-surfaces/props/plant/",
+   "gltf": "potted_plant_04_1k.gltf",
+   "bytes": 388616,
+   "source": "https://polyhaven.com/a/potted_plant_04",
+   "license": "CC0 (Poly Haven)"
+  }
+ ],
+ "totalBytes": 3813705
+}
