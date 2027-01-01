@@ -10,7 +10,7 @@ export function installClothesWardrobePhone(){
   const api={ audit:()=>({outfits:data?data.outfits.length:0,
     slugs:data?data.outfits.map(o=>o.slug):[],picked,
     totalRefs:data?data.outfits.reduce((a,o)=>a+o.refImages,0):0}) };
-  window.__wardrobePhone=api; if(!window.__wardrobe) window.__wardrobe=api; // wardrobe-foundation owns __wardrobe
+  window.__wardrobePhone=api; // wardrobe-foundation owns __wardrobe (Dec31 global owners)
   const esc=s=>String(s??'').replace(/[&<>\"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   function render(){
     if(!page) return;

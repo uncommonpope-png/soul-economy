@@ -6,6 +6,7 @@
 import * as THREE from 'three';import{OrbitControls}from 'three/addons/controls/OrbitControls.js';
 import{initEngineServices}from './modules/core/engine-services.js';
 const __cplEngine=initEngineServices();
+import{installConsolidation}from './modules/consolidation-dec31.js';installConsolidation(); /* Pope Dec31: sky dispatcher (same sky, one clock) + global owners */
 import{installSystemsPhone}from './modules/core/systems-phone.js';
 installSystemsPhone();
 import{installCoreLoopDirector}from './modules/core/game-loop-director.js';

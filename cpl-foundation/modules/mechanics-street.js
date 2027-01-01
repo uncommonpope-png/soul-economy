@@ -346,6 +346,7 @@ export function initMechanicsStreet(ctx = {}) {
   document.body.appendChild(toastEl);
   let toastUntil = 0;
   function toast(msg) {
+    if (window.__pinkNotify) { window.__pinkNotify(msg); return; } /* Dec31 one toast truth */
     toastEl.textContent = msg; toastEl.style.display = 'block';
     toastUntil = performance.now() + 3200;
   }

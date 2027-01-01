@@ -517,7 +517,7 @@ export function installWorldLife(ctx) {
     const dt = Math.min(Math.max(rawDt || 0, 0), .05); if (!dt) return;
     t += dt;
     try { // safe zone authority + toast edges
-      const now = inSafe(); window.__safeZone = now;
+      const now = inSafe(); window.__safeZoneWorldLife = now; /* __safeZone owned by index */
       if (now !== wasSafe) {
         wasSafe = now;
         toast(now ? '🏠 SAFE SPACE — Pink Cloud. No fighting here.' : '⚠️ You left the safe space — watch yourself.', 2800);

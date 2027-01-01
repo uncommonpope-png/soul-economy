@@ -39,7 +39,7 @@ let savedK={};
 try{ savedK=JSON.parse(localStorage.getItem('pope-constants')||'{}')||{}; }catch(e){ savedK={}; }
 const K=Object.assign({bloom:.22,exposure:.62,damage:34,enemyDmg:6,aggression:1,autoAim:14,fireMs:170,enemyHp:100,volume:.8,speed:1,streamR:95,activeCap:18},savedK);
 const saveK=()=>{ try{localStorage.setItem('pope-constants',JSON.stringify(K));}catch(e){} };
-window.__popeSpeed=K.speed;
+if(!window.__popeSpeed)window.__popeSpeed=K.speed; /* owner movement/index */
 
 // ---- 23 made guns: real GLBs, barrel +X in file, Muzzle node in file ----
 const GUNS=[
@@ -189,7 +189,7 @@ export function installPlayableGame(ctx){
   toast.style.cssText='position:fixed;left:50%;top:64px;transform:translateX(-50%);z-index:10020;background:rgba(10,4,24,.88);border:2px solid #ff77cc;border-radius:14px;padding:10px 16px;color:#fff;font:800 16px system-ui;pointer-events:none;opacity:0;transition:opacity .25s;max-width:92vw;text-align:center';
   html.appendChild(toast);
   let toastT=null;
-  function showToast(txt,ms=4200){ toast.textContent=txt; toast.style.opacity=1;
+  function showToast(txt,ms=4200){ if(window.__pinkNotify){window.__pinkNotify(txt);return;} toast.textContent=txt; toast.style.opacity=1; /* Dec31 toast routing */
     clearTimeout(toastT); toastT=setTimeout(()=>toast.style.opacity=0,ms); }
   const hurt=document.createElement('div');
   hurt.style.cssText='position:fixed;inset:0;z-index:10010;pointer-events:none;background:radial-gradient(transparent 55%,rgba(255,0,60,.55));opacity:0;transition:opacity .3s';
@@ -1783,7 +1783,7 @@ export function installPlayableGame(ctx){
       if(state.started&&a.mag<=0&&a.reserve>0&&now-lastShotAt>320) startReload(); }
     state.heat=Math.max(0,state.heat-dt*.02);
     safeBadge.style.opacity=state.started&&inSafe()?1:0;
-    window.__safeZone=inSafe();
+    window.__safeZonePlayable=inSafe(); /* __safeZone owned by index */
     { const hot=!!(attackTarget&&attackTarget.alive);
       if(desktopMouse.inside) setCrosshair(desktopMouse.x,desktopMouse.y,6+bloom*36,hot);
       else setCrosshair(innerWidth/2,innerHeight/2,6+bloom*36,hot); }
