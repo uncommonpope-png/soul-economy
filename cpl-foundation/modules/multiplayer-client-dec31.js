@@ -3,21 +3,16 @@
 // one import line, zoom untouched, no new money pool, no new rAF (rides
 // __cplEngine.loop if present, else a 50ms interval).
 //
-// SERVER PROTOCOL (for lane 1/2 Workers — client is protocol-tolerant):
-//   Connect:  wss://<worker>/mp?room=CODE&name=NAME&id=PLAYER_ID
-//             (override: ?mp=wss://... or localStorage 'cpl-mp-url'
-//              or window.__mpUrl before import)
-//   Client -> {type:'state', id, name, x,y,z, ry, hp, weapon, t}
-//             {type:'chat', text} {type:'ping', t}
-//   Server -> {type:'welcome', id, room, players:[P...]}
-//             {type:'snapshot', players:[P...]}  (10-20Hz ideal)
-//             {type:'join'|'leave', player:P|id}
-//             {type:'chat', from, text} {type:'pong', t}
-//   P = {id,name,x,y,z,ry,hp,weapon,color}
-// FALLBACK: no WS server yet -> polls pink-cloud-city /state presence and
-// renders those as ghosts, so Pope sees real other-session bodies today.
-// API: window.__multiplayer {join(room,name),leave,inviteLink,roster,
-//      sendChat,status,ghosts}
+// UNIFIED TRANSPORT (Dec 31 calling slice): ONE socket to pink-multiplayer.
+//   Connect:  wss://pink-multiplayer.uncommonpope.workers.dev/room/<district>
+//             district = 'pink-cloud' for default room PINK222, else
+//             'room-<code>' for invite codes. ?id=&name=&color=
+//   Client -> {t:'pos',x,y,z,ry} {t:'chat',text} {t:'ping'} {t:'call:*',to,...}
+//   Server -> {t:'welcome',you,players} {t:'join',player} {t:'pos',id,...}
+//             {t:'chat',id,name,text} {t:'leave',id} {t:'call:*',from,...}
+// FALLBACK: WS down -> polls pink-cloud-city /state presence ghosts only.
+// API: window.__multiplayer {join,leave,inviteLink,roster()->[{id,name}],
+//      sendChat,status,ghosts,send(obj),on(fn),id,name,district}
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const COLORS=[0xff5fa2,0x2ee6c8,0xffd23f,0xaa77ff,0x66ccff,0xff8866,0x2ee66b,0xff2e88];
 const hash=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return h;};
@@ -32,10 +27,12 @@ export function installMultiplayerClient(opts={}){
  const store={get(k,d){try{return localStorage.getItem(k)||d;}catch(e){return d;}},
               set(k,v){try{localStorage.setItem(k,v);}catch(e){}}};
  const myId=store.get('cpl-mp-id','p-'+Math.random().toString(36).slice(2,10));
- store.set('cpl-mp-id',myId);
+ store.set('cpl-mp-id',myId); store.set('cpl-player-id',myId);
  let myName=params.get('name')||store.get('cpl-mp-name','Pope');
  let room=(params.get('room')||store.get('cpl-mp-room','PINK222')).toUpperCase();
- const wsBase=params.get('mp')||window.__mpUrl||store.get('cpl-mp-url','wss://pink-cloud-city.uncommonpope.workers.dev/mp');
+ const wsOverride=params.get('mp')||window.__mpUrl||store.get('cpl-mp-url','');
+ const districtFor=r=>r==='PINK222'?'pink-cloud':'room-'+r.toLowerCase();
+ const myColor='#'+COLORS[hash(myId)%COLORS.length].toString(16).padStart(6,'0');
  const FALLBACK='https://pink-cloud-city.uncommonpope.workers.dev/state';
  const INTERP_MS=140;               // render ghosts this far in the past
  const ghosts=new Map();            // id -> {group,plate,buf:[{t,x,y,z,ry}],name,color,seen}
@@ -57,7 +54,7 @@ export function installMultiplayerClient(opts={}){
    return sp;
  }
  function makeGhost(p){
-   const color=p.color||COLORS[hash(p.id)%COLORS.length];
+   const color=(typeof p.color==='string'?parseInt(p.color.slice(1),16):p.color)||COLORS[hash(p.id)%COLORS.length];
    const grp=new THREE.Group();
    const mat=new THREE.MeshStandardMaterial({color,transparent:true,opacity:.82,
      emissive:color,emissiveIntensity:.35,roughness:.35,metalness:.1});
@@ -82,7 +79,7 @@ export function installMultiplayerClient(opts={}){
    grp.add(body,head,shades,chain,armL,armR,legL,legR,ring,plate);
    grp.position.set(p.x||0,Math.max(0,(p.y||.9)-.9),p.z||0);
    if(scene)scene.add(grp);
-   const gh={group:grp,plate,armL,armR,legL,legR,ring,buf:[],name:p.name||'Soul',
+   const gh={id:p.id,group:grp,plate,armL,armR,legL,legR,ring,buf:[],name:p.name||'Soul',
      color,seen:performance.now(),phase:Math.random()*6.28,speed:0};
    ghosts.set(p.id,gh);
    // Real GLB body swap when Atlas bridge is live; ghost stays if it fails.
@@ -135,9 +132,9 @@ export function installMultiplayerClient(opts={}){
    if(ws&&ws.readyState===1&&now-lastSend>100){
      lastSend=now; const me=playerObj();
      const pos=me?me.position:(window.__popePos||{x:0,y:.9,z:0});
-     try{ws.send(JSON.stringify({type:'state',id:myId,name:myName,
+     try{ws.send(JSON.stringify({t:'pos',
        x:+pos.x.toFixed(2),y:+pos.y.toFixed(2),z:+pos.z.toFixed(2),
-       ry:me?+me.rotation.y.toFixed(3):0,t:Date.now()}));}catch(e){}
+       ry:me?+me.rotation.y.toFixed(3):0}));}catch(e){}
    }
  }
  if(window.__cplEngine&&window.__cplEngine.loop)window.__cplEngine.loop.register('multiplayer-ghosts',tick);
@@ -147,16 +144,20 @@ export function installMultiplayerClient(opts={}){
    if(window.__pinkNotify)window.__pinkNotify(text,kind||'mp',from||'Crew');
    else try{dispatchEvent(new CustomEvent('cpl:notify',{detail:{text,kind,from}}));}catch(e){}
  }
+ const listeners=[];
  function handle(m){
    if(!m||typeof m!=='object')return;
-   if(m.type==='welcome'||m.type==='snapshot'){(m.players||[]).forEach(feed);
-     if(m.type==='welcome'){mode='ws';notify('🌐 In room '+room+' — '+(m.players||[]).length+' crew online','mp','Crew');renderPage();}}
-   else if(m.type==='join')feed(m.player);
-   else if(m.type==='leave')dropGhost(m.id||(m.player&&m.player.id));
-   else if(m.type==='state')feed(m);
-   else if(m.type==='chat')notify(String(m.text||'').slice(0,160),'mp',m.from||'Crew');
-   else if(m.type==='pong')pingMs=Date.now()-(m.t||Date.now());
-   else if(m.type==='invite')notify('📩 '+(m.from||'Crew')+' invites you: room '+m.room,'mp',m.from);
+   listeners.forEach(f=>{try{f(m);}catch(e){}}); // call signaling rides this socket
+   const t=m.t||m.type;
+   if(t==='welcome'||t==='snapshot'){(m.players||[]).forEach(feed);
+     if(t==='welcome'){mode='ws';if(pollT){clearInterval(pollT);pollT=null;}
+       notify('🌐 In room '+room+' — '+(m.players||[]).length+' crew online','mp','Crew');renderPage();}}
+   else if(t==='join')feed(m.player);
+   else if(t==='leave')dropGhost(m.id||(m.player&&m.player.id));
+   else if(t==='pos'||t==='state')feed(m);
+   else if(t==='chat'){if(m.id!==myId)notify(String(m.text||'').slice(0,160),'mp',m.name||m.from||'Crew');}
+   else if(t==='pong')pingMs=Date.now()-(m.at||m.t||Date.now());
+   else if(t==='invite')notify('📩 '+(m.from||'Crew')+' invites you: room '+m.room,'mp',m.from);
  }
  let pollT=null;
  function startFallback(){
@@ -172,21 +173,20 @@ export function installMultiplayerClient(opts={}){
  function join(newRoom,newName){
    if(newRoom)room=String(newRoom).toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,10)||room;
    if(newName)myName=String(newName).slice(0,24);
-   store.set('cpl-mp-room',room); store.set('cpl-mp-name',myName);
+   store.set('cpl-mp-room',room); store.set('cpl-mp-name',myName); store.set('cpl-player-name',myName);
    wantJoin=true; clearTimeout(reconnectT);
    try{if(ws)ws.close();}catch(e){}
-   const url=wsBase+(wsBase.includes('?')?'&':'?')+
-     'room='+encodeURIComponent(room)+'&name='+encodeURIComponent(myName)+'&id='+encodeURIComponent(myId);
+   const base=wsOverride||('wss://pink-multiplayer.uncommonpope.workers.dev/room/'+districtFor(room));
+   const url=base+(base.includes('?')?'&':'?')+
+     'name='+encodeURIComponent(myName)+'&id='+encodeURIComponent(myId)+'&color='+encodeURIComponent(myColor);
    try{ws=new WebSocket(url);}catch(e){startFallback();renderPage();return status();}
    let opened=false;
-   ws.onopen=()=>{opened=true;mode='ws';
-     try{ws.send(JSON.stringify({type:'join',id:myId,name:myName,room}));}catch(e){}
-     renderPage();};
+   ws.onopen=()=>{opened=true;mode='ws';renderPage();};
    ws.onmessage=e=>{try{handle(JSON.parse(e.data));}catch(err){}};
    ws.onerror=()=>{if(!opened)startFallback();};
    ws.onclose=()=>{if(mode==='ws')mode='presence';startFallback();renderPage();
      if(wantJoin)reconnectT=setTimeout(()=>join(),8000);};
-   startFallback(); renderPage();
+   renderPage();
    return status();
  }
  function leave(){wantJoin=false;clearTimeout(reconnectT);
@@ -194,7 +194,7 @@ export function installMultiplayerClient(opts={}){
    [...ghosts.keys()].forEach(dropGhost);renderPage();}
  function inviteLink(){return location.origin+location.pathname+
    '?room='+encodeURIComponent(room)+'&name=';}
- function status(){return{mode,room,name:myName,id:myId,pingMs,
+ function status(){return{mode,room,district:districtFor(room),name:myName,id:myId,pingMs,
    crew:[...ghosts.values()].map(g=>g.name),ghosts:ghosts.size};}
  // ---------- phone invite UI ----------
  let page=null;
@@ -234,7 +234,7 @@ export function installMultiplayerClient(opts={}){
      else el.textContent=link;};
    page.querySelector('#mp-send').onclick=()=>{
      const i=page.querySelector('#mp-chat'), text=i.value.trim(); if(!text)return; i.value='';
-     if(ws&&ws.readyState===1)ws.send(JSON.stringify({type:'chat',from:myName,text}));
+     if(ws&&ws.readyState===1)ws.send(JSON.stringify({t:'chat',text}));
      notify(text,'mp',myName+' (you)');};
  }
  function wirePhone(){
@@ -266,9 +266,12 @@ export function installMultiplayerClient(opts={}){
  // Auto-join: invite link (?room=) or returning player; presence ghosts otherwise.
  join();
  const api={join,leave,inviteLink,status,renderPage,
-   roster:()=>status().crew,ghosts:()=>[...ghosts.values()],
+   id:myId,get name(){return myName;},get district(){return districtFor(room);},
+   send:o=>{if(ws&&ws.readyState===1){ws.send(JSON.stringify(o));return true;}return false;},
+   on:f=>{listeners.push(f);return()=>{const i=listeners.indexOf(f);if(i>=0)listeners.splice(i,1);};},
+   roster:()=>[...ghosts.values()].map(g=>({id:g.id,name:g.name})),ghosts:()=>[...ghosts.values()],
    sendChat:text=>{if(ws&&ws.readyState===1)
-     ws.send(JSON.stringify({type:'chat',from:myName,text:String(text).slice(0,160)}));},
+     ws.send(JSON.stringify({t:'chat',text:String(text).slice(0,160)}));},
    _feed:feed}; // _feed: test/demo injection
  window.__multiplayer=api;
  return api;
