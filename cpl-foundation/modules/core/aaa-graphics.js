@@ -43,6 +43,7 @@ import { createFPSViewmodel } from './fps-viewmodel.js';
 import { createGTARTSHud } from './gta-rts-hud.js';
 import { createRTSCommandCore } from './rts-command-core.js';
 import { createRTSEconomyFog } from './rts-economy-fog.js';
+import { createLivingWorkersRTS } from './living-workers-rts.js';
 
 const PREF_KEY = 'cpl-aaa-gfx-v1';
 
@@ -742,6 +743,8 @@ export function installAAAGraphics({ THREE, scene, renderer, sun, hemi, composer
   window.__rtsCommand = rtsCommand;
   const rtsEconomy = createRTSEconomyFog({ THREE, scene, player, camera });
   window.__rtsEconomy = rtsEconomy;
+  const livingWorkers = createLivingWorkersRTS({ THREE, scene });
+  window.__livingWorkers = livingWorkers;
 
   let _lastPX = player.position.x, _lastPZ = player.position.z;
   let scanTimer = 0;
@@ -771,6 +774,7 @@ export function installAAAGraphics({ THREE, scene, renderer, sun, hemi, composer
     gtaRtsHud.step(dt);
     rtsCommand.step(dt);
     rtsEconomy.step(dt);
+    livingWorkers.step(dt);
     const pspd = Math.hypot(player.position.x - _lastPX, player.position.z - _lastPZ) / Math.max(dt, 0.001);
     _lastPX = player.position.x; _lastPZ = player.position.z;
     citySound.step(dt, player.position, pspd, 1.0);
