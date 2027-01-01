@@ -1031,8 +1031,8 @@ window.__voidCosmos=__voidCosmos;window.__voidCosmosGroup=__voidBag._voidCosmosG
             }
             horizonBodies.push({ mesh, ring, spin: 0.00045 + Math.random() * 0.00025 });
         }
-        addHorizonPlanet('Left Horizon Crown Planet', -92, 48, -155, 32, 0x3355ff, 0x88ccff, true);
-        addHorizonPlanet('Right Distant Rose Moon', 92, 58, -210, 18, 0xff77cc, 0xffccff, false);
+        addHorizonPlanet('Left Horizon Crown Planet', -92, 175, -155, 32, 0x3355ff, 0x88ccff, true);
+        addHorizonPlanet('Right Distant Rose Moon', 92, 195, -210, 18, 0xff77cc, 0xffccff, false);
         
         // ========== 3D SPIRAL GALAXIES ==========
         function createSpiralGalaxy(posX, posY, posZ, hue1, hue2, count, size, opacity) {
@@ -1160,6 +1160,7 @@ window.__voidCosmos=__voidCosmos;window.__voidCosmosGroup=__voidBag._voidCosmosG
         // Populates the dome above the city plates, radiating from the central library.
         const skyLayer = new THREE.Group();
         skyLayer.name = 'Surface Sky Layer';
+        skyLayer.position.y = 115; // Pope Jan 1 2027: sky/planets/clouds too low, pressing scene down — push all way up high. Clouds/worlds/galaxies/cities/nebulae ride this group; tick() sets local y so lift holds. Zoom untouched.
         scene.add(skyLayer);
 
         // --- SKY CLOUDS: drifting cloud clusters in a dome over the city ---
@@ -3145,7 +3146,7 @@ function enhance(THREE,scene,opts){
  });
  // Additive soft cloud-puff sprites filling sky dome (new layer, removes nothing)
  const puffTex=cloudTex(THREE,777);
- for(let i=0;i<(opts.puffs??40);i++){const a=i/40*Math.PI*2,r=45+((i*37)%70),y=22+((i*53)%48);
+ for(let i=0;i<(opts.puffs??40);i++){const a=i/40*Math.PI*2,r=45+((i*37)%70),y=135+((i*53)%70);
   const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:puffTex,transparent:true,opacity:.16,
    depthWrite:false,color:i%3?0xffd7f2:0xbfe6ff}));
   sp.position.set(Math.cos(a)*r,y,-3+Math.sin(a)*r);sp.scale.set(26+(i%5)*7,9+(i%4)*3,1);
