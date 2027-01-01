@@ -4113,6 +4113,8 @@ import('./modules/rts-command-v2-dec31.js').then(m=>{window.__rtsCommand=m.insta
 import('./modules/rts-campaign-dec31.js').then(m=>{window.__rtsCampaign=m.installRtsCampaign();window.__integrator.wired.push('rts-campaign-dec31')}).catch(e=>{window.__integrator.failed.push('rts-campaign-dec31: '+e.message);console.warn('rts-campaign',e)});
 import('./modules/office-raid-dec31.js').then(m=>{window.__graphicsKeywords=m.installOfficeRaid({THREE,scene,camera,player,renderer});window.__integrator.wired.push('office-raid-dec31')}).catch(e=>{window.__integrator.failed.push('office-raid-dec31: '+e.message);console.warn('graphics-keywords',e)});
 import('./modules/graphics-keywords-dec31.js').then(m=>{window.__graphicsKeywords=m.installGraphicsKeywords({THREE,scene,camera,player,renderer});window.__integrator.wired.push('graphics-keywords-dec31')}).catch(e=>{window.__integrator.failed.push('graphics-keywords-dec31: '+e.message);console.warn('graphics-keywords',e)});
+// HERO BLOCK (Pope Dec31 8:38PM: use reference, buildings look like them): facade kit storefront/windows/AC/signs/roof, wet street, alley, PBR. F7.
+import('./modules/hero-block-dec31.js').then(m=>{window.__heroBlock=m.installHeroBlock({THREE,scene,camera,player});window.__integrator.wired.push('hero-block-dec31')}).catch(e=>{window.__integrator.failed.push('hero-block-dec31: '+e.message);console.warn('hero-block',e)});
 </script>
 <script>
 // POPE LIVE LINK (2026-12-30): position heartbeat + markers/notes POST to
