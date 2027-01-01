@@ -1,0 +1,4630 @@
+{
+  "generatedAt": "2027-01-01T02:50:54.132Z",
+  "totalGlbs": 158,
+  "validGlbs": 158,
+  "invalidGlbs": 0,
+  "totalMiB": 134.15,
+  "byFolder": {
+    "assets/archer": 3,
+    "assets/cars": 5,
+    "assets/creator": 55,
+    "assets/guns": 19,
+    "assets/heroes": 4,
+    "assets/rifles": 4,
+    "assets/rigs": 68
+  },
+  "derivativeCandidates": [
+    {
+      "path": "assets/creator/pieces/honey-blossom/head.glb",
+      "mib": 3.46
+    },
+    {
+      "path": "assets/creator/pieces/jester/hair.glb",
+      "mib": 4.96
+    },
+    {
+      "path": "assets/creator/pieces/listen/hair.glb",
+      "mib": 3.68
+    },
+    {
+      "path": "assets/creator/pieces/mendie/hair.glb",
+      "mib": 3.1
+    },
+    {
+      "path": "assets/creator/pieces/tag/hair.glb",
+      "mib": 2.92
+    },
+    {
+      "path": "assets/guns/glock.glb",
+      "mib": 2.59
+    },
+    {
+      "path": "assets/heroes/archer-rogue-hooded.glb",
+      "mib": 3.43
+    },
+    {
+      "path": "assets/heroes/mage.glb",
+      "mib": 3.42
+    },
+    {
+      "path": "assets/heroes/skeleton-archer.glb",
+      "mib": 4.6
+    },
+    {
+      "path": "assets/heroes/skeleton-mage.glb",
+      "mib": 4.54
+    },
+    {
+      "path": "assets/rigs/barbarian.glb",
+      "mib": 3.45
+    },
+    {
+      "path": "assets/rigs/knight.glb",
+      "mib": 3.49
+    },
+    {
+      "path": "assets/rigs/rogue.glb",
+      "mib": 3.45
+    },
+    {
+      "path": "assets/rigs/skeleton_minion.glb",
+      "mib": 4.59
+    },
+    {
+      "path": "assets/rigs/skeleton_warrior.glb",
+      "mib": 4.64
+    }
+  ],
+  "files": [
+    {
+      "path": "assets/archer/archer-arrow.glb",
+      "bytes": 18600,
+      "sha256": "6eaacfd01e7a58a1",
+      "valid": true,
+      "nodes": 5,
+      "meshes": 5,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 3,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/archer/archer-bow.glb",
+      "bytes": 246616,
+      "sha256": "c7dec75ac4e60d30",
+      "valid": true,
+      "nodes": 7,
+      "meshes": 7,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 5,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/archer/archer-quiver.glb",
+      "bytes": 128092,
+      "sha256": "20e712e90767618d",
+      "valid": true,
+      "nodes": 12,
+      "meshes": 12,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 5,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/cars/flatbed-hauler.glb",
+      "bytes": 219840,
+      "sha256": "4ab5eac97b26cb38",
+      "valid": true,
+      "nodes": 5,
+      "meshes": 5,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 1,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/cars/futuristic-track-car.glb",
+      "bytes": 185548,
+      "sha256": "949cbfaf282d8c2f",
+      "valid": true,
+      "nodes": 5,
+      "meshes": 5,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 1,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/cars/luxury-suv.glb",
+      "bytes": 188296,
+      "sha256": "e4dc446075ca5b1c",
+      "valid": true,
+      "nodes": 5,
+      "meshes": 5,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 1,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/cars/spoiler-sport-sedan.glb",
+      "bytes": 190056,
+      "sha256": "d54a484a36a661d7",
+      "valid": true,
+      "nodes": 6,
+      "meshes": 6,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 1,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/cars/sport-hatchback.glb",
+      "bytes": 210188,
+      "sha256": "f15faf3b550b7a3b",
+      "valid": true,
+      "nodes": 5,
+      "meshes": 5,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 1,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/creator/pieces/blackbunny/accessory.glb",
+      "bytes": 98472,
+      "sha256": "868f36e8461ab0ee",
+      "valid": true,
+      "nodes": 8,
+      "meshes": 8,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 2,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/creator/pieces/blackbunny/arms.glb",
+      "bytes": 364688,
+      "sha256": "202e4926f9ae2c3b",
+      "valid": true,
+      "nodes": 12,
+      "meshes": 12,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 2,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/creator/pieces/blackbunny/hair.glb",
+      "bytes": 1536428,
+      "sha256": "43990d34b20e16fb",
+      "valid": true,
+      "nodes": 6,
+      "meshes": 6,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 2,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/creator/pieces/blackbunny/head.glb",
+      "bytes": 296148,
+      "sha256": "d10c5f753bf8972f",
+      "valid": true,
+      "nodes": 1,
+      "meshes": 1,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 1,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/creator/pieces/blackbunny/legs.glb",
+      "bytes": 483384,
+      "sha256": "3d06532dc87f9d80",
+      "valid": true,
+      "nodes": 5,
+      "meshes": 5,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 3,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/creator/pieces/blackbunny/shoes.glb",
+      "bytes": 539020,
+      "sha256": "d3f3e31b0ef4f717",
+      "valid": true,
+      "nodes": 6,
+      "meshes": 6,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 3,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/creator/pieces/blackbunny/torso.glb",
+      "bytes": 369772,
+      "sha256": "8d13a1dc82dfcbbd",
+      "valid": true,
+      "nodes": 9,
+      "meshes": 9,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 4,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/creator/pieces/drippy/accessory.glb",
+      "bytes": 440200,
+      "sha256": "f51db744535ab9e6",
+      "valid": true,
+      "nodes": 38,
+      "meshes": 38,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 1,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/creator/pieces/drippy/arms.glb",
+      "bytes": 168920,
+      "sha256": "448306dc2152733e",
+      "valid": true,
+      "nodes": 4,
+      "meshes": 4,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 2,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/creator/pieces/drippy/hair.glb",
+      "bytes": 2315636,
+      "sha256": "28f42948f9a04883",
+      "valid": true,
+      "nodes": 185,
+      "meshes": 185,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 4,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/creator/pieces/drippy/head.glb",
+      "bytes": 818604,
+      "sha256": "173d70c96e22f0a6",
+      "valid": true,
+      "nodes": 39,
+      "meshes": 39,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 7,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/creator/pieces/drippy/legs.glb",
+      "bytes": 554528,
+      "sha256": "1ee4b112cb5e24f9",
+      "valid": true,
+      "nodes": 3,
+      "meshes": 3,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 1,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/creator/pieces/drippy/shoes.glb",
+      "bytes": 1150480,
+      "sha256": "ebd97385ad3fc4c9",
+      "valid": true,
+      "nodes": 18,
+      "meshes": 18,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 3,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/creator/pieces/drippy/torso.glb",
+      "bytes": 1032536,
+      "sha256": "0681f33a051a7d78",
+      "valid": true,
+      "nodes": 43,
+      "meshes": 43,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 6,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/creator/pieces/honey-blossom/accessory.glb",
+      "bytes": 139604,
+      "sha256": "1742e1caca633910",
+      "valid": true,
+      "nodes": 2,
+      "meshes": 2,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 1,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/creator/pieces/honey-blossom/arms.glb",
+      "bytes": 763424,
+      "sha256": "c01e1315f23daf22",
+      "valid": true,
+      "nodes": 24,
+      "meshes": 24,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 2,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/creator/pieces/honey-blossom/hair.glb",
+      "bytes": 1018504,
+      "sha256": "17e0de73a68dc254",
+      "valid": true,
+      "nodes": 1,
+      "meshes": 1,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 1,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/creator/pieces/honey-blossom/head.glb",
+      "bytes": 3632592,
+      "sha256": "16b9d896e98f776a",
+      "valid": true,
+      "nodes": 37,
+      "meshes": 37,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 7,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": [
+        "Heavy uncompressed GLB (3.46 MiB) — derivative candidate"
+      ]
+    },
+    {
+      "path": "assets/creator/pieces/honey-blossom/legs.glb",
+      "bytes": 218512,
+      "sha256": "87bad304e3d1a2c8",
+      "valid": true,
+      "nodes": 2,
+      "meshes": 2,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 1,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/creator/pieces/honey-blossom/shoes.glb",
+      "bytes": 514996,
+      "sha256": "afabdd2cc1f15e46",
+      "valid": true,
+      "nodes": 6,
+      "meshes": 6,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 1,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/creator/pieces/honey-blossom/torso.glb",
+      "bytes": 722956,
+      "sha256": "1e35ee4a47949257",
+      "valid": true,
+      "nodes": 6,
+      "meshes": 6,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 2,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/creator/pieces/jester/accessory.glb",
+      "bytes": 251856,
+      "sha256": "ee18b0734bdbd600",
+      "valid": true,
+      "nodes": 12,
+      "meshes": 12,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 6,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/creator/pieces/jester/arms.glb",
+      "bytes": 896652,
+      "sha256": "0131ddf67d1ed7b5",
+      "valid": true,
+      "nodes": 53,
+      "meshes": 53,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 6,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/creator/pieces/jester/hair.glb",
+      "bytes": 5205976,
+      "sha256": "f9a6afe58bc23375",
+      "valid": true,
+      "nodes": 404,
+      "meshes": 404,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 2,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": [
+        "Heavy uncompressed GLB (4.96 MiB) — derivative candidate"
+      ]
+    },
+    {
+      "path": "assets/creator/pieces/jester/head.glb",
+      "bytes": 1859104,
+      "sha256": "372d0a97851ee402",
+      "valid": true,
+      "nodes": 123,
+      "meshes": 123,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 6,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/creator/pieces/jester/legs.glb",
+      "bytes": 376748,
+      "sha256": "f8c791d52cdd3a7e",
+      "valid": true,
+      "nodes": 8,
+      "meshes": 8,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 3,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/creator/pieces/jester/shoes.glb",
+      "bytes": 531640,
+      "sha256": "8cfdc95224aea8a4",
+      "valid": true,
+      "nodes": 30,
+      "meshes": 30,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 5,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/creator/pieces/jester/torso.glb",
+      "bytes": 1436124,
+      "sha256": "52bb88410fb5c9a6",
+      "valid": true,
+      "nodes": 28,
+      "meshes": 28,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 4,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/creator/pieces/listen/accessory.glb",
+      "bytes": 156816,
+      "sha256": "c78bf731a92218dc",
+      "valid": true,
+      "nodes": 7,
+      "meshes": 7,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 3,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/creator/pieces/listen/arms.glb",
+      "bytes": 476772,
+      "sha256": "fe72c63bd455d9f3",
+      "valid": true,
+      "nodes": 8,
+      "meshes": 8,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 3,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/creator/pieces/listen/hair.glb",
+      "bytes": 3860628,
+      "sha256": "5f1c207fe35b002b",
+      "valid": true,
+      "nodes": 9,
+      "meshes": 9,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 4,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": [
+        "Heavy uncompressed GLB (3.68 MiB) — derivative candidate"
+      ]
+    },
+    {
+      "path": "assets/creator/pieces/listen/head.glb",
+      "bytes": 987708,
+      "sha256": "788aa10af39796e1",
+      "valid": true,
+      "nodes": 25,
+      "meshes": 25,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 9,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/creator/pieces/listen/legs.glb",
+      "bytes": 826388,
+      "sha256": "65533ce07af5c3c2",
+      "valid": true,
+      "nodes": 8,
+      "meshes": 8,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 3,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/creator/pieces/listen/shoes.glb",
+      "bytes": 504248,
+      "sha256": "3fdb227996da5a2b",
+      "valid": true,
+      "nodes": 8,
+      "meshes": 8,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 4,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/creator/pieces/listen/torso.glb",
+      "bytes": 1193008,
+      "sha256": "afe4ee90559b9cb7",
+      "valid": true,
+      "nodes": 21,
+      "meshes": 21,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 5,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/creator/pieces/mendie/accessory.glb",
+      "bytes": 371776,
+      "sha256": "70cd7a14c4a8294f",
+      "valid": true,
+      "nodes": 28,
+      "meshes": 28,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 2,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/creator/pieces/mendie/arms.glb",
+      "bytes": 457344,
+      "sha256": "046a6592baf69916",
+      "valid": true,
+      "nodes": 12,
+      "meshes": 12,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 2,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/creator/pieces/mendie/hair.glb",
+      "bytes": 3251024,
+      "sha256": "5eb0a68ae4259083",
+      "valid": true,
+      "nodes": 107,
+      "meshes": 107,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 5,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": [
+        "Heavy uncompressed GLB (3.10 MiB) — derivative candidate"
+      ]
+    },
+    {
+      "path": "assets/creator/pieces/mendie/head.glb",
+      "bytes": 674652,
+      "sha256": "0967f7c22a15d7aa",
+      "valid": true,
+      "nodes": 8,
+      "meshes": 8,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 1,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/creator/pieces/mendie/legs.glb",
+      "bytes": 699452,
+      "sha256": "2704db9a1e787b08",
+      "valid": true,
+      "nodes": 35,
+      "meshes": 35,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 5,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/creator/pieces/mendie/shoes.glb",
+      "bytes": 307420,
+      "sha256": "d5cdf43543cf45fa",
+      "valid": true,
+      "nodes": 33,
+      "meshes": 33,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 2,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/creator/pieces/mendie/torso.glb",
+      "bytes": 1746156,
+      "sha256": "4d88f99013424ae3",
+      "valid": true,
+      "nodes": 105,
+      "meshes": 105,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 5,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/creator/pieces/spike-pink-poison/accessory.glb",
+      "bytes": 1778448,
+      "sha256": "48c800b853f4c2c4",
+      "valid": true,
+      "nodes": 20,
+      "meshes": 20,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 1,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/creator/pieces/spike-pink-poison/arms.glb",
+      "bytes": 1543528,
+      "sha256": "19cf1f9a21e6cac1",
+      "valid": true,
+      "nodes": 24,
+      "meshes": 24,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 1,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/creator/pieces/spike-pink-poison/hair.glb",
+      "bytes": 1791204,
+      "sha256": "73f510c63937f7a9",
+      "valid": true,
+      "nodes": 16,
+      "meshes": 16,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 1,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/creator/pieces/spike-pink-poison/head.glb",
+      "bytes": 844728,
+      "sha256": "e9eeaa3771d1f9e6",
+      "valid": true,
+      "nodes": 13,
+      "meshes": 13,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 1,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/creator/pieces/spike-pink-poison/shoes.glb",
+      "bytes": 365176,
+      "sha256": "b57cd6c24df2ea37",
+      "valid": true,
+      "nodes": 2,
+      "meshes": 2,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 1,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/creator/pieces/spike-pink-poison/torso.glb",
+      "bytes": 725544,
+      "sha256": "2c0c5e946da2aa8b",
+      "valid": true,
+      "nodes": 2,
+      "meshes": 2,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 1,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/creator/pieces/tag/accessory.glb",
+      "bytes": 244912,
+      "sha256": "5da50987522b4242",
+      "valid": true,
+      "nodes": 8,
+      "meshes": 8,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 2,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/creator/pieces/tag/arms.glb",
+      "bytes": 1523700,
+      "sha256": "e7763b7e39185150",
+      "valid": true,
+      "nodes": 22,
+      "meshes": 22,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 6,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/creator/pieces/tag/hair.glb",
+      "bytes": 3060020,
+      "sha256": "5177928ef0251816",
+      "valid": true,
+      "nodes": 119,
+      "meshes": 119,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 5,
+      "textures": 2,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": [
+        "Heavy uncompressed GLB (2.92 MiB) — derivative candidate"
+      ]
+    },
+    {
+      "path": "assets/creator/pieces/tag/head.glb",
+      "bytes": 1962988,
+      "sha256": "31fdc84c31d5c024",
+      "valid": true,
+      "nodes": 82,
+      "meshes": 82,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 8,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/creator/pieces/tag/legs.glb",
+      "bytes": 1600504,
+      "sha256": "4a867d0cc9a2af72",
+      "valid": true,
+      "nodes": 25,
+      "meshes": 25,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 6,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/creator/pieces/tag/shoes.glb",
+      "bytes": 998080,
+      "sha256": "334aa758ca31b788",
+      "valid": true,
+      "nodes": 12,
+      "meshes": 12,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 2,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/creator/pieces/tag/torso.glb",
+      "bytes": 761984,
+      "sha256": "96c7f7f52e74c576",
+      "valid": true,
+      "nodes": 22,
+      "meshes": 22,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 7,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/guns/aa12.glb",
+      "bytes": 325988,
+      "sha256": "36a4f49f53b0c167",
+      "valid": true,
+      "nodes": 55,
+      "meshes": 51,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 9,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/guns/barrett-50.glb",
+      "bytes": 650428,
+      "sha256": "56dd69a0eadb4eac",
+      "valid": true,
+      "nodes": 114,
+      "meshes": 110,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 8,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/guns/beretta.glb",
+      "bytes": 791288,
+      "sha256": "303ff6fa6dd96601",
+      "valid": true,
+      "nodes": 8,
+      "meshes": 1,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 7,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/guns/fal.glb",
+      "bytes": 1285448,
+      "sha256": "6cfe6fff2eac23a9",
+      "valid": true,
+      "nodes": 116,
+      "meshes": 114,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 8,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/guns/glock.glb",
+      "bytes": 2716284,
+      "sha256": "d524271d13f3054c",
+      "valid": true,
+      "nodes": 455,
+      "meshes": 451,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 16,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": [
+        "Heavy uncompressed GLB (2.59 MiB) — derivative candidate"
+      ]
+    },
+    {
+      "path": "assets/guns/gold-1911.glb",
+      "bytes": 1642028,
+      "sha256": "b1eb49310d75e4eb",
+      "valid": true,
+      "nodes": 104,
+      "meshes": 102,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 8,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/guns/lmg.glb",
+      "bytes": 1617156,
+      "sha256": "39b0df50cb84b8ec",
+      "valid": true,
+      "nodes": 229,
+      "meshes": 216,
+      "skins": 1,
+      "joints": 7,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 11,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/guns/minigun.glb",
+      "bytes": 489972,
+      "sha256": "8643385cf5af0af8",
+      "valid": true,
+      "nodes": 105,
+      "meshes": 101,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 10,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/guns/mp5.glb",
+      "bytes": 489356,
+      "sha256": "3175955692c11062",
+      "valid": true,
+      "nodes": 117,
+      "meshes": 110,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 7,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/guns/mp7.glb",
+      "bytes": 387192,
+      "sha256": "74e65c81c203c233",
+      "valid": true,
+      "nodes": 91,
+      "meshes": 84,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 7,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/guns/p90.glb",
+      "bytes": 488984,
+      "sha256": "5fb1b105d6b24ac0",
+      "valid": true,
+      "nodes": 97,
+      "meshes": 90,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 10,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/guns/revolver.glb",
+      "bytes": 1340960,
+      "sha256": "a035645c33833c0c",
+      "valid": true,
+      "nodes": 101,
+      "meshes": 86,
+      "skins": 1,
+      "joints": 6,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 6,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/guns/rpg7.glb",
+      "bytes": 321244,
+      "sha256": "9c2f014bb16866e9",
+      "valid": true,
+      "nodes": 55,
+      "meshes": 51,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 12,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/guns/scar.glb",
+      "bytes": 2183620,
+      "sha256": "6dcd656d61e8dd70",
+      "valid": true,
+      "nodes": 234,
+      "meshes": 232,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 12,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/guns/shotgun.glb",
+      "bytes": 1539100,
+      "sha256": "2ef0fc2483ad1d05",
+      "valid": true,
+      "nodes": 119,
+      "meshes": 118,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 8,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/guns/tec9.glb",
+      "bytes": 960992,
+      "sha256": "89eb13bb997bc859",
+      "valid": true,
+      "nodes": 185,
+      "meshes": 171,
+      "skins": 1,
+      "joints": 7,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 10,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/guns/thompson.glb",
+      "bytes": 647752,
+      "sha256": "e3c2684ba85a5268",
+      "valid": true,
+      "nodes": 89,
+      "meshes": 82,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 7,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/guns/uzi.glb",
+      "bytes": 404444,
+      "sha256": "64753ec9796f83b8",
+      "valid": true,
+      "nodes": 84,
+      "meshes": 77,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 7,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/guns/vector.glb",
+      "bytes": 1142012,
+      "sha256": "aa758f1cd2f1cdda",
+      "valid": true,
+      "nodes": 151,
+      "meshes": 149,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 7,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/heroes/archer-rogue-hooded.glb",
+      "bytes": 3597652,
+      "sha256": "93e6e25213009952",
+      "valid": true,
+      "nodes": 54,
+      "meshes": 12,
+      "skins": 1,
+      "joints": 41,
+      "clips": 76,
+      "clipNames": [
+        "1H_Melee_Attack_Chop",
+        "1H_Melee_Attack_Slice_Diagonal",
+        "1H_Melee_Attack_Slice_Horizontal",
+        "1H_Melee_Attack_Stab",
+        "1H_Ranged_Aiming",
+        "1H_Ranged_Reload",
+        "1H_Ranged_Shoot",
+        "1H_Ranged_Shooting",
+        "2H_Melee_Attack_Chop",
+        "2H_Melee_Attack_Slice",
+        "2H_Melee_Attack_Spin",
+        "2H_Melee_Attack_Spinning",
+        "2H_Melee_Attack_Stab",
+        "2H_Melee_Idle",
+        "2H_Ranged_Aiming",
+        "2H_Ranged_Reload",
+        "2H_Ranged_Shoot",
+        "2H_Ranged_Shooting",
+        "Block",
+        "Block_Attack"
+      ],
+      "handNodes": [
+        "handslot.l",
+        "hand.l",
+        "handslot.r",
+        "hand.r"
+      ],
+      "materials": 1,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": [
+        "Heavy uncompressed GLB (3.43 MiB) — derivative candidate"
+      ]
+    },
+    {
+      "path": "assets/heroes/mage.glb",
+      "bytes": 3589240,
+      "sha256": "cf898585da33fab5",
+      "valid": true,
+      "nodes": 54,
+      "meshes": 12,
+      "skins": 1,
+      "joints": 41,
+      "clips": 76,
+      "clipNames": [
+        "1H_Melee_Attack_Chop",
+        "1H_Melee_Attack_Slice_Diagonal",
+        "1H_Melee_Attack_Slice_Horizontal",
+        "1H_Melee_Attack_Stab",
+        "1H_Ranged_Aiming",
+        "1H_Ranged_Reload",
+        "1H_Ranged_Shoot",
+        "1H_Ranged_Shooting",
+        "2H_Melee_Attack_Chop",
+        "2H_Melee_Attack_Slice",
+        "2H_Melee_Attack_Spin",
+        "2H_Melee_Attack_Spinning",
+        "2H_Melee_Attack_Stab",
+        "2H_Melee_Idle",
+        "2H_Ranged_Aiming",
+        "2H_Ranged_Reload",
+        "2H_Ranged_Shoot",
+        "2H_Ranged_Shooting",
+        "Block",
+        "Block_Attack"
+      ],
+      "handNodes": [
+        "handslot.l",
+        "hand.l",
+        "handslot.r",
+        "hand.r"
+      ],
+      "materials": 1,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": [
+        "Heavy uncompressed GLB (3.42 MiB) — derivative candidate"
+      ]
+    },
+    {
+      "path": "assets/heroes/skeleton-archer.glb",
+      "bytes": 4827024,
+      "sha256": "4003f2b77891bb56",
+      "valid": true,
+      "nodes": 52,
+      "meshes": 10,
+      "skins": 1,
+      "joints": 41,
+      "clips": 95,
+      "clipNames": [
+        "1H_Melee_Attack_Chop",
+        "1H_Melee_Attack_Jump_Chop",
+        "1H_Melee_Attack_Slice_Diagonal",
+        "1H_Melee_Attack_Slice_Horizontal",
+        "1H_Melee_Attack_Stab",
+        "1H_Ranged_Aiming",
+        "1H_Ranged_Reload",
+        "1H_Ranged_Shoot",
+        "1H_Ranged_Shooting",
+        "2H_Melee_Attack_Chop",
+        "2H_Melee_Attack_Slice",
+        "2H_Melee_Attack_Spin",
+        "2H_Melee_Attack_Spinning",
+        "2H_Melee_Attack_Stab",
+        "2H_Melee_Idle",
+        "2H_Ranged_Aiming",
+        "2H_Ranged_Reload",
+        "2H_Ranged_Shoot",
+        "2H_Ranged_Shooting",
+        "Block"
+      ],
+      "handNodes": [
+        "handslot.l",
+        "hand.l",
+        "handslot.r",
+        "hand.r"
+      ],
+      "materials": 2,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": [
+        "Heavy uncompressed GLB (4.60 MiB) — derivative candidate"
+      ]
+    },
+    {
+      "path": "assets/heroes/skeleton-mage.glb",
+      "bytes": 4761048,
+      "sha256": "e05b0f5cfa395271",
+      "valid": true,
+      "nodes": 51,
+      "meshes": 9,
+      "skins": 1,
+      "joints": 41,
+      "clips": 95,
+      "clipNames": [
+        "1H_Melee_Attack_Chop",
+        "1H_Melee_Attack_Jump_Chop",
+        "1H_Melee_Attack_Slice_Diagonal",
+        "1H_Melee_Attack_Slice_Horizontal",
+        "1H_Melee_Attack_Stab",
+        "1H_Ranged_Aiming",
+        "1H_Ranged_Reload",
+        "1H_Ranged_Shoot",
+        "1H_Ranged_Shooting",
+        "2H_Melee_Attack_Chop",
+        "2H_Melee_Attack_Slice",
+        "2H_Melee_Attack_Spin",
+        "2H_Melee_Attack_Spinning",
+        "2H_Melee_Attack_Stab",
+        "2H_Melee_Idle",
+        "2H_Ranged_Aiming",
+        "2H_Ranged_Reload",
+        "2H_Ranged_Shoot",
+        "2H_Ranged_Shooting",
+        "Block"
+      ],
+      "handNodes": [
+        "handslot.l",
+        "hand.l",
+        "handslot.r",
+        "hand.r"
+      ],
+      "materials": 2,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": [
+        "Heavy uncompressed GLB (4.54 MiB) — derivative candidate"
+      ]
+    },
+    {
+      "path": "assets/rifles/ak47.glb",
+      "bytes": 583088,
+      "sha256": "9063b719b60ceffa",
+      "valid": true,
+      "nodes": 89,
+      "meshes": 85,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 8,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/rifles/hk416.glb",
+      "bytes": 1153564,
+      "sha256": "6825e12e29ae5594",
+      "valid": true,
+      "nodes": 163,
+      "meshes": 159,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 8,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/rifles/m4.glb",
+      "bytes": 815008,
+      "sha256": "e93dfbe253d8bab8",
+      "valid": true,
+      "nodes": 112,
+      "meshes": 108,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 7,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/rifles/svd.glb",
+      "bytes": 679920,
+      "sha256": "b50bb8e9564f3111",
+      "valid": true,
+      "nodes": 101,
+      "meshes": 97,
+      "skins": 0,
+      "joints": 0,
+      "clips": 0,
+      "clipNames": [],
+      "handNodes": [],
+      "materials": 8,
+      "textures": 0,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/rigs/barbarian.glb",
+      "bytes": 3613268,
+      "sha256": "cefc311a0e10c785",
+      "valid": true,
+      "nodes": 55,
+      "meshes": 13,
+      "skins": 1,
+      "joints": 41,
+      "clips": 76,
+      "clipNames": [
+        "1H_Melee_Attack_Chop",
+        "1H_Melee_Attack_Slice_Diagonal",
+        "1H_Melee_Attack_Slice_Horizontal",
+        "1H_Melee_Attack_Stab",
+        "1H_Ranged_Aiming",
+        "1H_Ranged_Reload",
+        "1H_Ranged_Shoot",
+        "1H_Ranged_Shooting",
+        "2H_Melee_Attack_Chop",
+        "2H_Melee_Attack_Slice",
+        "2H_Melee_Attack_Spin",
+        "2H_Melee_Attack_Spinning",
+        "2H_Melee_Attack_Stab",
+        "2H_Melee_Idle",
+        "2H_Ranged_Aiming",
+        "2H_Ranged_Reload",
+        "2H_Ranged_Shoot",
+        "2H_Ranged_Shooting",
+        "Block",
+        "Block_Attack"
+      ],
+      "handNodes": [
+        "handslot.l",
+        "hand.l",
+        "handslot.r",
+        "hand.r"
+      ],
+      "materials": 1,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": [
+        "Heavy uncompressed GLB (3.45 MiB) — derivative candidate"
+      ]
+    },
+    {
+      "path": "assets/rigs/co_driver_caetano.glb",
+      "bytes": 348680,
+      "sha256": "7df724fe8ae02eff",
+      "valid": true,
+      "nodes": 21,
+      "meshes": 1,
+      "skins": 1,
+      "joints": 19,
+      "clips": 10,
+      "clipNames": [
+        "acenar",
+        "andar",
+        "apontar",
+        "comemorar",
+        "correr",
+        "empurrar",
+        "parado",
+        "pular",
+        "sentar",
+        "torcer"
+      ],
+      "handNodes": [
+        "Mao_E",
+        "Mao_D"
+      ],
+      "materials": 1,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/rigs/co_driver_cody.glb",
+      "bytes": 346600,
+      "sha256": "eddfa94544e2af9c",
+      "valid": true,
+      "nodes": 21,
+      "meshes": 1,
+      "skins": 1,
+      "joints": 19,
+      "clips": 10,
+      "clipNames": [
+        "acenar",
+        "andar",
+        "apontar",
+        "comemorar",
+        "correr",
+        "empurrar",
+        "parado",
+        "pular",
+        "sentar",
+        "torcer"
+      ],
+      "handNodes": [
+        "Mao_E",
+        "Mao_D"
+      ],
+      "materials": 1,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/rigs/co_driver_fiona.glb",
+      "bytes": 372096,
+      "sha256": "f921e30c462382ca",
+      "valid": true,
+      "nodes": 21,
+      "meshes": 1,
+      "skins": 1,
+      "joints": 19,
+      "clips": 10,
+      "clipNames": [
+        "acenar",
+        "andar",
+        "apontar",
+        "comemorar",
+        "correr",
+        "empurrar",
+        "parado",
+        "pular",
+        "sentar",
+        "torcer"
+      ],
+      "handNodes": [
+        "Mao_E",
+        "Mao_D"
+      ],
+      "materials": 1,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/rigs/co_driver_ines.glb",
+      "bytes": 369060,
+      "sha256": "569b14248b5085e4",
+      "valid": true,
+      "nodes": 21,
+      "meshes": 1,
+      "skins": 1,
+      "joints": 19,
+      "clips": 10,
+      "clipNames": [
+        "acenar",
+        "andar",
+        "apontar",
+        "comemorar",
+        "correr",
+        "empurrar",
+        "parado",
+        "pular",
+        "sentar",
+        "torcer"
+      ],
+      "handNodes": [
+        "Mao_E",
+        "Mao_D"
+      ],
+      "materials": 1,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/rigs/co_driver_lucia.glb",
+      "bytes": 338372,
+      "sha256": "e94c349e06dc6be1",
+      "valid": true,
+      "nodes": 21,
+      "meshes": 1,
+      "skins": 1,
+      "joints": 19,
+      "clips": 10,
+      "clipNames": [
+        "acenar",
+        "andar",
+        "apontar",
+        "comemorar",
+        "correr",
+        "empurrar",
+        "parado",
+        "pular",
+        "sentar",
+        "torcer"
+      ],
+      "handNodes": [
+        "Mao_E",
+        "Mao_D"
+      ],
+      "materials": 1,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/rigs/crowd_driver_man_blue_racing_suit.glb",
+      "bytes": 264872,
+      "sha256": "235b355071a73d08",
+      "valid": true,
+      "nodes": 21,
+      "meshes": 1,
+      "skins": 1,
+      "joints": 19,
+      "clips": 10,
+      "clipNames": [
+        "acenar",
+        "andar",
+        "apontar",
+        "comemorar",
+        "correr",
+        "empurrar",
+        "parado",
+        "pular",
+        "sentar",
+        "torcer"
+      ],
+      "handNodes": [
+        "Mao_E",
+        "Mao_D"
+      ],
+      "materials": 1,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/rigs/crowd_driver_woman_green_racing_suit.glb",
+      "bytes": 277760,
+      "sha256": "d838d88afdbd5ddf",
+      "valid": true,
+      "nodes": 21,
+      "meshes": 1,
+      "skins": 1,
+      "joints": 19,
+      "clips": 10,
+      "clipNames": [
+        "acenar",
+        "andar",
+        "apontar",
+        "comemorar",
+        "correr",
+        "empurrar",
+        "parado",
+        "pular",
+        "sentar",
+        "torcer"
+      ],
+      "handNodes": [
+        "Mao_E",
+        "Mao_D"
+      ],
+      "materials": 1,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/rigs/crowd_marshal_man_orange_vest.glb",
+      "bytes": 260628,
+      "sha256": "39db77ec8eb0ccd9",
+      "valid": true,
+      "nodes": 21,
+      "meshes": 1,
+      "skins": 1,
+      "joints": 19,
+      "clips": 10,
+      "clipNames": [
+        "acenar",
+        "andar",
+        "apontar",
+        "comemorar",
+        "correr",
+        "empurrar",
+        "parado",
+        "pular",
+        "sentar",
+        "torcer"
+      ],
+      "handNodes": [
+        "Mao_E",
+        "Mao_D"
+      ],
+      "materials": 1,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/rigs/crowd_marshal_man_red_vest.glb",
+      "bytes": 266552,
+      "sha256": "f6f2437046b5a5fa",
+      "valid": true,
+      "nodes": 21,
+      "meshes": 1,
+      "skins": 1,
+      "joints": 19,
+      "clips": 10,
+      "clipNames": [
+        "acenar",
+        "andar",
+        "apontar",
+        "comemorar",
+        "correr",
+        "empurrar",
+        "parado",
+        "pular",
+        "sentar",
+        "torcer"
+      ],
+      "handNodes": [
+        "Mao_E",
+        "Mao_D"
+      ],
+      "materials": 1,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/rigs/crowd_mechanic_man_navy_overalls.glb",
+      "bytes": 244644,
+      "sha256": "5156fe21ee4412ed",
+      "valid": true,
+      "nodes": 21,
+      "meshes": 1,
+      "skins": 1,
+      "joints": 19,
+      "clips": 10,
+      "clipNames": [
+        "acenar",
+        "andar",
+        "apontar",
+        "comemorar",
+        "correr",
+        "empurrar",
+        "parado",
+        "pular",
+        "sentar",
+        "torcer"
+      ],
+      "handNodes": [
+        "Mao_E",
+        "Mao_D"
+      ],
+      "materials": 1,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/rigs/crowd_mechanic_woman_orange_overalls.glb",
+      "bytes": 269424,
+      "sha256": "5d5050aea693738c",
+      "valid": true,
+      "nodes": 21,
+      "meshes": 1,
+      "skins": 1,
+      "joints": 19,
+      "clips": 10,
+      "clipNames": [
+        "acenar",
+        "andar",
+        "apontar",
+        "comemorar",
+        "correr",
+        "empurrar",
+        "parado",
+        "pular",
+        "sentar",
+        "torcer"
+      ],
+      "handNodes": [
+        "Mao_E",
+        "Mao_D"
+      ],
+      "materials": 1,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/rigs/crowd_spectator_man_blue_tshirt.glb",
+      "bytes": 267232,
+      "sha256": "35fce9023a447106",
+      "valid": true,
+      "nodes": 21,
+      "meshes": 1,
+      "skins": 1,
+      "joints": 19,
+      "clips": 10,
+      "clipNames": [
+        "acenar",
+        "andar",
+        "apontar",
+        "comemorar",
+        "correr",
+        "empurrar",
+        "parado",
+        "pular",
+        "sentar",
+        "torcer"
+      ],
+      "handNodes": [
+        "Mao_E",
+        "Mao_D"
+      ],
+      "materials": 1,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/rigs/crowd_spectator_man_gray_jacket.glb",
+      "bytes": 260312,
+      "sha256": "2ece3adc78c9c6a4",
+      "valid": true,
+      "nodes": 21,
+      "meshes": 1,
+      "skins": 1,
+      "joints": 19,
+      "clips": 10,
+      "clipNames": [
+        "acenar",
+        "andar",
+        "apontar",
+        "comemorar",
+        "correr",
+        "empurrar",
+        "parado",
+        "pular",
+        "sentar",
+        "torcer"
+      ],
+      "handNodes": [
+        "Mao_E",
+        "Mao_D"
+      ],
+      "materials": 1,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/rigs/crowd_spectator_man_green_jacket_bald.glb",
+      "bytes": 270260,
+      "sha256": "94d61fff8eda7538",
+      "valid": true,
+      "nodes": 21,
+      "meshes": 1,
+      "skins": 1,
+      "joints": 19,
+      "clips": 10,
+      "clipNames": [
+        "acenar",
+        "andar",
+        "apontar",
+        "comemorar",
+        "correr",
+        "empurrar",
+        "parado",
+        "pular",
+        "sentar",
+        "torcer"
+      ],
+      "handNodes": [
+        "Mao_E",
+        "Mao_D"
+      ],
+      "materials": 1,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/rigs/crowd_spectator_man_green_jacket_jeans.glb",
+      "bytes": 249440,
+      "sha256": "8ed4bf49fd90b177",
+      "valid": true,
+      "nodes": 21,
+      "meshes": 1,
+      "skins": 1,
+      "joints": 19,
+      "clips": 10,
+      "clipNames": [
+        "acenar",
+        "andar",
+        "apontar",
+        "comemorar",
+        "correr",
+        "empurrar",
+        "parado",
+        "pular",
+        "sentar",
+        "torcer"
+      ],
+      "handNodes": [
+        "Mao_E",
+        "Mao_D"
+      ],
+      "materials": 1,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/rigs/crowd_spectator_man_navy_suit_tie.glb",
+      "bytes": 245300,
+      "sha256": "1540b742619868cb",
+      "valid": true,
+      "nodes": 21,
+      "meshes": 1,
+      "skins": 1,
+      "joints": 19,
+      "clips": 10,
+      "clipNames": [
+        "acenar",
+        "andar",
+        "apontar",
+        "comemorar",
+        "correr",
+        "empurrar",
+        "parado",
+        "pular",
+        "sentar",
+        "torcer"
+      ],
+      "handNodes": [
+        "Mao_E",
+        "Mao_D"
+      ],
+      "materials": 1,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/rigs/crowd_spectator_man_red_shirt_cap.glb",
+      "bytes": 259352,
+      "sha256": "dec5f0658eb081c7",
+      "valid": true,
+      "nodes": 21,
+      "meshes": 1,
+      "skins": 1,
+      "joints": 19,
+      "clips": 10,
+      "clipNames": [
+        "acenar",
+        "andar",
+        "apontar",
+        "comemorar",
+        "correr",
+        "empurrar",
+        "parado",
+        "pular",
+        "sentar",
+        "torcer"
+      ],
+      "handNodes": [
+        "Mao_E",
+        "Mao_D"
+      ],
+      "materials": 1,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/rigs/crowd_spectator_man_red_tshirt_shorts.glb",
+      "bytes": 289800,
+      "sha256": "98f3170db4f86a88",
+      "valid": true,
+      "nodes": 21,
+      "meshes": 1,
+      "skins": 1,
+      "joints": 19,
+      "clips": 10,
+      "clipNames": [
+        "acenar",
+        "andar",
+        "apontar",
+        "comemorar",
+        "correr",
+        "empurrar",
+        "parado",
+        "pular",
+        "sentar",
+        "torcer"
+      ],
+      "handNodes": [
+        "Mao_E",
+        "Mao_D"
+      ],
+      "materials": 1,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/rigs/crowd_spectator_man_white_polo.glb",
+      "bytes": 255052,
+      "sha256": "a3a6c78a0d8f8dec",
+      "valid": true,
+      "nodes": 21,
+      "meshes": 1,
+      "skins": 1,
+      "joints": 19,
+      "clips": 10,
+      "clipNames": [
+        "acenar",
+        "andar",
+        "apontar",
+        "comemorar",
+        "correr",
+        "empurrar",
+        "parado",
+        "pular",
+        "sentar",
+        "torcer"
+      ],
+      "handNodes": [
+        "Mao_E",
+        "Mao_D"
+      ],
+      "materials": 1,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/rigs/crowd_spectator_man_white_tshirt_beard.glb",
+      "bytes": 236268,
+      "sha256": "c41355559e392b59",
+      "valid": true,
+      "nodes": 21,
+      "meshes": 1,
+      "skins": 1,
+      "joints": 19,
+      "clips": 10,
+      "clipNames": [
+        "acenar",
+        "andar",
+        "apontar",
+        "comemorar",
+        "correr",
+        "empurrar",
+        "parado",
+        "pular",
+        "sentar",
+        "torcer"
+      ],
+      "handNodes": [
+        "Mao_E",
+        "Mao_D"
+      ],
+      "materials": 1,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/rigs/crowd_spectator_old_man_blue_polo.glb",
+      "bytes": 262296,
+      "sha256": "d5e8735f95d33b6f",
+      "valid": true,
+      "nodes": 21,
+      "meshes": 1,
+      "skins": 1,
+      "joints": 19,
+      "clips": 10,
+      "clipNames": [
+        "acenar",
+        "andar",
+        "apontar",
+        "comemorar",
+        "correr",
+        "empurrar",
+        "parado",
+        "pular",
+        "sentar",
+        "torcer"
+      ],
+      "handNodes": [
+        "Mao_E",
+        "Mao_D"
+      ],
+      "materials": 1,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/rigs/crowd_spectator_old_man_green_tshirt_cap.glb",
+      "bytes": 270000,
+      "sha256": "bef33891128469c1",
+      "valid": true,
+      "nodes": 21,
+      "meshes": 1,
+      "skins": 1,
+      "joints": 19,
+      "clips": 10,
+      "clipNames": [
+        "acenar",
+        "andar",
+        "apontar",
+        "comemorar",
+        "correr",
+        "empurrar",
+        "parado",
+        "pular",
+        "sentar",
+        "torcer"
+      ],
+      "handNodes": [
+        "Mao_E",
+        "Mao_D"
+      ],
+      "materials": 1,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/rigs/crowd_spectator_old_man_straw_hat.glb",
+      "bytes": 268008,
+      "sha256": "d0fb4e32423ba8ad",
+      "valid": true,
+      "nodes": 21,
+      "meshes": 1,
+      "skins": 1,
+      "joints": 19,
+      "clips": 10,
+      "clipNames": [
+        "acenar",
+        "andar",
+        "apontar",
+        "comemorar",
+        "correr",
+        "empurrar",
+        "parado",
+        "pular",
+        "sentar",
+        "torcer"
+      ],
+      "handNodes": [
+        "Mao_E",
+        "Mao_D"
+      ],
+      "materials": 1,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/rigs/crowd_spectator_old_woman_headscarf.glb",
+      "bytes": 254900,
+      "sha256": "ff2033c65d9ba4c3",
+      "valid": true,
+      "nodes": 21,
+      "meshes": 1,
+      "skins": 1,
+      "joints": 19,
+      "clips": 10,
+      "clipNames": [
+        "acenar",
+        "andar",
+        "apontar",
+        "comemorar",
+        "correr",
+        "empurrar",
+        "parado",
+        "pular",
+        "sentar",
+        "torcer"
+      ],
+      "handNodes": [
+        "Mao_E",
+        "Mao_D"
+      ],
+      "materials": 1,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/rigs/crowd_spectator_old_woman_navy_blazer.glb",
+      "bytes": 270996,
+      "sha256": "a9f81cfb18ff56e5",
+      "valid": true,
+      "nodes": 21,
+      "meshes": 1,
+      "skins": 1,
+      "joints": 19,
+      "clips": 10,
+      "clipNames": [
+        "acenar",
+        "andar",
+        "apontar",
+        "comemorar",
+        "correr",
+        "empurrar",
+        "parado",
+        "pular",
+        "sentar",
+        "torcer"
+      ],
+      "handNodes": [
+        "Mao_E",
+        "Mao_D"
+      ],
+      "materials": 1,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/rigs/crowd_spectator_woman_green_polo.glb",
+      "bytes": 256004,
+      "sha256": "ac7884ad4f82d64a",
+      "valid": true,
+      "nodes": 21,
+      "meshes": 1,
+      "skins": 1,
+      "joints": 19,
+      "clips": 10,
+      "clipNames": [
+        "acenar",
+        "andar",
+        "apontar",
+        "comemorar",
+        "correr",
+        "empurrar",
+        "parado",
+        "pular",
+        "sentar",
+        "torcer"
+      ],
+      "handNodes": [
+        "Mao_E",
+        "Mao_D"
+      ],
+      "materials": 1,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/rigs/crowd_spectator_woman_pink_tshirt.glb",
+      "bytes": 278692,
+      "sha256": "0464bf453e3b53be",
+      "valid": true,
+      "nodes": 21,
+      "meshes": 1,
+      "skins": 1,
+      "joints": 19,
+      "clips": 10,
+      "clipNames": [
+        "acenar",
+        "andar",
+        "apontar",
+        "comemorar",
+        "correr",
+        "empurrar",
+        "parado",
+        "pular",
+        "sentar",
+        "torcer"
+      ],
+      "handNodes": [
+        "Mao_E",
+        "Mao_D"
+      ],
+      "materials": 1,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/rigs/crowd_spectator_woman_purple_jacket.glb",
+      "bytes": 264208,
+      "sha256": "0b8cce427f3b59c9",
+      "valid": true,
+      "nodes": 21,
+      "meshes": 1,
+      "skins": 1,
+      "joints": 19,
+      "clips": 10,
+      "clipNames": [
+        "acenar",
+        "andar",
+        "apontar",
+        "comemorar",
+        "correr",
+        "empurrar",
+        "parado",
+        "pular",
+        "sentar",
+        "torcer"
+      ],
+      "handNodes": [
+        "Mao_E",
+        "Mao_D"
+      ],
+      "materials": 1,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/rigs/crowd_worker_man_light_blue_shirt.glb",
+      "bytes": 274200,
+      "sha256": "2e43e593bcddf788",
+      "valid": true,
+      "nodes": 21,
+      "meshes": 1,
+      "skins": 1,
+      "joints": 19,
+      "clips": 10,
+      "clipNames": [
+        "acenar",
+        "andar",
+        "apontar",
+        "comemorar",
+        "correr",
+        "empurrar",
+        "parado",
+        "pular",
+        "sentar",
+        "torcer"
+      ],
+      "handNodes": [
+        "Mao_E",
+        "Mao_D"
+      ],
+      "materials": 1,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/rigs/driver_academy_head_rafa.glb",
+      "bytes": 338676,
+      "sha256": "c6138ba16d20ec28",
+      "valid": true,
+      "nodes": 21,
+      "meshes": 1,
+      "skins": 1,
+      "joints": 19,
+      "clips": 10,
+      "clipNames": [
+        "acenar",
+        "andar",
+        "apontar",
+        "comemorar",
+        "correr",
+        "empurrar",
+        "parado",
+        "pular",
+        "sentar",
+        "torcer"
+      ],
+      "handNodes": [
+        "Mao_E",
+        "Mao_D"
+      ],
+      "materials": 1,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/rigs/farmer_bento.glb",
+      "bytes": 346196,
+      "sha256": "6af446edc284a8fc",
+      "valid": true,
+      "nodes": 21,
+      "meshes": 1,
+      "skins": 1,
+      "joints": 19,
+      "clips": 10,
+      "clipNames": [
+        "acenar",
+        "andar",
+        "apontar",
+        "comemorar",
+        "correr",
+        "empurrar",
+        "parado",
+        "pular",
+        "sentar",
+        "torcer"
+      ],
+      "handNodes": [
+        "Mao_E",
+        "Mao_D"
+      ],
+      "materials": 1,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/rigs/head_mechanic_dito.glb",
+      "bytes": 317216,
+      "sha256": "33f42b1120b5843c",
+      "valid": true,
+      "nodes": 21,
+      "meshes": 1,
+      "skins": 1,
+      "joints": 19,
+      "clips": 10,
+      "clipNames": [
+        "acenar",
+        "andar",
+        "apontar",
+        "comemorar",
+        "correr",
+        "empurrar",
+        "parado",
+        "pular",
+        "sentar",
+        "torcer"
+      ],
+      "handNodes": [
+        "Mao_E",
+        "Mao_D"
+      ],
+      "materials": 1,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/rigs/knight.glb",
+      "bytes": 3659532,
+      "sha256": "60428e3abc09ba83",
+      "valid": true,
+      "nodes": 57,
+      "meshes": 15,
+      "skins": 1,
+      "joints": 41,
+      "clips": 76,
+      "clipNames": [
+        "1H_Melee_Attack_Chop",
+        "1H_Melee_Attack_Slice_Diagonal",
+        "1H_Melee_Attack_Slice_Horizontal",
+        "1H_Melee_Attack_Stab",
+        "1H_Ranged_Aiming",
+        "1H_Ranged_Reload",
+        "1H_Ranged_Shoot",
+        "1H_Ranged_Shooting",
+        "2H_Melee_Attack_Chop",
+        "2H_Melee_Attack_Slice",
+        "2H_Melee_Attack_Spin",
+        "2H_Melee_Attack_Spinning",
+        "2H_Melee_Attack_Stab",
+        "2H_Melee_Idle",
+        "2H_Ranged_Aiming",
+        "2H_Ranged_Reload",
+        "2H_Ranged_Shoot",
+        "2H_Ranged_Shooting",
+        "Block",
+        "Block_Attack"
+      ],
+      "handNodes": [
+        "handslot.l",
+        "hand.l",
+        "handslot.r",
+        "hand.r"
+      ],
+      "materials": 1,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": [
+        "Heavy uncompressed GLB (3.49 MiB) — derivative candidate"
+      ]
+    },
+    {
+      "path": "assets/rigs/mentor_zelia.glb",
+      "bytes": 376496,
+      "sha256": "f8861a75b8ebf33e",
+      "valid": true,
+      "nodes": 21,
+      "meshes": 1,
+      "skins": 1,
+      "joints": 19,
+      "clips": 10,
+      "clipNames": [
+        "acenar",
+        "andar",
+        "apontar",
+        "comemorar",
+        "correr",
+        "empurrar",
+        "parado",
+        "pular",
+        "sentar",
+        "torcer"
+      ],
+      "handNodes": [
+        "Mao_E",
+        "Mao_D"
+      ],
+      "materials": 1,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/rigs/minion-a01.glb",
+      "bytes": 170752,
+      "sha256": "ac3beef42a63a73a",
+      "valid": true,
+      "nodes": 10,
+      "meshes": 4,
+      "skins": 4,
+      "joints": 20,
+      "clips": 1,
+      "clipNames": [
+        "movement"
+      ],
+      "handNodes": [
+        "RightArm",
+        "LeftArm"
+      ],
+      "materials": 1,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/rigs/minion-a02.glb",
+      "bytes": 170764,
+      "sha256": "98cab2b36c0a64ea",
+      "valid": true,
+      "nodes": 10,
+      "meshes": 4,
+      "skins": 4,
+      "joints": 20,
+      "clips": 1,
+      "clipNames": [
+        "movement"
+      ],
+      "handNodes": [
+        "RightArm",
+        "LeftArm"
+      ],
+      "materials": 1,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/rigs/minion-b01.glb",
+      "bytes": 174432,
+      "sha256": "08eae482ad0b25bf",
+      "valid": true,
+      "nodes": 10,
+      "meshes": 4,
+      "skins": 4,
+      "joints": 20,
+      "clips": 1,
+      "clipNames": [
+        "movement"
+      ],
+      "handNodes": [
+        "RightArm",
+        "LeftArm"
+      ],
+      "materials": 1,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/rigs/minion-b02.glb",
+      "bytes": 174432,
+      "sha256": "91b2ec4695877440",
+      "valid": true,
+      "nodes": 10,
+      "meshes": 4,
+      "skins": 4,
+      "joints": 20,
+      "clips": 1,
+      "clipNames": [
+        "movement"
+      ],
+      "handNodes": [
+        "RightArm",
+        "LeftArm"
+      ],
+      "materials": 1,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/rigs/minion-c01.glb",
+      "bytes": 151100,
+      "sha256": "f0c29b4bbb1f76f2",
+      "valid": true,
+      "nodes": 10,
+      "meshes": 4,
+      "skins": 4,
+      "joints": 20,
+      "clips": 1,
+      "clipNames": [
+        "movement"
+      ],
+      "handNodes": [
+        "RightArm",
+        "LeftArm"
+      ],
+      "materials": 1,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/rigs/minion-c02.glb",
+      "bytes": 151108,
+      "sha256": "4a426b16dd6b9476",
+      "valid": true,
+      "nodes": 10,
+      "meshes": 4,
+      "skins": 4,
+      "joints": 20,
+      "clips": 1,
+      "clipNames": [
+        "movement"
+      ],
+      "handNodes": [
+        "RightArm",
+        "LeftArm"
+      ],
+      "materials": 1,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/rigs/minion-d01.glb",
+      "bytes": 189716,
+      "sha256": "c6c02ac868fb970d",
+      "valid": true,
+      "nodes": 10,
+      "meshes": 4,
+      "skins": 4,
+      "joints": 20,
+      "clips": 1,
+      "clipNames": [
+        "movement"
+      ],
+      "handNodes": [
+        "RightArm",
+        "LeftArm"
+      ],
+      "materials": 1,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/rigs/minion-d02.glb",
+      "bytes": 189724,
+      "sha256": "e48334ab5a4e684c",
+      "valid": true,
+      "nodes": 10,
+      "meshes": 4,
+      "skins": 4,
+      "joints": 20,
+      "clips": 1,
+      "clipNames": [
+        "movement"
+      ],
+      "handNodes": [
+        "RightArm",
+        "LeftArm"
+      ],
+      "materials": 1,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/rigs/privateer_team_founder_tiao.glb",
+      "bytes": 334112,
+      "sha256": "042dd4aebd0327f9",
+      "valid": true,
+      "nodes": 21,
+      "meshes": 1,
+      "skins": 1,
+      "joints": 19,
+      "clips": 10,
+      "clipNames": [
+        "acenar",
+        "andar",
+        "apontar",
+        "comemorar",
+        "correr",
+        "empurrar",
+        "parado",
+        "pular",
+        "sentar",
+        "torcer"
+      ],
+      "handNodes": [
+        "Mao_E",
+        "Mao_D"
+      ],
+      "materials": 1,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/rigs/radio_host_lu.glb",
+      "bytes": 352124,
+      "sha256": "98bacd3987f6e506",
+      "valid": true,
+      "nodes": 21,
+      "meshes": 1,
+      "skins": 1,
+      "joints": 19,
+      "clips": 10,
+      "clipNames": [
+        "acenar",
+        "andar",
+        "apontar",
+        "comemorar",
+        "correr",
+        "empurrar",
+        "parado",
+        "pular",
+        "sentar",
+        "torcer"
+      ],
+      "handNodes": [
+        "Mao_E",
+        "Mao_D"
+      ],
+      "materials": 1,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/rigs/rally_driver_man_01.glb",
+      "bytes": 380940,
+      "sha256": "4a21c3f53829602a",
+      "valid": true,
+      "nodes": 21,
+      "meshes": 1,
+      "skins": 1,
+      "joints": 19,
+      "clips": 10,
+      "clipNames": [
+        "acenar",
+        "andar",
+        "apontar",
+        "comemorar",
+        "correr",
+        "empurrar",
+        "parado",
+        "pular",
+        "sentar",
+        "torcer"
+      ],
+      "handNodes": [
+        "Mao_E",
+        "Mao_D"
+      ],
+      "materials": 1,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/rigs/rally_driver_man_02.glb",
+      "bytes": 347976,
+      "sha256": "90fd4b84ddbcc350",
+      "valid": true,
+      "nodes": 21,
+      "meshes": 1,
+      "skins": 1,
+      "joints": 19,
+      "clips": 10,
+      "clipNames": [
+        "acenar",
+        "andar",
+        "apontar",
+        "comemorar",
+        "correr",
+        "empurrar",
+        "parado",
+        "pular",
+        "sentar",
+        "torcer"
+      ],
+      "handNodes": [
+        "Mao_E",
+        "Mao_D"
+      ],
+      "materials": 1,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/rigs/rally_driver_man_03.glb",
+      "bytes": 381540,
+      "sha256": "236dafb988cc361c",
+      "valid": true,
+      "nodes": 21,
+      "meshes": 1,
+      "skins": 1,
+      "joints": 19,
+      "clips": 10,
+      "clipNames": [
+        "acenar",
+        "andar",
+        "apontar",
+        "comemorar",
+        "correr",
+        "empurrar",
+        "parado",
+        "pular",
+        "sentar",
+        "torcer"
+      ],
+      "handNodes": [
+        "Mao_E",
+        "Mao_D"
+      ],
+      "materials": 1,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/rigs/rally_driver_man_04.glb",
+      "bytes": 371236,
+      "sha256": "a2ed98c62cd925bd",
+      "valid": true,
+      "nodes": 21,
+      "meshes": 1,
+      "skins": 1,
+      "joints": 19,
+      "clips": 10,
+      "clipNames": [
+        "acenar",
+        "andar",
+        "apontar",
+        "comemorar",
+        "correr",
+        "empurrar",
+        "parado",
+        "pular",
+        "sentar",
+        "torcer"
+      ],
+      "handNodes": [
+        "Mao_E",
+        "Mao_D"
+      ],
+      "materials": 1,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/rigs/rally_driver_man_05.glb",
+      "bytes": 368732,
+      "sha256": "dd5d5defcd1063ea",
+      "valid": true,
+      "nodes": 21,
+      "meshes": 1,
+      "skins": 1,
+      "joints": 19,
+      "clips": 10,
+      "clipNames": [
+        "acenar",
+        "andar",
+        "apontar",
+        "comemorar",
+        "correr",
+        "empurrar",
+        "parado",
+        "pular",
+        "sentar",
+        "torcer"
+      ],
+      "handNodes": [
+        "Mao_E",
+        "Mao_D"
+      ],
+      "materials": 1,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/rigs/rally_driver_man_06.glb",
+      "bytes": 357880,
+      "sha256": "4444282cd2af1221",
+      "valid": true,
+      "nodes": 21,
+      "meshes": 1,
+      "skins": 1,
+      "joints": 19,
+      "clips": 10,
+      "clipNames": [
+        "acenar",
+        "andar",
+        "apontar",
+        "comemorar",
+        "correr",
+        "empurrar",
+        "parado",
+        "pular",
+        "sentar",
+        "torcer"
+      ],
+      "handNodes": [
+        "Mao_E",
+        "Mao_D"
+      ],
+      "materials": 1,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/rigs/rally_driver_man_07.glb",
+      "bytes": 368696,
+      "sha256": "1827945d2517998f",
+      "valid": true,
+      "nodes": 21,
+      "meshes": 1,
+      "skins": 1,
+      "joints": 19,
+      "clips": 10,
+      "clipNames": [
+        "acenar",
+        "andar",
+        "apontar",
+        "comemorar",
+        "correr",
+        "empurrar",
+        "parado",
+        "pular",
+        "sentar",
+        "torcer"
+      ],
+      "handNodes": [
+        "Mao_E",
+        "Mao_D"
+      ],
+      "materials": 1,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/rigs/rally_driver_man_08.glb",
+      "bytes": 370352,
+      "sha256": "b42a73fc9f55d066",
+      "valid": true,
+      "nodes": 21,
+      "meshes": 1,
+      "skins": 1,
+      "joints": 19,
+      "clips": 10,
+      "clipNames": [
+        "acenar",
+        "andar",
+        "apontar",
+        "comemorar",
+        "correr",
+        "empurrar",
+        "parado",
+        "pular",
+        "sentar",
+        "torcer"
+      ],
+      "handNodes": [
+        "Mao_E",
+        "Mao_D"
+      ],
+      "materials": 1,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/rigs/rally_driver_woman_01.glb",
+      "bytes": 375756,
+      "sha256": "b03f01ece991808f",
+      "valid": true,
+      "nodes": 21,
+      "meshes": 1,
+      "skins": 1,
+      "joints": 19,
+      "clips": 10,
+      "clipNames": [
+        "acenar",
+        "andar",
+        "apontar",
+        "comemorar",
+        "correr",
+        "empurrar",
+        "parado",
+        "pular",
+        "sentar",
+        "torcer"
+      ],
+      "handNodes": [
+        "Mao_E",
+        "Mao_D"
+      ],
+      "materials": 1,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/rigs/rally_driver_woman_02.glb",
+      "bytes": 363280,
+      "sha256": "d750f2f27e10eed7",
+      "valid": true,
+      "nodes": 21,
+      "meshes": 1,
+      "skins": 1,
+      "joints": 19,
+      "clips": 10,
+      "clipNames": [
+        "acenar",
+        "andar",
+        "apontar",
+        "comemorar",
+        "correr",
+        "empurrar",
+        "parado",
+        "pular",
+        "sentar",
+        "torcer"
+      ],
+      "handNodes": [
+        "Mao_E",
+        "Mao_D"
+      ],
+      "materials": 1,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/rigs/rally_driver_woman_03.glb",
+      "bytes": 380788,
+      "sha256": "f5e34c47c3dc9039",
+      "valid": true,
+      "nodes": 21,
+      "meshes": 1,
+      "skins": 1,
+      "joints": 19,
+      "clips": 10,
+      "clipNames": [
+        "acenar",
+        "andar",
+        "apontar",
+        "comemorar",
+        "correr",
+        "empurrar",
+        "parado",
+        "pular",
+        "sentar",
+        "torcer"
+      ],
+      "handNodes": [
+        "Mao_E",
+        "Mao_D"
+      ],
+      "materials": 1,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/rigs/rally_driver_woman_04.glb",
+      "bytes": 380736,
+      "sha256": "be9a3eeab2347089",
+      "valid": true,
+      "nodes": 21,
+      "meshes": 1,
+      "skins": 1,
+      "joints": 19,
+      "clips": 10,
+      "clipNames": [
+        "acenar",
+        "andar",
+        "apontar",
+        "comemorar",
+        "correr",
+        "empurrar",
+        "parado",
+        "pular",
+        "sentar",
+        "torcer"
+      ],
+      "handNodes": [
+        "Mao_E",
+        "Mao_D"
+      ],
+      "materials": 1,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/rigs/rally_driver_woman_05.glb",
+      "bytes": 384508,
+      "sha256": "46249c204f06949d",
+      "valid": true,
+      "nodes": 21,
+      "meshes": 1,
+      "skins": 1,
+      "joints": 19,
+      "clips": 10,
+      "clipNames": [
+        "acenar",
+        "andar",
+        "apontar",
+        "comemorar",
+        "correr",
+        "empurrar",
+        "parado",
+        "pular",
+        "sentar",
+        "torcer"
+      ],
+      "handNodes": [
+        "Mao_E",
+        "Mao_D"
+      ],
+      "materials": 1,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/rigs/rally_driver_woman_06.glb",
+      "bytes": 350524,
+      "sha256": "c44a5f2fde0bfd33",
+      "valid": true,
+      "nodes": 21,
+      "meshes": 1,
+      "skins": 1,
+      "joints": 19,
+      "clips": 10,
+      "clipNames": [
+        "acenar",
+        "andar",
+        "apontar",
+        "comemorar",
+        "correr",
+        "empurrar",
+        "parado",
+        "pular",
+        "sentar",
+        "torcer"
+      ],
+      "handNodes": [
+        "Mao_E",
+        "Mao_D"
+      ],
+      "materials": 1,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/rigs/rally_driver_woman_07.glb",
+      "bytes": 387500,
+      "sha256": "5531b430324051f9",
+      "valid": true,
+      "nodes": 21,
+      "meshes": 1,
+      "skins": 1,
+      "joints": 19,
+      "clips": 10,
+      "clipNames": [
+        "acenar",
+        "andar",
+        "apontar",
+        "comemorar",
+        "correr",
+        "empurrar",
+        "parado",
+        "pular",
+        "sentar",
+        "torcer"
+      ],
+      "handNodes": [
+        "Mao_E",
+        "Mao_D"
+      ],
+      "materials": 1,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/rigs/rally_driver_woman_08.glb",
+      "bytes": 369804,
+      "sha256": "89609bff19c191eb",
+      "valid": true,
+      "nodes": 21,
+      "meshes": 1,
+      "skins": 1,
+      "joints": 19,
+      "clips": 10,
+      "clipNames": [
+        "acenar",
+        "andar",
+        "apontar",
+        "comemorar",
+        "correr",
+        "empurrar",
+        "parado",
+        "pular",
+        "sentar",
+        "torcer"
+      ],
+      "handNodes": [
+        "Mao_E",
+        "Mao_D"
+      ],
+      "materials": 1,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/rigs/rival_driver_breno.glb",
+      "bytes": 339228,
+      "sha256": "347b4442334f9bf6",
+      "valid": true,
+      "nodes": 21,
+      "meshes": 1,
+      "skins": 1,
+      "joints": 19,
+      "clips": 10,
+      "clipNames": [
+        "acenar",
+        "andar",
+        "apontar",
+        "comemorar",
+        "correr",
+        "empurrar",
+        "parado",
+        "pular",
+        "sentar",
+        "torcer"
+      ],
+      "handNodes": [
+        "Mao_E",
+        "Mao_D"
+      ],
+      "materials": 1,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/rigs/rival_team_owner_augusto.glb",
+      "bytes": 340928,
+      "sha256": "a24e161c9628f514",
+      "valid": true,
+      "nodes": 21,
+      "meshes": 1,
+      "skins": 1,
+      "joints": 19,
+      "clips": 10,
+      "clipNames": [
+        "acenar",
+        "andar",
+        "apontar",
+        "comemorar",
+        "correr",
+        "empurrar",
+        "parado",
+        "pular",
+        "sentar",
+        "torcer"
+      ],
+      "handNodes": [
+        "Mao_E",
+        "Mao_D"
+      ],
+      "materials": 1,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/rigs/rogue.glb",
+      "bytes": 3616284,
+      "sha256": "e825437cd4d2ee9c",
+      "valid": true,
+      "nodes": 54,
+      "meshes": 12,
+      "skins": 1,
+      "joints": 41,
+      "clips": 76,
+      "clipNames": [
+        "1H_Melee_Attack_Chop",
+        "1H_Melee_Attack_Slice_Diagonal",
+        "1H_Melee_Attack_Slice_Horizontal",
+        "1H_Melee_Attack_Stab",
+        "1H_Ranged_Aiming",
+        "1H_Ranged_Reload",
+        "1H_Ranged_Shoot",
+        "1H_Ranged_Shooting",
+        "2H_Melee_Attack_Chop",
+        "2H_Melee_Attack_Slice",
+        "2H_Melee_Attack_Spin",
+        "2H_Melee_Attack_Spinning",
+        "2H_Melee_Attack_Stab",
+        "2H_Melee_Idle",
+        "2H_Ranged_Aiming",
+        "2H_Ranged_Reload",
+        "2H_Ranged_Shoot",
+        "2H_Ranged_Shooting",
+        "Block",
+        "Block_Attack"
+      ],
+      "handNodes": [
+        "handslot.l",
+        "hand.l",
+        "handslot.r",
+        "hand.r"
+      ],
+      "materials": 1,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": [
+        "Heavy uncompressed GLB (3.45 MiB) — derivative candidate"
+      ]
+    },
+    {
+      "path": "assets/rigs/skeleton_minion.glb",
+      "bytes": 4814296,
+      "sha256": "6ffc003f895bed0b",
+      "valid": true,
+      "nodes": 51,
+      "meshes": 9,
+      "skins": 1,
+      "joints": 41,
+      "clips": 95,
+      "clipNames": [
+        "1H_Melee_Attack_Chop",
+        "1H_Melee_Attack_Jump_Chop",
+        "1H_Melee_Attack_Slice_Diagonal",
+        "1H_Melee_Attack_Slice_Horizontal",
+        "1H_Melee_Attack_Stab",
+        "1H_Ranged_Aiming",
+        "1H_Ranged_Reload",
+        "1H_Ranged_Shoot",
+        "1H_Ranged_Shooting",
+        "2H_Melee_Attack_Chop",
+        "2H_Melee_Attack_Slice",
+        "2H_Melee_Attack_Spin",
+        "2H_Melee_Attack_Spinning",
+        "2H_Melee_Attack_Stab",
+        "2H_Melee_Idle",
+        "2H_Ranged_Aiming",
+        "2H_Ranged_Reload",
+        "2H_Ranged_Shoot",
+        "2H_Ranged_Shooting",
+        "Block"
+      ],
+      "handNodes": [
+        "handslot.l",
+        "hand.l",
+        "handslot.r",
+        "hand.r"
+      ],
+      "materials": 2,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": [
+        "Heavy uncompressed GLB (4.59 MiB) — derivative candidate"
+      ]
+    },
+    {
+      "path": "assets/rigs/skeleton_warrior.glb",
+      "bytes": 4863620,
+      "sha256": "178b6fda810b814c",
+      "valid": true,
+      "nodes": 52,
+      "meshes": 10,
+      "skins": 1,
+      "joints": 41,
+      "clips": 95,
+      "clipNames": [
+        "1H_Melee_Attack_Chop",
+        "1H_Melee_Attack_Jump_Chop",
+        "1H_Melee_Attack_Slice_Diagonal",
+        "1H_Melee_Attack_Slice_Horizontal",
+        "1H_Melee_Attack_Stab",
+        "1H_Ranged_Aiming",
+        "1H_Ranged_Reload",
+        "1H_Ranged_Shoot",
+        "1H_Ranged_Shooting",
+        "2H_Melee_Attack_Chop",
+        "2H_Melee_Attack_Slice",
+        "2H_Melee_Attack_Spin",
+        "2H_Melee_Attack_Spinning",
+        "2H_Melee_Attack_Stab",
+        "2H_Melee_Idle",
+        "2H_Ranged_Aiming",
+        "2H_Ranged_Reload",
+        "2H_Ranged_Shoot",
+        "2H_Ranged_Shooting",
+        "Block"
+      ],
+      "handNodes": [
+        "handslot.l",
+        "hand.l",
+        "handslot.r",
+        "hand.r"
+      ],
+      "materials": 2,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": [
+        "Heavy uncompressed GLB (4.64 MiB) — derivative candidate"
+      ]
+    },
+    {
+      "path": "assets/rigs/team_boss_rosa.glb",
+      "bytes": 341860,
+      "sha256": "3b409634429d2dec",
+      "valid": true,
+      "nodes": 21,
+      "meshes": 1,
+      "skins": 1,
+      "joints": 19,
+      "clips": 10,
+      "clipNames": [
+        "acenar",
+        "andar",
+        "apontar",
+        "comemorar",
+        "correr",
+        "empurrar",
+        "parado",
+        "pular",
+        "sentar",
+        "torcer"
+      ],
+      "handNodes": [
+        "Mao_E",
+        "Mao_D"
+      ],
+      "materials": 1,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "assets/rigs/team_director_marta.glb",
+      "bytes": 340508,
+      "sha256": "fa486f935ef0b6cc",
+      "valid": true,
+      "nodes": 21,
+      "meshes": 1,
+      "skins": 1,
+      "joints": 19,
+      "clips": 10,
+      "clipNames": [
+        "acenar",
+        "andar",
+        "apontar",
+        "comemorar",
+        "correr",
+        "empurrar",
+        "parado",
+        "pular",
+        "sentar",
+        "torcer"
+      ],
+      "handNodes": [
+        "Mao_E",
+        "Mao_D"
+      ],
+      "materials": 1,
+      "textures": 1,
+      "compressed": {
+        "meshopt": false,
+        "ktx2": false,
+        "draco": false
+      },
+      "errors": [],
+      "warnings": []
+    }
+  ]
+}

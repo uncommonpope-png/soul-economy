@@ -50,6 +50,11 @@ import { createBibleChecklistGate } from './bible-checklist-gate.js';
 import { createHeroFacadeKit } from './hero-facade-kit.js';
 import { createKatanaRetargetFX } from './katana-retarget-fx.js';
 import { createCityFacadeRollout } from './city-facade-rollout.js';
+import { createBibleCloudPersistence } from './bible-cloud-persistence.js';
+import { createBibleGTACityLoop } from './bible-gta-city-loop.js';
+import { createBibleShooterBallistics } from './bible-shooter-ballistics.js';
+import { createBibleReceiptsAIDirector } from './bible-receipts-ai-director.js';
+import { createBibleRTSWardrobeMarket } from './bible-rts-wardrobe-market.js';
 import * as combatFeel from './combat-feel.js';
 import * as physicsWeight from './physics-weight.js';
 import { createStreetPropsManager } from './street-props.js';
@@ -774,6 +779,19 @@ export function installAAAGraphics({ THREE, scene, renderer, sun, hemi, composer
   window.__katanaRetargetFX = katanaRetargetFX;
   const cityFacadeRollout = createCityFacadeRollout({ THREE, scene });
   window.__cityFacadeRollout = cityFacadeRollout;
+  const bibleCloud = createBibleCloudPersistence();
+  window.__bibleCloud = bibleCloud;
+  const bibleGTACity = createBibleGTACityLoop();
+  window.__bibleGTACity = bibleGTACity;
+  const bibleShooter = createBibleShooterBallistics({ THREE, scene, player });
+  window.__bibleShooter = bibleShooter;
+  const bibleReceiptsAI = createBibleReceiptsAIDirector();
+  window.__bibleReceiptsAI = bibleReceiptsAI;
+  const bibleWardrobeMarket = createBibleRTSWardrobeMarket({ THREE, player });
+  window.__bibleWardrobeMarket = bibleWardrobeMarket;
+  bibleCloud.onCronAlarm(kind => {
+    if (kind === 'payday') bibleGTACity.collectPropertyPaydays();
+  });
 
   let _lastPX = player.position.x, _lastPZ = player.position.z;
   let scanTimer = 0;
@@ -810,6 +828,11 @@ export function installAAAGraphics({ THREE, scene, renderer, sun, hemi, composer
     civRetargetIK.step(dt);
     heroFacadeKit.step(dt);
     katanaRetargetFX.step(dt);
+    bibleCloud.step(dt);
+    bibleGTACity.step(dt);
+    bibleShooter.step(dt);
+    bibleReceiptsAI.step(dt, player.position);
+    bibleWardrobeMarket.step(dt);
     citySound.step(dt, player.position, pspd, 1.0);
 
     // Player-following tight shadow frustum for razor-sharp shadows everywhere!
