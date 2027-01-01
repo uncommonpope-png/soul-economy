@@ -271,7 +271,7 @@ export function createRTSCommandCore(ctx = {}) {
       else if (selected.size > 0) {
         if (e.code === 'KeyA' && modeArm === null && e.shiftKey) order('ATTACK-MOVE');
         else if (e.code === 'KeyH') order('HOLD');
-        else if (e.code === 'KeyP') order('PATROL');
+        else if (e.code === 'KeyP' && e.shiftKey) order('PATROL');
         else if (e.code === 'KeyS' && e.shiftKey) order('STOP');
       }
     });

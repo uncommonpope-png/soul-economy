@@ -59,7 +59,7 @@ function initClearView(G) {
     '#pce-aim{width:58px!important;height:58px!important;right:calc(112px + env(safe-area-inset-right))!important;opacity:.85}',
     '#pce-hint{display:none!important}',
     /* ---- the phone ---- */
-    '#pce-phone-btn{position:fixed;right:calc(8px + env(safe-area-inset-right));top:42%;z-index:10002;',
+    '#pce-phone-btn{position:fixed;right:calc(8px + env(safe-area-inset-right));top:42%;z-index:10025;pointer-events:auto!important;',
     'width:52px;height:52px;border-radius:16px;border:2px solid rgba(255,255,255,.8);cursor:pointer;',
     'background:rgba(20,8,26,.78);color:#fff;font-size:24px;line-height:1;padding:0;',
     'box-shadow:0 4px 16px rgba(0,0,0,.5)}',
@@ -73,7 +73,7 @@ function initClearView(G) {
     'border-left:3px solid #ff5fa2;box-shadow:-12px 0 34px rgba(0,0,0,.6);',
     'font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-y:auto;',
     'padding:calc(10px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom))}',
-    '#pce-phone.pce-open{transform:translateX(0)}',
+    '#pce-phone.pce-open{transform:translateX(0)!important;pointer-events:auto!important;display:flex!important}',
     '#pce-phone h2{margin:0;font-size:20px;color:#ff8fbf}',
     '#pce-phone .pce-ph-sub{font-size:12px;color:#ffd7ea;font-weight:700;margin:2px 0 8px}',
     '#pce-phone-close{position:absolute;top:calc(8px + env(safe-area-inset-top));right:10px;width:44px;height:44px;',
@@ -268,7 +268,17 @@ function initClearView(G) {
     var c = phone.querySelector('#pce-ph-clock');
     if (c) c.textContent = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
   }, 5000);
-  btn.addEventListener('click', function () { setOpen(!open); if (G.playClick) G.playClick(); });
+  btn.addEventListener('click', function () {
+    setOpen(!phone.classList.contains('pce-open'));
+    if (G.playClick) G.playClick();
+  });
+  addEventListener('keydown', function (e) {
+    if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    if (e.code === 'KeyP' && !e.shiftKey && !e.ctrlKey && !e.metaKey && !e.repeat) {
+      e.preventDefault();
+      setOpen(!phone.classList.contains('pce-open'));
+    }
+  });
   phone.querySelector('#pce-phone-close').addEventListener('click', function () { setOpen(false); });
   // tapping a control that opens a panel: put phone away so panel is visible
   phone.querySelector('#pce-ph-controls').addEventListener('click', function (e) {
