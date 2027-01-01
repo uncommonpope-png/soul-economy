@@ -56,8 +56,21 @@ export function createLiveHudOverlay(ctx = {}) {
     });
   }
 
+  // Register every contextual overlay cleanly with Betty's hud-registry-dec31.js
+  function registerAll() {
+    if (typeof window !== 'undefined' && window.__hudRegistry && window.__hudRegistry.register) {
+      window.__hudRegistry.register('atlas-wanted-stars', starsEl, 'contextual');
+      window.__hudRegistry.register('atlas-event-pill', evPill, 'contextual');
+      window.__hudRegistry.register('atlas-hit-arc', hitArc, 'contextual');
+      window.__hudRegistry.register('atlas-brawl-callout', brawlCall, 'contextual');
+      window.__hudRegistry.register('atlas-talk-pill', talkPill, 'contextual');
+    }
+  }
+  registerAll();
+
   let accum = 0;
   function step(dt) {
+    if (accum === 0) registerAll(); // retry once if registry loaded later
     // Smooth high-frequency hit arc & brawl callout
     const brawl = window.__brawlAction && window.__brawlAction.state;
     if (brawl) {

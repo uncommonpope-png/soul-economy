@@ -1568,7 +1568,10 @@ export function installPlayableGame(ctx){
         totalDmg+=dmg;
         spawnSparks(hitPt,crit?0xff8c1a:0xffcc55,6,2.6);
         damageFighter(hitF,dmg,true,hitPt,crit);
-        if(crit) try{ if(window.__trashTalk) window.__trashTalk.say(hitF,'headshot',null,true); }catch(e){}
+        if(crit) try{
+          if(window.__brawlAction&&window.__brawlAction.playHeadshotSFX) window.__brawlAction.playHeadshotSFX();
+          if(window.__trashTalk) window.__trashTalk.say(hitF,'headshot',null,true);
+        }catch(e){}
         try{ if(window.__brawlAction) window.__brawlAction.recordShot(true); }catch(e){}
       } else {
         spawnSparks(hitPt,0xffe9a8,3,1.8);
@@ -1619,7 +1622,7 @@ export function installPlayableGame(ctx){
     }
     if(e.code==='ShiftLeft'&&!e.repeat&&window.__brawlAction){
       const d=new THREE.Vector3(); camera.getWorldDirection(d);
-      window.__brawlAction.triggerDash(d.x,d.z);
+      if(window.__brawlAction.triggerDash(d.x,d.z)) spawnSparks(player.position.clone(),0xd8d0c4,7,3.0);
     }
   });
 
@@ -1739,7 +1742,9 @@ export function installPlayableGame(ctx){
     if(!w) return;
     w.asPlayer=true;
     w.m.position.set(player.position.x,Math.max(0,player.position.y-.9),player.position.z);
-    w.m.rotation.y=facingSmooth;
+    const _bs=window.__brawlAction&&window.__brawlAction.state;
+    const _swing=(_bs&&_bs.swingT>0)?Math.sin((_bs.swingT/0.22)*Math.PI)*0.55*(_bs.swingDir||1):0;
+    w.m.rotation.y=facingSmooth+_swing;
     // animation states from existing clips (Idle/Walk; run = Walk faster;
     // jump/fire = procedural, main-eight have no such clips — labeled)
     if(playerAnim.walkerIdx!==state.picked){

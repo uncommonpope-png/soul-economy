@@ -67,6 +67,9 @@ export function createTrashTalk(ctx = {}) {
     container.id = 'trash-talk-layer';
     container.style.cssText = 'position:fixed;inset:0;z-index:9960;pointer-events:none;overflow:hidden;';
     document.body.appendChild(container);
+    if (typeof window !== 'undefined' && window.__hudRegistry && window.__hudRegistry.register) {
+      window.__hudRegistry.register('trash-talk-layer', container, 'contextual');
+    }
   }
 
   function pickLine(cat) {

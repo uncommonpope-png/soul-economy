@@ -26,7 +26,28 @@ export function createBrawlAction(ctx = {}) {
     hitArcAlpha: 0,
     hitLabel: '',
     hitLabelT: 0,
+    swingT: 0,
+    swingDir: 1,
+    baseFov: null,
   };
+
+  function playHeadshotSFX() {
+    if (typeof window === 'undefined' || !window.__cplAudioCtx) return;
+    try {
+      const ac = window.__cplAudioCtx;
+      if (ac.state === 'suspended') return;
+      const t = ac.currentTime;
+      const osc = ac.createOscillator();
+      const g = ac.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(1480, t);
+      osc.frequency.exponentialRampToValueAtTime(980, t + 0.09);
+      g.gain.setValueAtTime(0.24, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
+      osc.connect(g); g.connect(ac.destination);
+      osc.start(t); osc.stop(t + 0.15);
+    } catch (e) {}
+  }
 
   function playCrunchSFX(heavy = false) {
     if (typeof window === 'undefined' || !window.__cplAudioCtx) return;
@@ -69,6 +90,8 @@ export function createBrawlAction(ctx = {}) {
     const step = COMBO_STEPS[state.comboIdx % COMBO_STEPS.length];
     state.attackCd = step.cd;
     state.comboResetT = 1.05;
+    state.swingT = 0.22;
+    state.swingDir = state.comboIdx % 2 === 0 ? 1 : -1;
     state.comboIdx = (state.comboIdx + 1) % COMBO_STEPS.length;
 
     // Forward lunge along camera look XZ
@@ -172,6 +195,18 @@ export function createBrawlAction(ctx = {}) {
     }
     if (state.hitArcAlpha > 0) state.hitArcAlpha = Math.max(0, state.hitArcAlpha - dt * 1.9);
     if (state.hitLabelT > 0) state.hitLabelT = Math.max(0, state.hitLabelT - dt);
+    if (state.swingT > 0) state.swingT = Math.max(0, state.swingT - dt);
+
+    // Subtle snappy over-the-shoulder ADS FOV pull-in (camera zoom distance untouched!)
+    if (camera && typeof camera.fov === 'number' && camera.updateProjectionMatrix) {
+      if (state.baseFov === null) state.baseFov = camera.fov;
+      const aiming = typeof window !== 'undefined' && !!window.__aiming;
+      const targetFov = aiming ? Math.max(48, state.baseFov - 12) : state.baseFov;
+      if (Math.abs(camera.fov - targetFov) > 0.05) {
+        camera.fov += (targetFov - camera.fov) * Math.min(1, dt * 11);
+        camera.updateProjectionMatrix();
+      }
+    }
 
     // Apply dash/lunge velocity onto player position with snappy drag
     const spd = Math.hypot(state.dashVx, state.dashVz);
@@ -195,6 +230,7 @@ export function createBrawlAction(ctx = {}) {
     recordDamageTaken,
     recordKill,
     recordShot,
+    playHeadshotSFX,
     step,
   };
 }
