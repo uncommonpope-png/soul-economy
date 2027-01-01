@@ -40,6 +40,7 @@ import { createLiveHudOverlay } from './live-hud-overlay.js';
 import { createBrawlAction } from './brawl-action.js';
 import { createTrashTalk } from './trash-talk.js';
 import { createFPSViewmodel } from './fps-viewmodel.js';
+import { createGTARTSHud } from './gta-rts-hud.js';
 
 const PREF_KEY = 'cpl-aaa-gfx-v1';
 
@@ -644,8 +645,8 @@ export function installAAAGraphics({ THREE, scene, renderer, sun, hemi, composer
       sun.shadow.camera.bottom = -38;
       sun.shadow.camera.updateProjectionMatrix();
       rimLight.visible = true;
-      if (hemi) { hemi.color.setHex(0x9bc8ff); hemi.groundColor.setHex(0x1f0d33); hemi.intensity = 1.1; }
-      if (scene.fog) { scene.fog.color.setHex(0x0c0620); scene.fog.density = 0.0018; }
+      if (hemi) { hemi.color.setHex(0xffb8d4); hemi.groundColor.setHex(0x0f2d38); hemi.intensity = 1.18; }
+      if (scene.fog) { scene.fog.color.setHex(0x1b0e28); scene.fog.density = 0.00145; }
       contactShadow.visible = true;
       upgradeWorldMaterials();
     } else {
@@ -733,6 +734,8 @@ export function installAAAGraphics({ THREE, scene, renderer, sun, hemi, composer
   window.__trashTalk = trashTalk;
   const fpsView = createFPSViewmodel({ THREE, scene, camera, player });
   window.__fpsView = fpsView;
+  const gtaRtsHud = createGTARTSHud({ THREE, scene, player, camera });
+  window.__gtaRtsHud = gtaRtsHud;
 
   let _lastPX = player.position.x, _lastPZ = player.position.z;
   let scanTimer = 0;
@@ -759,6 +762,7 @@ export function installAAAGraphics({ THREE, scene, renderer, sun, hemi, composer
     trashTalk.step(dt);
     liveHud.step(dt);
     fpsView.step(dt, { speed: pspd, aiming: !!window.__aiming, gunId: pgState.gun });
+    gtaRtsHud.step(dt);
     const pspd = Math.hypot(player.position.x - _lastPX, player.position.z - _lastPZ) / Math.max(dt, 0.001);
     _lastPX = player.position.x; _lastPZ = player.position.z;
     citySound.step(dt, player.position, pspd, 1.0);
