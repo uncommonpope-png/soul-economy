@@ -171,15 +171,15 @@ export function installPbrCitywide({ THREE, scene, renderer } = {}) {
     if (mat.map) return null;                             // already textured (hero, posters, books)
     const towerBody = /void-city-towers-/.test(chain);    // merged city-interior bodies, vertex-colored
     if (mat.vertexColors && !towerBody) return null;
-    if (isStd && mat.emissive && mat.emissiveIntensity > 0.22 &&
-        Math.max(mat.emissive.r, mat.emissive.g, mat.emissive.b) > 0.05) return null; // neon/windows/caps
     const geo = mesh.geometry; if (!geo) return null;
     const gt = geo.type;
-    if (!towerBody && !/^(Box|Plane|Cylinder|Cone)Geometry$/.test(gt)) return null;
+    if (!towerBody && !/^(Box|Plane|Cylinder|Cone|Circle)Geometry$/.test(gt)) return null;
     if (!geo.boundingBox) geo.computeBoundingBox();
     box.copy(geo.boundingBox).applyMatrix4(mesh.matrixWorld);
     box.getSize(size); box.getCenter(ctr);
     const { x: W, y: H, z: D } = size, baseY = box.min.y;
+    const flatCircle = (gt === 'CircleGeometry' || gt === 'CylinderGeometry') && H <= 0.35 && W >= 3 && Math.abs(W - D) <= Math.max(W, D) * 0.15;
+    if (isStd && mat.emissive && mat.emissiveIntensity > 0.22 && Math.max(mat.emissive.r, mat.emissive.g, mat.emissive.b) > 0.05 && !flatCircle) return null;
     const col = mat.color ? mat.color.clone() : new THREE.Color(0xffffff);
     const lum = 0.2126 * col.r + 0.7152 * col.g + 0.0722 * col.b;
     const sat = Math.max(col.r, col.g, col.b) - Math.min(col.r, col.g, col.b);
@@ -199,6 +199,14 @@ export function installPbrCitywide({ THREE, scene, renderer } = {}) {
         return pick('grass', col.clone().lerp(white, 0.15).multiplyScalar(0.75));
       if (W >= 60 && D >= 60) // main ground + void city floors: dark textured city floor
         return pick('asphalt', faction ? new THREE.Color(0x3a3f4a).lerp(faction, 0.25) : new THREE.Color(0x353a46));
+      if (flatCircle) {
+        if (isStd && mat.metalness >= 0.6) return null;
+        const em = (isStd && mat.emissive) ? mat.emissive : null;
+        const base = (em && Math.max(em.r, em.g, em.b) > Math.max(col.r, col.g, col.b)) ? em.clone() : col.clone();
+        const mx = Math.max(base.r, base.g, base.b); if (mx > 0.001) base.multiplyScalar(1 / mx);
+        const tint = faction ? white.clone().lerp(faction, 0.45).multiplyScalar(0.55) : base.lerp(white, 0.45).multiplyScalar(lum < 0.02 ? 0.38 : lum < 0.2 ? 0.6 : 0.85);
+        return pick('paving', tint);
+      }
       // (lum is linear-space: road slabs ~0.006, purple sidewalk ~0.018, pink walk ~0.9)
       if (lum < 0.008 || (Math.min(W, D) >= 2.4 && lum < 0.05))
         return pick('asphalt', new THREE.Color(0x8a8f9c));                        // roads

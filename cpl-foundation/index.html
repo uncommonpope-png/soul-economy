@@ -1387,6 +1387,7 @@ const clock=new THREE.Clock();
 function tick(){requestAnimationFrame(tick);if(window.__bp&&window.__bp.active){window.__bp.tick();return}const dt=Math.min(clock.getDelta(),.05);const time=clock.elapsedTime;universeSkyDome.rotation.y+=0.00005;for(const h of horizonBodies){h.mesh.rotation.y+=h.spin;if(h.ring)h.ring.rotation.z+=h.spin*0.8}stars.rotation.y+=0.0003;stars.rotation.x+=0.0002;floatingDust.rotation.y+=0.0008;floatDustUniforms.uTime.value=time;planets.forEach((p,i)=>{p.rotation.x+=0.003+i*0.0005;p.rotation.y+=0.004+i*0.0003});rings.forEach(r=>r.rotation.z+=0.008);galaxies.forEach((g,i)=>{g.rotation.y+=0.00015*(1+i*0.2)*(i%2===0?1:-1);g.rotation.x+=0.00005*(i%2===0?1:-1)});nebulae.forEach(n=>n.sprite.material.rotation+=n.rotSpeed);for(const c of skyClouds){c.obj.position.y=c.baseY+Math.sin(time*0.3+c.phase)*(1+c.drift);c.obj.rotation.y+=0.0008*c.drift}for(const w of skyWorlds){w.mesh.rotation.y+=w.spin;w.mesh.rotation.x+=w.spin*0.5;const a=w.baseAng+time*w.orbit*0.016;w.mesh.position.x=Math.cos(a)*w.rad;w.mesh.position.z=Math.sin(a)*w.rad;w.mesh.position.y=w.y+Math.sin(time*0.4+w.phase)*1.2;if(w.ring){w.ring.position.copy(w.mesh.position);w.ring.rotation.z+=0.004}}for(const g of skyGalaxies){g.rotation.y+=0.0004;g.rotation.x+=0.0001}for(const c of skyCities){c.obj.position.y=c.baseY+Math.sin(time*0.25+c.phase)*1.5;c.obj.rotation.y+=c.spin*0.016}skyBackdrop.rotation.y+=0.00005;if(window.__voidCosmos)window.__voidCosmos.tickCosmos(dt);for(const n of skyNebulae){n.obj.position.y=n.baseY+Math.sin(time*0.12+n.phase)*n.bob;n.obj.material.rotation+=n.spin}for(const a of skyAnchors){if(a.follow)a.obj.position.copy(a.follow.position);a.obj.position.y=a.baseY+Math.sin(time*0.16+a.phase)*a.bob;a.obj.rotation.y+=a.spin;a.obj.rotation.z+=a.spin*0.35}for(const c of skyConstellations)c.obj.material.opacity=0.2+Math.sin(time*0.35+c.phase)*0.08;
 
  if(window.__godMode&&window.__godMode.enabled){controls.enabled=false;window.__godMode.update(dt)}
+ else if(window.__cutsceneCam&&window.__cutsceneCam.active){controls.enabled=false;window.__cutsceneCam.apply(camera,dt)} /* Lane C Jan1 */
  else if(mode==='walk'){controls.enabled=false;
   // SURGEON exact CPL movement grafted (source index 9303-9370, staged surgeon/cpl-movement-exact.js): walk 8 / Shift-run 16, gravity -22, jump 9, eye 1.6, cam lerp 1-0.0001^dt. Adapter yawCpl=yaw+PI, pitchCpl=-pitch (foundation f=(-sin,-cos) vs CPL forward=(sin,cos)) so facing/camera side unchanged. Joystick kept as analog input layer (full push = run). Pyramid r8 collision NOT grafted: library floats at (42,14,-9) here, origin radius would shove spawn (0,.9,6). Bounds +-290 kept (foundation).
   const joyMag=Math.min(1,Math.hypot(joy.x,joy.y));const sp=((keys.ShiftLeft||keys.ShiftRight)||joyMag>.92)?16:8;const yawCpl=yaw+Math.PI;const f=new THREE.Vector3(Math.sin(yawCpl),0,Math.cos(yawCpl)),r=new THREE.Vector3(-Math.cos(yawCpl),0,Math.sin(yawCpl)) /* CPL right=(cos,-sin) is screen-LEFT under its own camera (verified numerically vs foundation r); sign flipped in adapter so D/joystick-right strafe screen-right, not inverted */;const mv=new THREE.Vector3();
@@ -3434,6 +3435,37 @@ import('./modules/real-cars-dec31.js').then(m=>{
  window.__integrator.wired.push('real-cars')})
  .catch(e=>{window.__integrator.failed.push('real-cars: '+e.message);console.warn('real-cars',e)});
 
+// ===== LANE B LOAD ORDER (Jan 1): crew + responders queued BEFORE the
+// 37 sky defer jobs (were jobs #59/#62 of 71, ~55s+ behind sky at the
+// 900ms 1-at-a-time pump). Both installs only do lazy window.__*
+// lookups (__perception/__turf/__bark/__gunStore read at tick/call
+// time), so loading ahead of perception/bark/cover/turf is safe.
+// Sky modules themselves untouched; zoom untouched.
+// ===== EYE FACTION-RESPONDERS INTO FOUNDATION (Pope Dec 30 surgeon
+// switch: third perception consumer after bark/cover — alert gang
+// sentry starts 6s witness call at LKP, dropping below alert interrupts
+// it, completed call dispatches car from that gang's own void-city home
+// with distance ETA, occupants suppress/flank around LKP, search ring
+// expands unseen, give up+retire; car/occupant renderer wired 11:38
+// traffic-pattern cars + gang-outfit bodies from sim snapshot, Pope
+// grade owed). modules/eye/faction-responders.js. CPL untouched.
+window.__deferLoad(()=>import('./modules/responders-foundation.js')).then(m=>{
+ window.__respondersApp=m.installRespondersFoundation({THREE,scene,player});
+ window.__integrator.wired.push('responders-foundation')})
+ .catch(e=>{window.__integrator.failed.push('responders-foundation: '+e.message);console.warn('responders-foundation',e)});
+
+// Eye crew-ledger WIRED (surgeon 12:03 CST, foundation only): recruit/
+// train minions, make money first (Pope) — hire fee + first payday must
+// clear gun-store cash, roster cap from turf respect, payday every
+// 600s seniority-first, short pay warns then burns loyalty, desertion
+// only after grace below loyalty floor, jobs earn loyalty, training
+// rank-capped/reprices wage, low-loyalty collectors skim. Exact module
+// modules/eye/crew-ledger.js. CPL untouched, Pope grade owed.
+window.__deferLoad(()=>import('./modules/crew-foundation.js')).then(m=>{
+ window.__crewApp=m.installCrewFoundation({player});
+ window.__integrator.wired.push('crew-foundation')})
+ .catch(e=>{window.__integrator.failed.push('crew-foundation: '+e.message);console.warn('crew-foundation',e)});
+
 // ===== SKY V5-V13 INTO FOUNDATION (Pope Dec 30 surgeon switch: Everything
 // Building sky into foundation, additive on inline V3+V4; exact v5..v13
 // byte-copies in modules/sky/, positions moved 0, Pope grade owed).
@@ -3889,18 +3921,6 @@ window.__deferLoad(()=>import('./modules/cover-foundation.js')).then(m=>{
  window.__integrator.wired.push('cover-foundation')})
  .catch(e=>{window.__integrator.failed.push('cover-foundation: '+e.message);console.warn('cover-foundation',e)});
 
-// ===== EYE FACTION-RESPONDERS INTO FOUNDATION (Pope Dec 30 surgeon
-// switch: third perception consumer after bark/cover — alert gang
-// sentry starts 6s witness call at LKP, dropping below alert interrupts
-// it, completed call dispatches car from that gang's own void-city home
-// with distance ETA, occupants suppress/flank around LKP, search ring
-// expands unseen, give up+retire; car/occupant renderer wired 11:38
-// traffic-pattern cars + gang-outfit bodies from sim snapshot, Pope
-// grade owed). modules/eye/faction-responders.js. CPL untouched.
-window.__deferLoad(()=>import('./modules/responders-foundation.js')).then(m=>{
- window.__respondersApp=m.installRespondersFoundation({THREE,scene,player});
- window.__integrator.wired.push('responders-foundation')})
- .catch(e=>{window.__integrator.failed.push('responders-foundation: '+e.message);console.warn('responders-foundation',e)});
 
 // Eye ammo-supply WIRED (surgeon 11:48 CST, foundation only): bullets
 // must be bought (Pope) — rifle loadout gates FIRE, empty pull reloads,
@@ -3924,17 +3944,6 @@ window.__deferLoad(()=>import('./modules/turf-foundation.js')).then(m=>{
  window.__integrator.wired.push('turf-foundation')})
  .catch(e=>{window.__integrator.failed.push('turf-foundation: '+e.message);console.warn('turf-foundation',e)});
 
-// Eye crew-ledger WIRED (surgeon 12:03 CST, foundation only): recruit/
-// train minions, make money first (Pope) — hire fee + first payday must
-// clear gun-store cash, roster cap from turf respect, payday every
-// 600s seniority-first, short pay warns then burns loyalty, desertion
-// only after grace below loyalty floor, jobs earn loyalty, training
-// rank-capped/reprices wage, low-loyalty collectors skim. Exact module
-// modules/eye/crew-ledger.js. CPL untouched, Pope grade owed.
-window.__deferLoad(()=>import('./modules/crew-foundation.js')).then(m=>{
- window.__crewApp=m.installCrewFoundation({player});
- window.__integrator.wired.push('crew-foundation')})
- .catch(e=>{window.__integrator.failed.push('crew-foundation: '+e.message);console.warn('crew-foundation',e)});
 
 // Eye market-ledger WIRED (surgeon 12:08 CST, foundation only): make
 // money first (Pope) — buy stock with pocket cash, sell/haggle/fence/
@@ -4105,6 +4114,9 @@ import('./modules/ui-subtraction-dec31.js').then(m=>{m.installUiSubtraction();wi
 import('./modules/rpg-soul-dec31.js').then(m=>{const go=()=>{if(window.__pinkPhone&&m.installRpgSoul()){window.__integrator.wired.push('rpg-soul-dec31')}else setTimeout(go,500)};go()}).catch(e=>{window.__integrator.failed.push('rpg-soul-dec31: '+e.message);console.warn('rpg-soul',e)});
 // RIGGED SCENES + ROB WIRING (Pope Dec31: rigged scenes per character? rob orphaned)
 import('./modules/rob-cutscene-dec31.js').then(m=>{window.__robCutscene=m.installRobCutscene({THREE,scene,camera,player});window.__integrator.wired.push('rob-cutscene-dec31')}).catch(e=>{window.__integrator.failed.push('rob-cutscene-dec31: '+e.message);console.warn('rob-cutscene',e)});
+// LANE C JAN1 market walkup + cutscene director
+import('./modules/market-walkup-jan1.js').then(m=>{window.__marketWalkup=m.installMarketWalkup({THREE,scene,camera,player});window.__integrator.wired.push('market-walkup-jan1')}).catch(e=>{window.__integrator.failed.push('market-walkup-jan1: '+e.message);console.warn('market-walkup',e)});
+import('./modules/cutscene-director-jan1.js').then(m=>{window.__openingDirector=m.installCutsceneDirector({THREE,scene,camera,player});window.__integrator.wired.push('cutscene-director-jan1')}).catch(e=>{window.__integrator.failed.push('cutscene-director-jan1: '+e.message);console.warn('cutscene-director',e)});
 import('./modules/rigged-scenes-dec31.js').then(m=>{window.__riggedScenes=m.installRiggedScenes({THREE,scene,camera,player});window.__integrator.wired.push('rigged-scenes-dec31')}).catch(e=>{window.__integrator.failed.push('rigged-scenes-dec31: '+e.message);console.warn('rigged-scenes',e)});
 // WC1+WC2+SC DISSECTION (Pope Dec31): 6 lanes economy/tech/counters/AI/command/campaign, original Soul names.
 import('./modules/rts-economy-graph-dec31.js').then(m=>{window.__rtsEconomyGraph=m.installRtsEconomyGraph({THREE,scene,camera,player});window.__integrator.wired.push('rts-economy-graph-dec31')}).catch(e=>{window.__integrator.failed.push('rts-economy-graph-dec31: '+e.message);console.warn('rts-economy-graph-dec31',e)});

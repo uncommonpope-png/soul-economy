@@ -5,7 +5,9 @@
 //     (zero code rewrite! Auto-hides procedural fallback arms on load)
 //   - Articulated fallback arms + hands (sleeves, forearms, wrists, palms, wrapped grip fingers)
 //     holding our 5 real proportioned guns (real-guns-mesh.js)
-//   - Hip-fire -> ADS iron-sight snap (right-click or aiming), FOV pull-in (70 -> 50)
+//   - Hip-fire -> ADS iron-sight snap (right-click or aiming). NO FOV/zoom
+//     writes (Pope zoom law) and NO camera-position writes (index owns camera,
+//     incl. its __fpsActive eye branch); viewmodel is camera-attached only.
 //   - Mouse-look weapon sway, breath idle, figure-8 walk/sprint bob & sprint cant
 //   - Snappy recoil kickback + muzzle climb, physical reload dip/left-hand swap, melee punch!
 // Zero external dependencies; runs on single rAF tick via aaa-graphics.js.
@@ -164,14 +166,9 @@ export function createFPSViewmodel(ctx) {
     if (active && camera) {
       st.savedPos = { x: camera.position.x, y: camera.position.y, z: camera.position.z };
       st.savedRot = { x: camera.rotation.x, y: camera.rotation.y, z: camera.rotation.z };
-      if (typeof camera.fov === 'number') st.baseFov = camera.fov;
     } else if (!active && camera && st.savedPos) {
       camera.position.set(st.savedPos.x, st.savedPos.y, st.savedPos.z);
       camera.rotation.set(st.savedRot.x, st.savedRot.y, st.savedRot.z);
-      if (typeof camera.fov === 'number' && camera.updateProjectionMatrix) {
-        camera.fov = st.baseFov;
-        camera.updateProjectionMatrix();
-      }
     }
     return active;
   }
@@ -246,17 +243,7 @@ export function createFPSViewmodel(ctx) {
       -punchCurve * 0.28
     );
 
-    // Move camera cleanly to player eye height when in First-Person
-    if (camera && player && player.position) {
-      camera.position.set(player.position.x, player.position.y + 1.6 + bobY * 0.6, player.position.z);
-      if (typeof camera.fov === 'number' && camera.updateProjectionMatrix) {
-        const targetFov = isADS ? Math.max(46, st.baseFov - 18) : st.baseFov;
-        if (Math.abs(camera.fov - targetFov) > 0.05) {
-          camera.fov += (targetFov - camera.fov) * Math.min(1, dt * 12);
-          camera.updateProjectionMatrix();
-        }
-      }
-    }
+    // Camera position/FOV owned by index (zoom untouched) — vmRoot rides camera.
   }
 
   // Obvious eye button + center crosshair + true crosshair shooting (Pope Dec31)
@@ -269,13 +256,11 @@ export function createFPSViewmodel(ctx) {
     const ch=document.createElement('div'); ch.id='fpsCrosshair'; ch.textContent='+';
     ch.style.cssText='position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:9998;font-size:34px;font-weight:900;color:#fff;text-shadow:0 0 6px #ff2e88;display:none;pointer-events:none';
     document.body.appendChild(ch);
-    // click in FPS = shoot from camera crosshair (no point => camera-forward authority)
+    // Shooting stays playable-game's single authority (its click/FIRE path
+    // already calls __fpsView.kickRecoil); here only right-click ADS flag.
     addEventListener('pointerdown',e=>{
       if(!active) return;
-      if(e.target && (e.target.id==='fpsEyeBtn' || e.target.closest && e.target.closest('button'))) return;
-      if(e.button===2){ window.__aiming=1; return; }
-      if(e.button!==0) return;
-      if(window.__playable && window.__playable.shoot){ if(window.__playable.shoot({})) kickRecoil(1); }
+      if(e.button===2){ window.__aiming=1; }
     },true);
     addEventListener('pointerup',e=>{ if(active && e.button===2) window.__aiming=0; });
     addEventListener('contextmenu',e=>{ if(active) e.preventDefault(); });

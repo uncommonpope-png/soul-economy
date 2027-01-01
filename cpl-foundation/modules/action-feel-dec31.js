@@ -2,8 +2,11 @@
 // playable-game ONE combat authority. Enemy flank/cover body movement
 // (cover brain was decisions-only), hit-react stagger/knockback/tilt,
 // brawl combos (F / 👊, damage via __playable.damageFighter so kills
-// pay loot/XP), enemy melee windup, gun sub-crack/echo/shell-ping +
-// tracer glow + impact bursts + recoil spring, shit-talk barks.
+// pay loot/XP), enemy melee windup, hit impact bursts, shit-talk barks.
+// Lane A Jan 1: duplicate gun layer DELETED (sub-crack/echo/shell-ping,
+// shot tracer/impact, recoil spring into __recoil) — playable-game owns
+// shot FX/sound/recoil; shots arrive once via on-shot-dec31 subscribe.
+import { onShot } from './on-shot-dec31.js';
 // No zoom/FOV/camera-distance writes. Engine tick, no rAF.
 export function installActionFeel({THREE,scene,camera,player}){
   if(window.__actionFeel) return window.__actionFeel;
@@ -124,12 +127,6 @@ export function installActionFeel({THREE,scene,camera,player}){
     o.connect(g); g.connect(master); o.start(t); o.stop(t+dur+.02);
     o.onended=()=>voices--;
   }
-  function shotLayer(){
-    burst(3200,'highpass',.5,.05,0,1.15);        // snap crack over playable shot
-    thump(64,.85,.22,0);                          // chest sub
-    burst(900,'lowpass',.16,.5,.09,.7);           // building echo tail
-    burst(5200,'bandpass',.05,.06,.32,1.6);       // shell casing ping
-  }
   function hitThud(kill){ thump(kill?42:88,kill?1:.55,kill?.4:.16,0);
     if(kill) burst(600,'lowpass',.3,.5,.03,.6); }
   function punchSound(step){
@@ -246,31 +243,11 @@ export function installActionFeel({THREE,scene,camera,player}){
   document.body.appendChild(btn);
 
   // ---------- main tick ----------
-  let lastShots=0,recoilSpring=0;
+  onShot(evt=>{ stats.shots+=evt.n||1; }); // single dispatcher, no re-poll
   function tick(dt){
     dt=Math.min(dt||.016,.1);
     const now=performance.now(), p=player.position;
     const P=window.__playable, s=P&&P.state;
-    // gun layer: new shot -> sub/echo/tracer/recoil spring
-    if(s&&s.shots!==lastShots){
-      const fresh=s.shots>lastShots; lastShots=s.shots;
-      if(fresh&&s.started){
-        stats.shots++; shotLayer();
-        recoilSpring=Math.min(1,recoilSpring+.55);
-        const dir=new THREE.Vector3(); camera.getWorldDirection(dir);
-        const from=p.clone().add(new THREE.Vector3(0,1.35,0)).addScaledVector(dir,.8);
-        const tgt=nearestEnemy(70);
-        const end=tgt?new THREE.Vector3(tgt.x,tgt.y+1.25,tgt.z)
-                     :from.clone().addScaledVector(dir,60);
-        tracer(from,end,0xffe27a);
-        impact(end,0xffe9a8,5,2.2);
-      }
-    }
-    if(recoilSpring>.001){
-      recoilSpring*=Math.pow(.0001,dt*2.6);
-      if(window.__recoil) window.__recoil.pitch=
-        Math.min(.12,(window.__recoil.pitch||0)+recoilSpring*dt*.55);
-    }
     // FX decay
     for(const t of tracers) if(t.m.visible){
       t.m.material.opacity*=Math.pow(.000001,dt*5);
