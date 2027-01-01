@@ -4099,6 +4099,13 @@ import('./modules/rpg-soul-dec31.js').then(m=>{const go=()=>{if(window.__pinkPho
 // RIGGED SCENES + ROB WIRING (Pope Dec31: rigged scenes per character? rob orphaned)
 import('./modules/rob-cutscene-dec31.js').then(m=>{window.__robCutscene=m.installRobCutscene({THREE,scene,camera,player});window.__integrator.wired.push('rob-cutscene-dec31')}).catch(e=>{window.__integrator.failed.push('rob-cutscene-dec31: '+e.message);console.warn('rob-cutscene',e)});
 import('./modules/rigged-scenes-dec31.js').then(m=>{window.__riggedScenes=m.installRiggedScenes({THREE,scene,camera,player});window.__integrator.wired.push('rigged-scenes-dec31')}).catch(e=>{window.__integrator.failed.push('rigged-scenes-dec31: '+e.message);console.warn('rigged-scenes',e)});
+// WC1+WC2+SC DISSECTION (Pope Dec31): 6 lanes economy/tech/counters/AI/command/campaign, original Soul names.
+import('./modules/rts-economy-graph-dec31.js').then(m=>{window.__rtsEconomyGraph=m.installRtsEconomyGraph({THREE,scene,camera,player});window.__integrator.wired.push('rts-economy-graph-dec31')}).catch(e=>{window.__integrator.failed.push('rts-economy-graph-dec31: '+e.message);console.warn('rts-economy-graph-dec31',e)});
+import('./modules/rts-tech-tree-dec31.js').then(m=>{window.__rtsTechTree=m.installRtsTechTree({THREE,scene,camera,player});window.__integrator.wired.push('rts-tech-tree-dec31')}).catch(e=>{window.__integrator.failed.push('rts-tech-tree-dec31: '+e.message);console.warn('rts-tech-tree-dec31',e)});
+import('./modules/rts-units-counters-dec31.js').then(m=>{window.__rtsCounters=m.installRtsUnitsCounters({THREE,scene,camera,player});window.__integrator.wired.push('rts-units-counters-dec31')}).catch(e=>{window.__integrator.failed.push('rts-units-counters-dec31: '+e.message);console.warn('rts-units-counters-dec31',e)});
+import('./modules/rts-ai-director-dec31.js').then(m=>{window.__rtsAiDirector=m.installRtsAiDirector({THREE,scene,camera,player});window.__integrator.wired.push('rts-ai-director-dec31')}).catch(e=>{window.__integrator.failed.push('rts-ai-director-dec31: '+e.message);console.warn('rts-ai-director-dec31',e)});
+import('./modules/rts-command-v2-dec31.js').then(m=>{window.__rtsCommand=m.installRtsCommandV2({THREE,scene,camera,player});window.__integrator.wired.push('rts-command-v2-dec31')}).catch(e=>{window.__integrator.failed.push('rts-command-v2-dec31: '+e.message);console.warn('rts-command-v2-dec31',e)});
+import('./modules/rts-campaign-dec31.js').then(m=>{window.__rtsCampaign=m.installRtsCampaign();window.__integrator.wired.push('rts-campaign-dec31')}).catch(e=>{window.__integrator.failed.push('rts-campaign-dec31: '+e.message);console.warn('rts-campaign',e)});
 </script>
 <script>
 // POPE LIVE LINK (2026-12-30): position heartbeat + markers/notes POST to
