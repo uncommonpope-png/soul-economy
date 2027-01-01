@@ -42,14 +42,18 @@ export function installPhoneShell(){
  .pps-folder h3{margin:0 0 8px;font:900 15px system-ui;color:#ffd7ea}
  .pps-folder .pps-grid{margin:0}.pps-folder .pce-app{font:800 12px system-ui!important;min-height:76px}
  .pps-homebar{width:140px;height:6px;border-radius:999px;background:#fff;opacity:.9;margin:14px auto 4px;cursor:pointer;border:none;display:block;min-height:24px;background-clip:content-box;padding:9px 0}
- #pps-lock{position:absolute;inset:0;z-index:5;display:none;flex-direction:column;align-items:center;
-  padding:64px 18px 24px;text-align:center;color:#fff;border-radius:44px 0 0 44px;
+ #pps-lock{position:absolute;inset:0;z-index:8;display:none;flex-direction:column;align-items:center;
+  padding:64px 18px 24px;text-align:center;color:#fff;border-radius:44px 0 0 44px;cursor:pointer;
+  touch-action:none;user-select:none;-webkit-user-select:none;will-change:transform;
   background:radial-gradient(120% 55% at 80% 0%,#ff5fa2dd,transparent 62%),radial-gradient(100% 50% at 10% 95%,#2ee6c866,transparent 60%),linear-gradient(170deg,#2a0a33,#0d0616 60%,#042222)}
- #pps-lock.on{display:flex}.pps-lock-time{font:200 76px/1 system-ui;letter-spacing:-2px}
- .pps-lock-date{font:700 19px system-ui;margin:6px 0 26px}
+ #pps-lock.on{display:flex}.pps-lock-time{font:200 76px/1 system-ui;letter-spacing:-2px;pointer-events:none}
+ .pps-lock-date{font:700 19px system-ui;margin:6px 0 26px;pointer-events:none}
  .pps-notif{width:100%;text-align:left;background:rgba(255,255,255,.18);backdrop-filter:blur(10px);
   border-radius:20px;padding:12px 14px;margin:6px 0;font:700 15px/1.35 system-ui;color:#fff;border:none;cursor:pointer;min-height:52px}
- .pps-unlock{margin-top:auto;font:800 15px system-ui;opacity:.95}
+ .pps-notif small{float:right;opacity:.85;font-weight:800}
+ .pps-unlock{margin-top:auto;font:800 15px system-ui;opacity:.95;pointer-events:none;animation:ppsUp 1.6s ease-in-out infinite}
+ .pps-lockbar{width:140px;height:6px;border-radius:999px;background:#fff;opacity:.95;margin-top:12px;pointer-events:none}
+ @keyframes ppsUp{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
  .pps-pagebox{font:700 16px/1.5 system-ui}.pps-row{display:flex;justify-content:space-between;gap:10px;
   background:rgba(255,255,255,.1);border-radius:16px;padding:12px;margin:8px 0;min-height:52px;align-items:center}
  .pps-btn{background:linear-gradient(145deg,#ff5fa2,#b5179e);color:#fff;border:2px solid #fff;border-radius:14px;
@@ -93,10 +97,17 @@ export function installPhoneShell(){
  // lock screen
  const lock=document.createElement('div'); lock.id='pps-lock';
  lock.innerHTML='<div class="pps-lock-date" id="pps-lock-date"></div><div class="pps-lock-time" id="pps-lock-time"></div>'+
-  '<div id="pps-lock-notifs" style="width:100%"></div><div class="pps-unlock">⌃ swipe up / tap to open</div>';
+  '<div id="pps-lock-notifs" style="width:100%"></div><div class="pps-unlock">⌃ swipe up / tap to open</div><div class="pps-lockbar"></div>';
+ lock.setAttribute('role','button'); lock.setAttribute('aria-label','Locked. Swipe up or tap to unlock');
  phone.appendChild(lock);
- let locked=true, unread=0; const notes=[];
+ let locked=true, unread=0, notifSig=''; const notes=[];
  try{JSON.parse(localStorage.getItem('cpl-notify-v1')||'[]').slice(0,20).forEach(n=>notes.push(n));}catch(e){}
+ unread=notes.filter(n=>n&&n.read===false).length;
+ function relTime(t){const s=Math.max(0,(Date.now()-(t||Date.now()))/1000);
+   if(s<60)return'now'; if(s<3600)return Math.floor(s/60)+'m ago';
+   if(s<86400)return Math.floor(s/3600)+'h ago';
+   return new Date(t).toLocaleDateString([],{month:'short',day:'numeric'});}
+ function saveNotes(){try{localStorage.setItem('cpl-notify-v1',JSON.stringify(notes));}catch(e){}}
  function fmtClock(){const d=new Date();return d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}).replace(/\s?[AP]M/i,'');}
  function refresh(){
    const c=document.getElementById('pps-clock'); if(c)c.textContent=fmtClock();
@@ -111,8 +122,13 @@ export function installPhoneShell(){
      (unread?' &nbsp;💬 '+unread+' unread':'')+(obj?'<br>🎯 '+esc(String(obj).slice(0,80)):'<br>🎯 Missions');
    document.querySelectorAll('[data-badge="msgs"]').forEach(b=>{b.textContent=unread;b.style.display=unread?'block':'none';});
    const ln=document.getElementById('pps-lock-notifs');
-   if(ln)ln.innerHTML=notes.slice(0,4).map(n=>'<button class="pps-notif">💬 <b>'+esc(n.from||'Pink Cloud')+'</b><br>'+esc(n.text)+'</button>').join('')||
-     '<div class="pps-notif">🌸 Pink Cloud<br>No new notifications</div>';
+   // Rebuild only when notifications change — the 1s clock refresh used to
+   // replace these buttons under the player's finger, eating taps.
+   const sig=notes.slice(0,4).map(n=>n.t+':'+(n.read?1:0)+':'+n.text).join('|')+'#'+unread;
+   if(ln&&sig!==notifSig){notifSig=sig;
+     ln.innerHTML=notes.slice(0,4).map((n,i)=>'<button type="button" class="pps-notif" data-notif="'+i+'">'+
+       (n.read===false?'🔴 ':'💬 ')+'<b>'+esc(n.from||'Pink Cloud')+'</b><small>'+relTime(n.t)+'</small><br>'+esc(n.text)+'</button>').join('')||
+       '<div class="pps-notif">🌸 Pink Cloud<br>No new notifications</div>';}
    relocate();
  }
  function relocate(){ // move original icons into folders, off home (late modules too)
@@ -122,22 +138,78 @@ export function installPhoneShell(){
      if(APPS.some(a=>a[0]===id)) {icon.style.display='none'; appsEl.appendChild(icon); return;}
      dest.appendChild(icon);});
  }
- function unlock(){locked=false;lock.classList.remove('on');}
- function showLock(){locked=true;lock.classList.add('on');refresh();}
- lock.addEventListener('click',unlock);
- let touchY=null;
- phone.addEventListener('touchstart',e=>{touchY=e.touches[0].clientY;},{passive:true});
- phone.addEventListener('touchend',e=>{if(touchY===null)return;
-   const dy=touchY-e.changedTouches[0].clientY; touchY=null;
-   if(dy>60){ if(locked)unlock(); else if(window.__pceShowApp)window.__pceShowApp(null); }},{passive:true});
- homebar.addEventListener('click',()=>{if(window.__pceShowApp)window.__pceShowApp(null);});
- // open phone -> lock screen first (real phone)
+ function goHome(){if(window.__pceShowApp)window.__pceShowApp(null);}
+ function unlock(app){
+   if(!locked&&!lock.classList.contains('on'))return;
+   locked=false; lock.style.transition='transform .22s ease,opacity .22s ease';
+   lock.style.transform='translateY(-100%)'; lock.style.opacity='0';
+   goHome(); // unlock lands on HOME, never the last app left open
+   setTimeout(()=>{lock.classList.remove('on');lock.style.transform='';lock.style.opacity='';lock.style.transition='';},230);
+   if(app)setTimeout(()=>openApp(app),40);
+   refresh();
+ }
+ function showLock(){locked=true;lock.classList.add('on');
+   lock.style.transform='';lock.style.opacity='';lock.style.transition='';refresh();}
+ // Real swipe: pointer events cover mouse drag AND touch (old code was
+ // touch-only, so desktop swipe did nothing). Lock follows the finger;
+ // swipe up past 50px or a plain tap unlocks; anything else snaps back.
+ let drag=null, suppressClick=false;
+ lock.addEventListener('pointerdown',e=>{
+   drag={y:e.clientY,x:e.clientX,t:Date.now(),id:e.pointerId,
+     notif:e.target.closest?e.target.closest('[data-notif]'):null};
+   lock.style.transition='none';
+   try{lock.setPointerCapture(e.pointerId);}catch(err){}
+ });
+ lock.addEventListener('pointermove',e=>{
+   if(!drag||e.pointerId!==drag.id)return;
+   const dy=Math.min(0,e.clientY-drag.y);
+   lock.style.transform='translateY('+dy+'px)';
+ });
+ function endDrag(e,cancelled){
+   if(!drag||e.pointerId!==drag.id)return;
+   const dy=e.clientY-drag.y, dx=e.clientX-drag.x, dt=Date.now()-drag.t, notif=drag.notif;
+   drag=null; suppressClick=true; setTimeout(()=>suppressClick=false,350);
+   if(!cancelled&&dy<-50){unlock();return;}
+   if(!cancelled&&Math.abs(dy)<12&&Math.abs(dx)<12&&dt<600){
+     if(notif){const n=notes[+notif.dataset.notif];
+       if(n&&n.read===false){n.read=true;unread=Math.max(0,unread-1);saveNotes();}
+       unlock('msgs');}
+     else unlock();
+     return;
+   }
+   lock.style.transition='transform .2s ease'; lock.style.transform='';
+ }
+ lock.addEventListener('pointerup',e=>endDrag(e,false));
+ lock.addEventListener('pointercancel',e=>endDrag(e,true));
+ lock.addEventListener('click',e=>{if(!suppressClick)unlock();});
+ document.addEventListener('keydown',e=>{
+   if(locked&&phone.classList.contains('pce-open')&&
+      (e.key==='ArrowUp'||e.key==='Enter'||e.key===' ')){e.preventDefault();unlock();}
+ });
+ // Swipe up from home bar (mouse or touch) goes home, like a real phone.
+ let barY=null;
+ homebar.addEventListener('pointerdown',e=>{barY=e.clientY;});
+ homebar.addEventListener('pointerup',e=>{
+   if(barY!==null&&barY-e.clientY>40)goHome(); barY=null;});
+ homebar.addEventListener('click',goHome);
+ // Lock FIRST on every open, however the phone was opened (button, P key,
+ // other modules) — old code only locked on the phone-button click path.
+ // Deep links (low-ammo -> gun store, peek -> messages) call unlock()
+ // right after opening, so they still land in their app.
  const btn=document.getElementById('pce-phone-btn');
- if(btn)btn.addEventListener('click',()=>setTimeout(()=>{if(phone.classList.contains('pce-open'))showLock();},30));
+ let wasOpen=phone.classList.contains('pce-open');
+ new MutationObserver(()=>{
+   const isOpen=phone.classList.contains('pce-open');
+   if(isOpen&&!wasOpen)showLock();
+   if(!isOpen&&wasOpen){locked=true;lock.classList.add('on');} // arm for next open, no home flash
+   wasOpen=isOpen;
+ }).observe(phone,{attributes:true,attributeFilter:['class']});
+ showLock(); // lock face is on before the first ever open
  // app taps: route to existing pages; render truth pages
  function openApp(id){
    if(id==='contacts')renderContacts(); if(id==='wallet')renderWallet();
-   if(id==='settings')renderSettings(); if(id==='msgs'){unread=0;}
+   if(id==='settings')renderSettings();
+   if(id==='msgs'){unread=0;notes.forEach(n=>n.read=true);saveNotes();}
    const target=id==='market'&&!phone.querySelector('[data-page="market"]')?'store':id;
    if(window.__pceShowApp)window.__pceShowApp(target);
    const t=phone.querySelector('#pce-ph-pagetitle');
@@ -183,15 +255,18 @@ export function installPhoneShell(){
  let peekTimer=null;
  function notify(text,kind,from){
    text=String(text||'').trim(); if(!text)return false;
-   const n={text,kind:kind||'msg',from:from||'Pink Cloud',t:Date.now()};
+   const msgsVisible=!locked&&phone.classList.contains('pce-open')&&
+     phone.querySelector('.pce-ph-page[data-page="msgs"].pce-on');
+   const n={text,kind:kind||'msg',from:from||'Pink Cloud',t:Date.now(),read:!!msgsVisible};
    notes.unshift(n); notes.length=Math.min(notes.length,60);
-   try{localStorage.setItem('cpl-notify-v1',JSON.stringify(notes));}catch(e){}
+   saveNotes();
    const msgs=phone.querySelector('#pce-ph-msgs');
    if(msgs){const empty=msgs.querySelector('.pce-ph-empty'); if(empty)empty.remove();
      const d=document.createElement('div');d.className='pce-ph-msg';
      d.innerHTML='<small>'+esc(n.from)+' · '+fmtClock()+'</small>';d.appendChild(document.createTextNode(text));
      msgs.insertBefore(d,msgs.firstChild);}
-   if(!phone.classList.contains('pce-open')){unread++;
+   if(!n.read)unread++;
+   if(!phone.classList.contains('pce-open')){
      peek.textContent='💬 '+n.from+': '+text.slice(0,70); peek.style.display='block';
      clearTimeout(peekTimer); peekTimer=setTimeout(()=>peek.style.display='none',4000);}
    refresh(); return true;
@@ -200,8 +275,8 @@ export function installPhoneShell(){
  window.__pinkNotify=notify;
  window.addEventListener('cpl:notify',e=>{const d=e.detail||{};notify(d.text||d,d.kind,d.from);});
  const registry={};
- const api={registerApp(a){if(a&&a.id)registry[a.id]=a;return a;},apps:APPS,notify,openApp,unlock,showLock,refresh,
-   unread:()=>unread,notes:()=>notes.slice()};
+ const api={registerApp(a){if(a&&a.id)registry[a.id]=a;return a;},apps:APPS,notify,openApp,unlock,showLock,lock:showLock,refresh,
+   locked:()=>locked,unread:()=>unread,notes:()=>notes.slice()};
  window.__pinkPhone=api; window.__pinkPhoneShell=api;
  refresh(); setInterval(refresh,1000);
  return api;
