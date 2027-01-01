@@ -5,16 +5,16 @@
 // Slice1 shell+registry+truth home + slice2 one notify(). Additive overlay
 // on clean-screen-phone shell; zoom untouched; no new money pool, no rAF.
 const APPS=[
- ['msgs','💬','Messages','#2ee6c8,#0e8f7d'],['contacts','👥','Contacts','#ff8fbf,#b5179e'],
+ ['msgs','💬','Messages','#2ee6c8,#0e8f7d'],['gunstore','🔫','Soul & Steel','#ff5fa2,#7f1d3d'],
  ['missions','🎯','Missions','#ffd23f,#ff8c42'],['map','🗺️','Map','#4488ff,#2ee6c8'],
  ['donview','👑',"Don's View",'#ffd23f,#b8860b'],['wallet','💰','Wallet','#2ee66b,#0e8f4d'],
- ['gunstore','🔫','Soul & Steel','#ff5fa2,#7f1d3d'],['market','🏬','Market','#ff8866,#d90429'],
- ['cars','🚗','Garage','#66ccff,#1450b4'],['radio','📻','Radio','#aa77ff,#5a189a'],
- ['camera','📷','Camera','#e8e8f0,#555'],['settings','⚙️','Settings','#9aa3b2,#333a45']];
-const DOCK=['msgs','map','donview','wallet'];
-const FOLDERS={Studio:['soulstudio','rigs','wardrobe','icebox','creator','avatar'],
- World:['teleport','god','soundboard','soulnotes','deals'],
- Debug:['debug','systems','mechanisms','eye','glbboard','cplmap','cross','controls','build','crew','crews','obj','help','store','gunswave2']};
+ ['market','🏬','Market','#ff8866,#d90429'],['wardrobe','🧥','Wardrobe','#ff6ec7,#7b2cbf'],
+ ['build','🏗️','RTS Build','#00bbf9,#1d3557'],['deals','🤝','Street Deals','#06d6a0,#118ab2'],
+ ['cars','🚗','Garage','#66ccff,#1450b4'],['settings','⚙️','Settings','#9aa3b2,#333a45']];
+const DOCK=['msgs','gunstore','map','wallet'];
+const FOLDERS={Studio:['contacts','camera','radio','soulstudio','rigs','icebox','creator','avatar'],
+ World:['crew','crews','teleport','god','soundboard','soulnotes'],
+ Debug:['debug','systems','mechanisms','eye','glbboard','cplmap','cross','controls','obj','help','store','gunswave2']};
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 export function installPhoneShell(){
  if(typeof document==='undefined'||window.__pinkPhoneShell) return window.__pinkPhoneShell;
@@ -63,7 +63,7 @@ export function installPhoneShell(){
  document.head.appendChild(css);
  // status bar: real clock + signal/wifi/battery face
  const bar=phone.querySelector('#pce-ph-bar');
- if(bar) bar.innerHTML='<span id="pps-clock"></span><span>▂▄▆ 📶 <span id="pps-batt">🔋</span></span>';
+ if(bar) bar.innerHTML='<span id="pps-clock"></span><span><button id="pps-relock" title="Lock phone" style="background:none;border:none;color:#ffd7ea;cursor:pointer;font:800 12px system-ui;padding:0 6px">🔒</button>▂▄▆ 📶 <span id="pps-batt">🔋</span></span>';
  if(navigator.getBattery) navigator.getBattery().then(b=>{const u=()=>{const e=document.getElementById('pps-batt');
    if(e)e.textContent=(b.charging?'⚡':'🔋')+Math.round(b.level*100)+'%';};u();b.addEventListener('levelchange',u);}).catch(()=>{});
  // widget + grid + dock + folders
@@ -92,15 +92,15 @@ export function installPhoneShell(){
  ensurePage('wallet','<div class="pps-pagebox" id="pps-wallet"></div>');
  ensurePage('settings','<div class="pps-pagebox" id="pps-settings"></div>');
  ensurePage('camera','<div class="pps-pagebox"><button class="pps-btn" id="pps-snap">📷 Snap photo</button><div id="pps-gallery"></div></div>');
- if(!phone.querySelector('.pce-ph-page[data-page="missions"]'))
-   ensurePage('missions','<div class="pps-pagebox">Open Objective in Debug for now — chapter missions landing.</div>');
+ ensurePage('missions','<div class="pps-pagebox" id="pps-missions-live"></div>');
  // lock screen
  const lock=document.createElement('div'); lock.id='pps-lock';
  lock.innerHTML='<div class="pps-lock-date" id="pps-lock-date"></div><div class="pps-lock-time" id="pps-lock-time"></div>'+
   '<div id="pps-lock-notifs" style="width:100%"></div><div class="pps-unlock">⌃ swipe up / tap to open</div><div class="pps-lockbar"></div>';
  lock.setAttribute('role','button'); lock.setAttribute('aria-label','Locked. Swipe up or tap to unlock');
  phone.appendChild(lock);
- let locked=true, unread=0, notifSig=''; const notes=[];
+ let unlockedSession=sessionStorage.getItem('cpl-phone-unlocked')==='1';
+ let locked=!unlockedSession, unread=0, notifSig=''; const notes=[];
  try{JSON.parse(localStorage.getItem('cpl-notify-v1')||'[]').slice(0,20).forEach(n=>notes.push(n));}catch(e){}
  unread=notes.filter(n=>n&&n.read===false).length;
  function relTime(t){const s=Math.max(0,(Date.now()-(t||Date.now()))/1000);
@@ -140,16 +140,21 @@ export function installPhoneShell(){
  }
  function goHome(){if(window.__pceShowApp)window.__pceShowApp(null);}
  function unlock(app){
-   if(!locked&&!lock.classList.contains('on'))return;
+   try{sessionStorage.setItem('cpl-phone-unlocked','1');unlockedSession=true;}catch(e){}
+   if(!locked&&!lock.classList.contains('on')){if(app)openApp(app);return;}
    locked=false; lock.style.transition='transform .22s ease,opacity .22s ease';
    lock.style.transform='translateY(-100%)'; lock.style.opacity='0';
-   goHome(); // unlock lands on HOME, never the last app left open
+   if(!app) goHome();
    setTimeout(()=>{lock.classList.remove('on');lock.style.transform='';lock.style.opacity='';lock.style.transition='';},230);
    if(app)setTimeout(()=>openApp(app),40);
    refresh();
  }
- function showLock(){locked=true;lock.classList.add('on');
-   lock.style.transform='';lock.style.opacity='';lock.style.transition='';refresh();}
+ function showLock(manual=false){
+   if(manual){try{sessionStorage.removeItem('cpl-phone-unlocked');unlockedSession=false;}catch(e){}}
+   if(!manual&&unlockedSession){locked=false;lock.classList.remove('on');refresh();return;}
+   locked=true;lock.classList.add('on');
+   lock.style.transform='';lock.style.opacity='';lock.style.transition='';refresh();
+ }
  // Real swipe: pointer events cover mouse drag AND touch (old code was
  // touch-only, so desktop swipe did nothing). Lock follows the finger;
  // swipe up past 50px or a plain tap unlocks; anything else snaps back.
@@ -196,19 +201,33 @@ export function installPhoneShell(){
  // other modules) — old code only locked on the phone-button click path.
  // Deep links (low-ammo -> gun store, peek -> messages) call unlock()
  // right after opening, so they still land in their app.
+ const relockBtn=document.getElementById('pps-relock');
+ if(relockBtn)relockBtn.onclick=e=>{e.stopPropagation();showLock(true);};
  const btn=document.getElementById('pce-phone-btn');
  let wasOpen=phone.classList.contains('pce-open');
  new MutationObserver(()=>{
    const isOpen=phone.classList.contains('pce-open');
-   if(isOpen&&!wasOpen)showLock();
-   if(!isOpen&&wasOpen){locked=true;lock.classList.add('on');} // arm for next open, no home flash
+   if(isOpen&&!wasOpen){ if(!unlockedSession) showLock(false); else refresh(); }
    wasOpen=isOpen;
  }).observe(phone,{attributes:true,attributeFilter:['class']});
- showLock(); // lock face is on before the first ever open
+ if(!unlockedSession) showLock(false);
+ function renderMissionsLive(){
+   const el=document.getElementById('pps-missions-live'); if(!el)return;
+   const play=window.__playableApp||window.__playable||{}, ps=play.state||{};
+   const obj=(window.__director&&window.__director.objective)||ps.objective||'Walk north into Market Row & Soul & Steel';
+   const city=window.__bibleGTACity?.audit?.()||{};
+   el.innerHTML='<div class="pps-row"><span>🎯 <b>Active Objective</b><br>'+esc(obj)+'</span></div>'+
+     '<div class="pps-row"><span>⭐ Respect: <b>'+(city.respect??25)+'</b> · Turf Stores: <b>'+((city.ownedStores||[]).length)+'/5</b></span></div>'+
+     '<div class="pps-row"><span>🔫 Need Iron or Ammo?</span><button class="pps-btn" id="pps-m-guns">Soul &amp; Steel</button></div>'+
+     '<div class="pps-row"><span>🏗️ Build Barracks / Turf?</span><button class="pps-btn" id="pps-m-bld">Press B / Build</button></div>';
+   const gBtn=el.querySelector('#pps-m-guns'); if(gBtn)gBtn.onclick=()=>openApp('gunstore');
+   const bBtn=el.querySelector('#pps-m-bld'); if(bBtn)bBtn.onclick=()=>{phone.classList.remove('pce-open');window.dispatchEvent(new KeyboardEvent('keydown',{code:'KeyB',key:'b',bubbles:true}));};
+ }
  // app taps: route to existing pages; render truth pages
  function openApp(id){
    if(id==='contacts')renderContacts(); if(id==='wallet')renderWallet();
-   if(id==='settings')renderSettings();
+   if(id==='settings')renderSettings(); if(id==='missions')renderMissionsLive();
+   if(id==='gunstore'&&window.__ammoStore?.render)window.__ammoStore.render();
    if(id==='msgs'){unread=0;notes.forEach(n=>n.read=true);saveNotes();}
    const target=id==='market'&&!phone.querySelector('[data-page="market"]')?'store':id;
    if(window.__pceShowApp)window.__pceShowApp(target);

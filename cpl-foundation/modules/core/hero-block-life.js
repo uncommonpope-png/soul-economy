@@ -108,6 +108,17 @@ export function createHeroBlockLife(ctx) {
         if (body) {
           a.group.children.forEach(ch => { if (ch !== a.prop) ch.visible = false; });
           body.position && body.position.set && body.position.set(0, 0, 0);
+          if (THREE.Box3 && THREE.Vector3) {
+            body.updateMatrixWorld && body.updateMatrixWorld(true);
+            const bx = new THREE.Box3().setFromObject(body), sz = new THREE.Vector3();
+            bx.getSize(sz);
+            const targetH = a.spec.role === 'bench' ? 1.42 : 1.72;
+            if (sz.y > 0.05 && isFinite(sz.y)) {
+              body.scale.multiplyScalar(targetH / sz.y);
+              const bx2 = new THREE.Box3().setFromObject(body);
+              body.position.y -= bx2.min.y;
+            }
+          }
           a.group.add(body);
           a.glbLoaded = true;
           count++;

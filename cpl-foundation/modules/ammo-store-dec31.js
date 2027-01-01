@@ -15,7 +15,10 @@ const esc=s=>String(s??'').replace(/[&<>\"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 export function installAmmoStore(){
  if(typeof document==='undefined'||window.__ammoStore) return window.__ammoStore;
  let msg='Tap a gun to buy + equip. Tap AMMO to load up.';
- const play=()=>window.__playableApp||null;
+ const rawPlay=()=>window.__playableApp||window.__playable||null;
+ const play=()=>{ const p=rawPlay(); if(!p) return null; if(Array.isArray(p.guns)) return p;
+  const gl=Array.isArray(p.GUNS)?p.GUNS.map(g=>({...g,owned:Boolean(p.state?.owned?.includes?.(g.id))})):[];
+  return Object.assign(Object.create(p),{guns:gl}); };
  const cash=()=>window.__cplWallet?window.__cplWallet.get():(play()?.state?.money??0);
  function spend(p,why){ if(window.__cplWallet) return window.__cplWallet.spend(p,why);
    const s=play()?.state; return false; }

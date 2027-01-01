@@ -76,11 +76,44 @@ export function installRiggedScenes(ctx={}){
     spr.scale.set(2.6,.45,1);return spr;
   }
   function normalize(root,target){
-    const box=new THREE.Box3().setFromObject(root),size=new THREE.Vector3();
-    box.getSize(size);if(!(size.y>0))return 0;
-    root.scale.multiplyScalar(target/size.y);
-    const b2=new THREE.Box3().setFromObject(root);root.position.y-=b2.min.y;
-    return size.y;
+    root.updateMatrixWorld(true);
+    let minBoneY=Infinity,maxBoneY=-Infinity,boneCount=0;
+    const v=new THREE.Vector3();
+    root.traverse(ch=>{
+      if(ch.isSkinnedMesh&&ch.visible!==false&&ch.skeleton&&ch.skeleton.bones){
+        for(const b of ch.skeleton.bones){
+          if(!b||/ik|target|pole|weapon|handslot/i.test(b.name||''))continue;
+          b.getWorldPosition(v);
+          if(isFinite(v.y)){if(v.y<minBoneY)minBoneY=v.y;if(v.y>maxBoneY)maxBoneY=v.y;boneCount++;}
+        }
+      }
+    });
+    const box=new THREE.Box3(),cbox=new THREE.Box3();
+    let meshCount=0;
+    root.traverse(ch=>{
+      if(!ch.isMesh&&!ch.isSkinnedMesh)return;
+      if(ch.isSprite||/^(1H_|2H_|.*_Shield|Spellbook|.*_Axe|.*_Sword|.*_Staff|.*_Wand)/i.test(ch.name||''))return;
+      let cur=ch,vis=true;while(cur&&cur!==root){if(cur.visible===false){vis=false;break;}cur=cur.parent;}
+      if(!vis||!ch.geometry)return;
+      if(!ch.geometry.boundingBox)ch.geometry.computeBoundingBox();
+      if(ch.geometry.boundingBox&&!ch.geometry.boundingBox.isEmpty()){
+        cbox.copy(ch.geometry.boundingBox).applyMatrix4(ch.matrixWorld);box.union(cbox);meshCount++;
+      }
+    });
+    const rawH=(boneCount>=5&&maxBoneY>minBoneY+0.02)?((maxBoneY-minBoneY)*1.15):(meshCount>0?(box.max.y-box.min.y):0);
+    if(!(rawH>0))return 0;
+    root.scale.multiplyScalar(target/rawH);
+    root.updateMatrixWorld(true);
+    if(boneCount>=5){
+      let minBY2=Infinity;
+      root.traverse(ch=>{if(ch.isSkinnedMesh&&ch.skeleton)for(const b of ch.skeleton.bones){if(b){b.getWorldPosition(v);if(v.y<minBY2)minBY2=v.y;}}});
+      if(isFinite(minBY2))root.position.y-=(minBY2-target*0.035);
+    }else if(meshCount>0){
+      const b2=new THREE.Box3();
+      root.traverse(ch=>{if((ch.isMesh||ch.isSkinnedMesh)&&ch.visible!==false&&ch.geometry?.boundingBox){cbox.copy(ch.geometry.boundingBox).applyMatrix4(ch.matrixWorld);b2.union(cbox);}});
+      if(!b2.isEmpty())root.position.y-=b2.min.y;
+    }
+    return rawH;
   }
   async function build(){
     if(built||building)return;building=true;sub.textContent='Loading rigged bodies…';

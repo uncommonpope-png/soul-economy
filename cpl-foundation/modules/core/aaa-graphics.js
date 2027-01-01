@@ -55,6 +55,7 @@ import { createBibleGTACityLoop } from './bible-gta-city-loop.js';
 import { createBibleShooterBallistics } from './bible-shooter-ballistics.js';
 import { createBibleReceiptsAIDirector } from './bible-receipts-ai-director.js';
 import { createBibleRTSWardrobeMarket } from './bible-rts-wardrobe-market.js';
+import { createMasterScaleArtPass } from './master-scale-art-pass.js';
 import * as combatFeel from './combat-feel.js';
 import * as physicsWeight from './physics-weight.js';
 import { createStreetPropsManager } from './street-props.js';
@@ -789,6 +790,8 @@ export function installAAAGraphics({ THREE, scene, renderer, sun, hemi, composer
   window.__bibleReceiptsAI = bibleReceiptsAI;
   const bibleWardrobeMarket = createBibleRTSWardrobeMarket({ THREE, player });
   window.__bibleWardrobeMarket = bibleWardrobeMarket;
+  const masterScaleArtPass = createMasterScaleArtPass({ THREE, scene, renderer, sun });
+  window.__masterArtScale = masterScaleArtPass;
   bibleCloud.onCronAlarm(kind => {
     if (kind === 'payday') bibleGTACity.collectPropertyPaydays();
   });
@@ -833,6 +836,7 @@ export function installAAAGraphics({ THREE, scene, renderer, sun, hemi, composer
     bibleShooter.step(dt);
     bibleReceiptsAI.step(dt, player.position);
     bibleWardrobeMarket.step(dt);
+    masterScaleArtPass.step(dt);
     citySound.step(dt, player.position, pspd, 1.0);
 
     // Player-following tight shadow frustum for razor-sharp shadows everywhere!

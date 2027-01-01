@@ -2386,7 +2386,9 @@ export function installPlayableGame(ctx){
     window.__playable={state,K,pick,shoot:playerShoot,equipGun,buyGun,addAmmo,spawnAlly,consumeSupply,addSupply,
     reload:startReload,getState,spawnRig,assembleSoul,
     spawnAll:()=>spawnAll(),distribution,activeCount:()=>state.fighters.filter(f=>f.active).length,
-    GUNS,RIGS:{elite:RIGS_ELITE,hero:RIGS_HERO,minion:RIGS_MINION,civ:RIGS_CIV},
+    GUNS,get guns(){return GUNS.map(g=>({id:g.id,name:g.name,price:g.price,dmg:g.dmg,mag:g.mag,cls:g.cls,owned:state.owned.includes(g.id)}));},
+    owned:()=>[...state.owned],
+    RIGS:{elite:RIGS_ELITE,hero:RIGS_HERO,minion:RIGS_MINION,civ:RIGS_CIV},
     gunTemplates,rigTemplates,get supply(){return supply;},drops,
     npcLines:NPC_LINES,bark,inSafe};
   // phone / world-life API (Pope buy-weapons flow + state getter)

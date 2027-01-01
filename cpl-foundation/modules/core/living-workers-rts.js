@@ -188,6 +188,16 @@ export function createLivingWorkersRTS(ctx) {
         if (model) {
           w.bodyGroup.visible = false;
           model.position && model.position.set && model.position.set(0, 0, 0);
+          if (THREE.Box3 && THREE.Vector3) {
+            model.updateMatrixWorld && model.updateMatrixWorld(true);
+            const bx = new THREE.Box3().setFromObject(model), sz = new THREE.Vector3();
+            bx.getSize(sz);
+            if (sz.y > 0.05 && isFinite(sz.y)) {
+              model.scale.multiplyScalar(1.78 / sz.y);
+              const bx2 = new THREE.Box3().setFromObject(model);
+              model.position.y -= bx2.min.y;
+            }
+          }
           w.group.add(model);
           if (THREE.AnimationMixer && gltf.animations && gltf.animations.length) {
             w.mixer = new THREE.AnimationMixer(model);

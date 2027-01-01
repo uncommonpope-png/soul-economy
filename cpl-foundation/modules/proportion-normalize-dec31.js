@@ -18,32 +18,107 @@ export function installProportionNormalize({THREE,scene}={}){
   const C=SCALE_CONTRACT, stats={sweeps:0,npc:0,clamped:0,checked:0};
   const box=new THREE.Box3(), size=new THREE.Vector3(), center=new THREE.Vector3();
   const done=new WeakMap();
-  function measure(o){ try{box.setFromObject(o);box.getSize(size);box.getCenter(center);
-    return {w:size.x,h:size.y,d:size.z,minY:box.min.y,maxY:box.max.y};}catch(e){return null;} }
-  function nameOf(o){return ((o.name||'')+' '+(o.userData?.rigId||'')+' '+(o.userData?.kind||'')+' '+(o.userData?.role||'')).toLowerCase();}
-  function npcTarget(o){const n=nameOf(o);
-    if(/minion|goblin|imp\b/.test(n))return C.minion;
-    if(/beast|boar|animal|wolf|dog|cat\b/.test(n))return C.beast;
-    if(/boss|mage|hero|king|queen|don\b|papa/.test(n))return C.boss;
-    if(/elite|capo|lieutenant/.test(n))return C.elite;
-    if(/civilian|shopper|worker|vendor|rosa|mira|dev|saya/.test(n))return C.civilian;
-    return C.human;}
-  function rescaleToHeight(o,target,ground=true){
-    const m=measure(o); if(!m||!isFinite(m.h)||m.h<0.05)return false;
-    const ratio=target/m.h; if(Math.abs(ratio-1)<0.04)return false;
-    const beforeMin=m.minY; o.scale.multiplyScalar(ratio);
-    if(ground){const m2=measure(o); if(m2) o.position.y += (beforeMin-m2.minY);}
-    o.userData.__proportion={from:+m.h.toFixed(2),to:target,scale:+ratio.toFixed(3)};
-    stats.clamped++; return true;
+  const MULTI_CONTAINERS = /^(living-workers|living-workers-rts-root|rigged-scenes|hero-block-life|beasts-bosses-lazy|world-life|glb-crowd|archers-magicians)$/i;
+  const PROP_EXCLUDE = /^(1H_|2H_|.*_Shield|Spellbook|.*_Axe|.*_Sword|.*_Staff|.*_Wand|wearable_|carryCrate|selRing|aaa-contact-shadow)/i;
+
+  function isVisibleActorMesh(node, stopAt) {
+    if (!node || (!node.isMesh && !node.isSkinnedMesh)) return false;
+    if (node.isSprite || node.isLine || node.isPoints) return false;
+    let cur = node;
+    while (cur && cur !== stopAt) {
+      if (cur.visible === false) return false;
+      if (PROP_EXCLUDE.test(cur.name || '')) return false;
+      if (cur.userData && (cur.userData.wearableSlot || cur.userData.ignoreScaleMeasure)) return false;
+      cur = cur.parent;
+    }
+    return cur ? cur.visible !== false : true;
   }
-  function rootOf(o){let r=o;while(r.parent&&r.parent!==scene)r=r.parent;return r;}
-  function sweep(){
+
+  function measure(o) {
+    try {
+      o.updateMatrixWorld(true);
+      // 1) If skinned character with skeleton bones, measure real world bone span first
+      //    so hidden weapons, sprites, or un-posed cm-scale geometry never corrupt height!
+      let minBoneY = Infinity, maxBoneY = -Infinity, boneCount = 0;
+      const v = new THREE.Vector3();
+      o.traverse(ch => {
+        if (ch.isSkinnedMesh && ch.visible !== false && ch.skeleton && ch.skeleton.bones) {
+          for (const b of ch.skeleton.bones) {
+            if (!b || /ik|target|pole|weapon|handslot/i.test(b.name || '')) continue;
+            b.getWorldPosition(v);
+            if (isFinite(v.y)) {
+              if (v.y < minBoneY) minBoneY = v.y;
+              if (v.y > maxBoneY) maxBoneY = v.y;
+              boneCount++;
+            }
+          }
+        }
+      });
+
+      // 2) Visible-only mesh bounding box (excludes Sprites, hidden KayKit staves, selection rings)
+      box.makeEmpty();
+      const childBox = new THREE.Box3();
+      let meshCount = 0;
+      o.traverse(ch => {
+        if (!isVisibleActorMesh(ch, o)) return;
+        if (ch.geometry) {
+          if (!ch.geometry.boundingBox) ch.geometry.computeBoundingBox();
+          if (ch.geometry.boundingBox && !ch.geometry.boundingBox.isEmpty()) {
+            childBox.copy(ch.geometry.boundingBox).applyMatrix4(ch.matrixWorld);
+            box.union(childBox);
+            meshCount++;
+          }
+        }
+      });
+
+      if (boneCount >= 5 && maxBoneY > minBoneY + 0.02) {
+        const boneSpan = maxBoneY - minBoneY;
+        // Crown sits ~12% above head joint, soles ~3% below ankle joint
+        const estH = boneSpan * 1.15;
+        const meshH = meshCount > 0 ? (box.max.y - box.min.y) : estH;
+        // Use meshH if close to skeletal height; otherwise trust skeletal bone span (kills 3.5m Rosa & 0.6m KayKit bugs!)
+        const h = (meshH > estH * 0.72 && meshH < estH * 1.35) ? meshH : estH;
+        const minY = (meshCount > 0 && Math.abs(box.min.y - minBoneY) < 0.45) ? box.min.y : (minBoneY - boneSpan * 0.04);
+        return { w: meshCount ? (box.max.x - box.min.x) : h * 0.35, h, d: meshCount ? (box.max.z - box.min.z) : h * 0.3, minY, maxY: minY + h };
+      }
+
+      if (meshCount === 0 || box.isEmpty()) return null;
+      box.getSize(size); box.getCenter(center);
+      return { w: size.x, h: size.y, d: size.z, minY: box.min.y, maxY: box.max.y };
+    } catch (e) { return null; }
+  }
+
+  function countDistinctSkeletons(node) {
+    const skels = new Set();
+    node.traverse(c => { if (c.isSkinnedMesh && c.skeleton) skels.add(c.skeleton); });
+    return skels.size;
+  }
+
+  // Stop at the individual character root — NEVER climb into a multi-character container group!
+  function rootOf(o) {
+    let r = o;
+    while (r.parent && r.parent !== scene) {
+      const p = r.parent;
+      if (MULTI_CONTAINERS.test(p.name || '')) break;
+      if (countDistinctSkeletons(p) > 1) break;
+      r = p;
+    }
+    return r;
+  }
+
+  function sweep() {
     stats.sweeps++;
-    // 1) NPCs: every skinned root to its class height. This is the giant killer:
-    //    exact target, not cap-only, re-checked as GLBs stream in.
-    const roots=new Set();
-    scene.traverse(o=>{if(o.isSkinnedMesh)roots.add(rootOf(o));});
-    roots.forEach(r=>{stats.checked++; if(rescaleToHeight(r,npcTarget(r)))stats.npc++;});
+    // Heal any multi-character container accidentally scaled earlier
+    scene.children.forEach(ch => {
+      if (ch && MULTI_CONTAINERS.test(ch.name || '') && Math.abs(ch.scale.x - 1) > 0.01) {
+        ch.scale.set(1, 1, 1);
+        if (ch.name !== 'rigged-scenes') ch.position.y = 0;
+      }
+    });
+    // 1) NPCs: every individual skinned character root to its exact class height.
+    const roots = new Set();
+    scene.traverse(o => { if (o.isSkinnedMesh) roots.add(rootOf(o)); });
+    roots.forEach(r => { stats.checked++; if (rescaleToHeight(r, npcTarget(r))) stats.npc++; });
     // 2) Named world classes: clamp to contract bands (uniform scale only,
     //    never distort). Unnamed procedural groups are fixed at source
     //    (mechanics-street stalls, billboards module) — see Bible §proportion.
