@@ -55,8 +55,11 @@ export function installRigsRosterPhone(){
       // themselves; the rest fall back to the default fighter body
       let shipped=null;
       try{ const R=window.__playable&&window.__playable.RIGS;
+        const ALIAS={mage:'heroes/mage',skeleton_mage:'heroes/skeleton-mage',rogue_hooded:'heroes/archer-rogue-hooded',skeleton_rogue:'heroes/skeleton-archer'};
+        const key=picked.name.replace(/\.glb$/i,'').toLowerCase();
+        const mapped=(ALIAS[key]||key).toLowerCase();
         if(R) shipped=[...(R.elite||[]),...(R.hero||[]),...(R.minion||[]),...(R.civ||[])]
-          .some(n=>String(n).toLowerCase()===picked.name.replace(/\.glb$/i,'').toLowerCase());
+          .some(n=>{const s=String(n).toLowerCase(); return s===key || s===mapped;});
       }catch(e){}
       msg='Picked '+picked.name+(shipped===true?' — real rig body spawning in front of you.'
         :shipped===false?' — body not shipped yet, default fighter spawns instead (honest fallback).'

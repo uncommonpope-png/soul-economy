@@ -44,6 +44,7 @@ import { createGTARTSHud } from './gta-rts-hud.js';
 import { createRTSCommandCore } from './rts-command-core.js';
 import { createRTSEconomyFog } from './rts-economy-fog.js';
 import { createLivingWorkersRTS } from './living-workers-rts.js';
+import { createCivRetargetIK } from './civ-retarget-ik.js';
 import * as combatFeel from './combat-feel.js';
 import * as physicsWeight from './physics-weight.js';
 import { createStreetPropsManager } from './street-props.js';
@@ -755,6 +756,8 @@ export function installAAAGraphics({ THREE, scene, renderer, sun, hemi, composer
   window.__rtsEconomy = rtsEconomy;
   const livingWorkers = createLivingWorkersRTS({ THREE, scene });
   window.__livingWorkersRTS = livingWorkers;
+  const civRetargetIK = createCivRetargetIK({ THREE });
+  window.__civRetargetIK = civRetargetIK;
 
   let _lastPX = player.position.x, _lastPZ = player.position.z;
   let scanTimer = 0;
@@ -788,6 +791,7 @@ export function installAAAGraphics({ THREE, scene, renderer, sun, hemi, composer
     rtsCommand.step(dt);
     rtsEconomy.step(dt);
     livingWorkers.step(dt);
+    civRetargetIK.step(dt);
     citySound.step(dt, player.position, pspd, 1.0);
 
     // Player-following tight shadow frustum for razor-sharp shadows everywhere!
