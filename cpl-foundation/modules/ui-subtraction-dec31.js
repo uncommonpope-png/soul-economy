@@ -3,7 +3,7 @@
 // playable-game + world-life append overlays to <html>, escaping clean-screen's
 // body>* sweep; new HUD modules append to <body> and get swept INTO the phone.
 // This module loads last, audits html>* + body>*, kills/restyles duplicates,
-// and paints ONE persistent HUD: objective / wallet / health / ammo (+heat).
+// and paints ONE persistent HUD: objective / wallet / health / ammo / XP / crosshair (+heat).
 // Kept on screen: mousepad, FIRE, ONE crosshair (playable ticks), phone button,
 // contextual prompt, NPC subtitle, hit feedback. Everything else: phone/hidden.
 // Zoom untouched. No rAF (250ms poll). API: window.__uiSubtraction.audit()
@@ -29,6 +29,12 @@ export function installUiSubtraction(){
   #ph-ammo{right:22px;bottom:158px;text-align:right;font-size:32px;line-height:1}
   #ph-ammo small{display:block;font-size:14px;color:#ffd7ea;margin-top:3px}
   #ph-ammo.low{color:#ff5566}
+  #ph-xp{left:50%;bottom:14px;transform:translateX(-50%);width:min(420px,72vw);text-align:center;font-size:15px;color:#ffd23f}
+  #ph-xp .bar{height:8px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden;margin-top:3px}
+  #ph-xp .fill{height:100%;width:0%;background:linear-gradient(90deg,#ff5fa2,#ffd23f);transition:width .4s}
+  #ph-cross{left:50%;top:50%;transform:translate(-50%,-50%);font-size:22px;line-height:1;color:#fff}
+  #rpg-soul-hud{display:none!important} /* XP mirrored into ONE HUD; gain floater kept via #ph-xp-gain */
+  #ph-xp-gain{left:50%;bottom:52px;transform:translateX(-50%);font-size:17px;color:#7dffd4}
   @media (max-width:520px){#ph-health{bottom:152px}#ph-ammo{bottom:124px;font-size:26px}
     #ph-obj{font-size:15px;max-width:52vw}}
   /* ---- phone button: unmistakable ---- */
@@ -44,7 +50,7 @@ export function installUiSubtraction(){
   .pink-prompt{border-radius:999px!important;background:rgba(10,4,24,.9)!important}
   /* ---- start screen clean: nothing bleeds over character pick ---- */
   body.pink-prestart #mousepad,body.pink-prestart #fireBtn,body.pink-prestart #pce-phone-btn,
-  body.pink-prestart #pink-hud,body.pink-prestart #pps-peek{display:none!important}
+  body.pink-prestart #pink-hud,body.pink-prestart #pps-peek,body.pink-prestart #rpg-soul-hud,body.pink-prestart #ammo-low-hud,body.pink-prestart #mp-home-btn{display:none!important}
   .pink-pick{background:linear-gradient(180deg,rgba(10,2,20,.55),rgba(30,2,34,.88))!important}
   .pink-pick>div:first-child{font-size:44px!important;letter-spacing:.04em}
   .pink-pick #pg-pick-grid button{border-radius:18px!important;min-height:64px;
@@ -57,7 +63,9 @@ export function installUiSubtraction(){
   hud.innerHTML='<div class="ph" id="ph-obj"><small>OBJECTIVE</small><span></span></div>'+
     '<div class="ph" id="ph-wallet">$222</div><div class="ph" id="ph-heat"></div>'+
     '<div class="ph" id="ph-health">❤️ 100<div class="bar"><div class="fill" style="width:100%"></div></div></div>'+
-    '<div class="ph" id="ph-ammo">—<small></small></div>';
+    '<div class="ph" id="ph-ammo">—<small></small></div>'+
+    '<div class="ph" id="ph-cross">+</div><div class="ph" id="ph-xp-gain"></div>'+
+    '<div class="ph" id="ph-xp"><span>✨ LV 1</span><div class="bar"><div class="fill"></div></div></div>';
   html.appendChild(hud);
   const el=id=>hud.querySelector('#'+id);
 
@@ -96,6 +104,13 @@ export function installUiSubtraction(){
     kill(byId('cpl-obj-pill'),'director-objective-pill');
     kill(byId('archerBowBtn'),'bow-button(phone/key 5)');
     kill(byId('hud'),'index-hud');
+    kill(byId('ammo-low-hud'),'low-ammo-pill(HUD ammo+phone)');
+    kill(byId('toast'),'toast');kill(byId('err'),'err-toast');
+    kill(byId('pce-hint'),'hint-pill');kill(byId('safestart-tutorial'),'tutorial-pill');
+    kill(byId('mp-home-btn'),'multiplayer-home-pill(phone Crew)');
+    kill(byId('cpl-crosshair'),'old-crosshair(one HUD crosshair)');
+    // XP: hide RPG pill cluster, mirror into HUD in refresh()
+    const rpg=byId('rpg-soul-hud'); if(rpg&&!rpg.classList.contains('pink-killed')){rpg.classList.add('pink-killed');killed.push('rpg-pill(XP in ONE HUD)');}
     document.querySelectorAll('body > div, body > button').forEach(n=>{
       const t=textOf(n),s=n.style||{};
       if(t==='+'&&s.zIndex==='25')return kill(n,'index-crosshair-duplicate');
@@ -129,6 +144,10 @@ export function installUiSubtraction(){
     const fire=document.getElementById('fireBtn'); // ammo lives once, above FIRE
     if(fire&&!/DRY|RELOADING/.test(fire.textContent)&&fire.textContent!=='🔥 FIRE')
       fire.textContent='🔥 FIRE';
+    const lv=document.getElementById('rpg-lv'),rf=document.getElementById('rpg-fill'),rg=document.getElementById('rpg-gain');
+    if(lv)el('ph-xp').querySelector('span').textContent=lv.textContent;
+    if(rf)el('ph-xp').querySelector('.fill').style.width=rf.style.width||'0%';
+    el('ph-xp-gain').textContent=rg?rg.textContent:'';
     const heat=s?Math.max(0,Math.min(5,Math.round(s.heat||0))):0;
     el('ph-heat').textContent=heat?'★'.repeat(heat)+'☆'.repeat(5-heat):'';
   }
@@ -136,7 +155,7 @@ export function installUiSubtraction(){
   const api={audit:()=>({killed:[...new Set(killed)],restyled:[...new Set(restyled)],
     prestart:document.body.classList.contains('pink-prestart'),
     hud:{objective:el('ph-obj').textContent,wallet:el('ph-wallet').textContent,
-      health:el('ph-health').textContent,ammo:el('ph-ammo').textContent}}),refresh};
+      health:el('ph-health').textContent,ammo:el('ph-ammo').textContent,xp:el('ph-xp').textContent,crosshair:'+'}}),refresh};
   window.__uiSubtraction=api;return api;
 }
 export default installUiSubtraction;
