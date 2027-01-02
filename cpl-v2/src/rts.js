@@ -42,12 +42,12 @@ export function createRTS(THREE, scene, world, loadRig, ASSETS, state, addReceip
     loadRig(`rigs/${id}.glb`, 1.74).then((r) => {
       const start = new THREE.Vector3(-16 + i * 2.2, 0, 10 + i * 1.4);
       r.holder.position.copy(start);
-      // Green RTS selection ring under worker
+      // Bright pulsing RTS selection ring (readable even at high Tab zoom-out!)
       const ring = new THREE.Mesh(
-        new THREE.RingGeometry(0.45, 0.56, 20),
-        new THREE.MeshBasicMaterial({ color: 0x2bff88, side: THREE.DoubleSide, transparent: true, opacity: 0.7 })
+        new THREE.RingGeometry(0.95, 1.38, 24),
+        new THREE.MeshBasicMaterial({ color: 0x2bff88, side: THREE.DoubleSide, transparent: true, opacity: 0.92, depthWrite: false })
       );
-      ring.rotation.x = -Math.PI / 2; ring.position.y = 0.03; r.holder.add(ring);
+      ring.rotation.x = -Math.PI / 2; ring.position.y = 0.04; r.holder.add(ring);
       // Carried material box (shown while hauling back to depot!)
       const box = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.36, 0.42), crateMat);
       box.position.set(0, 1.15, 0.42); box.visible = false; r.holder.add(box);
@@ -200,7 +200,20 @@ export function createRTS(THREE, scene, world, loadRig, ASSETS, state, addReceip
           w.buildRef.mesh.scale.y = w.buildRef.progress;
           w.buildRef.mesh.position.y = (w.buildRef.targetH * w.buildRef.progress) / 2;
           if (w.buildRef.progress >= 1) {
-            toast(`${w.buildRef.name} COMPLETE!`);
+            const done = w.buildRef;
+            toast(`${done.name} COMPLETE!`);
+            // Completing a Barracks spawns a visible friendly crew guard!
+            if (done.id === 'barracks') {
+              loadRig('rigs/crowd_spectator_man_green_jacket_jeans.glb', 1.78).then((gr) => {
+                gr.holder.position.set(done.x + 2.8, 0, done.z + 2.5);
+                const gring = new THREE.Mesh(new THREE.RingGeometry(0.8, 1.15, 24), new THREE.MeshBasicMaterial({ color: 0x19e6ff, side: THREE.DoubleSide, transparent: true, opacity: 0.88, depthWrite: false }));
+                gring.rotation.x = -Math.PI / 2; gring.position.y = 0.04; gr.holder.add(gring);
+                world.add(gr.holder);
+                if (gr.act.parado) gr.act.parado.play();
+                workers.push({ id: 'crew-guard', mesh: gr.holder, mixer: gr.mixer, act: gr.act, carryBox: { visible: false }, job: 'move', timer: 0, target: new THREE.Vector3(0, 0, 18), buildRef: null, speed: 2.6 });
+                toast('CREW GUARD DEPLOYED FROM BARRACKS!');
+              }).catch(() => {});
+            }
             w.buildRef = null; w.job = 'gather'; w.target.copy(pilePos);
           }
         } else if (w.job === 'move') {

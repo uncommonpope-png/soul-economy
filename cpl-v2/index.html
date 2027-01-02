@@ -219,14 +219,26 @@ function building(o){
     dm.position.set(x,y,fz+0.03); dm.updateMatrix(); frameI.setMatrixAt(f*cols+c,dm.matrix);
     dm.position.set(x,y,fz+0.07); dm.updateMatrix(); if(r2()<0.5) paneL.setMatrixAt(nl++,dm.matrix); else paneD.setMatrixAt(nd++,dm.matrix);
     dm.position.set(x,y-1.0,fz+0.14); dm.updateMatrix(); sillI.setMatrixAt(f*cols+c,dm.matrix);
-    if(r2()<0.4){dm.position.set(x+0.1,y-1.4,fz+0.32); dm.updateMatrix(); acI.setMatrixAt(na++,dm.matrix);}
+    if(f>0 && r2()<0.42){dm.position.set(x+0.1,y-1.4,fz+0.32); dm.updateMatrix(); acI.setMatrixAt(na++,dm.matrix);}
   }
   paneL.count=nl; paneD.count=nd; acI.count=na;
   for(const im of [frameI,paneL,paneD,sillI,acI]){im.castShadow=true; im.receiveShadow=true; g.add(im);}
+  // Subtle base-wall grime / AO strip grounding every building onto the sidewalk
+  const grime=plainBox(w+0.08,0.52,depth+0.08,new THREE.MeshStandardMaterial({color:0x1b1822,roughness:0.95,transparent:true,opacity:0.42}),false);
+  grime.position.set(0,0.26,0); g.add(grime);
   const cor=boxM(w+0.5,0.4,depth+0.5,M.concrete,1.2); cor.position.set(0,H+0.2,0); g.add(cor);
   const par=boxM(w+0.2,0.7,depth+0.2,wall,2.4); par.position.set(0,H+0.75,0); g.add(par);
   const hv=plainBox(1.8,1.0,1.4,M.ac); hv.position.set(-w/4,H+1.6,-1); g.add(hv);
   const ant=plainBox(0.06,3.2,0.06,M.metal); ant.position.set(w/3,H+2.9,-2); g.add(ant);
+  // Rooftop water tower on tall buildings for real night-city silhouette
+  if(floors>=4){
+    const wtG=new THREE.Group(); wtG.position.set(w/4,H+1.1,-1.5);
+    const legs=[[-0.55,-0.55],[0.55,-0.55],[-0.55,0.55],[0.55,0.55]];
+    for(const [lx,lz] of legs){const leg=plainBox(0.12,1.6,0.12,M.metal,true); leg.position.set(lx,0.8,lz); wtG.add(leg);}
+    const tank=new THREE.Mesh(new THREE.CylinderGeometry(1.05,1.05,2.0,14),M.wood); tank.position.y=2.6; tank.castShadow=true; wtG.add(tank);
+    const cap=new THREE.Mesh(new THREE.ConeGeometry(1.2,0.85,14),M.metal); cap.position.y=4.0; wtG.add(cap);
+    g.add(wtG);
+  }
   return {g, w, depth, H};
 }
 const SPECS = [
@@ -334,12 +346,28 @@ function equip(i){
   player.gi=idx; state.equipped=idx; player.reloading=0; saveState(state);
   loadGun(idx).then(h=>{if(player.gun)scene.remove(player.gun); player.gun=h; scene.add(h); updateHud();});
 }
-const phone = createPhone({WEAPONS,state,addReceipt,saveState,equip,toast:HUD.toast,onUpdateHud:updateHud,onClearHeat:()=>vehicles.clearHeat()});
+const outfits=[
+  {name:'RED RACING', url:'rigs/rival_driver_breno.glb'},
+  {name:'NAVY SUIT',  url:'rigs/crowd_spectator_man_navy_suit_tie.glb'},
+  {name:'CYAN OPS',   url:'rigs/rally_driver_man_01.glb'},
+  {name:'MECHANIC',   url:'rigs/head_mechanic_dito.glb'},
+];
+let outfitIdx=0;
+function swapOutfit(){
+  outfitIdx=(outfitIdx+1)%outfits.length;
+  const o=outfits[outfitIdx];
+  loadRig(o.url,SC.human).then(r=>{
+    if(player.rig) scene.remove(player.rig.holder);
+    player.rig=r; r.holder.position.copy(player.pos); scene.add(r.holder);
+    play(r,'apontar',0); HUD.toast(`Suit: ${o.name}`);
+  }).catch(()=>{});
+}
+const phone = createPhone({WEAPONS,state,addReceipt,saveState,equip,toast:HUD.toast,onUpdateHud:updateHud,onClearHeat:()=>vehicles.clearHeat(),onOutfit:swapOutfit});
 
 loadRig('rigs/rival_driver_breno.glb', SC.human).then(r=>{player.rig=r; r.holder.position.copy(player.pos); scene.add(r.holder); play(r,'apontar',0); equip(player.gi);});
 
 const enemies=[];
-function spawnEnemy(url,x,z,ry){loadRig(url,SC.human).then(r=>{r.holder.position.set(x,0,z); r.holder.rotation.y=ry; scene.add(r.holder); play(r,'parado',0); r.hp=100; r.dead=0; r.hitT=0; enemies.push(r);}).catch(()=>{});}
+function spawnEnemy(url,x,z,ry){loadRig(url,SC.human).then(r=>{r.holder.position.set(x,0,z); r.holder.rotation.y=ry; scene.add(r.holder); play(r,'parado',0); r.hp=100; r.dead=0; r.hitT=0; r.shootCd=1.8+Math.random()*1.5; enemies.push(r);}).catch(()=>{});}
 spawnEnemy('rigs/rally_driver_man_01.glb',-2,-8,0);
 spawnEnemy('rigs/crowd_spectator_man_navy_suit_tie.glb',3,-16,0.3);
 spawnEnemy('rigs/head_mechanic_dito.glb',0,-44,0); // War Row duel rival!
@@ -410,7 +438,23 @@ $('start').addEventListener('click',()=>{$('start').style.display='none'; cutsce
 HUD.touch.addEventListener('click',e=>{const k=e.target.dataset.k; if(k==='fire')fire(); else if(k==='reload')reload(); else if(k==='phone')phone.toggle();});
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth,innerHeight);});
 
-// ---------- combat ----------
+// ---------- combat (wall-respecting raycast + reload mag visual + enemy shoot-back AI) ----------
+const reloadMag=new THREE.Mesh(new THREE.BoxGeometry(0.032,0.11,0.048),new THREE.MeshStandardMaterial({color:0x1a1d26,roughness:0.45,metalness:0.8}));
+reloadMag.visible=false; scene.add(reloadMag);
+
+// Slab intersection against building colliders so bullets never pass through walls
+function rayWallDist(o,d,maxDist){
+  let best=maxDist;
+  for(const c of colliders){
+    const ix1=Math.abs(d.x)>1e-5?(c.minX-o.x)/d.x:-1e9, ix2=Math.abs(d.x)>1e-5?(c.maxX-o.x)/d.x:1e9;
+    const iz1=Math.abs(d.z)>1e-5?(c.minZ-o.z)/d.z:-1e9, iz2=Math.abs(d.z)>1e-5?(c.maxZ-o.z)/d.z:1e9;
+    const tmin=Math.max(Math.min(ix1,ix2),Math.min(iz1,iz2));
+    const tmax=Math.min(Math.max(ix1,ix2),Math.max(iz1,iz2));
+    if(tmax>=Math.max(0,tmin)&&tmin>0.05&&tmin<best) best=tmin;
+  }
+  return best;
+}
+
 const _v=new THREE.Vector3(), _d=new THREE.Vector3(), handPos=new THREE.Vector3();
 function aimDir(out){const cp=Math.cos(player.pitch); return out.set(-Math.sin(player.yaw)*cp, Math.sin(player.pitch), -Math.cos(player.yaw)*cp).normalize();}
 function reload(){const G=WEAPONS[player.gi],a=state.ammo[G.id]; if(player.reloading>0||a.mag>=G.mag||a.res<=0||!player.rig)return; player.reloading=1.75; audio.playReload(); updateHud();}
@@ -424,7 +468,7 @@ function fire(){
   for(let p=0;p<pellets;p++){
     const d=dir.clone(); const sp=pellets>1?0.065:(player.ads?0.002:0.008);
     d.x+=(Math.random()-0.5)*sp; d.y+=(Math.random()-0.5)*sp; d.z+=(Math.random()-0.5)*sp; d.normalize();
-    let best=120, hitE=null;
+    let best=rayWallDist(o,d,120), hitE=null;
     for(const e of enemies){if(e.dead)continue; for(const hy of [0.4,0.9,1.35,1.65]){const c=_v.set(e.holder.position.x,hy,e.holder.position.z).sub(o); const t=c.dot(d); if(t<0||t>best)continue; const dist=c.sub(_d.copy(d).multiplyScalar(t)).length(); if(dist<(hy>1.5?0.19:0.35)){best=t;hitE=e;break;}}}
     for(const b of districts.barricades){if(b.broken)continue; const c=_v.set(b.x,0.5,b.z).sub(o); const t=c.dot(d); if(t>0&&t<best&&c.sub(_d.copy(d).multiplyScalar(t)).length()<0.9){best=t; if(districts.damageBarricade(b,G.dmg)) HUD.toast('Barricade shattered!');}}
     FX.tracer(muzzle.clone(), o.clone().addScaledVector(d,best));
@@ -503,11 +547,20 @@ function frame(){
         const mm=new THREE.Matrix4(), Yv=new THREE.Vector3(0,1,0).addScaledVector(f,-f.y).normalize();
         const Xv=f.clone().multiplyScalar(ud.sign); mm.makeBasis(Xv,Yv,new THREE.Vector3().crossVectors(Xv,Yv));
         player.gun.quaternion.setFromRotationMatrix(mm);
-        if(rlPhase>0){player.gun.quaternion.premultiply(new THREE.Quaternion().setFromAxisAngle(f,rlPhase*0.55)).premultiply(new THREE.Quaternion().setFromAxisAngle(right,-rlPhase*0.42));}
-        else if(player.recoil>0.01){player.gun.quaternion.premultiply(new THREE.Quaternion().setFromAxisAngle(right,player.recoil*0.11));}
+        if(rlPhase>0){
+          player.gun.quaternion.premultiply(new THREE.Quaternion().setFromAxisAngle(f,rlPhase*0.55)).premultiply(new THREE.Quaternion().setFromAxisAngle(right,-rlPhase*0.42));
+          // Visible detaching/reinserting magazine during reload
+          reloadMag.visible=true;
+          reloadMag.position.copy(player.gun.position).addScaledVector(new THREE.Vector3(0,1,0),-0.10-rlPhase*0.18).addScaledVector(f,-0.02);
+          reloadMag.quaternion.copy(player.gun.quaternion);
+        } else {
+          reloadMag.visible=false;
+          if(player.recoil>0.01){player.gun.quaternion.premultiply(new THREE.Quaternion().setFromAxisAngle(right,player.recoil*0.11));}
+        }
         player.gun.updateMatrixWorld(true);
       }
     } else {
+      reloadMag.visible=false;
       const back=eye.clone().addScaledVector(f,-(player.ads?1.95:2.95)).addScaledVector(right,player.ads?0.62:0.92); back.y=Math.max(back.y+0.26,0.75);
       camera.position.lerp(back,1-Math.exp(-dt*18));
       camera.lookAt(eye.clone().addScaledVector(f,10).addScaledVector(right,player.ads?0.22:0.32));
@@ -519,7 +572,31 @@ function frame(){
   $('cross').classList.toggle('ads',player.ads); bobT+=dt*(moving?1:0);
   moon.position.set(player.pos.x-30,60,player.pos.z+20); moon.target.position.copy(player.pos); moon.target.updateMatrixWorld();
 
-  for(const e of enemies){e.mixer.update(dt); if(e.dead){e.dead-=dt; if(e.dead<=0){e.hp=100; e.dead=0; e.holder.rotation.x=0; e.holder.position.y=0; play(e,'parado',0.25);}} else if(e.hitT>0){e.hitT-=dt; if(e.hitT<=0)play(e,'parado',0.2);}}
+  for(const e of enemies){
+    e.mixer.update(dt);
+    if(e.dead){e.dead-=dt; if(e.dead<=0){e.hp=100; e.dead=0; e.holder.rotation.x=0; e.holder.position.y=0; play(e,'parado',0.25);}}
+    else {
+      if(e.hitT>0){e.hitT-=dt; if(e.hitT<=0)play(e,'parado',0.2);}
+      // Enemy shoot-back AI when player is within 24m (respects dodge Z i-frames & parry X!)
+      const toP=new THREE.Vector3().subVectors(player.pos,e.holder.position); toP.y=0;
+      const dE=toP.length();
+      if(vehicles.wanted>0 && dE<24 && dE>2.5 && !cutscene.active && !rts.active){
+        e.holder.rotation.y=Math.atan2(toP.x,toP.z);
+        e.shootCd=(e.shootCd||2)-dt;
+        if(e.shootCd<=0){
+          e.shootCd=1.9+Math.random()*1.1;
+          const es=e.holder.position.clone().add(new THREE.Vector3(0,1.4,0));
+          const ep=player.pos.clone().add(new THREE.Vector3(0,1.3,0));
+          FX.tracer(es,ep); audio.playShot('pistol');
+          if(!melee.invuln && !melee.parrying){
+            state.hp=Math.max(0,state.hp-6);
+            if(state.hp<=0){state.hp=state.maxHp; player.pos.set(0,0,30); vehicles.clearHeat(); HUD.toast('Down! Respawned at Pink Cloud Hotel');}
+            saveState(state); updateHud();
+          } else if(melee.parrying){ HUD.toast('PARRIED SHOT!'); }
+        }
+      }
+    }
+  }
   for(const c of civs){c.mixer.update(dt); const p=c.path; let z=c.holder.position.z+p.dir*c.speed*dt; if(z>p.z1){p.dir=-1;z=p.z1;} if(z<p.z0){p.dir=1;z=p.z0;} c.holder.position.z=z; c.holder.rotation.y=p.dir>0?0:Math.PI;}
   districts.update(dt, player.pos, t);
   rts.update(dt);

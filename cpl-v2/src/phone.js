@@ -1,7 +1,7 @@
 // Pink Cloud V2 — Working Lock/Unlock Cell Phone (Messages, Market Synced 1:1, Jobs, Save Export)
 // Act IX (Phases 83-90) — clean zero-legacy module.
 
-export function createPhone({ WEAPONS, state, addReceipt, saveState, equip, toast, onUpdateHud, onClearHeat }) {
+export function createPhone({ WEAPONS, state, addReceipt, saveState, equip, toast, onUpdateHud, onClearHeat, onOutfit }) {
   const style = document.createElement('style');
   style.textContent = `
     #v2-phone{position:fixed;right:20px;bottom:76px;width:276px;height:470px;border-radius:26px;background:linear-gradient(180deg,#120c22,#0b0716);border:2px solid rgba(255,255,255,.22);box-shadow:0 18px 50px rgba(0,0,0,.72);color:#fff;font-family:system-ui,sans-serif;display:none;flex-direction:column;overflow:hidden;z-index:12}
@@ -61,6 +61,7 @@ export function createPhone({ WEAPONS, state, addReceipt, saveState, equip, toas
         <button class="ph-btn" data-tab="shop">Market / Guns</button>
         <button class="ph-btn" data-tab="jobs">Jobs / Heat</button>
         <button class="ph-btn" data-act="save">Save Now</button>
+        <button class="ph-btn" data-act="outfit">Swap Suit</button>
         <button class="ph-btn" data-act="export">Export Save</button>
         <button class="ph-btn" data-act="lock">Lock</button>
       </div>
@@ -92,6 +93,7 @@ export function createPhone({ WEAPONS, state, addReceipt, saveState, equip, toas
     else if (t.dataset.act === 'lock') { locked = true; }
     else if (t.dataset.act === 'open-msg') { locked = false; tab = 'msg'; }
     else if (t.dataset.act === 'save') { saveState(state); toast('Saved to cpl_v2_save_v1'); }
+    else if (t.dataset.act === 'outfit') { if (onOutfit) onOutfit(); }
     else if (t.dataset.act === 'export') {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'cpl-v2-save.json'; a.click();
