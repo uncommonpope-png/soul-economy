@@ -46,6 +46,8 @@ function defaultState() {
   return {
     version: 1,
     cash: 222,
+    mat: 120,
+    turfPct: 15,
     hp: 100,
     maxHp: 100,
     xp: 0,
@@ -74,6 +76,8 @@ export function saveState(state) {
     localStorage.setItem(SAVE_KEY, JSON.stringify({
       version: 1,
       cash: state.cash,
+      mat: state.mat ?? 120,
+      turfPct: state.turfPct ?? 15,
       hp: state.hp,
       maxHp: state.maxHp,
       xp: state.xp,
