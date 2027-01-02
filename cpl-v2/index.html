@@ -46,6 +46,7 @@ import {createRTS} from './src/rts.js';
 import {createPhone} from './src/phone.js';
 import {createCutscene} from './src/cutscene.js';
 import {createNet} from './src/net.js';
+import {createPinkCloud} from './src/pinkcloud.js';
 
 const $ = id => document.getElementById(id);
 const loadEl = $('load');
@@ -374,6 +375,14 @@ function swapOutfit(){
   }).catch(()=>{});
 }
 const phone = createPhone({WEAPONS,state,addReceipt,saveState,equip,toast:HUD.toast,onUpdateHud:updateHud,onClearHeat:()=>vehicles.clearHeat(),onOutfit:swapOutfit});
+const pink = createPinkCloud(THREE, scene, world, ASSETS, state, addReceipt, saveState, HUD.toast, updateHud);
+pink.bar.addEventListener('click', (e) => {
+  const act = e.target.dataset.pc;
+  if (act === 'rts') { rts.toggleView(player.pos); updateHud(); }
+  else if (act === 'build') { if (!rts.active) rts.toggleView(player.pos); rts.toggleBuild(); updateHud(); }
+  else if (act === 'clan') { rts.rallyAll(player.pos); }
+  else if (act === 'phone') { phone.toggle(); }
+});
 
 loadRig('rigs/rival_driver_breno.glb', SC.human).then(r=>{player.rig=r; r.holder.position.copy(player.pos); scene.add(r.holder); play(r,'apontar',0); equip(player.gi);});
 
@@ -416,12 +425,13 @@ const civs=[];
 });
 
 function onEnemyKilled(e){
+  if(e){pink.spawnGore(e.holder.position.clone().add(new THREE.Vector3(0,1.0,0)), true); pink.spawnPlushie(e.holder.position, 2);}
   if(melee.duelActive){melee.finishDuel(true,state,addReceipt,updateHud);}
   addReceipt(state, 35, 'takedown');
   state.xp=(state.xp||0)+25;
   if(state.xp>=100){state.xp-=100; state.level++; HUD.toast(`LEVEL UP -> LV ${state.level}!`);}
   vehicles.addHeat(1);
-  phone.pushMessage('Betty', `Clean takedown (+$35). Wanted: ${'★'.repeat(vehicles.wanted)}`);
+  phone.pushMessage('Betty', `Clean takedown (+$35 + plushies!). Wanted: ${'★'.repeat(vehicles.wanted)}`);
   updateHud();
 }
 
@@ -533,7 +543,7 @@ function fire(){
     const endPt=o.clone().addScaledVector(d,best);
     FX.tracer(muzzle.clone(), endPt);
     if(hitWall) FX.impact(endPt, wh.normal, true);
-    if(hitE){FX.impact(endPt, d.clone().negate(), false); hitE.hp-=G.dmg; const kill=hitE.hp<=0; audio.playHit(kill); $('hit').style.borderColor=kill?'#ffd23f':'#fff'; $('hit').style.opacity=1; setTimeout(()=>$('hit').style.opacity=0,110);
+    if(hitE){FX.impact(endPt, d.clone().negate(), false); pink.spawnGore(endPt, false); hitE.hp-=G.dmg; const kill=hitE.hp<=0; audio.playHit(kill); $('hit').style.borderColor=kill?'#ffd23f':'#fff'; $('hit').style.opacity=1; setTimeout(()=>$('hit').style.opacity=0,110);
       if(kill){hitE.dead=5.5; hitE.holder.rotation.x=-Math.PI/2; hitE.holder.position.y=0.14; onEnemyKilled(hitE);} else {hitE.hitT=0.2; play(hitE,'empurrar',0.06,true);}}
   }
   FX.shell(muzzle.clone().addScaledVector(dir,-0.16), new THREE.Vector3(Math.cos(player.yaw),0,-Math.sin(player.yaw)));
@@ -660,6 +670,7 @@ function frame(){
   }
   for(const c of civs){c.mixer.update(dt); if(c.speed>0){const p=c.path; let z=c.holder.position.z+p.dir*c.speed*dt; if(z>p.z1){p.dir=-1;z=p.z1;} if(z<p.z0){p.dir=1;z=p.z0;} c.holder.position.z=z; c.holder.rotation.y=p.dir>0?0:Math.PI;}}
   districts.update(dt, player.pos, t);
+  pink.update(dt, player.pos);
   rts.update(dt, (s,e)=>FX.tracer(s,e));
   melee.update(dt);
   FX.update(dt);
