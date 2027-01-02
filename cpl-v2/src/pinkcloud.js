@@ -38,7 +38,7 @@ export function createPinkCloud(THREE, scene, world, ASSETS, state, addReceipt, 
     botStrip.position.y = -(bb.h / 2 + 0.34);
     g.add(botStrip);
 
-    // Load real product/character artwork texture
+    // Load real product/character artwork texture inside a recessed glass display frame (Grok #5)
     const tex = TL.load(ASSETS + bb.img, (t) => { t.colorSpace = THREE.SRGBColorSpace; });
     const faceMat = new THREE.MeshBasicMaterial({ map: tex, color: 0xffffff });
     const faceF = new THREE.Mesh(new THREE.PlaneGeometry(bb.w, bb.h), faceMat);
@@ -48,6 +48,13 @@ export function createPinkCloud(THREE, scene, world, ASSETS, state, addReceipt, 
     faceB.rotation.y = Math.PI;
     faceB.position.z = -0.16;
     g.add(faceB);
+    // Front reflective glass pane over display art so street neons catch the surface
+    const bbGlass = new THREE.Mesh(
+      new THREE.PlaneGeometry(bb.w + 0.08, bb.h + 0.08),
+      new THREE.MeshPhysicalMaterial({ color: 0xdff6ff, roughness: 0.05, metalness: 0.0, transparent: true, opacity: 0.14, clearcoat: 1.0, clearcoatRoughness: 0.04, side: THREE.DoubleSide })
+    );
+    bbGlass.position.z = 0.24;
+    g.add(bbGlass);
 
     // Soft glowing billboard spill light
     if (i < 3) {

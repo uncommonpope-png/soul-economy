@@ -18,7 +18,14 @@ export function createRTS(THREE, scene, world, loadRig, ASSETS, state, addReceip
   const buildings = [];
   const workers = [];
   const raiders = [];
+  const selected = new Set();
   const rallyPos = new THREE.Vector3(-16, 0, 12);
+
+  // Grok #4: RTS box-select overlay rectangle
+  const boxEl = document.createElement('div');
+  boxEl.style.cssText = 'position:fixed;border:1.5px solid #19e6ff;background:rgba(25,230,255,.14);pointer-events:none;display:none;z-index:9';
+  document.body.appendChild(boxEl);
+  let dragStart = null;
 
   // Resource crate pile on Civic Plaza
   const pilePos = new THREE.Vector3(-22, 0, 5);
@@ -78,6 +85,7 @@ export function createRTS(THREE, scene, world, loadRig, ASSETS, state, addReceip
       workers.push({
         id,
         mesh: r.holder,
+        ring,
         mixer: r.mixer,
         act: r.act,
         carryBox: box,
@@ -146,6 +154,40 @@ export function createRTS(THREE, scene, world, loadRig, ASSETS, state, addReceip
     BUILD_TYPES,
     get active() { return active; },
     get buildMode() { return buildMode; },
+    get selectedCount() { return selected.size; },
+    startBoxSelect(sx, sy) {
+      if (!active || buildMode) return;
+      dragStart = { x: sx, y: sy };
+      boxEl.style.left = `${sx}px`; boxEl.style.top = `${sy}px`;
+      boxEl.style.width = '0px'; boxEl.style.height = '0px';
+      boxEl.style.display = 'block';
+    },
+    moveBoxSelect(sx, sy) {
+      if (!dragStart) return;
+      const x = Math.min(dragStart.x, sx), y = Math.min(dragStart.y, sy);
+      boxEl.style.left = `${x}px`; boxEl.style.top = `${y}px`;
+      boxEl.style.width = `${Math.abs(sx - dragStart.x)}px`;
+      boxEl.style.height = `${Math.abs(sy - dragStart.y)}px`;
+    },
+    endBoxSelect(sx, sy, camera) {
+      if (!dragStart) return false;
+      const x0 = Math.min(dragStart.x, sx), x1 = Math.max(dragStart.x, sx);
+      const y0 = Math.min(dragStart.y, sy), y1 = Math.max(dragStart.y, sy);
+      dragStart = null; boxEl.style.display = 'none';
+      if (x1 - x0 < 8 && y1 - y0 < 8) return false;
+      selected.clear();
+      const v = new THREE.Vector3();
+      for (const w of workers) {
+        v.copy(w.mesh.position).project(camera);
+        const px = (v.x * 0.5 + 0.5) * window.innerWidth;
+        const py = (-v.y * 0.5 + 0.5) * window.innerHeight;
+        const hit = px >= x0 && px <= x1 && py >= y0 && py <= y1;
+        if (hit) selected.add(w);
+        if (w.ring) w.ring.material.color.setHex(hit ? 0xffd23f : (w.id === 'crew-guard' ? 0x19e6ff : 0x2bff88));
+      }
+      if (selected.size > 0) toast(`Selected ${selected.size} unit(s) — RMB to command`);
+      return true;
+    },
     toggleView(playerPos) {
       active = !active;
       if (active) {
@@ -182,10 +224,11 @@ export function createRTS(THREE, scene, world, loadRig, ASSETS, state, addReceip
       }
       if (active && button === 2) {
         rallyPos.copy(hitPt);
-        for (const w of workers) {
+        const pool = selected.size > 0 ? [...selected] : workers;
+        for (const w of pool) {
           if (w.job !== 'build') { w.job = 'move'; w.target.copy(hitPt); }
         }
-        toast('Workers moving to rally point');
+        toast(selected.size > 0 ? `${pool.length} selected unit(s) moving` : 'Workers moving to rally point');
         return true;
       }
       return false;

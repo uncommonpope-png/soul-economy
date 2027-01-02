@@ -47,6 +47,7 @@ import {createPhone} from './src/phone.js';
 import {createCutscene} from './src/cutscene.js';
 import {createNet} from './src/net.js';
 import {createPinkCloud} from './src/pinkcloud.js';
+import {createPostFX} from './src/postfx.js';
 
 const $ = id => document.getElementById(id);
 const loadEl = $('load');
@@ -70,6 +71,7 @@ scene.background = new THREE.Color(0x090614);
 scene.fog = new THREE.FogExp2(0x0d091b, 0.0095);
 const camera = new THREE.PerspectiveCamera(60, innerWidth/innerHeight, 0.05, 8000);
 const FX = createFX(THREE, scene);
+const postFX = createPostFX(THREE, renderer, scene, camera);
 const HUD = createHUD();
 
 // ---------- lighting ----------
@@ -94,7 +96,9 @@ const SETS = {
 const mat = (set, o={}) => new THREE.MeshStandardMaterial({...SETS[set], color:o.color??0xffffff, roughness:o.rough??1, metalness:0, envMapIntensity:o.env??0.55, normalScale:new THREE.Vector2(o.ns??0.8,o.ns??0.8)});
 const M = {
   brick:mat('brick',{color:0xd9c1b2}), stucco:mat('stucco',{color:0xe0d3ea}), stuccoB:mat('stucco',{color:0xbfd4e0}), stuccoC:mat('stucco',{color:0xe8c9c9}),
-  asphalt:mat('asphalt',{rough:0.52,env:1.15}), paving:mat('paving',{env:0.65}), concrete:mat('concrete',{color:0x9a98a6}),
+  // Grok #1: True wet-puddle specular PBR asphalt (clearcoat + masked puddle roughness)
+  asphalt:new THREE.MeshPhysicalMaterial({...SETS.asphalt, roughness:0.58, metalness:0.18, clearcoat:0.92, clearcoatRoughness:0.06, envMapIntensity:1.45, normalScale:new THREE.Vector2(0.85,0.85)}),
+  paving:mat('paving',{env:0.65}), concrete:mat('concrete',{color:0x9a98a6}),
   canvasPink:mat('canvas',{color:0xff8fc7}), canvasTeal:mat('canvas',{color:0x6fe0d0}), canvasGold:mat('canvas',{color:0xffd27a}),
   wood:mat('wood'),
   metal:new THREE.MeshStandardMaterial({color:0x22252e, roughness:0.4, metalness:0.9, envMapIntensity:1.0}),
@@ -491,6 +495,7 @@ function tryLock(){try{const p=renderer.domElement.requestPointerLock?.(); if(p&
 renderer.domElement.addEventListener('mousedown',e=>{
   if(phone.isOpen) return;
   if(rts.active||rts.buildMode){
+    if(rts.active&&!rts.buildMode&&e.button===0){rts.startBoxSelect(e.clientX,e.clientY); return;}
     const nx=(e.clientX/innerWidth)*2-1, ny=-(e.clientY/innerHeight)*2+1;
     if(rts.handleClick(nx,ny,camera,e.button)) return;
   }
@@ -498,9 +503,10 @@ renderer.domElement.addEventListener('mousedown',e=>{
   if(e.button===0){mouseDown=true; dragging=true; lastMX=e.clientX; lastMY=e.clientY;}
   if(e.button===2) player.ads=true;
 });
-addEventListener('mouseup',e=>{if(e.button===0){mouseDown=false;dragging=false;} if(e.button===2)player.ads=false;});
+addEventListener('mouseup',e=>{if(rts.active&&e.button===0)rts.endBoxSelect(e.clientX,e.clientY,camera); if(e.button===0){mouseDown=false;dragging=false;} if(e.button===2)player.ads=false;});
 addEventListener('contextmenu',e=>e.preventDefault());
 addEventListener('mousemove',e=>{
+  if(rts.active&&!rts.buildMode) rts.moveBoxSelect(e.clientX,e.clientY);
   if(rts.buildMode){rts.handlePointerMove((e.clientX/innerWidth)*2-1,-(e.clientY/innerHeight)*2+1,camera);}
   if(rts.active||phone.isOpen) return;
   const sens=0.0024*(player.ads?0.6:1);
@@ -509,7 +515,7 @@ addEventListener('mousemove',e=>{
 });
 $('start').addEventListener('click',()=>{$('start').style.display='none'; cutscene.start(); tryLock();});
 HUD.touch.addEventListener('click',e=>{const k=e.target.dataset.k; if(k==='fire')fire(); else if(k==='reload')reload(); else if(k==='phone')phone.toggle();});
-addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth,innerHeight);});
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth,innerHeight); postFX.resize(innerWidth,innerHeight);});
 
 // ---------- combat (wall-respecting raycast + reload mag visual + enemy shoot-back AI) ----------
 const reloadMag=new THREE.Mesh(new THREE.BoxGeometry(0.032,0.11,0.048),new THREE.MeshStandardMaterial({color:0x1a1d26,roughness:0.45,metalness:0.8}));
@@ -700,7 +706,7 @@ function frame(){
   }
   miniTick+=dt;
   if(miniTick>=0.08){miniTick=0; HUD.drawMinimap({playerPos:player.pos,playerYaw:player.yaw,enemies,civs,cars:vehicles.cars,workers:rts.workers,ringPos:districts.ringPos,gps:gpsTarget}); updateHud();}
-  renderer.render(scene,camera);
+  postFX.render();
 }
 updateHud(); frame();
 </script></body></html>
