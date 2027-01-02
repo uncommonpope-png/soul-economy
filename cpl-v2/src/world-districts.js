@@ -5,10 +5,75 @@ export function createDistricts(THREE, scene, world, M, SC, addCollider, boxM, p
   const ROAD_HALF = SC.lane;
   const WALK_EDGE = ROAD_HALF + SC.sidewalk;
 
-  // Phase 21: Cross-intersection asphalt strip at z = 9 (extends E/W)
-  const crossRoad = boxM(120, 0.095, ROAD_HALF * 2.1, M.asphalt, 1.8);
+  // Phase 21: Real 3x3 Multi-Block City Grid (parallel avenues + cross-streets)
+  const crossRoad = boxM(180, 0.095, ROAD_HALF * 2.1, M.asphalt, 1.8);
   crossRoad.position.set(0, -0.048, 9);
   world.add(crossRoad);
+  for (const cz of [-32, 42]) {
+    const cr = boxM(180, 0.092, ROAD_HALF * 2.0, M.asphalt, 1.8);
+    cr.position.set(0, -0.052, cz);
+    world.add(cr);
+  }
+  for (const ax of [-38, 38]) {
+    const av = boxM(ROAD_HALF * 2.0, 0.094, 180, M.asphalt, 1.8);
+    av.position.set(ax, -0.05, 4);
+    world.add(av);
+    // Dashed center line along parallel avenues
+    const pm = new THREE.MeshStandardMaterial({ color: 0xf2e6a0, roughness: 0.5, emissive: 0x3a3210, emissiveIntensity: 0.35 });
+    for (let z = -70; z <= 70; z += 7) {
+      const dash = plainBox(0.14, 0.012, 2.6, pm, false);
+      dash.position.set(ax, 0.004, z);
+      world.add(dash);
+    }
+  }
+
+  // Outer city blocks: 24+ varied lit night-city buildings (brick/stucco/slate, cornices, rooftop glow)
+  const winGridTex = (() => {
+    const c = document.createElement('canvas'); c.width = 128; c.height = 128;
+    const g = c.getContext('2d');
+    g.fillStyle = '#181524'; g.fillRect(0, 0, 128, 128);
+    const cols = ['#ffd28a', '#7de8ff', '#ff7cc8', '#232033'];
+    let rs = 9021; const r = () => { rs = (rs * 16807) % 2147483647; return rs / 2147483647; };
+    for (let y = 8; y < 120; y += 16) {
+      for (let x = 8; x < 120; x += 16) {
+        g.fillStyle = r() < 0.45 ? cols[Math.floor(r() * 3)] : cols[3];
+        g.fillRect(x, y, 8, 10);
+      }
+    }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+    t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(2, 2);
+    return t;
+  })();
+  const outerMatA = new THREE.MeshStandardMaterial({ map: winGridTex, color: 0x9b8ea8, emissiveMap: winGridTex, emissive: 0xffffff, emissiveIntensity: 0.42, roughness: 0.78 });
+  const outerMatB = new THREE.MeshStandardMaterial({ map: winGridTex, color: 0x7e8ea0, emissiveMap: winGridTex, emissive: 0xffffff, emissiveIntensity: 0.36, roughness: 0.78 });
+  const neonTrimCols = [0xff2e9a, 0x19e6ff, 0xffc94d, 0xb79aff];
+  const blockSpots = [
+    [-54,-52],[-54,-12],[-54,26],[-54,60],
+    [54,-52],[54,-12],[54,26],[54,60],
+    [-25,-52],[-25,26],[-25,58],
+    [25,-52],[25,26],[25,58],
+    [-72,-32],[-72,9],[-72,42],
+    [72,-32],[72,9],[72,42],
+  ];
+  blockSpots.forEach(([bx, bz], i) => {
+    const bw = 12 + (i % 3) * 3.5;
+    const bd = 12 + ((i + 1) % 3) * 3.0;
+    const bh = 10 + (i % 5) * 4.5;
+    const mat = i % 2 ? outerMatA : outerMatB;
+    const bMesh = plainBox(bw, bh, bd, mat, true);
+    bMesh.position.set(bx, bh / 2, bz);
+    world.add(bMesh);
+    const cor = plainBox(bw + 0.5, 0.38, bd + 0.5, M.concrete, false);
+    cor.position.set(bx, bh + 0.19, bz);
+    world.add(cor);
+    // Subtle rooftop neon accent strip on every 2nd outer tower
+    if (i % 2 === 0) {
+      const strip = plainBox(bw * 0.75, 0.16, 0.18, new THREE.MeshBasicMaterial({ color: neonTrimCols[i % 4] }), false);
+      strip.position.set(bx, bh + 0.45, bz + bd / 2);
+      world.add(strip);
+    }
+    addCollider(bx, bz, bw, bd);
+  });
 
   // Phase 27: Civic Plaza north-west stone pad (crisp 1.1m paver scale Pope likes)
   const plaza = boxM(22, 0.14, 18, M.paving, 1.1);

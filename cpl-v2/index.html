@@ -356,6 +356,9 @@ function equip(i){
 }
 const outfits=[
   {name:'RED RACING', url:'rigs/rival_driver_breno.glb'},
+  {name:'BOSS ROSA',  url:'rigs/team_boss_rosa.glb'},
+  {name:'MARTA',      url:'rigs/team_director_marta.glb'},
+  {name:'ZELIA',      url:'rigs/mentor_zelia.glb'},
   {name:'NAVY SUIT',  url:'rigs/crowd_spectator_man_navy_suit_tie.glb'},
   {name:'CYAN OPS',   url:'rigs/rally_driver_man_01.glb'},
   {name:'MECHANIC',   url:'rigs/head_mechanic_dito.glb'},
@@ -383,6 +386,23 @@ spawnEnemy('rigs/head_mechanic_dito.glb',0,-44,0); // War Row duel rival!
 const civs=[];
 ['crowd_spectator_man_gray_jacket','crowd_spectator_woman_pink_tshirt','crowd_spectator_old_man_blue_polo','crowd_spectator_woman_purple_jacket'].forEach((id,i)=>{
   loadRig(`rigs/${id}.glb`,1.74).then(r=>{const side=i%2?1:-1; const x=side*(ROAD_HALF+SC.sidewalk/2); r.path={x,z0:-46+i*8,z1:46-i*5,dir:i%3?1:-1}; r.holder.position.set(x,0.08,r.path.z0+(r.path.z1-r.path.z0)*0.5); scene.add(r.holder); play(r,'andar',0); r.speed=1.15+(i%3)*0.15; civs.push(r);}).catch(()=>{});
+});
+// Named Pink Cloud / Crew characters stationed across the city (all real rigged GLBs)
+[
+  ['team_boss_rosa',       1.72,  4.7,  24, -Math.PI/2, 'parado'],
+  ['team_director_marta',  1.72, -4.7,  26,  Math.PI/2, 'acenar'],
+  ['mentor_zelia',         1.70, -16,   11,  0,         'parado'],
+  ['radio_host_lu',        1.72,  21,    8, -Math.PI/2, 'comemorar'],
+  ['farmer_bento',         1.76,  25,    8, -Math.PI/2, 'parado'],
+  ['co_driver_fiona',      1.70,  4.8,  -6, -Math.PI/2, 'parado'],
+  ['co_driver_lucia',      1.70, -4.8, -14,  Math.PI/2, 'acenar'],
+  ['corgi',                0.48,  4.1,  24.8,-Math.PI/2,'parado'],
+].forEach(([id,h,x,z,ry,clip])=>{
+  loadRig(`rigs/${id}.glb`,h).then(r=>{
+    r.holder.position.set(x,0.08,z); r.holder.rotation.y=ry;
+    scene.add(r.holder); play(r,clip,0);
+    r.path={x,z0:z,z1:z,dir:1}; r.speed=0; civs.push(r);
+  }).catch(()=>{});
 });
 
 function onEnemyKilled(e){
@@ -510,7 +530,7 @@ function fire(){
 
 // ---------- single master tick ----------
 const clock=new THREE.Clock(); let bobT=0, miniTick=0;
-function collide(p,r=0.4){for(const c of colliders){if(p.x>c.minX-r&&p.x<c.maxX+r&&p.z>c.minZ-r&&p.z<c.maxZ+r){const dx=Math.min(p.x-(c.minX-r),(c.maxX+r)-p.x), dz=Math.min(p.z-(c.minZ-r),(c.maxZ+r)-p.z); if(dx<dz)p.x+=(p.x<(c.minX+c.maxX)/2?-dx:dx); else p.z+=(p.z<(c.minZ+c.maxZ)/2?-dz:dz);}} p.x=Math.max(-44,Math.min(44,p.x)); p.z=Math.max(-STREET_HALF_LEN-10,Math.min(STREET_HALF_LEN+10,p.z));}
+function collide(p,r=0.4){for(const c of colliders){if(p.x>c.minX-r&&p.x<c.maxX+r&&p.z>c.minZ-r&&p.z<c.maxZ+r){const dx=Math.min(p.x-(c.minX-r),(c.maxX+r)-p.x), dz=Math.min(p.z-(c.minZ-r),(c.maxZ+r)-p.z); if(dx<dz)p.x+=(p.x<(c.minX+c.maxX)/2?-dx:dx); else p.z+=(p.z<(c.minZ+c.maxZ)/2?-dz:dz);}} p.x=Math.max(-84,Math.min(84,p.x)); p.z=Math.max(-84,Math.min(84,p.z));}
 function frame(){
   requestAnimationFrame(frame);
   const rawDt=Math.min(clock.getDelta(),0.05);
@@ -627,7 +647,7 @@ function frame(){
       }
     }
   }
-  for(const c of civs){c.mixer.update(dt); const p=c.path; let z=c.holder.position.z+p.dir*c.speed*dt; if(z>p.z1){p.dir=-1;z=p.z1;} if(z<p.z0){p.dir=1;z=p.z0;} c.holder.position.z=z; c.holder.rotation.y=p.dir>0?0:Math.PI;}
+  for(const c of civs){c.mixer.update(dt); if(c.speed>0){const p=c.path; let z=c.holder.position.z+p.dir*c.speed*dt; if(z>p.z1){p.dir=-1;z=p.z1;} if(z<p.z0){p.dir=1;z=p.z0;} c.holder.position.z=z; c.holder.rotation.y=p.dir>0?0:Math.PI;}}
   districts.update(dt, player.pos, t);
   rts.update(dt);
   melee.update(dt);
