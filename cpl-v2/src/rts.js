@@ -194,7 +194,16 @@ export function createRTS(THREE, scene, world, loadRig, ASSETS, state, addReceip
       camera.fov += (52 - camera.fov) * Math.min(1, dt * 8);
       camera.updateProjectionMatrix();
     },
-    update(dt) {
+    rallyAll(targetPos) {
+      rallyPos.copy(targetPos);
+      let moved = 0;
+      for (const w of workers) {
+        if (w.job !== 'build') { w.job = 'move'; w.target.copy(targetPos); moved++; }
+      }
+      toast(`Squad (${moved}) rallied to command point!`);
+      return moved;
+    },
+    update(dt, onTracer) {
       raidTimer -= dt;
       if (raidTimer <= 0) {
         raidTimer = 28;
@@ -206,6 +215,28 @@ export function createRTS(THREE, scene, world, loadRig, ASSETS, state, addReceip
         if (rd.mesh.position.z > rd.zMax) rd.dir = -1;
         if (rd.mesh.position.z < rd.zMin) rd.dir = 1;
         rd.mesh.rotation.y = rd.dir > 0 ? 0 : Math.PI;
+      }
+      // Friendly crew guards automatically fire on nearby rival scouts!
+      for (const w of workers) {
+        if (w.id === 'crew-guard') {
+          w.fireCd = (w.fireCd || 1.2) - dt;
+          if (w.fireCd <= 0) {
+            for (const rd of raiders) {
+              const d = w.mesh.position.distanceTo(rd.mesh.position);
+              if (d < 22) {
+                w.fireCd = 1.4;
+                if (onTracer) onTracer(w.mesh.position.clone().add(new THREE.Vector3(0, 1.35, 0)), rd.mesh.position.clone().add(new THREE.Vector3(0, 1.3, 0)));
+                rd.hp -= 18;
+                if (rd.hp <= 0) {
+                  rd.hp = 90; rd.mesh.position.z = -56;
+                  addReceipt(state, 40, 'raider-repelled');
+                  toast('Crew guard repelled a rival scout! +$40');
+                }
+                break;
+              }
+            }
+          }
+        }
       }
       for (const w of workers) {
         w.mixer.update(dt);

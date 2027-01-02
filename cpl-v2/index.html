@@ -389,18 +389,28 @@ const civs=[];
 });
 // Named Pink Cloud / Crew characters stationed across the city (all real rigged GLBs)
 [
-  ['team_boss_rosa',       1.72,  4.7,  24, -Math.PI/2, 'parado'],
-  ['team_director_marta',  1.72, -4.7,  26,  Math.PI/2, 'acenar'],
-  ['mentor_zelia',         1.70, -16,   11,  0,         'parado'],
-  ['radio_host_lu',        1.72,  21,    8, -Math.PI/2, 'comemorar'],
-  ['farmer_bento',         1.76,  25,    8, -Math.PI/2, 'parado'],
-  ['co_driver_fiona',      1.70,  4.8,  -6, -Math.PI/2, 'parado'],
-  ['co_driver_lucia',      1.70, -4.8, -14,  Math.PI/2, 'acenar'],
-  ['corgi',                0.48,  4.1,  24.8,-Math.PI/2,'parado'],
-].forEach(([id,h,x,z,ry,clip])=>{
-  loadRig(`rigs/${id}.glb`,h).then(r=>{
+  ['rigs/team_boss_rosa.glb',       1.72,  4.7,  24, -Math.PI/2, 'parado'],
+  ['rigs/team_director_marta.glb',  1.72, -4.7,  26,  Math.PI/2, 'acenar'],
+  ['rigs/mentor_zelia.glb',         1.70, -16,   11,  0,         'parado'],
+  ['rigs/radio_host_lu.glb',        1.72,  21,    8, -Math.PI/2, 'comemorar'],
+  ['rigs/farmer_bento.glb',         1.76,  25,    8, -Math.PI/2, 'parado'],
+  ['rigs/co_driver_fiona.glb',      1.70,  4.8,  -6, -Math.PI/2, 'parado'],
+  ['rigs/co_driver_lucia.glb',      1.70, -4.8, -14,  Math.PI/2, 'acenar'],
+  ['rigs/corgi.glb',                0.48,  4.1,  24.8,-Math.PI/2,'parado'],
+  // Expanded cast across Market Row, War Row, Civic Plaza & parallel avenues
+  ['rigs/orc-cook.glb',             1.85,  22.5,  5.5, 0,        'Idle'],
+  ['rigs/war-boar.glb',             1.05,  5.2, -42,  -Math.PI/2,'Idle'],
+  ['rigs/privateer_team_founder_tiao.glb', 1.76, -34, 14, Math.PI/2, 'parado'],
+  ['rigs/driver_academy_head_rafa.glb',    1.76,  34, -8, -Math.PI/2,'acenar'],
+  ['rigs/duck.glb',                 0.45, -18,   12,  0.4,       'Idle'],
+  ['heroes/archer-rogue-hooded.glb',1.78, -20,    6,  Math.PI/3,'Idle'],
+  ['heroes/mage.glb',               1.78, -14,    6, -Math.PI/4,'Idle'],
+].forEach(([rel,h,x,z,ry,clip])=>{
+  loadRig(rel,h).then(r=>{
     r.holder.position.set(x,0.08,z); r.holder.rotation.y=ry;
-    scene.add(r.holder); play(r,clip,0);
+    scene.add(r.holder);
+    const firstClip = r.act[clip] ? clip : Object.keys(r.act)[0];
+    if(firstClip) play(r,firstClip,0);
     r.path={x,z0:z,z1:z,dir:1}; r.speed=0; civs.push(r);
   }).catch(()=>{});
 });
@@ -427,6 +437,7 @@ addEventListener('keydown',e=>{
   if(e.code==='KeyF'){const res=vehicles.toggleEnter(player.pos); if(res){HUD.toast(res.entered?`Driving ${res.car.id} (WASD · Space brake · F exit)`:'Exited vehicle'); if(res.entered)vehicles.addHeat(1);} else HUD.toast('Walk closer to a car [F]'); updateHud();}
   if(e.code==='Tab'){e.preventDefault(); rts.toggleView(player.pos); updateHud();}
   if(e.code==='KeyB'){if(rts.buildMode) rts.cycleBuild(); else rts.toggleBuild();}
+  if(e.code==='KeyG') rts.rallyAll(player.pos);
   if(e.code==='KeyQ') melee.toggleLock(player.pos, enemies);
   if(e.code==='KeyE'){
     // Check War Row duel ring first
@@ -649,7 +660,7 @@ function frame(){
   }
   for(const c of civs){c.mixer.update(dt); if(c.speed>0){const p=c.path; let z=c.holder.position.z+p.dir*c.speed*dt; if(z>p.z1){p.dir=-1;z=p.z1;} if(z<p.z0){p.dir=1;z=p.z0;} c.holder.position.z=z; c.holder.rotation.y=p.dir>0?0:Math.PI;}}
   districts.update(dt, player.pos, t);
-  rts.update(dt);
+  rts.update(dt, (s,e)=>FX.tracer(s,e));
   melee.update(dt);
   FX.update(dt);
   for(const sd of shopDoors) sd.pivot.rotation.y += (sd.targetY - sd.pivot.rotation.y)*Math.min(1,dt*8);

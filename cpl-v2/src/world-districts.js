@@ -18,12 +18,29 @@ export function createDistricts(THREE, scene, world, M, SC, addCollider, boxM, p
     const av = boxM(ROAD_HALF * 2.0, 0.094, 180, M.asphalt, 1.8);
     av.position.set(ax, -0.05, 4);
     world.add(av);
-    // Dashed center line along parallel avenues
+    // Dashed center line + paved sidewalks + warm street lamps along parallel avenues
     const pm = new THREE.MeshStandardMaterial({ color: 0xf2e6a0, roughness: 0.5, emissive: 0x3a3210, emissiveIntensity: 0.35 });
     for (let z = -70; z <= 70; z += 7) {
       const dash = plainBox(0.14, 0.012, 2.6, pm, false);
       dash.position.set(ax, 0.004, z);
       world.add(dash);
+    }
+    for (const s of [-1, 1]) {
+      const sw = boxM(2.0, 0.14, 176, M.paving, 1.1);
+      sw.position.set(ax + s * (ROAD_HALF + 1.0), 0.0, 4);
+      world.add(sw);
+      const curb = boxM(0.18, 0.18, 176, M.concrete, 1.0);
+      curb.position.set(ax + s * (ROAD_HALF + 0.04), 0.02, 4);
+      world.add(curb);
+    }
+    const avBulbMat = new THREE.MeshBasicMaterial({ color: 0xffe2a8 });
+    for (let z = -54; z <= 58; z += 22) {
+      const side = (z / 22) % 2 === 0 ? 1 : -1;
+      const lx = ax + side * (ROAD_HALF + 1.45);
+      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.08, 3.8, 8), M.metal);
+      pole.position.set(lx, 1.9, z); world.add(pole);
+      const globe = new THREE.Mesh(new THREE.SphereGeometry(0.19, 10, 8), avBulbMat);
+      globe.position.set(lx - side * 0.3, 3.9, z); world.add(globe);
     }
   }
 
@@ -66,9 +83,15 @@ export function createDistricts(THREE, scene, world, M, SC, addCollider, boxM, p
     const cor = plainBox(bw + 0.5, 0.38, bd + 0.5, M.concrete, false);
     cor.position.set(bx, bh + 0.19, bz);
     world.add(cor);
+    // Ground-floor glowing storefront band + awning facing the avenues
+    const storeCol = neonTrimCols[i % 4];
+    const shopBand = plainBox(bw + 0.12, 2.6, 0.22, new THREE.MeshStandardMaterial({ color: 0x3a2a24, emissive: storeCol, emissiveIntensity: 0.22, roughness: 0.5 }), false);
+    shopBand.position.set(bx, 1.4, bz + bd / 2); world.add(shopBand);
+    const aw = plainBox(bw * 0.88, 0.18, 1.25, new THREE.MeshStandardMaterial({ color: storeCol, roughness: 0.85 }), false);
+    aw.position.set(bx, 3.05, bz + bd / 2 + 0.55); aw.rotation.x = 0.25; world.add(aw);
     // Subtle rooftop neon accent strip on every 2nd outer tower
     if (i % 2 === 0) {
-      const strip = plainBox(bw * 0.75, 0.16, 0.18, new THREE.MeshBasicMaterial({ color: neonTrimCols[i % 4] }), false);
+      const strip = plainBox(bw * 0.75, 0.16, 0.18, new THREE.MeshBasicMaterial({ color: storeCol }), false);
       strip.position.set(bx, bh + 0.45, bz + bd / 2);
       world.add(strip);
     }
