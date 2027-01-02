@@ -48,8 +48,13 @@ export function createFX(THREE, scene) {
 
   const tracers = [];
   const shells = [];
+  const sparks = [];
+  const decals = [];
   const shellGeo = new THREE.CylinderGeometry(0.0045, 0.0045, 0.019, 6);
   const shellMat = new THREE.MeshStandardMaterial({ color: 0xd8a94a, metalness: 1, roughness: 0.3 });
+  const sparkGeo = new THREE.BoxGeometry(0.035, 0.035, 0.035);
+  const decalGeo = new THREE.CircleGeometry(0.055, 8);
+  const decalMat = new THREE.MeshBasicMaterial({ color: 0x0b0b0f, transparent: true, opacity: 0.8, depthWrite: false, side: THREE.DoubleSide });
   let flashTimer = 0;
 
   return {
@@ -83,6 +88,31 @@ export function createFX(THREE, scene) {
         t: 1.4,
       });
     },
+    impact(pos, normal, isWall = true) {
+      if (isWall) {
+        const d = new THREE.Mesh(decalGeo, decalMat);
+        d.position.copy(pos).addScaledVector(normal, 0.015);
+        d.lookAt(pos.clone().add(normal));
+        scene.add(d);
+        decals.push(d);
+        if (decals.length > 48) { const old = decals.shift(); scene.remove(old); }
+      }
+      const sm = new THREE.MeshBasicMaterial({ color: isWall ? 0xffd27a : 0xff5fa2 });
+      for (let i = 0; i < 6; i++) {
+        const sp = new THREE.Mesh(sparkGeo, sm);
+        sp.position.copy(pos);
+        scene.add(sp);
+        sparks.push({
+          m: sp,
+          v: new THREE.Vector3(
+            (normal.x + (Math.random() - 0.5) * 1.4) * (2.5 + Math.random() * 2.5),
+            1.2 + Math.random() * 2.6,
+            (normal.z + (Math.random() - 0.5) * 1.4) * (2.5 + Math.random() * 2.5)
+          ),
+          t: 0.24 + Math.random() * 0.12,
+        });
+      }
+    },
     update(dt) {
       if (flashTimer > 0) {
         flashTimer -= dt;
@@ -91,6 +121,11 @@ export function createFX(THREE, scene) {
       for (let i = tracers.length - 1; i >= 0; i--) {
         const tr = tracers[i]; tr.t -= dt;
         if (tr.t <= 0) { scene.remove(tr.line); tr.line.geometry.dispose(); tr.line.material.dispose(); tracers.splice(i, 1); }
+      }
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const s = sparks[i]; s.t -= dt;
+        s.v.y -= 9.8 * dt; s.m.position.addScaledVector(s.v, dt);
+        if (s.t <= 0) { scene.remove(s.m); sparks.splice(i, 1); }
       }
       for (let i = shells.length - 1; i >= 0; i--) {
         const s = shells[i]; s.t -= dt;

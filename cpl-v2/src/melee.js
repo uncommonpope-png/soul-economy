@@ -24,6 +24,8 @@ export function createMelee(THREE, scene, audio, toast) {
   let parryTimer = 0;
   let hitstop = 0;
   let slashTimer = 0;
+  let duelActive = false;
+  let duelStake = 50;
 
   // Glowing slash arc ribbon
   const slashGeo = new THREE.RingGeometry(0.95, 1.45, 24, 1, -Math.PI * 0.4, Math.PI * 0.8);
@@ -44,6 +46,28 @@ export function createMelee(THREE, scene, audio, toast) {
     get hitstop() { return hitstop; },
     get invuln() { return dodgeTimer > 0; },
     get parrying() { return parryTimer > 0; },
+    get duelActive() { return duelActive; },
+    startDuel(state, addReceipt, onUpdateHud, rival) {
+      if (duelActive) { toast('Duel already live!'); return false; }
+      if (state.cash < duelStake) { toast(`Need $${duelStake} to stake a duel`); return false; }
+      addReceipt(state, -duelStake, 'duel-stake');
+      duelActive = true;
+      lockedTarget = rival || null;
+      if (onUpdateHud) onUpdateHud();
+      toast(`DUEL LIVE! ($${duelStake} stake → $${duelStake * 2} pot) Q/J/Z/X`);
+      return true;
+    },
+    finishDuel(won, state, addReceipt, onUpdateHud) {
+      if (!duelActive) return;
+      duelActive = false;
+      if (won) {
+        addReceipt(state, duelStake * 2, 'duel-win');
+        toast(`DUEL WON! +$${duelStake * 2}`);
+      } else {
+        toast('Duel lost — train and rematch.');
+      }
+      if (onUpdateHud) onUpdateHud();
+    },
     toggleLock(playerPos, enemies) {
       if (lockedTarget) { lockedTarget = null; lockRing.material.opacity = 0; toast('Lock cleared'); return null; }
       let best = null, bd = 18;
