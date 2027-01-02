@@ -58,7 +58,10 @@ export function createVehicles(THREE, world, gltf, ASSETS, SC, track, addContact
     }));
   }
 
-  // Load 5 drivable parked cars along the street
+  // Load 5 drivable parked cars along the street (w/ damage smoke pool)
+  const smokeGeo = new THREE.SphereGeometry(0.28, 6, 6);
+  const smokeMat = new THREE.MeshBasicMaterial({ color: 0x3b3d46, transparent: true, opacity: 0.55 });
+  const smokes = [];
   CAR_IDS.forEach((id, i) => {
     const len = id === 'flatbed-hauler' ? 5.6 : 4.6;
     loadCar(id, len).then((h) => {
@@ -139,26 +142,46 @@ export function createVehicles(THREE, world, gltf, ASSETS, SC, track, addContact
     update(dt, keys, playerPos, playerYawRef, t) {
       // Drive active car
       if (active) {
-        const fwd = (keys.KeyW ? 1 : 0) - (keys.KeyS ? 1 : 0);
-        const turn = (keys.KeyA ? 1 : 0) - (keys.KeyD ? 1 : 0);
-        const brake = !!keys.Space;
-        const maxSp = keys.ShiftLeft || keys.ShiftRight ? 22 : 14;
-        if (fwd !== 0) active.speed += fwd * dt * 16;
-        else active.speed *= Math.exp(-dt * (brake ? 7 : 2.2));
-        if (brake) active.speed *= Math.exp(-dt * 9);
-        active.speed = Math.max(-8, Math.min(maxSp, active.speed));
-        if (Math.abs(active.speed) > 0.2) {
-          const dirSign = active.speed >= 0 ? 1 : -1;
-          active.mesh.rotation.y += turn * dirSign * dt * Math.min(2.1, Math.abs(active.speed) * 0.22);
+        if (active.hp <= 0) { active.speed = 0; }
+        else {
+          const fwd = (keys.KeyW ? 1 : 0) - (keys.KeyS ? 1 : 0);
+          const turn = (keys.KeyA ? 1 : 0) - (keys.KeyD ? 1 : 0);
+          const brake = !!keys.Space;
+          const maxSp = keys.ShiftLeft || keys.ShiftRight ? 22 : 14;
+          if (fwd !== 0) active.speed += fwd * dt * 16;
+          else active.speed *= Math.exp(-dt * (brake ? 7 : 2.2));
+          if (brake) active.speed *= Math.exp(-dt * 9);
+          active.speed = Math.max(-8, Math.min(maxSp, active.speed));
+          if (Math.abs(active.speed) > 0.2) {
+            const dirSign = active.speed >= 0 ? 1 : -1;
+            active.mesh.rotation.y += turn * dirSign * dt * Math.min(2.1, Math.abs(active.speed) * 0.22);
+          }
+          const ry = active.mesh.rotation.y;
+          active.mesh.position.x += Math.sin(ry) * active.speed * dt;
+          active.mesh.position.z += Math.cos(ry) * active.speed * dt;
+          if (Math.abs(active.mesh.position.x) > 33.8 || Math.abs(active.mesh.position.z) > 71.8) {
+            active.hp = Math.max(0, active.hp - 12);
+            active.speed *= -0.35;
+          }
+          active.mesh.position.x = Math.max(-34, Math.min(34, active.mesh.position.x));
+          active.mesh.position.z = Math.max(-72, Math.min(72, active.mesh.position.z));
         }
-        const ry = active.mesh.rotation.y;
-        active.mesh.position.x += Math.sin(ry) * active.speed * dt;
-        active.mesh.position.z += Math.cos(ry) * active.speed * dt;
-        active.mesh.position.x = Math.max(-34, Math.min(34, active.mesh.position.x));
-        active.mesh.position.z = Math.max(-72, Math.min(72, active.mesh.position.z));
         playerPos.copy(active.mesh.position);
         playerPos.y = 0;
-        if (playerYawRef) playerYawRef(ry + Math.PI);
+        if (playerYawRef) playerYawRef(active.mesh.rotation.y + Math.PI);
+      }
+      // Rising engine smoke on damaged cars
+      for (const c of cars) {
+        if (c.hp < 55 && Math.random() < dt * 8) {
+          const sp = new THREE.Mesh(smokeGeo, smokeMat);
+          sp.position.copy(c.mesh.position).add(new THREE.Vector3((Math.random() - 0.5) * 0.5, 1.0, (Math.random() - 0.5) * 0.5));
+          world.add(sp);
+          smokes.push({ m: sp, t: 1.1 });
+        }
+      }
+      for (let i = smokes.length - 1; i >= 0; i--) {
+        const s = smokes[i]; s.t -= dt; s.m.position.y += dt * 1.9; s.m.scale.addScalar(dt * 0.8);
+        if (s.t <= 0) { world.remove(s.m); smokes.splice(i, 1); }
       }
 
       // Ambient traffic cruising lanes

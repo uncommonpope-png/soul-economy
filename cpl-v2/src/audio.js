@@ -57,3 +57,41 @@ export function playHit(kill = false) {
     o.start(t); o.stop(t + 0.07);
   } catch {}
 }
+
+let stepT = 0;
+export function playStep(dt, moving, running = false) {
+  if (!moving) return;
+  stepT -= dt;
+  if (stepT > 0) return;
+  stepT = running ? 0.30 : 0.44;
+  try {
+    const a = ctx(), t = a.currentTime;
+    const o = a.createOscillator(), gn = a.createGain();
+    o.type = 'triangle'; o.frequency.setValueAtTime(85 + Math.random() * 20, t);
+    o.frequency.exponentialRampToValueAtTime(38, t + 0.055);
+    gn.gain.setValueAtTime(0.045, t); gn.gain.exponentialRampToValueAtTime(0.001, t + 0.06);
+    o.connect(gn); gn.connect(a.destination); o.start(t); o.stop(t + 0.065);
+  } catch {}
+}
+
+let radioTimer = null;
+export function toggleRadio() {
+  if (radioTimer) { clearInterval(radioTimer); radioTimer = null; return false; }
+  const chords = [[196, 247, 294], [175, 220, 262], [165, 196, 247], [147, 185, 220]];
+  let ci = 0;
+  const playChord = () => {
+    try {
+      const a = ctx(), t = a.currentTime;
+      for (const f of chords[ci % chords.length]) {
+        const o = a.createOscillator(), g = a.createGain();
+        o.type = 'sine'; o.frequency.value = f;
+        g.gain.setValueAtTime(0.001, t); g.gain.linearRampToValueAtTime(0.022, t + 0.4); g.gain.exponentialRampToValueAtTime(0.001, t + 2.2);
+        o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + 2.25);
+      }
+      ci++;
+    } catch {}
+  };
+  playChord();
+  radioTimer = setInterval(playChord, 2300);
+  return true;
+}

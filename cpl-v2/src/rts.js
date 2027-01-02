@@ -17,6 +17,7 @@ export function createRTS(THREE, scene, world, loadRig, ASSETS, state, addReceip
 
   const buildings = [];
   const workers = [];
+  const raiders = [];
   const rallyPos = new THREE.Vector3(-16, 0, 12);
 
   // Resource crate pile on Civic Plaza
@@ -37,7 +38,18 @@ export function createRTS(THREE, scene, world, loadRig, ASSETS, state, addReceip
   ghost.visible = false;
   scene.add(ghost);
 
-  // Spawn 3 living workers doing gather -> carry visible box -> drop -> build loop!
+  // Spawn 2 rival faction scouts at the north cross-street who probe toward player turf
+  let raidTimer = 14;
+  ['rival_team_owner_augusto', 'crowd_marshal_man_red_vest'].forEach((id, i) => {
+    loadRig(`rigs/${id}.glb`, 1.78).then((rr) => {
+      rr.holder.position.set(i === 0 ? -4 : 4, 0, -52 - i * 4);
+      const rring = new THREE.Mesh(new THREE.RingGeometry(0.85, 1.18, 24), new THREE.MeshBasicMaterial({ color: 0xff3355, side: THREE.DoubleSide, transparent: true, opacity: 0.85, depthWrite: false }));
+      rring.rotation.x = -Math.PI / 2; rring.position.y = 0.04; rr.holder.add(rring);
+      world.add(rr.holder);
+      if (rr.act.andar) rr.act.andar.play();
+      raiders.push({ id, mesh: rr.holder, mixer: rr.mixer, hp: 90, dir: 1, zMin: -58, zMax: -22, speed: 1.8 });
+    }).catch(() => {});
+  });
   ['crowd_worker_man_light_blue_shirt', 'crowd_mechanic_woman_orange_overalls', 'crowd_marshal_man_orange_vest'].forEach((id, i) => {
     loadRig(`rigs/${id}.glb`, 1.74).then((r) => {
       const start = new THREE.Vector3(-16 + i * 2.2, 0, 10 + i * 1.4);
@@ -102,6 +114,11 @@ export function createRTS(THREE, scene, world, loadRig, ASSETS, state, addReceip
       w.job = 'build'; w.buildRef = b; w.target.set(pos.x + bt.w * 0.55, 0, pos.z);
     }
     state.turfPct = Math.min(100, (state.turfPct || 15) + bt.turf);
+    if (state.turfPct >= 100 && !state._turfBonus) {
+      state._turfBonus = true;
+      addReceipt(state, 500, 'turf-claimed');
+      toast('100% TURF CLAIMED! +$500 EMPIRE BONUS');
+    }
     saveState(state);
     toast(`Constructing ${bt.name} — worker dispatched!`);
     buildMode = false; ghost.visible = false;
@@ -115,6 +132,7 @@ export function createRTS(THREE, scene, world, loadRig, ASSETS, state, addReceip
   return {
     workers,
     buildings,
+    raiders,
     BUILD_TYPES,
     get active() { return active; },
     get buildMode() { return buildMode; },
@@ -177,6 +195,18 @@ export function createRTS(THREE, scene, world, loadRig, ASSETS, state, addReceip
       camera.updateProjectionMatrix();
     },
     update(dt) {
+      raidTimer -= dt;
+      if (raidTimer <= 0) {
+        raidTimer = 28;
+        if (raiders.length > 0) toast('Rival scouts spotted on the north strip!');
+      }
+      for (const rd of raiders) {
+        rd.mixer.update(dt);
+        rd.mesh.position.z += rd.dir * rd.speed * dt;
+        if (rd.mesh.position.z > rd.zMax) rd.dir = -1;
+        if (rd.mesh.position.z < rd.zMin) rd.dir = 1;
+        rd.mesh.rotation.y = rd.dir > 0 ? 0 : Math.PI;
+      }
       for (const w of workers) {
         w.mixer.update(dt);
         const dir = new THREE.Vector3().subVectors(w.target, w.mesh.position);

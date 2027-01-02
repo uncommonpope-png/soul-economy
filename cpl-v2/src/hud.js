@@ -53,7 +53,7 @@ export function createHUD() {
       starsEl.textContent = wanted > 0 ? '★'.repeat(wanted) : '';
       modeEl.textContent = mode;
     },
-    drawMinimap({ playerPos, playerYaw, enemies, civs, cars, workers, ringPos }) {
+    drawMinimap({ playerPos, playerYaw, enemies, civs, cars, workers, ringPos, gps }) {
       const w = 136, h = 136, cx = w / 2, cy = h / 2, s = 1.15;
       ctx.clearRect(0, 0, w, h);
       ctx.fillStyle = 'rgba(10,7,20,0.9)'; ctx.fillRect(0, 0, w, h);
@@ -70,6 +70,15 @@ export function createHUD() {
         const [wx, wy] = toM(ringPos.x, ringPos.z);
         ctx.strokeStyle = '#ff2e9a'; ctx.lineWidth = 1.5;
         ctx.beginPath(); ctx.arc(wx, wy, 5.4 * s, 0, Math.PI * 2); ctx.stroke();
+      }
+      // Active GPS courier waypoint line & pulsing yellow dot
+      if (gps) {
+        const [gx, gy] = toM(gps.x, gps.z);
+        ctx.strokeStyle = '#ffd23f'; ctx.lineWidth = 1.5; ctx.setLineDash([3, 3]);
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(gx, gy); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#ffd23f';
+        ctx.beginPath(); ctx.arc(gx, gy, 3.8, 0, Math.PI * 2); ctx.fill();
       }
       // Cars
       ctx.fillStyle = '#9aa8ff';

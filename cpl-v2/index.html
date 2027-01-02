@@ -45,6 +45,7 @@ import {createHUD} from './src/hud.js';
 import {createRTS} from './src/rts.js';
 import {createPhone} from './src/phone.js';
 import {createCutscene} from './src/cutscene.js';
+import {createNet} from './src/net.js';
 
 const $ = id => document.getElementById(id);
 const loadEl = $('load');
@@ -336,6 +337,10 @@ const vehicles = createVehicles(THREE, world, gltf, ASSETS, SC, track, districts
 const melee = createMelee(THREE, scene, audio, HUD.toast);
 const rts = createRTS(THREE, scene, world, loadRig, ASSETS, state, addReceipt, saveState, HUD.toast);
 const cutscene = createCutscene(THREE, HUD.toast);
+const net = createNet(() => {}); window.__v2Net = net;
+let gpsTarget = new THREE.Vector3(22, 0, 4); // Market Row delivery drop-off
+const gpsBeacon = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 0.9, 10, 16, 1, true), new THREE.MeshBasicMaterial({color:0xffd23f,transparent:true,opacity:0.22,side:THREE.DoubleSide,depthWrite:false}));
+gpsBeacon.position.set(gpsTarget.x, 5, gpsTarget.z); world.add(gpsBeacon);
 
 const player={pos:new THREE.Vector3(0,0,30),yaw:Math.PI,pitch:0,vel:new THREE.Vector3(),rig:null,gun:null,gi:state.equipped||0,recoil:0,reloading:0,fp:false,ads:false,fireCd:0,shooting:0};
 function updateHud(){
@@ -419,6 +424,7 @@ addEventListener('keydown',e=>{
   if(e.code==='KeyZ') melee.dodge(player.pos, player.yaw);
   if(e.code==='KeyX') melee.parry();
   if(e.code==='KeyN') HUD.toast(`Weather: ${districts.cycleWeather(moon, hemi)}`);
+  if(e.code==='KeyM') HUD.toast(audio.toggleRadio() ? 'Radio ON (Soul Synth)' : 'Radio OFF');
   if(/^Digit[1-9]$/.test(e.code)) equip(+e.code.slice(5)-1);
 });
 addEventListener('keyup',e=>keys[e.code]=false);
@@ -528,7 +534,7 @@ function frame(){
   player.fireCd-=dt; player.recoil=Math.max(0,player.recoil-dt*9); player.shooting-=dt;
   if(player.reloading>0){player.reloading-=dt; if(player.reloading<=0){const G=WEAPONS[player.gi],a=state.ammo[G.id]; const need=G.mag-a.mag, take=Math.min(need,a.res); a.mag+=take; a.res-=take; saveState(state); updateHud();}}
   const G=WEAPONS[player.gi];
-  if(mouseDown&&!vehicles.active&&!rts.active&&!phone.isOpen&&!cutscene.active&&player.fireCd<=0&&player.reloading<=0&&$('start').style.display==='none'&&(G.auto||!player._held)){fire(); player._held=true;}
+  if(mouseDown&&!rts.active&&!phone.isOpen&&!cutscene.active&&player.fireCd<=0&&player.reloading<=0&&$('start').style.display==='none'&&(G.auto||!player._held)){fire(); player._held=true;}
   if(!mouseDown) player._held=false;
 
   // Player rig & IK
@@ -629,8 +635,19 @@ function frame(){
   for(const sd of shopDoors) sd.pivot.rotation.y += (sd.targetY - sd.pivot.rotation.y)*Math.min(1,dt*8);
   for(const l of lampLights) l.intensity=0.68+Math.sin(t*1.1+l.position.x)*0.05;
 
+  audio.playStep(dt, moving && !vehicles.active, run);
+  net.sendPos(player.pos, player.yaw);
+  if(player.pos.distanceTo(gpsTarget)<2.8){
+    addReceipt(state, 120, 'courier-gig');
+    state.mat=(state.mat||0)+30; state.xp=(state.xp||0)+50;
+    if(state.xp>=100){state.xp-=100; state.level++;}
+    const nextPts=[[-18,9],[0,-44],[22,4],[0,30]];
+    const np=nextPts[Math.floor(Math.random()*nextPts.length)];
+    gpsTarget.set(np[0],0,np[1]); gpsBeacon.position.set(np[0],5,np[1]);
+    HUD.toast('DELIVERY COMPLETE! +$120 · +30 MAT (new GPS set)'); updateHud();
+  }
   miniTick+=dt;
-  if(miniTick>=0.08){miniTick=0; HUD.drawMinimap({playerPos:player.pos,playerYaw:player.yaw,enemies,civs,cars:vehicles.cars,workers:rts.workers,ringPos:districts.ringPos}); updateHud();}
+  if(miniTick>=0.08){miniTick=0; HUD.drawMinimap({playerPos:player.pos,playerYaw:player.yaw,enemies,civs,cars:vehicles.cars,workers:rts.workers,ringPos:districts.ringPos,gps:gpsTarget}); updateHud();}
   renderer.render(scene,camera);
 }
 updateHud(); frame();
