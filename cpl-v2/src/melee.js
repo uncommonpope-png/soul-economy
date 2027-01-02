@@ -25,6 +25,7 @@ export function createMelee(THREE, scene, audio, toast) {
   let hitstop = 0;
   let slashTimer = 0;
   let duelActive = false;
+  let duelRival = null;
   let duelStake = 50;
 
   // Glowing slash arc ribbon
@@ -47,11 +48,13 @@ export function createMelee(THREE, scene, audio, toast) {
     get invuln() { return dodgeTimer > 0; },
     get parrying() { return parryTimer > 0; },
     get duelActive() { return duelActive; },
+    get duelRival() { return duelRival; },
     startDuel(state, addReceipt, onUpdateHud, rival) {
       if (duelActive) { toast('Duel already live!'); return false; }
       if (state.cash < duelStake) { toast(`Need $${duelStake} to stake a duel`); return false; }
       addReceipt(state, -duelStake, 'duel-stake');
       duelActive = true;
+      duelRival = rival || null;
       lockedTarget = rival || null;
       if (onUpdateHud) onUpdateHud();
       toast(`DUEL LIVE! ($${duelStake} stake → $${duelStake * 2} pot) Q/J/Z/X`);
@@ -60,11 +63,13 @@ export function createMelee(THREE, scene, audio, toast) {
     finishDuel(won, state, addReceipt, onUpdateHud) {
       if (!duelActive) return;
       duelActive = false;
+      duelRival = null;
+      lockedTarget = null;
       if (won) {
         addReceipt(state, duelStake * 2, 'duel-win');
         toast(`DUEL WON! +$${duelStake * 2}`);
       } else {
-        toast('Duel lost — train and rematch.');
+        toast(`Duel lost — $${duelStake} stake stays with the house.`);
       }
       if (onUpdateHud) onUpdateHud();
     },

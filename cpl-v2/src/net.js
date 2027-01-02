@@ -18,10 +18,11 @@ export function createNet(onRemote) {
           try {
             const msg = JSON.parse(ev.data);
             if (onRemote) onRemote(msg);
-          } catch {}
+          } catch (err) { console.warn('net message parse failed', err); }
         };
         return true;
-      } catch {
+      } catch (err) {
+        console.warn('net connect failed', err);
         return false;
       }
     },
@@ -30,11 +31,11 @@ export function createNet(onRemote) {
       const now = performance.now();
       if (now - lastSend < 80) return;
       lastSend = now;
-      try { ws.send(JSON.stringify({ t: 'pos', x: +pos.x.toFixed(2), y: +pos.y.toFixed(2), z: +pos.z.toFixed(2), yaw: +yaw.toFixed(2) })); } catch {}
+      try { ws.send(JSON.stringify({ t: 'pos', x: +pos.x.toFixed(2), y: +pos.y.toFixed(2), z: +pos.z.toFixed(2), yaw: +yaw.toFixed(2) })); } catch (err) { console.warn('net position send failed', err); }
     },
     sendEvent(type, data = {}) {
       if (!connected || !ws || ws.readyState !== 1) return;
-      try { ws.send(JSON.stringify({ t: type, ...data })); } catch {}
+      try { ws.send(JSON.stringify({ t: type, ...data })); } catch (err) { console.warn('net event send failed', err); }
     },
   };
 }

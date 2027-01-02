@@ -72,18 +72,44 @@ export function createPinkCloud(THREE, scene, world, ASSETS, state, addReceipt, 
     { name: 'IRON RECEIPTS', col: 0xff3b5c, x: -5.8, z: -28 },
     { name: 'PINK CLOUD',    col: 0xff2e9a, x:  5.8, z: -40 },
   ];
+  function bannerTex(name, col) {
+    const c = document.createElement('canvas');
+    c.width = 512; c.height = 256;
+    const g = c.getContext('2d');
+    const hex = '#' + col.toString(16).padStart(6, '0');
+    g.fillStyle = '#0b0814';
+    g.fillRect(0, 0, 512, 256);
+    g.fillStyle = hex;
+    g.fillRect(0, 0, 512, 18);
+    g.fillRect(0, 238, 512, 18);
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.shadowColor = hex;
+    g.shadowBlur = 18;
+    g.fillStyle = '#ffffff';
+    g.font = '800 54px system-ui';
+    g.fillText(name, 256, 128);
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    return t;
+  }
   for (const f of factions) {
     const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 6.2, 8), frameMat);
     pole.position.set(f.x, 3.1, f.z); world.add(pole);
+    const tex = bannerTex(f.name, f.col);
     const flag = new THREE.Mesh(
-      new THREE.PlaneGeometry(1.9, 1.05),
-      new THREE.MeshBasicMaterial({ color: f.col, side: THREE.DoubleSide })
+      new THREE.PlaneGeometry(2.15, 1.08),
+      new THREE.MeshBasicMaterial({ map: tex, side: THREE.FrontSide })
     );
-    flag.position.set(f.x + 0.98, 5.4, f.z);
+    flag.position.set(f.x + 1.12, 5.4, f.z);
     world.add(flag);
+    const back = flag.clone();
+    back.rotation.y = Math.PI;
+    back.position.z = f.z - 0.02;
+    world.add(back);
   }
 
-  // --- 3. PHYSICAL PLUSHIE LOOT DROPS (bounce on ground, glow, magnet pickup -> +$25 & +10 MAT!) ---
+  // --- 3. PHYSICAL PLUSHIE LOOT DROPS (bounce on ground, glow, magnet pickup -> +10 MAT, no cash print) ---
   const plushColors = [0xff5fa2, 0x19e6ff, 0xffd23f, 0xb79aff, 0xff85c0];
   const plushBodyGeo = new THREE.SphereGeometry(0.22, 10, 8);
   const plushEarGeo = new THREE.SphereGeometry(0.085, 8, 6);
@@ -196,10 +222,9 @@ export function createPinkCloud(THREE, scene, world, ASSETS, state, addReceipt, 
         d.mesh.rotation.y += dt * 2.4;
         const dist = d.mesh.position.distanceTo(playerPos);
         if (dist < 2.2) {
-          addReceipt(state, d.val, 'plushie-drop');
           state.mat = (state.mat || 0) + 10;
           saveState(state);
-          toast(`PLUSHIE PICKUP! +$${d.val} · +10 MAT`);
+          toast('PLUSHIE COLLECTED · +10 MAT');
           if (onUpdateHud) onUpdateHud();
           scene.remove(d.mesh);
           drops.splice(i, 1);

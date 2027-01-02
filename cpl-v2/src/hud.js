@@ -12,6 +12,7 @@ export function createHUD() {
     #v2-touch{position:fixed;inset:auto 14px 86px auto;display:none;gap:8px;z-index:9}
     #v2-touch button{width:54px;height:54px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(18,12,32,.68);color:#fff;font:800 11px system-ui}
     @media (pointer:coarse){#v2-touch{display:flex}}
+    @media (max-width:820px){#v2-mini{width:104px;height:104px;left:8px;bottom:36px}}
   `;
   document.head.appendChild(style);
 

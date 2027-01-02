@@ -189,6 +189,36 @@ export function createDistricts(THREE, scene, world, M, SC, addCollider, boxM, p
     const cap = new THREE.Mesh(new THREE.SphereGeometry(0.09, 8, 8), new THREE.MeshBasicMaterial({ color: i % 2 ? 0x19e6ff : 0xff2e9a }));
     cap.position.set(bx, 0.88, bz); world.add(cap);
   }
+  // Street-readable War Row markers: tall neon posts and a sign facing the hero street
+  for (let i = 0; i < 4; i++) {
+    const a = (i / 4) * Math.PI * 2;
+    const px = Math.cos(a) * (ringR + 0.2), pz = -44 + Math.sin(a) * (ringR + 0.2);
+    const post = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 3.6, 8), M.metal);
+    post.position.set(px, 1.8, pz); post.castShadow = true; world.add(post);
+    const lamp = new THREE.Mesh(
+      new THREE.SphereGeometry(0.18, 10, 8),
+      new THREE.MeshBasicMaterial({ color: i % 2 ? 0x19e6ff : 0xff2e9a })
+    );
+    lamp.position.set(px, 3.7, pz); world.add(lamp);
+  }
+  const warCanvas = document.createElement('canvas');
+  warCanvas.width = 1024; warCanvas.height = 256;
+  const warG = warCanvas.getContext('2d');
+  warG.fillStyle = '#0a0814'; warG.fillRect(0, 0, 1024, 256);
+  warG.strokeStyle = '#ff2e9a'; warG.lineWidth = 10; warG.strokeRect(12, 12, 1000, 232);
+  warG.textAlign = 'center'; warG.fillStyle = '#ff4fb0'; warG.font = '900 92px system-ui';
+  warG.fillText('WAR ROW', 512, 118);
+  warG.fillStyle = '#9af6ff'; warG.font = '700 36px system-ui';
+  warG.fillText('DUEL RING  ·  E TO STAKE', 512, 188);
+  const warTex = new THREE.CanvasTexture(warCanvas);
+  warTex.colorSpace = THREE.SRGBColorSpace;
+  const warSign = new THREE.Mesh(new THREE.PlaneGeometry(6.4, 1.6), new THREE.MeshBasicMaterial({ map: warTex }));
+  warSign.position.set(0, 4.6, -38.2);
+  world.add(warSign);
+  const warSignBack = warSign.clone();
+  warSignBack.rotation.y = Math.PI;
+  warSignBack.position.z = -38.28;
+  world.add(warSignBack);
 
   // Phase 16: Overhead utility wires crisscrossing street between lamp poles
   const wireMat = new THREE.LineBasicMaterial({ color: 0x1e202c, transparent: true, opacity: 0.72 });
@@ -236,23 +266,37 @@ export function createDistricts(THREE, scene, world, M, SC, addCollider, boxM, p
   }
 
   // Phase 18: Weather & Time-of-Day controller (Night Neon / Golden Dusk / Rain)
-  const rainCount = 900;
+  // Camera-facing streak sprites. One-pixel GL lines disappear in the street shot.
+  const rainCanvas = document.createElement('canvas');
+  rainCanvas.width = 32; rainCanvas.height = 96;
+  const rainDraw = rainCanvas.getContext('2d');
+  const rainGrad = rainDraw.createLinearGradient(16, 0, 16, 96);
+  rainGrad.addColorStop(0, 'rgba(210,232,255,0)');
+  rainGrad.addColorStop(0.28, 'rgba(226,242,255,0.95)');
+  rainGrad.addColorStop(1, 'rgba(170,210,255,0)');
+  rainDraw.fillStyle = rainGrad;
+  rainDraw.fillRect(12, 0, 8, 96);
+  const rainTex = new THREE.CanvasTexture(rainCanvas);
+  const rainCount = 1600;
   const rainGeo = new THREE.BufferGeometry();
   const rainPos = new Float32Array(rainCount * 3);
   for (let i = 0; i < rainCount; i++) {
-    rainPos[i * 3] = (Math.random() - 0.5) * 44;
-    rainPos[i * 3 + 1] = Math.random() * 20;
-    rainPos[i * 3 + 2] = (Math.random() - 0.5) * 60;
+    rainPos[i * 3] = (Math.random() - 0.5) * 42;
+    rainPos[i * 3 + 1] = Math.random() * 18;
+    rainPos[i * 3 + 2] = 30 + (Math.random() - 0.5) * 52;
   }
   rainGeo.setAttribute('position', new THREE.BufferAttribute(rainPos, 3));
-  const rainMat = new THREE.PointsMaterial({ color: 0xbfd8ff, size: 0.09, transparent: true, opacity: 0, depthWrite: false });
+  const rainMat = new THREE.PointsMaterial({
+    map: rainTex, color: 0xffffff, size: 1.35, transparent: true, opacity: 0,
+    depthWrite: false, sizeAttenuation: true, alphaTest: 0.04,
+  });
   const rain = new THREE.Points(rainGeo, rainMat);
   scene.add(rain);
 
   const modes = [
     { name: 'NIGHT NEON', bg: 0x090614, fog: 0x0d091b, fogD: 0.0095, sunC: 0xc2ccff, sunI: 1.2, hemiI: 0.6, rain: 0 },
-    { name: 'GOLDEN DUSK', bg: 0x2b182e, fog: 0x3b2038, fogD: 0.0075, sunC: 0xffb37a, sunI: 1.75, hemiI: 0.85, rain: 0 },
-    { name: 'NEON RAIN', bg: 0x060812, fog: 0x090c18, fogD: 0.013, sunC: 0x8ea8e6, sunI: 0.95, hemiI: 0.55, rain: 0.58 },
+    { name: 'GOLDEN DUSK', bg: 0x6a3424, fog: 0x8a4a32, fogD: 0.0062, sunC: 0xffb06a, sunI: 2.15, hemiI: 1.05, rain: 0 },
+    { name: 'NEON RAIN', bg: 0x050814, fog: 0x0a1220, fogD: 0.016, sunC: 0x8ea8e6, sunI: 0.72, hemiI: 0.42, rain: 0.9 },
   ];
   let modeIdx = 0;
 

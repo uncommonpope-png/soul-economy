@@ -2,7 +2,7 @@
 let ac = null;
 function ctx() {
   if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)();
-  if (ac.state === 'suspended') ac.resume().catch(() => {});
+  if (ac.state === 'suspended') ac.resume().catch((err) => console.warn('audio resume failed', err));
   return ac;
 }
 
@@ -25,7 +25,7 @@ export function playShot(cat = 'pistol') {
     gn.gain.exponentialRampToValueAtTime(0.001, t + dur);
     src.connect(fl); fl.connect(gn); gn.connect(a.destination);
     src.start(t);
-  } catch {}
+  } catch (err) { console.warn('audio shot failed', err); }
 }
 
 export function playReload() {
@@ -40,7 +40,7 @@ export function playReload() {
     gn.gain.exponentialRampToValueAtTime(0.001, t + 0.11);
     o.connect(gn); gn.connect(a.destination);
     o.start(t); o.stop(t + 0.12);
-  } catch {}
+  } catch (err) { console.warn('audio reload failed', err); }
 }
 
 export function playHit(kill = false) {
@@ -55,7 +55,7 @@ export function playHit(kill = false) {
     gn.gain.exponentialRampToValueAtTime(0.001, t + 0.065);
     o.connect(gn); gn.connect(a.destination);
     o.start(t); o.stop(t + 0.07);
-  } catch {}
+  } catch (err) { console.warn('audio hit failed', err); }
 }
 
 let stepT = 0;
@@ -71,7 +71,7 @@ export function playStep(dt, moving, running = false) {
     o.frequency.exponentialRampToValueAtTime(38, t + 0.055);
     gn.gain.setValueAtTime(0.045, t); gn.gain.exponentialRampToValueAtTime(0.001, t + 0.06);
     o.connect(gn); gn.connect(a.destination); o.start(t); o.stop(t + 0.065);
-  } catch {}
+  } catch (err) { console.warn('audio step failed', err); }
 }
 
 let radioTimer = null;
@@ -89,7 +89,7 @@ export function toggleRadio() {
         o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + 2.25);
       }
       ci++;
-    } catch {}
+    } catch (err) { console.warn('audio radio failed', err); }
   };
   playChord();
   radioTimer = setInterval(playChord, 2300);

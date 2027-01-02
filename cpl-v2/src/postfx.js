@@ -2,18 +2,21 @@
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
 export function createPostFX(THREE, renderer, scene, camera) {
   const composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
-  // High threshold keeps brick/stucco/asphalt razor-sharp while neons, windows & muzzle flashes glow
+  // Tight bloom: neon, windows, and muzzle flash glow. Road specular stays below the cut.
   const bloom = new UnrealBloomPass(
     new THREE.Vector2(window.innerWidth, window.innerHeight),
-    0.34, // subtle strength
-    0.42, // tight radius
-    0.86  // high threshold — zero texture washout
+    0.16,
+    0.28,
+    0.94
   );
   composer.addPass(bloom);
+  // Apply the renderer's ACES tone mapping. Without this, highlights clip to a white road blob.
+  composer.addPass(new OutputPass());
 
   return {
     composer,

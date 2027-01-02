@@ -48,7 +48,18 @@ export function createVehicles(THREE, world, gltf, ASSETS, SC, track, addContact
       o.scale.multiplyScalar(targetLen / L);
       const b2 = new THREE.Box3().setFromObject(o);
       o.position.y -= b2.min.y;
-      o.traverse((m) => { if (m.isMesh) { m.castShadow = m.receiveShadow = true; } });
+      o.traverse((m) => {
+        if (!m.isMesh) return;
+        m.castShadow = m.receiveShadow = true;
+        const mats = Array.isArray(m.material) ? m.material : [m.material];
+        for (const mat of mats) {
+          if (!mat) continue;
+          mat.envMapIntensity = 1.2;
+          if (mat.metalness !== undefined) mat.metalness = Math.max(mat.metalness || 0, 0.28);
+          if (mat.roughness !== undefined) mat.roughness = Math.min(mat.roughness ?? 0.62, 0.46);
+          mat.needsUpdate = true;
+        }
+      });
       const wide = (b2.max.x - b2.min.x) > (b2.max.z - b2.min.z);
       if (wide) o.rotation.y = Math.PI / 2;
       const h = new THREE.Group();
@@ -73,7 +84,7 @@ export function createVehicles(THREE, world, gltf, ASSETS, SC, track, addContact
       const siren = makeLightCones(h, false);
       world.add(h);
       cars.push({ id, mesh: h, speed: 0, steer: 0, hp: 100, siren, isParked: true });
-    }).catch(() => {});
+    }).catch((err) => { console.error('parked car failed', id, err); });
   });
 
   // Load 2 moving ambient traffic cars cruising opposite lanes
@@ -85,7 +96,7 @@ export function createVehicles(THREE, world, gltf, ASSETS, SC, track, addContact
       makeLightCones(h, false);
       world.add(h);
       traffic.push({ id, mesh: h, dir, speed: 5.5 + i * 1.2 });
-    }).catch(() => {});
+    }).catch((err) => { console.error('traffic car failed', id, err); });
   });
 
   // Spawn 1 police unit on demand when wanted >= 1
@@ -98,7 +109,7 @@ export function createVehicles(THREE, world, gltf, ASSETS, SC, track, addContact
       const siren = makeLightCones(h, true);
       world.add(h);
       police.push({ mesh: h, siren, speed: 0 });
-    }).catch(() => {}).finally(() => { policeLoading = false; });
+    }).catch((err) => { console.error('police car failed', err); }).finally(() => { policeLoading = false; });
   }
 
   return {
@@ -128,7 +139,7 @@ export function createVehicles(THREE, world, gltf, ASSETS, SC, track, addContact
         active = null;
         return { entered: false, car: exited };
       }
-      let best = null, bd = 3.8;
+      let best = null, bd = 6.6;
       for (const c of cars) {
         const d = c.mesh.position.distanceTo(playerPos);
         if (d < bd) { bd = d; best = c; }
@@ -138,6 +149,14 @@ export function createVehicles(THREE, world, gltf, ASSETS, SC, track, addContact
         return { entered: true, car: best };
       }
       return null;
+    },
+    nearestCar(playerPos) {
+      let best = null, bd = Infinity;
+      for (const c of cars) {
+        const d = c.mesh.position.distanceTo(playerPos);
+        if (d < bd) { bd = d; best = c; }
+      }
+      return best ? { id: best.id, dist: bd } : null;
     },
     update(dt, keys, playerPos, playerYawRef, t) {
       // Drive active car

@@ -65,7 +65,7 @@ export function createRTS(THREE, scene, world, loadRig, ASSETS, state, addReceip
       world.add(rr.holder);
       if (rr.act.andar) rr.act.andar.play();
       raiders.push({ id, mesh: rr.holder, mixer: rr.mixer, hp: 90, dir: 1, zMin: -58, zMax: -22, speed: 1.8 });
-    }).catch(() => {});
+    }).catch((err) => { console.error('rival scout rig failed', id, err); });
   });
   ['crowd_worker_man_light_blue_shirt', 'crowd_mechanic_woman_orange_overalls', 'crowd_marshal_man_orange_vest'].forEach((id, i) => {
     loadRig(`rigs/${id}.glb`, 1.74).then((r) => {
@@ -96,7 +96,7 @@ export function createRTS(THREE, scene, world, loadRig, ASSETS, state, addReceip
         speed: 2.3 + i * 0.2,
       });
       if (r.act.andar) r.act.andar.play();
-    }).catch(() => {});
+    }).catch((err) => { console.error('worker rig failed', id, err); });
   });
 
   function setBuildSpec(i) {
@@ -132,8 +132,9 @@ export function createRTS(THREE, scene, world, loadRig, ASSETS, state, addReceip
       w.job = 'build'; w.buildRef = b; w.target.set(pos.x + bt.w * 0.55, 0, pos.z);
     }
     state.turfPct = Math.min(100, (state.turfPct || 15) + bt.turf);
-    if (state.turfPct >= 100 && !state._turfBonus) {
-      state._turfBonus = true;
+    if (bt.id === 'stall') state.stallBuilt = true;
+    if (state.turfPct >= 100 && !state.turfBonus) {
+      state.turfBonus = true;
       addReceipt(state, 500, 'turf-claimed');
       toast('100% TURF CLAIMED! +$500 EMPIRE BONUS');
     }
@@ -267,7 +268,7 @@ export function createRTS(THREE, scene, world, loadRig, ASSETS, state, addReceip
         if (gr.act.parado) gr.act.parado.play();
         workers.push({ id: 'crew-guard', mesh: gr.holder, mixer: gr.mixer, act: gr.act, carryBox: { visible: false }, job: 'move', timer: 0, target: nearPos.clone(), buildRef: null, speed: 2.8 });
         toast('New Pink Cloud Set guard recruited!');
-      }).catch(() => {});
+      }).catch((err) => { console.error('guard rig failed', err); toast('Guard body failed to load'); });
       return true;
     },
     update(dt, onTracer) {
@@ -296,8 +297,7 @@ export function createRTS(THREE, scene, world, loadRig, ASSETS, state, addReceip
                 rd.hp -= 18;
                 if (rd.hp <= 0) {
                   rd.hp = 90; rd.mesh.position.z = -56;
-                  addReceipt(state, 40, 'raider-repelled');
-                  toast('Crew guard repelled a rival scout! +$40');
+                  toast('Crew guard repelled a rival scout');
                 }
                 break;
               }
@@ -340,7 +340,7 @@ export function createRTS(THREE, scene, world, loadRig, ASSETS, state, addReceip
                 if (gr.act.parado) gr.act.parado.play();
                 workers.push({ id: 'crew-guard', mesh: gr.holder, mixer: gr.mixer, act: gr.act, carryBox: { visible: false }, job: 'move', timer: 0, target: new THREE.Vector3(0, 0, 18), buildRef: null, speed: 2.6 });
                 toast('CREW GUARD DEPLOYED FROM BARRACKS!');
-              }).catch(() => {});
+              }).catch((err) => { console.error('barracks guard rig failed', err); });
             }
             w.buildRef = null; w.job = 'gather'; w.target.copy(pilePos);
           }

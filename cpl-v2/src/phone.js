@@ -1,7 +1,7 @@
 // Pink Cloud V2 — Working Lock/Unlock Cell Phone (Messages, Market Synced 1:1, Jobs, Save Export)
 // Act IX (Phases 83-90) — clean zero-legacy module.
 
-export function createPhone({ WEAPONS, ASSETS, state, addReceipt, saveState, equip, toast, onUpdateHud, onClearHeat, onOutfit, onSpawnPlushie }) {
+export function createPhone({ WEAPONS, ASSETS, state, addReceipt, saveState, equip, buyGun, toast, onUpdateHud, onClearHeat, onOutfit, onSpawnPlushie }) {
   const style = document.createElement('style');
   style.textContent = `
     #v2-phone{position:fixed;right:20px;bottom:76px;width:276px;height:470px;border-radius:26px;background:linear-gradient(180deg,#120c22,#0b0716);border:2px solid rgba(255,255,255,.22);box-shadow:0 18px 50px rgba(0,0,0,.72);color:#fff;font-family:system-ui,sans-serif;display:none;flex-direction:column;overflow:hidden;z-index:12}
@@ -78,13 +78,20 @@ export function createPhone({ WEAPONS, ASSETS, state, addReceipt, saveState, equ
         { img: 'avatar/avatar-02.webp', name: 'Clan Plush #02',        price: 45 },
       ];
       body = `<div class="ph-body">
+        <div class="ph-card"><b>Guns</b><br>Soul &amp; Steel prices. The Glock is already yours. Every other gun is bought once, then equipped.</div>
+        ${WEAPONS.slice(0, 19).map((w, i) => { const owned = (state.owned || []).includes(w.id); return `<div class="ph-card"><b>${w.name}</b> · ${w.cat.toUpperCase()}<br>$${w.price} · ${w.dmg} dmg · ${w.mag} mag<button class="ph-btn" data-equip="${i}">${owned ? 'Equip' : `Buy $${w.price}`}</button></div>`; }).join('')}
+        <div class="ph-card"><b>Supplies</b></div>
         <div class="ph-card"><b>Ammo Crate (+30 mag reserve)</b><br>$40<button class="ph-btn pink" data-buy-ammo="1">Buy Ammo</button></div>
         <div class="ph-card"><b>Medkit (Full HP)</b><br>$35<button class="ph-btn pink" data-buy-med="1">Heal Now</button></div>
         ${products.map(p => `<div class="ph-card" style="display:flex;gap:8px;align-items:center"><img src="${ASSETS}${p.img}" style="width:48px;height:48px;object-fit:cover;border-radius:8px;border:1px solid rgba(255,46,154,.45)"><div style="flex:1"><b>${p.name}</b><br>$${p.price}<button class="ph-btn pink" data-buy-prod="${p.price}" data-prod-name="${p.name}" style="margin-top:4px;padding:4px 8px">Order Drop</button></div></div>`).join('')}
-        ${WEAPONS.slice(0, 19).map((w, i) => `<div class="ph-card"><b>${w.name}</b> · ${w.cat.toUpperCase()}<br>$${w.price} · ${w.dmg} dmg · ${w.mag} mag<button class="ph-btn" data-equip="${i}">Equip</button></div>`).join('')}
       </div>`;
     } else if (tab === 'jobs') {
-      body = `<div class="ph-body">${jobs.map(j => `<div class="ph-card"><b>${j.name}</b><br>${j.desc}<br>${j.cost ? `<button class="ph-btn pink" data-job="${j.id}">Pay $${j.cost}</button>` : `<button class="ph-btn pink" data-job="${j.id}">Claim +$${j.reward}</button>`}</div>`).join('')}</div>`;
+      body = `<div class="ph-body">${jobs.map(j => {
+        if (j.cost) return `<div class="ph-card"><b>${j.name}</b><br>${j.desc}<br><button class="ph-btn pink" data-job="${j.id}">Pay $${j.cost}</button></div>`;
+        const st = (state.jobs || {})[j.id] || 0;
+        const label = st === 2 ? 'Paid' : st === 1 ? 'Accepted — finish it in the street' : 'Accept job';
+        return `<div class="ph-card"><b>${j.name}</b><br>${j.desc}<br>Pays $${j.reward} from the board purse ($${state.boardPurse ?? 0} left) after the work is done.<br><button class="ph-btn pink" data-job="${j.id}" ${st ? 'disabled' : ''}>${label}</button></div>`;
+      }).join('')}</div>`;
     }
     const nav = locked ? '' : `<div class="ph-nav">
       <button class="${tab === 'home' ? 'act' : ''}" data-tab="home">HOME</button>
@@ -108,7 +115,12 @@ export function createPhone({ WEAPONS, ASSETS, state, addReceipt, saveState, equ
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'cpl-v2-save.json'; a.click();
       toast('Save exported');
     } else if (t.dataset.tab) { tab = t.dataset.tab; }
-    else if (t.dataset.equip !== undefined) { equip(+t.dataset.equip); toast(`Equipped ${WEAPONS[+t.dataset.equip].name}`); }
+    else if (t.dataset.equip !== undefined) {
+      const i = +t.dataset.equip;
+      const w = WEAPONS[i];
+      if ((state.owned || []).includes(w.id)) { equip(i); toast(`Equipped ${w.name}`); }
+      else if (buyGun) buyGun(i);
+    }
     else if (t.dataset.buyAmmo) {
       if (state.cash < 40) toast('Need $40');
       else { addReceipt(state, -40, 'ammo'); for (const w of WEAPONS) state.ammo[w.id].res += 30; saveState(state); onUpdateHud(); toast('Ammo restocked!'); }
@@ -129,12 +141,13 @@ export function createPhone({ WEAPONS, ASSETS, state, addReceipt, saveState, equ
         if (state.cash < j.cost) toast(`Need $${j.cost}`);
         else { addReceipt(state, -j.cost, 'clear-heat'); onClearHeat(); toast('Heat cleared'); }
       } else {
-        addReceipt(state, j.reward, `job:${j.id}`);
-        state.mat = (state.mat || 0) + j.mat;
-        state.xp = (state.xp || 0) + 30;
-        if (state.xp >= 100) { state.xp -= 100; state.level++; toast(`LEVEL UP -> LV ${state.level}!`); }
-        else toast(`+${j.reward} · +${j.mat} MAT`);
-        onUpdateHud();
+        state.jobs = state.jobs || { bounty: 0, haul: 0 };
+        if ((state.jobs[j.id] || 0) !== 0) { toast('That job is already on the board'); }
+        else {
+          state.jobs[j.id] = 1;
+          saveState(state);
+          toast(j.id === 'bounty' ? 'Job accepted: drop a rival, then the board pays.' : 'Job accepted: place a Market Stall, then the board pays.');
+        }
       }
     }
     render();

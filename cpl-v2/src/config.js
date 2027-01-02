@@ -53,6 +53,11 @@ function defaultState() {
     xp: 0,
     level: 1,
     equipped: 0,
+    owned: ['glock'],
+    turfBonus: false,
+    jobs: { bounty: 0, haul: 0 },
+    boardPurse: 135,
+    routePurse: 360,
     ammo,
     receipts: [],
   };
@@ -65,8 +70,17 @@ export function loadState() {
     const parsed = JSON.parse(raw);
     if (!parsed || parsed.version !== 1) return defaultState();
     const def = defaultState();
-    return { ...def, ...parsed, ammo: { ...def.ammo, ...(parsed.ammo || {}) } };
-  } catch {
+    const merged = { ...def, ...parsed, ammo: { ...def.ammo, ...(parsed.ammo || {}) } };
+    if (!Array.isArray(merged.owned) || merged.owned.length === 0) merged.owned = ['glock'];
+    const held = WEAPONS[merged.equipped || 0];
+    if (held && !merged.owned.includes(held.id)) merged.owned.push(held.id);
+    merged.jobs = { bounty: 0, haul: 0, ...(parsed.jobs || {}) };
+    merged.turfBonus = !!merged.turfBonus;
+    if (merged.routePurse === undefined) merged.routePurse = 360;
+    if (merged.boardPurse === undefined) merged.boardPurse = 135;
+    return merged;
+  } catch (err) {
+    console.warn('cpl-v2 save load failed', err);
     return defaultState();
   }
 }
@@ -83,10 +97,17 @@ export function saveState(state) {
       xp: state.xp,
       level: state.level,
       equipped: state.equipped,
+      owned: state.owned || ['glock'],
+      turfBonus: !!state.turfBonus,
+      jobs: state.jobs || { bounty: 0, haul: 0 },
+      boardPurse: state.boardPurse ?? 135,
+      routePurse: state.routePurse ?? 360,
       ammo: state.ammo,
       receipts: state.receipts.slice(-40),
     }));
-  } catch {}
+  } catch (err) {
+    console.warn('cpl-v2 save write failed', err);
+  }
 }
 
 export function addReceipt(state, delta, reason) {

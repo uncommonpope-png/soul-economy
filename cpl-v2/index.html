@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<link rel="icon" href="data:,">
 <title>Pink Cloud V2 — Soul &amp; Steel Street</title>
 <style>
 html,body{margin:0;height:100%;background:#05040c;overflow:hidden;font-family:system-ui,sans-serif;color:#fff}
@@ -10,13 +11,18 @@ canvas{display:block;width:100%;height:100%}
 #cross:before{left:9px;top:0;width:2px;height:20px}#cross:after{left:0;top:9px;width:20px;height:2px}
 #cross.ads:before,#cross.ads:after{background:#2bff66}
 #hit{position:fixed;left:50%;top:50%;width:32px;height:32px;transform:translate(-50%,-50%) rotate(45deg);border:2px solid #fff;opacity:0;pointer-events:none;transition:opacity .11s}
-#hud-tr{position:fixed;right:20px;top:16px;text-align:right;pointer-events:none;text-shadow:0 2px 8px #000;z-index:4}
+#hud-tr{position:fixed;right:36px;top:16px;text-align:right;pointer-events:none;text-shadow:0 2px 8px #000;z-index:4}
 #cash{font:800 22px system-ui;color:#7dffb0;letter-spacing:.5px}
 #hpbar{width:140px;height:6px;background:rgba(255,255,255,.18);border-radius:3px;overflow:hidden;margin:6px 0 0 auto}
 #hpfill{height:100%;width:100%;background:linear-gradient(90deg,#ff4d7e,#ff8fb8);transition:width .15s}
 #ammo{position:fixed;right:20px;bottom:18px;font:900 26px system-ui;text-shadow:0 2px 8px #000;letter-spacing:1px;pointer-events:none;text-align:right;z-index:4}
 #ammo small{display:block;font:700 12px system-ui;opacity:.82;letter-spacing:.8px}
 #hint{position:fixed;left:18px;bottom:14px;font:600 11px/1.35 system-ui;opacity:.68;text-shadow:0 1px 4px #000;pointer-events:none;max-width:72vw;z-index:4}
+@media (max-width:820px){
+  #hint{left:8px;right:8px;bottom:228px;max-width:none;font-size:10px}
+  #ammo{bottom:152px;font-size:20px}
+  #hud-tr{right:28px;top:10px}
+}
 #load{position:fixed;left:18px;top:14px;font:700 12px system-ui;opacity:.68;pointer-events:none;z-index:4}
 #start{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;background:rgba(5,4,12,.52);font:900 24px system-ui;cursor:pointer;text-shadow:0 2px 12px #000;z-index:10}
 #start small{font:600 13px system-ui;margin-top:8px;opacity:.86;text-align:center;max-width:520px;line-height:1.45}
@@ -60,7 +66,7 @@ const renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-
 renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
 renderer.setSize(innerWidth, innerHeight);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.02;
+renderer.toneMappingExposure = 0.94;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -97,7 +103,7 @@ const mat = (set, o={}) => new THREE.MeshStandardMaterial({...SETS[set], color:o
 const M = {
   brick:mat('brick',{color:0xd9c1b2}), stucco:mat('stucco',{color:0xe0d3ea}), stuccoB:mat('stucco',{color:0xbfd4e0}), stuccoC:mat('stucco',{color:0xe8c9c9}),
   // Grok #1: True wet-puddle specular PBR asphalt (clearcoat + masked puddle roughness)
-  asphalt:new THREE.MeshPhysicalMaterial({...SETS.asphalt, roughness:0.58, metalness:0.18, clearcoat:0.92, clearcoatRoughness:0.06, envMapIntensity:1.45, normalScale:new THREE.Vector2(0.85,0.85)}),
+  asphalt:new THREE.MeshPhysicalMaterial({...SETS.asphalt, roughness:0.74, metalness:0.06, clearcoat:0.42, clearcoatRoughness:0.28, envMapIntensity:0.72, normalScale:new THREE.Vector2(0.7,0.7)}),
   paving:mat('paving',{env:0.65}), concrete:mat('concrete',{color:0x9a98a6}),
   canvasPink:mat('canvas',{color:0xff8fc7}), canvasTeal:mat('canvas',{color:0x6fe0d0}), canvasGold:mat('canvas',{color:0xffd27a}),
   wood:mat('wood'),
@@ -140,7 +146,8 @@ const puddleTex=(()=>{const c=document.createElement('canvas'); c.width=128; c.h
   const gr=g.createRadialGradient(64,128,4,64,128,96); gr.addColorStop(0,'rgba(255,255,255,0.62)'); gr.addColorStop(0.35,'rgba(255,255,255,0.22)'); gr.addColorStop(1,'rgba(255,255,255,0)');
   g.fillStyle=gr; g.save(); g.scale(1,2); g.fillRect(0,0,128,128); g.restore(); const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; return t;})();
 for(let i=0;i<36;i++){const s=new THREE.Mesh(new THREE.PlaneGeometry(1.1+rnd()*1.1,4.0+rnd()*5.5),new THREE.MeshBasicMaterial({map:puddleTex,color:streakCols[i%3],transparent:true,opacity:0.17,blending:THREE.AdditiveBlending,depthWrite:false}));
-  s.rotation.x=-Math.PI/2; s.position.set((rnd()-0.5)*5.8,0.011,(rnd()-0.5)*122); world.add(s);}
+  s.rotation.x=-Math.PI/2; s.position.set((rnd()-0.5)*5.8,0.011,(rnd()-0.5)*122); world.add(s);
+  s.material.opacity=0.09;}
 
 // realistic dotted skyline silhouette
 function makeSkylineWindowTex(seed){
@@ -269,7 +276,7 @@ const gltf=new GLTFLoader();
 let pending=0; const track=p=>{pending++; loadEl.textContent='loading… '+pending; return p.finally(()=>{pending--; loadEl.textContent=pending?('loading… '+pending):'';});};
 const P=ASSETS+'pbr-surfaces/props/';
 function fitTo(obj,h){const b=new THREE.Box3().setFromObject(obj); const s=b.getSize(new THREE.Vector3()); obj.scale.multiplyScalar(h/s.y); const b2=new THREE.Box3().setFromObject(obj); obj.position.y-=b2.min.y; obj.traverse(o=>{if(o.isMesh){o.castShadow=o.receiveShadow=true;}});}
-function prop(url,h,placements){return track(gltf.loadAsync(url).then(g=>{for(const [x,z,ry] of placements){const o=g.scene.clone(true); fitTo(o,h); const holder=new THREE.Group(); holder.add(o); districts.addContactShadow(holder,0.85,0.85); holder.position.set(x,0.08,z); holder.rotation.y=ry||0; world.add(holder);}})).catch(()=>{});}
+function prop(url,h,placements){return track(gltf.loadAsync(url).then(g=>{for(const [x,z,ry] of placements){const o=g.scene.clone(true); fitTo(o,h); const holder=new THREE.Group(); holder.add(o); districts.addContactShadow(holder,0.85,0.85); holder.position.set(x,0.08,z); holder.rotation.y=ry||0; world.add(holder);}})).catch(err=>{ console.error('prop load failed', url, err); });}
 {
   const lampP=[]; for(let z=-56;z<=56;z+=14){if(Math.abs(z-9)<6)continue; lampP.push([WALK_EDGE-0.45,z,0]); lampP.push([-(WALK_EDGE-0.45),z+7,Math.PI]);}
   const bulbMat=new THREE.MeshBasicMaterial({color:0xffe2a8});
@@ -285,7 +292,7 @@ function prop(url,h,placements){return track(gltf.loadAsync(url).then(g=>{for(co
     if(i%2===0){const pl=new THREE.PointLight(0xffcf88,1.15,11,2); pl.position.set(armX,3.55,0); poleG.add(pl); lampLights.push(pl);}
     world.add(poleG);
   }
-  track(gltf.loadAsync(P+'street-lamp/street_lamp_02_1k.gltf').then(g=>{for(const [x,z,ry] of lampP){const o=g.scene.clone(true); fitTo(o,1.45); const h=new THREE.Group(); h.add(o); h.position.set(x+(ry===0?-0.32:0.32),2.85,z); h.rotation.y=ry+Math.PI/2; world.add(h);}})).catch(()=>{});
+  track(gltf.loadAsync(P+'street-lamp/street_lamp_02_1k.gltf').then(g=>{for(const [x,z,ry] of lampP){const o=g.scene.clone(true); fitTo(o,1.45); const h=new THREE.Group(); h.add(o); h.position.set(x+(ry===0?-0.32:0.32),2.85,z); h.rotation.y=ry+Math.PI/2; world.add(h);}})).catch(err=>{ console.error('street lamp load failed', err); });
   prop(P+'barrel/barrel_03_1k.gltf',0.9,[[4.7,-18,0],[-4.6,22,1],[4.9,30,2]]);
   prop(P+'crate/wooden_crate_02_1k.gltf',0.5,[[4.6,-17.2,0.3],[4.9,-18.6,1.1],[-4.5,24,0.2]]);
   prop(P+'plant/potted_plant_04_1k.gltf',1.1,[[4.4,-3,0],[-4.4,-3,0],[4.4,19,0],[-4.4,19,0],[4.4,40,0]]);
@@ -344,6 +351,7 @@ const rts = createRTS(THREE, scene, world, loadRig, ASSETS, state, addReceipt, s
 const cutscene = createCutscene(THREE, HUD.toast);
 const net = createNet(() => {}); window.__v2Net = net;
 let gpsTarget = new THREE.Vector3(22, 0, 4); // Market Row delivery drop-off
+let courierArmed = true;
 const gpsBeacon = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 0.9, 10, 16, 1, true), new THREE.MeshBasicMaterial({color:0xffd23f,transparent:true,opacity:0.22,side:THREE.DoubleSide,depthWrite:false}));
 gpsBeacon.position.set(gpsTarget.x, 5, gpsTarget.z); world.add(gpsBeacon);
 
@@ -354,10 +362,39 @@ function updateHud(){
   const mode = cutscene.active?'CUTSCENE':rts.active?'RTS':vehicles.active?'CAR':player.fp?'1P':'3P';
   HUD.updateStatus({cash:state.cash,hp:state.hp,maxHp:state.maxHp,mat:state.mat||0,level:state.level||1,wanted:vehicles.wanted,mode,turfPct:state.turfPct||15});
 }
+function ownsGun(i){ return (state.owned||['glock']).includes(WEAPONS[i].id); }
 function equip(i){
   const idx=(i+WEAPONS.length)%WEAPONS.length;
+  if(!ownsGun(idx)){ HUD.toast(`${WEAPONS[idx].name} is locked — buy it at Soul & Steel`); return; }
   player.gi=idx; state.equipped=idx; player.reloading=0; saveState(state);
-  loadGun(idx).then(h=>{if(player.gun)scene.remove(player.gun); player.gun=h; scene.add(h); updateHud();});
+  loadGun(idx).then(h=>{if(player.gun)scene.remove(player.gun); player.gun=h; scene.add(h); updateHud();}).catch(err=>{ console.error('gun load failed', WEAPONS[idx].id, err); HUD.toast('Gun failed to load'); });
+}
+function buyGun(i){
+  const w=WEAPONS[i];
+  if(ownsGun(i)){ equip(i); return true; }
+  if(state.cash < w.price){ HUD.toast(`Need $${w.price} for ${w.name}`); return false; }
+  addReceipt(state, -w.price, `buy:${w.id}`);
+  state.owned = state.owned || ['glock'];
+  state.owned.push(w.id);
+  saveState(state);
+  equip(i);
+  HUD.toast(`Bought ${w.name}`);
+  updateHud();
+  return true;
+}
+function payJob(id){
+  const jobs = { bounty:{reward:75, mat:15}, haul:{reward:60, mat:25} };
+  const j = jobs[id];
+  if(!j || !state.jobs || state.jobs[id] !== 1) return;
+  if((state.boardPurse??0) < j.reward){ HUD.toast('Job board purse is empty'); return; }
+  state.boardPurse -= j.reward;
+  state.jobs[id] = 2;
+  addReceipt(state, j.reward, `job:${id}`);
+  state.mat = (state.mat||0) + j.mat;
+  state.xp = (state.xp||0) + 30;
+  if(state.xp>=100){ state.xp-=100; state.level++; HUD.toast(`LEVEL UP -> LV ${state.level}!`); }
+  else HUD.toast(`Board paid ${id}: +$${j.reward} · +${j.mat} MAT`);
+  updateHud();
 }
 const outfits=[
   {name:'RED RACING', url:'rigs/rival_driver_breno.glb'},
@@ -376,9 +413,9 @@ function swapOutfit(){
     if(player.rig) scene.remove(player.rig.holder);
     player.rig=r; r.holder.position.copy(player.pos); scene.add(r.holder);
     play(r,'apontar',0); HUD.toast(`Suit: ${o.name}`);
-  }).catch(()=>{});
+  }).catch(err=>{ console.error('outfit load failed', o.url, err); HUD.toast('Suit failed to load'); });
 }
-const phone = createPhone({WEAPONS,ASSETS,state,addReceipt,saveState,equip,toast:HUD.toast,onUpdateHud:updateHud,onClearHeat:()=>vehicles.clearHeat(),onOutfit:swapOutfit,onSpawnPlushie:()=>pink.spawnPlushie(player.pos.clone().add(new THREE.Vector3(0,0.4,-2)),2)});
+const phone = createPhone({WEAPONS,ASSETS,state,addReceipt,saveState,equip,buyGun,toast:HUD.toast,onUpdateHud:updateHud,onClearHeat:()=>vehicles.clearHeat(),onOutfit:swapOutfit,onSpawnPlushie:()=>pink.spawnPlushie(player.pos.clone().add(new THREE.Vector3(0,0.4,-2)),2)});
 const pink = createPinkCloud(THREE, scene, world, ASSETS, state, addReceipt, saveState, HUD.toast, updateHud);
 pink.bar.addEventListener('click', (e) => {
   const act = e.target.dataset.pc;
@@ -398,17 +435,24 @@ pink.clanEl.addEventListener('click', (e) => {
   }
 });
 
-loadRig('rigs/rival_driver_breno.glb', SC.human).then(r=>{player.rig=r; r.holder.position.copy(player.pos); scene.add(r.holder); play(r,'apontar',0); equip(player.gi);});
+function bootPlayer(attempt=0){
+  loadRig('rigs/rival_driver_breno.glb', SC.human).then(r=>{player.rig=r; r.holder.position.copy(player.pos); scene.add(r.holder); play(r,'apontar',0); if(!ownsGun(player.gi)) player.gi=0; equip(player.gi);}).catch(err=>{
+    console.error('player rig failed', err);
+    if(attempt<2) bootPlayer(attempt+1);
+    else HUD.toast('Player body failed to load');
+  });
+}
+bootPlayer();
 
 const enemies=[];
-function spawnEnemy(url,x,z,ry){loadRig(url,SC.human).then(r=>{r.holder.position.set(x,0,z); r.holder.rotation.y=ry; scene.add(r.holder); play(r,'parado',0); r.hp=100; r.dead=0; r.hitT=0; r.shootCd=1.8+Math.random()*1.5; enemies.push(r);}).catch(()=>{});}
+function spawnEnemy(url,x,z,ry){loadRig(url,SC.human).then(r=>{r.holder.position.set(x,0,z); r.holder.rotation.y=ry; scene.add(r.holder); play(r,'parado',0); r.hp=100; r.dead=0; r.hitT=0; r.shootCd=1.8+Math.random()*1.5; enemies.push(r);}).catch(err=>{ console.error('enemy rig failed', url, err); });}
 spawnEnemy('rigs/rally_driver_man_01.glb',-2,-8,0);
 spawnEnemy('rigs/crowd_spectator_man_navy_suit_tie.glb',3,-16,0.3);
 spawnEnemy('rigs/head_mechanic_dito.glb',0,-44,0); // War Row duel rival!
 
 const civs=[];
 ['crowd_spectator_man_gray_jacket','crowd_spectator_woman_pink_tshirt','crowd_spectator_old_man_blue_polo','crowd_spectator_woman_purple_jacket'].forEach((id,i)=>{
-  loadRig(`rigs/${id}.glb`,1.74).then(r=>{const side=i%2?1:-1; const x=side*(ROAD_HALF+SC.sidewalk/2); r.path={x,z0:-46+i*8,z1:46-i*5,dir:i%3?1:-1}; r.holder.position.set(x,0.08,r.path.z0+(r.path.z1-r.path.z0)*0.5); scene.add(r.holder); play(r,'andar',0); r.speed=1.15+(i%3)*0.15; civs.push(r);}).catch(()=>{});
+  loadRig(`rigs/${id}.glb`,1.74).then(r=>{const side=i%2?1:-1; const x=side*(ROAD_HALF+SC.sidewalk/2); r.path={x,z0:-46+i*8,z1:46-i*5,dir:i%3?1:-1}; r.holder.position.set(x,0.08,r.path.z0+(r.path.z1-r.path.z0)*0.5); scene.add(r.holder); play(r,'andar',0); r.speed=1.15+(i%3)*0.15; civs.push(r);}).catch(err=>{ console.error('civilian rig failed', id, err); });
 });
 // Named Pink Cloud / Crew characters stationed across the city (all real rigged GLBs)
 [
@@ -435,17 +479,17 @@ const civs=[];
     const firstClip = r.act[clip] ? clip : Object.keys(r.act)[0];
     if(firstClip) play(r,firstClip,0);
     r.path={x,z0:z,z1:z,dir:1}; r.speed=0; civs.push(r);
-  }).catch(()=>{});
+  }).catch(err=>{ console.error('cast rig failed', rel, err); });
 });
 
 function onEnemyKilled(e){
   if(e){pink.spawnGore(e.holder.position.clone().add(new THREE.Vector3(0,1.0,0)), true); pink.spawnPlushie(e.holder.position, 2);}
-  if(melee.duelActive){melee.finishDuel(true,state,addReceipt,updateHud);}
-  addReceipt(state, 35, 'takedown');
+  if(melee.duelActive && e && e===melee.duelRival){ melee.finishDuel(true,state,addReceipt,updateHud); }
+  if(state.jobs && state.jobs.bounty===1) payJob('bounty');
   state.xp=(state.xp||0)+25;
   if(state.xp>=100){state.xp-=100; state.level++; HUD.toast(`LEVEL UP -> LV ${state.level}!`);}
   vehicles.addHeat(1);
-  phone.pushMessage('Betty', `Clean takedown (+$35 + plushies!). Wanted: ${'★'.repeat(vehicles.wanted)}`);
+  phone.pushMessage('Betty', `Clean takedown. Plushies dropped. Wanted: ${'★'.repeat(vehicles.wanted)}`);
   updateHud();
 }
 
@@ -458,15 +502,17 @@ addEventListener('keydown',e=>{
   if(phone.isOpen) return;
   if(e.code==='KeyR') reload();
   if(e.code==='KeyV') player.fp=!player.fp;
-  if(e.code==='KeyF'){const res=vehicles.toggleEnter(player.pos); if(res){HUD.toast(res.entered?`Driving ${res.car.id} (WASD · Space brake · F exit)`:'Exited vehicle'); if(res.entered)vehicles.addHeat(1);} else HUD.toast('Walk closer to a car [F]'); updateHud();}
+  if(e.code==='KeyF'){const res=vehicles.toggleEnter(player.pos); if(res){HUD.toast(res.entered?`Driving ${res.car.id} (WASD · Space brake · F exit)`:'Exited vehicle'); if(res.entered)vehicles.addHeat(1);} else {const near=vehicles.nearestCar(player.pos); HUD.toast(near?`Nearest car ${near.id} · ${near.dist.toFixed(0)}m — walk closer [F]`:'Walk closer to a parked car [F]');} updateHud();}
   if(e.code==='Tab'){e.preventDefault(); rts.toggleView(player.pos); updateHud();}
-  if(e.code==='KeyB'){if(rts.buildMode) rts.cycleBuild(); else rts.toggleBuild();}
+  if(e.code==='KeyB'){ rts.toggleBuild(); }
   if(e.code==='KeyG') rts.rallyAll(player.pos);
   if(e.code==='KeyQ') melee.toggleLock(player.pos, enemies);
   if(e.code==='KeyE'){
     // Check War Row duel ring first
     if(player.pos.distanceTo(districts.ringPos)<districts.ringR+2.5){
-      melee.startDuel(state,addReceipt,updateHud,enemies[enemies.length-1]);
+      const rival=enemies.filter(en=>!en.dead).sort((a,b)=>a.holder.position.distanceTo(districts.ringPos)-b.holder.position.distanceTo(districts.ringPos))[0];
+      if(!rival || rival.holder.position.distanceTo(districts.ringPos)>districts.ringR+4) HUD.toast('No rival is standing in the War Row ring');
+      else melee.startDuel(state,addReceipt,updateHud,rival);
     } else {
       // Otherwise open/close nearest hinged storefront door
       const wp=new THREE.Vector3(); let best=null, bd=4.6;
@@ -486,8 +532,12 @@ addEventListener('keyup',e=>keys[e.code]=false);
 addEventListener('blur',()=>{for(const k in keys)keys[k]=false;});
 addEventListener('wheel',e=>{
   if(phone.isOpen) return;
+  if(rts.buildMode){ rts.cycleBuild(); return; }
   if(rts.active){rts.zoom(e.deltaY); return;}
-  if(Math.abs(e.deltaY)>4) equip(player.gi+(e.deltaY>0?1:-1));
+  if(Math.abs(e.deltaY)>4){
+    const dir=e.deltaY>0?1:-1;
+    for(let n=1;n<=WEAPONS.length;n++){ const idx=(player.gi+dir*n+WEAPONS.length*2)%WEAPONS.length; if(ownsGun(idx)){ equip(idx); break; } }
+  }
 },{passive:true});
 
 let mouseDown=false, dragging=false, lastMX=0, lastMY=0;
@@ -497,7 +547,8 @@ renderer.domElement.addEventListener('mousedown',e=>{
   if(rts.active||rts.buildMode){
     if(rts.active&&!rts.buildMode&&e.button===0){rts.startBoxSelect(e.clientX,e.clientY); return;}
     const nx=(e.clientX/innerWidth)*2-1, ny=-(e.clientY/innerHeight)*2+1;
-    if(rts.handleClick(nx,ny,camera,e.button)) return;
+    rts.handleClick(nx,ny,camera,e.button);
+    return;
   }
   if($('start').style.display!=='none'){$('start').style.display='none'; if(!state._seenIntro){state._seenIntro=true; cutscene.start();} tryLock();}
   if(e.button===0){mouseDown=true; dragging=true; lastMX=e.clientX; lastMY=e.clientY;}
@@ -563,6 +614,43 @@ function fire(){
       if(kill){hitE.dead=5.5; hitE.holder.rotation.x=-Math.PI/2; hitE.holder.position.y=0.14; onEnemyKilled(hitE);} else {hitE.hitT=0.2; play(hitE,'empurrar',0.06,true);}}
   }
   FX.shell(muzzle.clone().addScaledVector(dir,-0.16), new THREE.Vector3(Math.cos(player.yaw),0,-Math.sin(player.yaw)));
+}
+
+// Keep the third-person camera out of walls, parked cars, and nearby bodies.
+function resolveCamera(eye, desired){
+  const dir=desired.clone().sub(eye);
+  const dist=dir.length();
+  if(dist<0.2) return desired;
+  dir.multiplyScalar(1/dist);
+  let best=dist;
+  const wall=rayWallHit(eye, dir, dist);
+  if(wall.wall) best=Math.min(best, wall.dist);
+  const blockers=[];
+  const addCar=(mesh)=>{
+    const yaw=mesh.rotation.y, fx=Math.sin(yaw), fz=Math.cos(yaw);
+    for(const k of [-1.7,0,1.7]) blockers.push({x:mesh.position.x+fx*k, z:mesh.position.z+fz*k, r:1.45});
+  };
+  for(const c of vehicles.cars) addCar(c.mesh);
+  for(const c of vehicles.traffic) addCar(c.mesh);
+  for(const c of vehicles.police) addCar(c.mesh);
+  for(const e of enemies){ if(!e.dead) blockers.push({x:e.holder.position.x,z:e.holder.position.z,r:0.55}); }
+  for(const c of civs) blockers.push({x:c.holder.position.x,z:c.holder.position.z,r:0.5});
+  for(const b of blockers){
+    const ox=eye.x-b.x, oz=eye.z-b.z;
+    const a=dir.x*dir.x+dir.z*dir.z;
+    if(a<1e-6) continue;
+    const bb=2*(ox*dir.x+oz*dir.z);
+    const cc=ox*ox+oz*oz-b.r*b.r;
+    const disc=bb*bb-4*a*cc;
+    if(disc<0) continue;
+    const t=(-bb-Math.sqrt(disc))/(2*a);
+    if(t>0.25&&t<best) best=t;
+  }
+  if(best>=dist-0.02) return desired;
+  const pulled=Math.max(0.72, best-0.38);
+  const safe=eye.clone().addScaledVector(dir, pulled);
+  safe.y=Math.max(safe.y, 1.2);
+  return safe;
 }
 
 // ---------- single master tick ----------
@@ -649,7 +737,10 @@ function frame(){
     } else {
       reloadMag.visible=false;
       const back=eye.clone().addScaledVector(f,-(player.ads?1.95:2.95)).addScaledVector(right,player.ads?0.62:0.92); back.y=Math.max(back.y+0.26,0.75);
-      camera.position.lerp(back,1-Math.exp(-dt*18));
+      const safe=resolveCamera(eye, back);
+      // Snap when the street camera is blocked so the lerp cannot travel through a car.
+      if(safe.distanceTo(back)>0.05 || resolveCamera(eye, camera.position).distanceTo(camera.position)>0.05) camera.position.copy(safe);
+      else camera.position.lerp(safe,1-Math.exp(-dt*18));
       camera.lookAt(eye.clone().addScaledVector(f,10).addScaledVector(right,player.ads?0.22:0.32));
       camera.fov+=((player.ads?46:60)-camera.fov)*Math.min(1,dt*10);
     }
@@ -677,7 +768,7 @@ function frame(){
           FX.tracer(es,ep); audio.playShot('pistol');
           if(!melee.invuln && !melee.parrying){
             state.hp=Math.max(0,state.hp-6);
-            if(state.hp<=0){state.hp=state.maxHp; player.pos.set(0,0,30); vehicles.clearHeat(); HUD.toast('Down! Respawned at Pink Cloud Hotel');}
+            if(state.hp<=0){ if(melee.duelActive) melee.finishDuel(false,state,addReceipt,updateHud); state.hp=state.maxHp; player.pos.set(0,0,30); vehicles.clearHeat(); HUD.toast('Down! Respawned at Pink Cloud Hotel');}
             saveState(state); updateHud();
           } else if(melee.parrying){ HUD.toast('PARRIED SHOT!'); }
         }
@@ -695,15 +786,25 @@ function frame(){
 
   audio.playStep(dt, moving && !vehicles.active, run);
   net.sendPos(player.pos, player.yaw);
-  if(player.pos.distanceTo(gpsTarget)<2.8){
-    addReceipt(state, 120, 'courier-gig');
-    state.mat=(state.mat||0)+30; state.xp=(state.xp||0)+50;
-    if(state.xp>=100){state.xp-=100; state.level++;}
-    const nextPts=[[-18,9],[0,-44],[22,4],[0,30]];
-    const np=nextPts[Math.floor(Math.random()*nextPts.length)];
+  if(state.jobs && state.jobs.haul===1 && state.stallBuilt) payJob('haul');
+  if(courierArmed && player.pos.distanceTo(gpsTarget)<2.8){
+    courierArmed=false;
+    const purse=state.routePurse??0;
+    if(purse<120){
+      HUD.toast('Route purse is empty — this drop pays nothing');
+    } else {
+      state.routePurse=purse-120;
+      addReceipt(state, 120, 'courier-gig');
+      state.mat=(state.mat||0)+30; state.xp=(state.xp||0)+50;
+      if(state.xp>=100){state.xp-=100; state.level++;}
+      HUD.toast(`DELIVERY COMPLETE! +$120 from the route purse · $${state.routePurse} left`);
+    }
+    const nextPts=[[-18,9],[0,-44],[22,4]];
+    let np=nextPts[Math.floor(Math.random()*nextPts.length)];
+    if(Math.hypot(np[0]-gpsTarget.x, np[1]-gpsTarget.z)<1) np=nextPts[(nextPts.indexOf(np)+1)%nextPts.length];
     gpsTarget.set(np[0],0,np[1]); gpsBeacon.position.set(np[0],5,np[1]);
-    HUD.toast('DELIVERY COMPLETE! +$120 · +30 MAT (new GPS set)'); updateHud();
-  }
+    updateHud();
+  } else if(!courierArmed && player.pos.distanceTo(gpsTarget)>6) courierArmed=true;
   miniTick+=dt;
   if(miniTick>=0.08){miniTick=0; HUD.drawMinimap({playerPos:player.pos,playerYaw:player.yaw,enemies,civs,cars:vehicles.cars,workers:rts.workers,ringPos:districts.ringPos,gps:gpsTarget}); updateHud();}
   postFX.render();
