@@ -128,6 +128,37 @@ export function createDistricts(THREE, scene, world, M, SC, addCollider, boxM, p
     stalls.push({ x: sx, z: sz, name: ['PLUSHIES', 'SOUL GEAR', 'DROPS'][i], price: [35, 65, 95][i] });
   }
 
+  // Phase 16: Real traffic lights at main cross-intersection (z = 9)
+  const tlPostMat = M.metal;
+  const tlRed = new THREE.MeshBasicMaterial({ color: 0xff2244 });
+  const tlYel = new THREE.MeshBasicMaterial({ color: 0xffcc22 });
+  const tlGrn = new THREE.MeshBasicMaterial({ color: 0x22ff77 });
+  for (const [tx, tz] of [[-4.8, 13.8], [4.8, 4.2]]) {
+    const p = plainBox(0.14, 4.8, 0.14, tlPostMat, true); p.position.set(tx, 2.4, tz); world.add(p);
+    const arm = plainBox(2.2, 0.12, 0.12, tlPostMat, false); arm.position.set(tx + (tx < 0 ? 1.1 : -1.1), 4.7, tz); world.add(arm);
+    const box = plainBox(0.32, 0.92, 0.28, new THREE.MeshStandardMaterial({ color: 0x161820, roughness: 0.5 }), false);
+    box.position.set(tx + (tx < 0 ? 2.0 : -2.0), 4.5, tz); world.add(box);
+    [tlRed, tlYel, tlGrn].forEach((m, li) => {
+      const b = new THREE.Mesh(new THREE.SphereGeometry(0.09, 8, 8), m);
+      b.position.set(tx + (tx < 0 ? 2.0 : -2.0), 4.78 - li * 0.28, tz + (tz > 9 ? -0.15 : 0.15));
+      world.add(b);
+    });
+  }
+
+  // Alley dumpsters + street benches + fire-escape ladders on hero blocks
+  const dumpMat = new THREE.MeshStandardMaterial({ color: 0x214a34, roughness: 0.72, metalness: 0.35 });
+  for (const [dx, dz] of [[-6.8, -22], [6.8, 28], [-6.8, 36], [6.8, -36]]) {
+    const dm = plainBox(1.5, 1.15, 2.2, dumpMat, true); dm.position.set(dx, 0.58, dz); world.add(dm);
+    const lid = plainBox(1.56, 0.12, 2.26, M.metal, false); lid.position.set(dx, 1.2, dz); world.add(lid);
+  }
+  for (const [bx, bz, ry] of [[-4.9, 19, 0], [4.9, -12, 0], [-14, 14, Math.PI / 2]]) {
+    const bn = new THREE.Group(); bn.position.set(bx, 0, bz); bn.rotation.y = ry;
+    const seat = plainBox(0.55, 0.08, 1.7, M.wood, true); seat.position.y = 0.45; bn.add(seat);
+    const back = plainBox(0.08, 0.48, 1.7, M.wood, true); back.position.set(-0.24, 0.72, 0); bn.add(back);
+    for (const lz of [-0.65, 0.65]) { const leg = plainBox(0.45, 0.45, 0.08, M.metal, false); leg.position.set(0, 0.22, lz); bn.add(leg); }
+    world.add(bn);
+  }
+
   // Phase 25 & 51: War Row Wet Neon Duel Ring (north end z = -44)
   const ringPos = new THREE.Vector3(0, 0.02, -44);
   const ringR = 5.4;

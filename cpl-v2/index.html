@@ -374,14 +374,24 @@ function swapOutfit(){
     play(r,'apontar',0); HUD.toast(`Suit: ${o.name}`);
   }).catch(()=>{});
 }
-const phone = createPhone({WEAPONS,state,addReceipt,saveState,equip,toast:HUD.toast,onUpdateHud:updateHud,onClearHeat:()=>vehicles.clearHeat(),onOutfit:swapOutfit});
+const phone = createPhone({WEAPONS,ASSETS,state,addReceipt,saveState,equip,toast:HUD.toast,onUpdateHud:updateHud,onClearHeat:()=>vehicles.clearHeat(),onOutfit:swapOutfit,onSpawnPlushie:()=>pink.spawnPlushie(player.pos.clone().add(new THREE.Vector3(0,0.4,-2)),2)});
 const pink = createPinkCloud(THREE, scene, world, ASSETS, state, addReceipt, saveState, HUD.toast, updateHud);
 pink.bar.addEventListener('click', (e) => {
   const act = e.target.dataset.pc;
   if (act === 'rts') { rts.toggleView(player.pos); updateHud(); }
   else if (act === 'build') { if (!rts.active) rts.toggleView(player.pos); rts.toggleBuild(); updateHud(); }
-  else if (act === 'clan') { rts.rallyAll(player.pos); }
+  else if (act === 'clan') { pink.toggleClan(rts.workers.length); }
   else if (act === 'phone') { phone.toggle(); }
+});
+pink.clanEl.addEventListener('click', (e) => {
+  const cc = e.target.dataset.cc;
+  if (cc === 'close') pink.clanEl.style.display = 'none';
+  else if (cc === 'recruit') { rts.recruitGuard(player.pos); pink.renderClan(rts.workers.length + 1); updateHud(); }
+  else if (cc === 'rally') { rts.rallyAll(player.pos); }
+  else if (cc === 'drop') {
+    if (state.cash < 30) HUD.toast('Need $30');
+    else { addReceipt(state, -30, 'plushie-crate'); pink.spawnPlushie(player.pos.clone().add(new THREE.Vector3(0,0.6,-1.8)), 3); updateHud(); }
+  }
 });
 
 loadRig('rigs/rival_driver_breno.glb', SC.human).then(r=>{player.rig=r; r.holder.position.copy(player.pos); scene.add(r.holder); play(r,'apontar',0); equip(player.gi);});

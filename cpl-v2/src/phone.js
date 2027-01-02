@@ -1,7 +1,7 @@
 // Pink Cloud V2 — Working Lock/Unlock Cell Phone (Messages, Market Synced 1:1, Jobs, Save Export)
 // Act IX (Phases 83-90) — clean zero-legacy module.
 
-export function createPhone({ WEAPONS, state, addReceipt, saveState, equip, toast, onUpdateHud, onClearHeat, onOutfit }) {
+export function createPhone({ WEAPONS, ASSETS, state, addReceipt, saveState, equip, toast, onUpdateHud, onClearHeat, onOutfit, onSpawnPlushie }) {
   const style = document.createElement('style');
   style.textContent = `
     #v2-phone{position:fixed;right:20px;bottom:76px;width:276px;height:470px;border-radius:26px;background:linear-gradient(180deg,#120c22,#0b0716);border:2px solid rgba(255,255,255,.22);box-shadow:0 18px 50px rgba(0,0,0,.72);color:#fff;font-family:system-ui,sans-serif;display:none;flex-direction:column;overflow:hidden;z-index:12}
@@ -69,9 +69,18 @@ export function createPhone({ WEAPONS, state, addReceipt, saveState, equip, toas
     } else if (tab === 'msg') {
       body = `<div class="ph-body">${messages.map(m => `<div class="ph-card"><b>${m.from}</b><br>${m.text}</div>`).join('')}</div>`;
     } else if (tab === 'shop') {
+      const products = [
+        { img: 'pink/group.jpg',     name: 'Pink Cloud Collector Box', price: 95 },
+        { img: 'pink/cartoon.jpg',   name: 'Betty Plush — Hero Drop',  price: 55 },
+        { img: 'pink/woman.jpg',     name: 'Pink Cloud Couture Tee',   price: 65 },
+        { img: 'pink/msgcp.jpg',     name: 'Soul Economy Zine',        price: 35 },
+        { img: 'pink/poe.jpg',       name: '222 Archive Edition',      price: 85 },
+        { img: 'avatar/avatar-02.webp', name: 'Clan Plush #02',        price: 45 },
+      ];
       body = `<div class="ph-body">
         <div class="ph-card"><b>Ammo Crate (+30 mag reserve)</b><br>$40<button class="ph-btn pink" data-buy-ammo="1">Buy Ammo</button></div>
         <div class="ph-card"><b>Medkit (Full HP)</b><br>$35<button class="ph-btn pink" data-buy-med="1">Heal Now</button></div>
+        ${products.map(p => `<div class="ph-card" style="display:flex;gap:8px;align-items:center"><img src="${ASSETS}${p.img}" style="width:48px;height:48px;object-fit:cover;border-radius:8px;border:1px solid rgba(255,46,154,.45)"><div style="flex:1"><b>${p.name}</b><br>$${p.price}<button class="ph-btn pink" data-buy-prod="${p.price}" data-prod-name="${p.name}" style="margin-top:4px;padding:4px 8px">Order Drop</button></div></div>`).join('')}
         ${WEAPONS.slice(0, 19).map((w, i) => `<div class="ph-card"><b>${w.name}</b> · ${w.cat.toUpperCase()}<br>$${w.price} · ${w.dmg} dmg · ${w.mag} mag<button class="ph-btn" data-equip="${i}">Equip</button></div>`).join('')}
       </div>`;
     } else if (tab === 'jobs') {
@@ -87,7 +96,7 @@ export function createPhone({ WEAPONS, state, addReceipt, saveState, equip, toas
   }
 
   el.addEventListener('click', (e) => {
-    const t = e.target.closest('[data-act],[data-tab],[data-equip],[data-buy-ammo],[data-buy-med],[data-job]');
+    const t = e.target.closest('[data-act],[data-tab],[data-equip],[data-buy-ammo],[data-buy-med],[data-buy-prod],[data-job]');
     if (!t) return;
     if (t.dataset.act === 'unlock') { locked = false; tab = 'home'; }
     else if (t.dataset.act === 'lock') { locked = true; }
@@ -106,6 +115,14 @@ export function createPhone({ WEAPONS, state, addReceipt, saveState, equip, toas
     } else if (t.dataset.buyMed) {
       if (state.cash < 35) toast('Need $35');
       else { addReceipt(state, -35, 'medkit'); state.hp = state.maxHp; saveState(state); onUpdateHud(); toast('HP restored'); }
+    } else if (t.dataset.buyProd) {
+      const price = +t.dataset.buyProd;
+      if (state.cash < price) toast(`Need $${price}`);
+      else {
+        addReceipt(state, -price, `drop:${t.dataset.prodName}`);
+        if (onSpawnPlushie) onSpawnPlushie();
+        onUpdateHud(); toast(`Ordered ${t.dataset.prodName}!`);
+      }
     } else if (t.dataset.job) {
       const j = jobs.find(x => x.id === t.dataset.job);
       if (j.id === 'cool') {

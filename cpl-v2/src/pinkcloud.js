@@ -147,11 +147,33 @@ export function createPinkCloud(THREE, scene, world, ASSETS, state, addReceipt, 
   ].map(([id, lbl]) => `<button data-pc="${id}" style="background:rgba(16,10,28,.82);border:1px solid rgba(255,46,154,.65);color:#fff;padding:5px 10px;border-radius:8px;font:800 11px system-ui;cursor:pointer;letter-spacing:.6px">${lbl}</button>`).join('');
   document.body.appendChild(bar);
 
+  // --- 6. CLAN / SET MANAGEMENT OVERLAY (rename set, recruit armed crew guard!) ---
+  const clanEl = document.createElement('div');
+  clanEl.style.cssText = 'position:fixed;left:18px;top:72px;width:236px;background:rgba(12,8,24,.90);border:1px solid rgba(255,46,154,.65);border-radius:12px;padding:12px;color:#fff;font:600 12px system-ui;display:none;z-index:11;box-shadow:0 12px 32px rgba(0,0,0,.6)';
+  let clanName = state.clanName || 'PINK CLOUD SET';
+  function renderClan(crewCount = 0) {
+    clanEl.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b style="color:#ff6ec0;letter-spacing:.6px">CLAN / SET</b><button data-cc="close" style="background:none;border:none;color:#fff;cursor:pointer;font-weight:800">✕</button></div>
+      <div style="margin-bottom:8px;opacity:.9">Set: <b>${clanName}</b> · Turf: <b>${state.turfPct || 15}%</b></div>
+      <div style="margin-bottom:8px;opacity:.8">Active Crew: <b>${crewCount}</b> members</div>
+      <button data-cc="recruit" style="width:100%;margin-bottom:6px;background:#ff2e9a;border:none;color:#fff;padding:7px;border-radius:8px;font:800 11px system-ui;cursor:pointer">RECRUIT GUARD ($60)</button>
+      <button data-cc="rally" style="width:100%;margin-bottom:6px;background:rgba(25,230,255,.22);border:1px solid #19e6ff;color:#fff;padding:7px;border-radius:8px;font:800 11px system-ui;cursor:pointer">RALLY SQUAD HERE [G]</button>
+      <button data-cc="drop" style="width:100%;background:rgba(255,210,63,.2);border:1px solid #ffd23f;color:#fff;padding:7px;border-radius:8px;font:800 11px system-ui;cursor:pointer">DROP PLUSHIE CRATE ($30)</button>`;
+  }
+  document.body.appendChild(clanEl);
+
   return {
     drops,
     spawnPlushie,
     spawnGore,
     bar,
+    clanEl,
+    toggleClan(crewCount = 0) {
+      const open = clanEl.style.display === 'none';
+      clanEl.style.display = open ? 'block' : 'none';
+      if (open) renderClan(crewCount);
+      return open;
+    },
+    renderClan,
     update(dt, playerPos) {
       // Animate bouncing & magnetic plushie drops
       for (let i = drops.length - 1; i >= 0; i--) {

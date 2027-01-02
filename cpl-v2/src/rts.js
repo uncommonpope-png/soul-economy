@@ -38,6 +38,16 @@ export function createRTS(THREE, scene, world, loadRig, ASSETS, state, addReceip
   ghost.visible = false;
   scene.add(ghost);
 
+  // Spawn Rival Base HQ tower on north strip (z = -58) — shooting/taking it flips turf!
+  const rivalHQ = new THREE.Mesh(
+    new THREE.BoxGeometry(4.6, 5.2, 4.6),
+    new THREE.MeshStandardMaterial({ color: 0x3b1220, emissive: 0xff2244, emissiveIntensity: 0.28, roughness: 0.6 })
+  );
+  rivalHQ.position.set(0, 2.6, -60); rivalHQ.castShadow = rivalHQ.receiveShadow = true;
+  world.add(rivalHQ);
+  const rivalBeacon = new THREE.Mesh(new THREE.SphereGeometry(0.48, 12, 10), new THREE.MeshBasicMaterial({ color: 0xff2244 }));
+  rivalBeacon.position.set(0, 6.2, -60); world.add(rivalBeacon);
+
   // Spawn 2 rival faction scouts at the north cross-street who probe toward player turf
   let raidTimer = 14;
   ['rival_team_owner_augusto', 'crowd_marshal_man_red_vest'].forEach((id, i) => {
@@ -202,6 +212,20 @@ export function createRTS(THREE, scene, world, loadRig, ASSETS, state, addReceip
       }
       toast(`Squad (${moved}) rallied to command point!`);
       return moved;
+    },
+    recruitGuard(nearPos) {
+      if (state.cash < 60) { toast('Need $60 to recruit a guard'); return false; }
+      addReceipt(state, -60, 'recruit-guard');
+      loadRig('rigs/crowd_spectator_man_green_jacket_jeans.glb', 1.78).then((gr) => {
+        gr.holder.position.set(nearPos.x + 1.8, 0, nearPos.z + 1.2);
+        const gring = new THREE.Mesh(new THREE.RingGeometry(0.8, 1.15, 24), new THREE.MeshBasicMaterial({ color: 0x19e6ff, side: THREE.DoubleSide, transparent: true, opacity: 0.88, depthWrite: false }));
+        gring.rotation.x = -Math.PI / 2; gring.position.y = 0.04; gr.holder.add(gring);
+        world.add(gr.holder);
+        if (gr.act.parado) gr.act.parado.play();
+        workers.push({ id: 'crew-guard', mesh: gr.holder, mixer: gr.mixer, act: gr.act, carryBox: { visible: false }, job: 'move', timer: 0, target: nearPos.clone(), buildRef: null, speed: 2.8 });
+        toast('New Pink Cloud Set guard recruited!');
+      }).catch(() => {});
+      return true;
     },
     update(dt, onTracer) {
       raidTimer -= dt;
